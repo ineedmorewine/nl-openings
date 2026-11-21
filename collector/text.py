@@ -1,0 +1,291 @@
+"""Text helpers: HTML stripping, Dutch location checks, language labels, dates."""
+import html
+import re
+import unicodedata
+from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
+
+
+# ---------------------------------------------------------------- HTML text
+
+class _TextExtractor(HTMLParser):
+    SKIP = {"script", "style", "noscript", "template"}
+    BREAKS = {"br", "p", "li", "div", "tr", "h1", "h2", "h3", "h4", "ul", "ol"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self._skip_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self._skip_depth += 1
+        elif tag in self.BREAKS:
+            self.parts.append(" ")
+
+    def handle_endtag(self, tag):
+        if tag in self.SKIP and self._skip_depth:
+            self._skip_depth -= 1
+        elif tag in self.BREAKS:
+            self.parts.append(" ")
+
+    def handle_data(self, data):
+        if not self._skip_depth:
+            self.parts.append(data)
+
+
+def strip_html(markup):
+    if not markup:
+        return ""
+    # Some APIs (Greenhouse) return HTML that is itself entity-escaped.
+    if "&lt;" in markup and "<" not in markup:
+        markup = html.unescape(markup)
+    parser = _TextExtractor()
+    parser.feed(markup)
+    return re.sub(r"\s+", " ", "".join(parser.parts)).strip()
+
+
+def fold(text):
+    """Lowercase and remove accents so 'Coördinator' matches 'coordinator'."""
+    decomposed = unicodedata.normalize("NFD", text or "")
+    return "".join(c for c in decomposed if not unicodedata.combining(c)).lower()
+
+
+# ---------------------------------------------------------------- locations
+
+NL_TERMS = [
+    "netherlands", "nederland", "holland", "the hague", "den haag", "'s-hertogenbosch",
+    "s-hertogenbosch", "den bosch",
+]
+NL_CITIES = [
+    "amsterdam", "rotterdam", "schiphol", "venlo", "venray", "tilburg", "eindhoven", "utrecht",
+    "oosterhout", "breda", "moerdijk", "roosendaal", "nijmegen", "waalwijk", "zwolle", "almere",
+    "hoofddorp", "amersfoort", "arnhem", "apeldoorn", "groningen", "maastricht", "heerlen",
+    "sittard", "roermond", "weert", "helmond", "veghel", "uden", "oss", "duiven", "nieuwegein",
+    "zaandam", "barendrecht", "ridderkerk", "botlek", "maasvlakte", "europoort", "vlissingen",
+    "terneuzen", "emmen", "hengelo", "enschede", "almelo", "zeewolde", "lelystad", "bleiswijk",
+    "zoetermeer", "delft", "leiden", "haarlem", "rozenburg", "spijkenisse", "dordrecht",
+    "gorinchem", "tiel", "culemborg", "wageningen", "doetinchem", "winterswijk",
+    "coevorden", "heerenveen", "leeuwarden", "harderwijk", "nieuw-vennep", "hazeldonk",
+    "etten-leur", "raamsdonksveer", "waddinxveen", "alphen aan den rijn", "gouda",
+    "bergen op zoom", "milsbeek", "kerkrade", "born", "echt", "bladel", "oirschot", "tholen",
+    "vianen", "houten", "woerden", "hendrik-ido-ambacht", "zwijndrecht", "alblasserdam",
+    "heteren", "nieuwkuijk", "son en breugel", "veldhoven", "cuijk", "boxmeer",
+    "ede", "geldermalsen", "bunschoten", "hoogeveen", "meppel", "assen", "deventer",
+    "zutphen", "oldenzaal", "wijchen", "naaldwijk", "aalsmeer", "rijnsburg", "uithoorn",
+    "badhoevedorp", "diemen", "amstelveen", "velsen", "ijmuiden", "beverwijk", "den helder",
+    "hoorn", "purmerend", "geleen",
+]
+FOREIGN_TERMS = [
+    "germany", "deutschland", "belgium", "belgie", "belgique", "france", "united kingdom",
+    "england", "scotland", "ireland", "poland", "polska", "spain", "espana", "italy", "italia",
+    "czech", "slovakia", "hungary", "romania", "bulgaria", "greece", "sweden", "denmark",
+    "norway", "finland", "austria", "switzerland", "portugal", "luxembourg", "lithuania",
+    "latvia", "estonia", "croatia", "slovenia", "serbia", "turkey", "turkiye", "united states",
+    "usa", "canada", "mexico", "brazil", "argentina", "chile", "china", "hong kong", "taiwan",
+    "japan", "korea", "india", "singapore", "malaysia", "vietnam", "thailand", "indonesia",
+    "philippines", "australia", "new zealand", "south africa", "egypt", "morocco", "uae",
+    "united arab emirates", "dubai", "saudi", "qatar", "israel",
+    "hamburg", "berlin", "munich", "frankfurt", "duisburg", "antwerp", "antwerpen", "brussels",
+    "london", "paris", "warsaw", "madrid", "barcelona", "milan", "prague", "budapest",
+    "istanbul", "stockholm", "copenhagen", "vienna", "zurich", "lisbon", "dublin",
+]
+_NL_CODE = re.compile(r"(^|[\s,(/\-])(nl|nld)($|[\s,)/\-])")
+_TRAILING_CODE = re.compile(r",\s*([a-z]{2})\s*$")
+
+
+def _contains_term(folded, term):
+    return re.search(r"(^|[^a-z])" + re.escape(term) + r"($|[^a-z])", folded) is not None
+
+
+def location_status(text):
+    """Return 'nl', 'foreign' or 'unknown' for a free-text location."""
+    folded = fold(text).strip()
+    if not folded:
+        return "unknown"
+    if any(_contains_term(folded, t) for t in NL_TERMS + NL_CITIES) or _NL_CODE.search(folded):
+        return "nl"
+    if any(_contains_term(folded, t) for t in FOREIGN_TERMS):
+        return "foreign"
+    code = _TRAILING_CODE.search(folded)
+    if code and code.group(1) != "nl":
+        return "foreign"
+    return "unknown"
+
+
+def keep_location(text, strict):
+    """Strict sources keep only clear Dutch locations; Dutch-only sites also keep unknowns."""
+    status = location_status(text)
+    return status == "nl" or (status == "unknown" and not strict)
+
+
+# ---------------------------------------------------------------- language
+
+_DUTCH_WORDS = {"de", "het", "een", "en", "van", "voor", "met", "je", "jij", "wij", "ons",
+                "bij", "naar", "zijn", "wordt", "jouw", "onze", "als", "ook", "niet", "die"}
+_ENGLISH_WORDS = {"the", "and", "for", "with", "you", "we", "our", "to", "of", "is", "are",
+                  "your", "will", "in", "as", "this", "be", "on", "that", "an"}
+
+_DUTCH_REQUIRED = [
+    r"(fluent|native|excellent|good|strong|proficient|proficiency)\s+(command\s+of\s+|knowledge\s+of\s+|level\s+of\s+|in\s+)?(the\s+)?dutch",
+    r"dutch\s+(language\s+)?(skills\s+)?(is\s+|are\s+)?(required|mandatory|essential|a\s+must)",
+    r"(speak|write|written\s+and\s+spoken)\s+(fluent\s+)?dutch",
+    r"(uitstekende|goede|zeer\s+goede)\s+beheersing\s+van\s+de\s+nederlandse\s+taal",
+    r"nederlands(e\s+taal)?\s+(en\s+engels\s+)?(in\s+woord\s+en\s+geschrift|vloeiend|vereist)",
+    r"vloeiend\s+nederlands",
+    r"(spreekt|beheerst)\s+(vloeiend\s+|goed\s+)?nederlands",
+    # "You communicate professionally in Dutch and English" asks for Dutch as
+    # plainly as "Dutch is required" does, and Dachser's ads are written this way.
+    r"communicat\w*[^.]{0,60}\bin\s+(the\s+)?dutch",
+    r"\bdutch\s+and\s+english\b|\benglish\s+and\s+dutch\b",
+    r"\bnederlands\s+en\s+engels\b|\bengels\s+en\s+nederlands\b",
+    r"fluency\s+in\s+(the\s+)?dutch",
+    r"dutch\s+(and\s+english\s+)?(language\s+)?skills",
+    r"(goede|uitstekende)\s+(mondelinge\s+en\s+schriftelijke\s+)?"
+    r"(communicatie\s+)?(vaardigheden\s+)?in\s+het\s+nederlands",
+]
+_DUTCH_OPTIONAL = re.compile(
+    r"(\bplus\b|advantage|nice\s+to\s+have|\bpre\b|preferred|pluspunt|is\s+een\s+pre|\basset\b)"
+)
+
+
+def written_in_dutch(text):
+    """True if the ad text is mainly Dutch, None if there is too little text to judge."""
+    words = re.findall(r"[a-z]+", fold(text))
+    if len(words) < 40:
+        return None
+    dutch = sum(w in _DUTCH_WORDS for w in words)
+    english = sum(w in _ENGLISH_WORDS for w in words)
+    return dutch > english
+
+
+def dutch_required(text):
+    """True only when the ad explicitly asks for Dutch and does not call it optional."""
+    folded = fold(text)
+    if len(folded) < 80:
+        return None
+    for pattern in _DUTCH_REQUIRED:
+        for match in re.finditer(pattern, folded):
+            after = folded[match.end():match.end() + 45]
+            if not _DUTCH_OPTIONAL.search(after):
+                return True
+    return False
+
+
+# ------------------------------------------------- open to people from abroad
+
+# An ad almost never says "we hire non-EU candidates". What it does say, when it
+# is open to them, is that it arranges the permit, pays to move you, or runs in
+# English. Each of these is reported separately so nothing is inferred.
+
+# An employer offering to arrange a permit says so with a verb. Naming a work
+# permit on its own is usually the opposite, a demand that the applicant
+# already holds one, which is how an advertisement asking for fluent Chinese
+# ended up marked as open to her.
+_SPONSORSHIP = re.compile(
+    r"visa\s+(sponsor|support|application)"
+    r"|sponsor(ship|ing)?\s+(of\s+)?(a\s+)?(visa|work\s+permit|residence)"
+    r"|(we|company|employer)\s+(can\s+|will\s+|also\s+)*"
+    r"(sponsor|arrange|apply\s+for|provide|support|assist\s+with|take\s+care\s+of)"
+    r"[^.]{0,40}(visa|work\s+permit|residence\s+permit|werkvergunning|verblijfsvergunning)"
+    r"|(sponsor|arrange|apply\s+for|assist\s+with)\s+(your\s+|the\s+|a\s+)?"
+    r"(visa|work\s+permit|residence\s+permit)"
+    r"|highly\s+skilled\s+migrant|kennismigrant|ind\s+(recognised|recognized|erkend)"
+    r"|30%\s*(tax\s+)?(ruling|regeling)|30%-regeling"
+)
+
+# Some advertisements ask for a language she does not have. They are open to
+# people from abroad, just not to her, so they are recorded rather than hidden.
+_OTHER_LANGUAGE = re.compile(
+    r"(fluent|native|proficient|proficiency|good\s+command|business\s+level|"
+    r"vloeiend|goede\s+beheersing)[^.]{0,40}"
+    r"\b(chinese|mandarin|cantonese|japanese|korean|arabic|russian|polish|turkish|"
+    r"spanish|italian|portuguese|hungarian|romanian|czech|chinees|japans|koreaans|"
+    r"pools|russisch|spaans|italiaans)\b"
+    r"|\b(chinese|mandarin|japanese|korean|arabic|russian|polish)\s+"
+    r"(language\s+)?(skills\s+)?(is\s+|are\s+)?(required|mandatory|a\s+must)"
+)
+_RELOCATION = re.compile(
+    r"relocation\s+(package|support|assistance|allowance|bonus|costs?)"
+    r"|(support|help|assist)\w*\s+(you\s+)?(with\s+)?(your\s+)?relocat"
+    r"|verhuiskosten|verhuisvergoeding|verhuizing\s+(vergoed|ondersteun)"
+    r"|(temporary\s+)?housing\s+(support|provided|arranged|allowance)|huisvesting\s+(geregeld|verzorgd)"
+)
+_ENGLISH_WORKPLACE = re.compile(
+    r"(our|the|company)\s+(working|business|office|corporate)\s+language\s+is\s+english"
+    r"|working\s+language\s+is\s+english|english\s+is\s+our\s+(working|office|company)\s+language"
+    r"|dutch\s+is\s+not\s+(required|necessary|needed)|no\s+dutch\s+(is\s+)?(required|needed|necessary)"
+    r"|voertaal\s+is\s+engels"
+)
+# "Sponsorship" also appears as a refusal. Catch the refusal so it is not read
+# as an offer.
+_NO_SPONSORSHIP = re.compile(
+    r"(cannot|can\s?not|do\s+not|does\s+not|unable\s+to|no)\s+(offer\s+|provide\s+|support\s+)?"
+    r"(visa\s+)?sponsor(ship)?"
+    r"|must\s+(already\s+)?(have|hold)\s+(a\s+)?(valid\s+)?(eu\s+)?(work\s+permit|right\s+to\s+work)"
+    r"|(eu|eea)\s+(citizenship|nationality|passport)\s+(is\s+)?required"
+)
+
+
+def international_labels(text):
+    """What the ad itself says about hiring someone who is not already here.
+
+    Three separate observations, never merged into a verdict: the employer
+    mentions arranging a permit, mentions paying to move you, or says the
+    workplace runs in English. A refusal to sponsor is recorded too, because an
+    ad that rules it out is worth seeing before applying.
+    """
+    folded = fold(text or "")
+    if len(folded) < 80:
+        return None
+    refuses = bool(_NO_SPONSORSHIP.search(folded))
+    return {
+        "sponsorship": bool(_SPONSORSHIP.search(folded)) and not refuses,
+        "no_sponsorship": refuses,
+        "relocation": bool(_RELOCATION.search(folded)),
+        "english_workplace": bool(_ENGLISH_WORKPLACE.search(folded)),
+        "other_language": bool(_OTHER_LANGUAGE.search(folded)),
+    }
+
+
+# ---------------------------------------------------------------- dates
+
+_TEXT_DATE_FORMATS = ["%B %d, %Y", "%b %d, %Y", "%d %B %Y", "%d %b %Y", "%d-%m-%Y", "%d/%m/%Y"]
+
+
+def normalize_date(value):
+    """Convert ISO strings, epoch values, RFC 2822 and written dates to YYYY-MM-DD."""
+    if value is None or value == "":
+        return None
+    if isinstance(value, (int, float)):
+        seconds = value / 1000 if value > 10_000_000_000 else value
+        return datetime.fromtimestamp(seconds, tz=timezone.utc).date().isoformat()
+    text = str(value).strip()
+    iso = re.match(r"^(\d{4}-\d{2}-\d{2})", text)
+    if iso:
+        return iso.group(1)
+    try:
+        return parsedate_to_datetime(text).date().isoformat()
+    except (TypeError, ValueError, IndexError):
+        pass
+    for fmt in _TEXT_DATE_FORMATS:
+        try:
+            return datetime.strptime(text, fmt).date().isoformat()
+        except ValueError:
+            continue
+    return None
+
+
+def parse_relative_posted(text, today=None):
+    """Workday style: 'Posted Today', 'Posted Yesterday', 'Posted 3 Days Ago'."""
+    today = today or date.today()
+    folded = fold(text)
+    if "today" in folded:
+        return today.isoformat()
+    if "yesterday" in folded:
+        return (today - timedelta(days=1)).isoformat()
+    match = re.search(r"(\d+)\+?\s+days?\s+ago", folded)
+    if match and "+" not in folded:
+        return (today - timedelta(days=int(match.group(1)))).isoformat()
+    return None
