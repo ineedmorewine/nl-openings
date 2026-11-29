@@ -6,6 +6,7 @@ from pathlib import Path
 from collector.filters import is_air_or_ocean_only, is_suitable
 from collector import profile
 from collector.assess import assess
+from collector.scoring import duties_only
 from collector.text import (dutch_required, international_labels, keep_location, vacancy_text,
                             location_status, normalize_date,
                             parse_relative_posted, strip_html, written_in_dutch)
@@ -246,7 +247,8 @@ class SponsorshipIsJudgedSeparately(unittest.TestCase):
         self.assertTrue(found["sponsor"]["evidence"])
 
     def test_a_registered_employer_is_not_a_promise_for_the_job(self):
-        found = assess("Planner", "You plan shipments.", {"name": "A", "from_register": True})
+        found = assess("Planner", "You plan shipments.",
+                       {"name": "A", "entities": ["A Logistics B.V."]})
         self.assertEqual(found["sponsor"]["employer"], "confirmed")
         self.assertEqual(found["sponsor"]["vacancy"], "silent")
 
@@ -406,3 +408,49 @@ class GenericOfficeWordsAreNotTransportExperience(unittest.TestCase):
                        self.EMPLOYER)
         self.assertFalse(found["no_core_duty"])
         self.assertGreater(found["score"], 60)
+
+
+class TheEmployersBlurbIsNotTheJob(unittest.TestCase):
+    """DSV's company description gave a warehouse team leader 95 out of 100."""
+
+    BLURB = ("What moves you? Bij DSV verplaatsen we meer dan alleen goederen. Met bijna "
+             "150.000 collega's wereldwijd is er geen plek ter wereld die we niet kunnen "
+             "bereiken via transport door de lucht, over zee, per spoor, via koeriers of "
+             "over de weg. ")
+    TEAMLEIDER = BLURB + ("Jouw taken: aansturen van jouw team op de werkvloer; signaleren en "
+                          "oplossen van verstoringen; monitoren van KPI's zoals productiviteit "
+                          "en doorlooptijden; eerste aanspreekpunt voor collega's.")
+    PLANNER = BLURB + ("Als transportplanner plan je dagelijks FTL ritten door Europa, je zoekt "
+                       "capaciteit bij vervoerders, onderhandelt tarieven en bewaakt de "
+                       "zendingen tot levering. Je werkt dagelijks in ons TMS.")
+    DSV = {"name": "DSV", "group": "forwarders", "entities": ["DSV Solutions B.V."]}
+
+    def test_the_blurb_is_taken_out_before_the_duties_are_read(self):
+        kept = duties_only(self.PLANNER)
+        self.assertNotIn("wereldwijd", kept.lower())
+        self.assertIn("vervoerders", kept)
+
+    def test_a_warehouse_team_leader_no_longer_scores_as_a_planner(self):
+        found = assess("Warehouse Teamleider", self.TEAMLEIDER, self.DSV)
+        self.assertLess(found["score"], 60)
+        self.assertNotIn("rail_intermodal", [r["id"] for r in found["responsibilities"]])
+
+    def test_the_planner_at_the_same_employer_still_scores_well(self):
+        planner = assess("Transportplanner", self.PLANNER, self.DSV)
+        teamleider = assess("Warehouse Teamleider", self.TEAMLEIDER, self.DSV)
+        self.assertGreaterEqual(planner["score"], 65)
+        self.assertGreater(planner["score"], teamleider["score"] + 15)
+
+    def test_a_job_that_runs_a_department_is_capped(self):
+        found = assess("Warehouse Manager", self.PLANNER, self.DSV)
+        self.assertLessEqual(found["score"], 62)
+
+    def test_the_registered_entity_is_named_from_the_company_list(self):
+        found = assess("Transportplanner", self.PLANNER, self.DSV)
+        self.assertEqual(found["sponsor"]["employer"], "confirmed")
+        self.assertEqual(found["sponsor"]["entity"], "DSV Solutions B.V.")
+
+    def test_several_registered_entities_behind_one_brand_need_checking(self):
+        found = assess("Transportplanner", self.PLANNER,
+                       {"name": "Group", "entities": ["A B.V.", "B B.V."]})
+        self.assertEqual(found["sponsor"]["employer"], "group")
