@@ -557,3 +557,37 @@ class OneBadConfigEntryCannotEndACollection(unittest.TestCase):
         companies = raw["companies"] if isinstance(raw, dict) else raw
         for company in companies:
             self.assertIsNot(type(company.get("source")), str, company["id"])
+
+
+class LookingAtACompanyByHandChangesItsState(unittest.TestCase):
+    """A company that publishes nothing is not a company we failed to read."""
+
+    def row(self, company, entry):
+        return directory.record(company, entry, None, None, False, True)
+
+    def test_a_company_that_publishes_nothing_is_not_a_failure(self):
+        found = self.row({"id": "zwaluw", "name": "Zwaluw", "careers_status": "none_published"},
+                         {"status": "no_careers_system_found"})
+        self.assertEqual(found["state"], "none_published")
+        self.assertEqual(found["next_action"], "")
+
+    def test_a_company_in_another_trade_is_set_aside_with_its_reason(self):
+        found = self.row({"id": "rogers", "name": "Rogers", "watch": False,
+                          "why": "A truck dealership"}, {"status": "no_careers_system_found"})
+        self.assertEqual(found["state"], "set_aside")
+
+    def test_neither_counts_as_needing_attention(self):
+        rows = [self.row({"id": "a", "name": "A", "careers_status": "none_published"}, {}),
+                self.row({"id": "b", "name": "B", "watch": False}, {}),
+                self.row({"id": "c", "name": "C"}, {"status": "site_unreachable"})]
+        found = directory.summary(rows)
+        self.assertEqual(found["settled"], 2)
+        self.assertEqual(found["needs_attention"], 1)
+
+    def test_a_pinned_careers_page_is_recorded_with_the_date_it_was_checked(self):
+        raw = json.loads((REPO / "config" / "companies.json").read_text())
+        companies = raw["companies"] if isinstance(raw, dict) else raw
+        pinned = [c for c in companies if c.get("careers_verified")]
+        self.assertTrue(pinned)
+        for company in pinned:
+            self.assertTrue(company["careers_url"].startswith("http"), company["id"])
