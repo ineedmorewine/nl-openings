@@ -37,6 +37,34 @@
     <select id="group"></select>
     <select id="sort"></select>
     <label class="toggle"><input type="checkbox" id="air-ocean"><span data-text="toggle_air_ocean"></span></label>
+    <select id="min-score" aria-label="Minimum match score">
+      <option value="">Any score</option>
+      <option value="70">70 and above</option>
+      <option value="50">50 and above</option>
+      <option value="30">30 and above</option>
+    </select>
+    <select id="tier" aria-label="Match tier">
+      <option value="">Any tier</option>
+      <option value="1">Core matches</option>
+      <option value="2">Adjacent matches</option>
+      <option value="3">Selective matches</option>
+    </select>
+    <select id="language" aria-label="Language requirement">
+      <option value="">Any language requirement</option>
+      <option value="english">English is enough</option>
+      <option value="no-dutch-gap">No language gap</option>
+      <option value="dutch-required">Dutch or other gap</option>
+      <option value="german">Mentions German</option>
+    </select>
+    <select id="sponsor" aria-label="Sponsorship">
+      <option value="">Any sponsorship</option>
+      <option value="mentioned">Permit or relocation mentioned</option>
+      <option value="recognised">Recognised sponsor entity</option>
+    </select>
+    <select id="sort-by" aria-label="Order">
+      <option value="date">Newest first</option>
+      <option value="score">Best match first</option>
+    </select>
     <label class="toggle"><input type="checkbox" id="abroad"><span data-text="toggle_abroad"></span></label>
     <label class="toggle"><input type="checkbox" id="everything"><span data-text="toggle_everything"></span></label>
     <label class="toggle"><input type="checkbox" id="show-hidden"><span data-text="toggle_hidden"></span></label>

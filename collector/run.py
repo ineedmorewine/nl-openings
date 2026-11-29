@@ -21,6 +21,7 @@ from .adapters import ADAPTERS, careerpage
 from . import expatboard
 from .discovery import career_links, detect_source, discover, find_domain, homepages
 from .render import BrowserUnavailable, PageRenderer
+from .assess import ASSESSMENT_RULES, assess
 from .filters import is_suitable
 from .net import Net
 from .text import dutch_required, international_labels, keep_location, written_in_dutch
@@ -410,7 +411,10 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
         if previous and previous.get("location") and not raw.get("location"):
             raw["location"] = previous["location"]
 
-        if previous and previous.get("labels_checked") and labels_are_current(previous.get("labels")):
+        assessment = previous.get("match") if previous else None
+        if (previous and previous.get("labels_checked")
+                and labels_are_current(previous.get("labels"))
+                and (assessment or {}).get("rules") == ASSESSMENT_RULES):
             labels, checked = previous.get("labels"), True
         else:
             text = raw.get("description") or ""
@@ -438,6 +442,10 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
                     text = ""
             labels = language_labels(text)
             checked = labels is not None
+            # Judged while the advertisement is in hand: its text is far too
+            # large to keep for a thousand postings, but the reasons drawn from
+            # it are small, and they are what she needs to see.
+            assessment = assess(title, text, company)
 
         # A reader that lists links cannot see where a job is until the posting
         # itself is opened. Once the location is known, a foreign one must be
@@ -461,6 +469,7 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
             "posted_at": raw.get("posted_at"),
             "labels": labels,
             "labels_checked": checked,
+            "match": assessment,
         }
     return {"status": "ok", "method": method}, list(jobs.values())
 

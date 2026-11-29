@@ -415,3 +415,35 @@ button.linklike {
 }
 
 .lede[hidden] { display: none; }
+
+/* ------------------------------------------------- match score and reasoning */
+
+.score {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-width: 64px;
+  margin-bottom: 8px;
+  padding: 6px 4px;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-number { font-size: 26px; font-weight: 700; line-height: 1; }
+.score-of { font-size: 12px; color: var(--muted); }
+.score-high { border-color: var(--moss); color: var(--moss); }
+.score-mid { border-color: var(--signal); color: var(--signal); }
+.score-low { color: var(--muted); }
+
+.label.tier { border-color: var(--ink); font-weight: 600; }
+.label.tier-1 { background: var(--moss); border-color: var(--moss); color: #14181a; }
+
+.why { margin-top: 10px; font-size: 14px; }
+.why summary { cursor: pointer; color: var(--muted); }
+.why summary:hover { color: var(--ink); }
+.reasons { margin: 10px 0 6px; padding-left: 18px; display: grid; gap: 10px; }
+.reasons strong { font-weight: 650; }
+.ad-says, .cv-says, .why .note { margin: 2px 0; color: var(--muted); }
+.cv-says { color: var(--moss); }
+

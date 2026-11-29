@@ -16,7 +16,8 @@ const state = {
   filters: {},
   marks: {},
   board: [],
-  ui: { tab: "new", search: "", group: "", sort: "newest", airOcean: false, abroad: false, everything: false, showHidden: false },
+  ui: { tab: "new", search: "", group: "", sort: "newest", airOcean: false, abroad: false, everything: false,
+    minScore: "", tier: "", language: "", sponsor: "", sortBy: "date", showHidden: false },
 };
 
 const $ = (id) => document.getElementById(id);
@@ -117,6 +118,15 @@ function passesFilters(job) {
   if (!ui.everything && !isSuitable(job.title, filters, company.extra_keywords || [])) return false;
   if (!ui.everything && !ui.airOcean && isAirOrOceanOnly(job.title, filters)) return false;
   if (ui.abroad && !mentionsAbroad(job)) return false;
+  const assessment = job.match || null;
+  if (ui.minScore && (!assessment || assessment.score < Number(ui.minScore))) return false;
+  if (ui.tier && (!assessment || String(assessment.tier) !== ui.tier)) return false;
+  if (ui.language === "english" && !(assessment && assessment.language.english_friendly === true)) return false;
+  if (ui.language === "no-dutch-gap" && (!assessment || assessment.language.gap)) return false;
+  if (ui.language === "dutch-required" && !(assessment && assessment.language.gap)) return false;
+  if (ui.language === "german" && !(assessment && assessment.language.german)) return false;
+  if (ui.sponsor === "mentioned" && !(assessment && ["visa", "relocation"].includes(assessment.sponsor.vacancy))) return false;
+  if (ui.sponsor === "recognised" && !(assessment && assessment.sponsor.employer === "confirmed")) return false;
   if (ui.search) {
     const haystack = fold(`${job.title} ${company.name || ""} ${job.location || ""}`);
     if (!fold(ui.search).split(/\s+/).every((word) => haystack.includes(word))) return false;
@@ -130,6 +140,15 @@ function passesFilters(job) {
 // expects to read applications from outside the country. An ad that names a
 // permit, relocation or an English workplace counts whatever language it is in.
 function openToHer(job) {
+  // The language verdict decides it now: it reads what the advertisement asks
+  // for rather than guessing from which language it happens to be written in.
+  const assessment = job.match;
+  if (assessment && assessment.read) {
+    if (assessment.sponsor.vacancy === "refused") return false;
+    if (assessment.language.gap) return false;
+    if (assessment.language.english_friendly === true) return true;
+    return ["visa", "relocation"].includes(assessment.sponsor.vacancy);
+  }
   const lab = job.labels || {};
   if (lab.no_sponsorship) return false;
   // Open to people from abroad, but not to her: an advertisement asking for
@@ -139,8 +158,18 @@ function openToHer(job) {
   return lab.dutch_required === false && lab.written_in_dutch === false;
 }
 
+function byScore(a, b) {
+  return (b.match ? b.match.score : -1) - (a.match ? a.match.score : -1)
+    || recencyDay(b).localeCompare(recencyDay(a));
+}
+
 function jobsForTab(tab) {
   const matching = state.jobs.filter(passesFilters);
+  if (state.ui.sortBy === "score" && tab !== "sources") {
+    const chosen = tab === "new" ? matching.filter(isNew)
+      : tab === "open-to-you" ? matching.filter(openToHer) : matching;
+    return chosen.slice().sort(byScore);
+  }
   if (tab === "open-to-you") {
     // Best first: what the employer said out loud, then the rest.
     const weight = (job) => {
@@ -233,6 +262,26 @@ function renderJob(job) {
   if (lab.other_language) labels.push(el("span", { className: "label dutch", text: t("label_other_language") }));
   if (!job.location) labels.push(el("span", { className: "label", text: t("label_location_missing") }));
 
+  const match = job.match || null;
+  if (match && match.tier) {
+    labels.unshift(el("span", { className: `label tier tier-${match.tier}`, text: t(`tier_${match.tier}`) }));
+  }
+  if (match && match.language && match.language.gap) {
+    labels.push(el("span", { className: "label dutch", text: match.language.text }));
+  }
+  if (match && match.language && match.language.english_friendly === true) {
+    labels.push(el("span", { className: "label abroad", text: t("label_english_ok") }));
+  }
+  if (match && match.sponsor && match.sponsor.vacancy === "visa") {
+    labels.push(el("span", { className: "label abroad", text: t("label_sponsorship") }));
+  }
+  if (match && match.sponsor && match.sponsor.vacancy === "relocation") {
+    labels.push(el("span", { className: "label abroad", text: t("label_relocation") }));
+  }
+  if (match && match.sponsor && match.sponsor.vacancy === "refused") {
+    labels.push(el("span", { className: "label dutch", text: t("label_no_sponsorship") }));
+  }
+
   const where = el("p", { className: "where" }, [
     el("span", { className: "company", text: company.name }),
     job.location ? document.createTextNode(`, ${job.location}`) : null,
@@ -263,14 +312,42 @@ function renderJob(job) {
     }),
   ]);
 
+  const why = match && match.read ? el("details", { className: "why" }, [
+    el("summary", { text: t("why_matched", { n: (match.responsibilities || []).length }) }),
+    el("ul", { className: "reasons" }, (match.responsibilities || []).map((item) => el("li", {}, [
+      el("strong", { text: item.label }),
+      el("p", { className: "ad-says", text: t("ad_says", { text: item.ad }) }),
+      el("p", { className: "cv-says", text: t("cv_says", { text: item.cv }) }),
+    ]))),
+    el("p", { className: "note", text: t("seniority_note", { note: match.seniority_note }) }),
+    match.language && match.language.evidence
+      ? el("p", { className: "note", text: t("language_note", { text: match.language.evidence }) }) : null,
+    match.sponsor && match.sponsor.evidence
+      ? el("p", { className: "note", text: t("sponsor_note", { text: match.sponsor.evidence }) }) : null,
+    el("p", { className: "note", text: t("employer_note", { text: match.sponsor ? match.sponsor.employer_text : "" }) }),
+    el("p", { className: "note", text: t("score_parts", {
+      a: match.parts.responsibilities, b: match.parts.sector, c: match.parts.seniority,
+      d: match.parts.customer_carrier, e: match.parts.systems, f: match.parts.location }) }),
+  ]) : null;
+
   return el("article", { className: `job${mark.hidden ? " is-hidden" : ""}` }, [
     el("div", { className: "plate" }, [
       el("span", { className: "day", text: dayNumber }),
       el("span", { className: "month", text: month }),
       el("span", { className: "kind", text: job.posted_at ? t("posted") : t("seen") }),
     ]),
-    el("div", {}, [el("h3", {}, [title]), where, datesNote, labels.length ? el("div", { className: "labels" }, labels) : null]),
-    actions,
+    el("div", {}, [
+      el("h3", {}, [title]), where, datesNote,
+      labels.length ? el("div", { className: "labels" }, labels) : null,
+      why,
+    ]),
+    el("div", {}, [
+      match ? el("div", { className: `score score-${match.score >= 70 ? "high" : match.score >= 50 ? "mid" : "low"}` }, [
+        el("span", { className: "score-number", text: String(match.score) }),
+        el("span", { className: "score-of", text: t("out_of_100") }),
+      ]) : null,
+      actions,
+    ]),
   ]);
 }
 
@@ -540,6 +617,14 @@ function bindEvents() {
   $("group").addEventListener("change", (event) => { state.ui.group = event.target.value; render(); });
   $("sort").addEventListener("change", (event) => { state.ui.sort = event.target.value; render(); });
   $("air-ocean").addEventListener("change", (event) => { state.ui.airOcean = event.target.checked; render(); });
+  for (const [id, key] of [["min-score", "minScore"], ["tier", "tier"],
+                           ["language", "language"], ["sponsor", "sponsor"], ["sort-by", "sortBy"]]) {
+    const control = $(id);
+    if (control) {
+      control.value = state.ui[key] || (key === "sortBy" ? "date" : "");
+      control.addEventListener("change", (event) => { state.ui[key] = event.target.value; render(); });
+    }
+  }
   $("abroad").addEventListener("change", (event) => { state.ui.abroad = event.target.checked; render(); });
   $("everything").addEventListener("change", (event) => { state.ui.everything = event.target.checked; render(); });
   $("show-hidden").addEventListener("change", (event) => { state.ui.showHidden = event.target.checked; render(); });

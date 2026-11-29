@@ -4,6 +4,7 @@ from datetime import date
 from pathlib import Path
 
 from collector.filters import is_air_or_ocean_only, is_suitable
+from collector.assess import assess
 from collector.text import (dutch_required, international_labels, keep_location,
                             location_status, normalize_date,
                             parse_relative_posted, strip_html, written_in_dutch)
@@ -154,3 +155,96 @@ class AdsThatOnlyLookOpen(unittest.TestCase):
 
     def test_an_ordinary_english_ad_demands_no_other_language(self):
         self.assertFalse(self.labels("You plan loads and speak with carriers daily.")["other_language"])
+
+
+# ------------------------------------------------------ the CV matching engine
+
+class ScoringAVacancyAgainstHerExperience(unittest.TestCase):
+    PLANNER = ("Transport Planner",
+               "You plan daily FTL and LTL road shipments across Europe, negotiate rates with "
+               "carriers and monitor ETAs in our TMS. You are the contact for customers. "
+               "We ask 3 years of experience. Rotterdam.")
+
+    def test_her_own_job_scores_highly_and_lands_in_tier_one(self):
+        found = assess(*self.PLANNER, {"name": "Acme", "from_register": True})
+        self.assertGreaterEqual(found["score"], 80)
+        self.assertEqual(found["tier"], 1)
+
+    def test_a_customer_service_title_is_judged_on_its_duties(self):
+        """The old filter threw these away on the title alone."""
+        found = assess("Customer Service Representative",
+                       "Operational contact for international B2B accounts. You handle bookings, "
+                       "track shipments, resolve delays with carriers and check invoices. "
+                       "Fluent English required, Dutch is a plus. Venlo.",
+                       {"name": "DSV", "from_register": True})
+        self.assertGreaterEqual(found["score"], 60)
+        self.assertIn("customer_operations", [r["id"] for r in found["responsibilities"]])
+
+    def test_the_warehouse_floor_scores_low_however_often_it_says_logistics(self):
+        found = assess("Warehouse Associate",
+                       "You pick orders with a forklift in our magazijn. Logistics experience "
+                       "is a plus.", {"name": "X", "from_register": True})
+        self.assertLess(found["score"], 30)
+
+    def test_every_match_carries_the_advertisement_and_the_cv_behind_it(self):
+        found = assess(*self.PLANNER, {"name": "Acme", "from_register": True})
+        for item in found["responsibilities"]:
+            self.assertTrue(item["ad"], item["id"])
+            self.assertTrue(item["cv"], item["id"])
+
+    def test_a_vacancy_is_not_sunk_by_one_missing_requirement(self):
+        found = assess("Transport Planner",
+                       "You plan FTL shipments and negotiate with carriers. A degree in "
+                       "logistics and SAP TM experience are required.",
+                       {"name": "Acme", "from_register": True})
+        self.assertGreaterEqual(found["score"], 55)
+
+
+class LanguageIsJudgedOnItsOwn(unittest.TestCase):
+    def speech(self, text):
+        return assess("Transport Planner", text, {"name": "A"})["language"]
+
+    def test_dutch_demanded_is_a_gap_but_the_job_stays(self):
+        found = assess("Transport Planner",
+                       "You plan FTL shipments. Nederlands op C1 niveau is vereist.", {"name": "A"})
+        self.assertTrue(found["language"]["gap"])
+        self.assertEqual(found["language"]["dutch"], "dutch_c1")
+        self.assertGreater(found["score"], 40)
+
+    def test_dutch_preferred_is_not_a_gap(self):
+        found = self.speech("You plan shipments. Dutch is a plus.")
+        self.assertFalse(found["gap"])
+        self.assertTrue(found["english_friendly"])
+
+    def test_english_written_does_not_mean_dutch_is_unnecessary(self):
+        found = self.speech("You plan shipments for our customers across Europe.")
+        self.assertEqual(found["dutch"], "dutch_unclear")
+        self.assertIsNone(found["english_friendly"])
+
+    def test_a_language_she_does_not_speak_is_a_gap(self):
+        found = self.speech("Our working language is English. Fluent Chinese is required.")
+        self.assertTrue(found["gap"])
+
+    def test_the_sentence_behind_the_verdict_is_kept(self):
+        self.assertIn("nederlands", self.speech("Goede beheersing van de Nederlandse taal.")["evidence"])
+
+
+class SponsorshipIsJudgedSeparately(unittest.TestCase):
+    def test_demanding_a_permit_is_not_offering_one(self):
+        found = assess("Planner", "You must already hold a valid EU work permit.", {"name": "A"})
+        self.assertEqual(found["sponsor"]["vacancy"], "refused")
+
+    def test_an_offer_is_recorded_with_its_sentence(self):
+        found = assess("Planner", "We arrange the work permit and support your relocation.",
+                       {"name": "A"})
+        self.assertEqual(found["sponsor"]["vacancy"], "visa")
+        self.assertTrue(found["sponsor"]["evidence"])
+
+    def test_a_registered_employer_is_not_a_promise_for_the_job(self):
+        found = assess("Planner", "You plan shipments.", {"name": "A", "from_register": True})
+        self.assertEqual(found["sponsor"]["employer"], "confirmed")
+        self.assertEqual(found["sponsor"]["vacancy"], "silent")
+
+    def test_an_unchecked_employer_says_so(self):
+        found = assess("Planner", "You plan shipments.", {"name": "A"})
+        self.assertEqual(found["sponsor"]["employer"], "unverified")
