@@ -34,8 +34,35 @@ CUSTOMER_CARRIER = {"customer_operations", "carrier_management", "account_recove
 # Responsibilities that are systems, documents and reporting work.
 SYSTEMS_GROUP = {"systems", "documents_customs", "kpi_reporting"}
 
+# A title that names her own job is worth something even when the page gave us
+# nothing, but only enough to put the vacancy in front of her. A floor can
+# never produce a strong recommendation on a title alone, so the floors apply
+# only to a vacancy whose text was actually read; unread ones get the lower
+# provisional floors and are marked as provisional.
 TIER_FLOOR = {1: 55, 2: 40, 3: 25}
+PROVISIONAL_FLOOR = {1: 35, 2: 28, 3: 20}
+PROVISIONAL_CEILING = 45
 EXCERPT = 170
+
+# How much of the advertisement we actually hold.
+FULL_DESCRIPTION = 700
+PARTIAL_DESCRIPTION = 120
+
+CONFIDENCE = {
+    "full": "Full description read",
+    "partial": "Partial description read",
+    "title_only": "Title only, not enough to judge properly",
+}
+
+
+def evidence_confidence(description):
+    """How much the score can be trusted, by how much text stood behind it."""
+    size = len(description or "")
+    if size >= FULL_DESCRIPTION:
+        return "full"
+    if size >= PARTIAL_DESCRIPTION:
+        return "partial"
+    return "title_only"
 
 
 def _sentences(text):
@@ -78,7 +105,7 @@ def title_tier(title):
     return None
 
 
-def _sector_score(title, description, logistics_employer=True):
+def _sector_score(title, description, sector_weight=1.0):
     """How much of this is her industry.
 
     The employer counts for most of it. Every company on this list was taken
@@ -90,7 +117,9 @@ def _sector_score(title, description, logistics_employer=True):
     folded_title = fold(title)
     haystack = fold(f"{title}\n{description or ''}")
     hits = sum(1 for word in profile.SECTOR_WORDS if re.search(word, haystack))
-    score = min(1.0, (0.7 if logistics_employer else 0.0) + hits * 0.1)
+    # The employer's own trade carries most of this, and the words in the
+    # advertisement add the rest.
+    score = min(1.0, sector_weight * 0.7 + hits * 0.1)
 
     # A planner's advertisement naturally mentions drivers and warehouses: she
     # speaks to them all day. One passing mention proves nothing. The job is
@@ -135,8 +164,14 @@ def _location(description):
     return 0.8, "elsewhere in the Netherlands"
 
 
-def score_vacancy(title, description, logistics_employer=True):
-    """The full judgement on one vacancy, with its reasons."""
+def score_vacancy(title, description, company=None):
+    """The full judgement on one vacancy, with its reasons.
+
+    'company' gives the employer's trade, which decides how much the sector is
+    worth before a word of the advertisement is read.
+    """
+    group = (company or {}).get("group")
+    sector_weight = profile.SECTOR_BY_GROUP.get(group, profile.DEFAULT_SECTOR)
     found = matched_responsibilities(title, description)
     total_weight = sum(item["weight"] for item in profile.RESPONSIBILITIES)
     got = sum(item["weight"] for item in found)
@@ -144,7 +179,7 @@ def score_vacancy(title, description, logistics_employer=True):
     # is measured against a realistic share of it rather than all of it.
     overlap = min(1.0, got / (total_weight * 0.45))
 
-    sector, off_target = _sector_score(title, description, logistics_employer)
+    sector, off_target = _sector_score(title, description, sector_weight)
     seniority, seniority_note = _seniority(title, description)
     location, location_note = _location(description)
 
@@ -162,17 +197,28 @@ def score_vacancy(title, description, logistics_employer=True):
     }
     score = round(sum(parts.values()))
 
+    confidence = evidence_confidence(description)
     tier = title_tier(title)
     if tier and not off_target:
         # A title that names her own job cannot score as a stranger's, however
-        # thin the advertisement is: some employers write three lines.
-        score = max(score, TIER_FLOOR[tier])
+        # thin the advertisement is: some employers write three lines. Without
+        # a description the floor is lower, and the score is capped, because a
+        # title is a reason to look and not a reason to be confident.
+        floor = TIER_FLOOR[tier] if confidence != "title_only" else PROVISIONAL_FLOOR[tier]
+        score = max(score, floor)
+    if confidence == "title_only":
+        score = min(score, PROVISIONAL_CEILING)
     if tier is None:
         tier = 1 if score >= 70 else 2 if score >= 50 else 3 if score >= 30 else None
 
     return {
         "score": min(100, score),
         "tier": tier,
+        "confidence": confidence,
+        "confidence_text": CONFIDENCE[confidence],
+        "provisional": confidence == "title_only",
+        "sector_weight": sector_weight,
+        "employer_group": group,
         "parts": {key: round(value, 1) for key, value in parts.items()},
         "responsibilities": [{k: item[k] for k in ("id", "label", "ad", "cv")} for item in found],
         "seniority_note": seniority_note,

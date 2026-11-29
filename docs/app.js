@@ -159,7 +159,8 @@ function openToHer(job) {
 }
 
 function byScore(a, b) {
-  return (b.match ? b.match.score : -1) - (a.match ? a.match.score : -1)
+  const weight = (job) => !job.match ? -1 : job.match.score - (job.match.provisional ? 1000 : 0);
+  return weight(b) - weight(a)
     || recencyDay(b).localeCompare(recencyDay(a));
 }
 
@@ -266,6 +267,9 @@ function renderJob(job) {
   if (match && match.tier) {
     labels.unshift(el("span", { className: `label tier tier-${match.tier}`, text: t(`tier_${match.tier}`) }));
   }
+  if (match && match.provisional) {
+    labels.push(el("span", { className: "label", text: t("label_provisional") }));
+  }
   if (match && match.language && match.language.gap) {
     labels.push(el("span", { className: "label dutch", text: match.language.text }));
   }
@@ -319,6 +323,7 @@ function renderJob(job) {
       el("p", { className: "ad-says", text: t("ad_says", { text: item.ad }) }),
       el("p", { className: "cv-says", text: t("cv_says", { text: item.cv }) }),
     ]))),
+    el("p", { className: "note", text: t("confidence_note", { text: match.confidence_text }) }),
     el("p", { className: "note", text: t("seniority_note", { note: match.seniority_note }) }),
     match.language && match.language.evidence
       ? el("p", { className: "note", text: t("language_note", { text: match.language.evidence }) }) : null,
@@ -373,6 +378,28 @@ function clearFilters() {
   state.filters = structuredClone(state.defaultFilters);
   writeStorage(STORAGE_FILTERS, null);
   render();
+}
+
+function repairSavedFilters(saved, defaults) {
+  // Keyword edits are kept in this browser, so a correction made in the
+  // collector never reaches someone who has edited their keywords: the saved
+  // copy keeps hiding what the default list no longer hides. Words that were
+  // retired are dropped from the saved copy, and words added to the default
+  // include list are added to it, because including more only widens what she
+  // sees. Anything she typed herself is left exactly as it is.
+  if (!saved) return structuredClone(defaults);
+  if (saved.version === defaults.version) return saved;
+
+  const retired = new Set((defaults.retired_exclude || []).map((word) => word.toLowerCase()));
+  const repaired = {
+    ...defaults,
+    ...saved,
+    exclude: (saved.exclude || []).filter((word) => !retired.has(String(word).toLowerCase())),
+    include: Array.from(new Set([...(saved.include || []), ...(defaults.include || [])])),
+    version: defaults.version,
+  };
+  writeStorage(STORAGE_FILTERS, repaired);
+  return repaired;
 }
 
 function boardJobs() {
@@ -654,7 +681,7 @@ async function start() {
     state.sources = sources.sources || [];
     state.companies = new Map(state.sources.map((s) => [s.id, s]));
     state.defaultFilters = filters;
-    state.filters = readStorage(STORAGE_FILTERS, null) || structuredClone(filters);
+    state.filters = repairSavedFilters(readStorage(STORAGE_FILTERS, null), filters);
     state.marks = readStorage(STORAGE_MARKS, {});
   } catch (error) {
     console.error(error);

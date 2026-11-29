@@ -1,6 +1,7 @@
 {
   "include": [
     "account coordinator",
+    "account manager",
     "account operations",
     "automotive logistics",
     "barge",
@@ -13,9 +14,11 @@
     "coordinator logistiek",
     "coordinator operations",
     "coordinator transport",
+    "customer care",
     "customer experience",
     "customer operations",
     "customer operations specialist",
+    "customer service",
     "dispatch",
     "disponent",
     "emea operations",
@@ -31,9 +34,11 @@
     "import",
     "inbound",
     "inkoop transport",
+    "inside sales",
     "intermodaal",
     "intermodal",
     "klantcoordinator",
+    "klantenservice",
     "line haul",
     "linehaul",
     "logistics analyst",
@@ -136,5 +141,16 @@
     "ftl",
     "ltl",
     "truck"
+  ],
+  "version": 2,
+  "retired_exclude": [
+    "customer service",
+    "klantenservice",
+    "sales",
+    "customer experience",
+    "account manager",
+    "inside sales",
+    "import",
+    "export"
   ]
 }

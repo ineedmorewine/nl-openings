@@ -24,7 +24,7 @@ def assess(title, description, company):
     # The page is not the job: strip the cookie notices and legal furniture
     # before anything is read, or they end up quoted back as evidence.
     description = vacancy_text(description)
-    match = scoring.score_vacancy(title, description)
+    match = scoring.score_vacancy(title, description, company)
     speech = language.classify(description, written_in_dutch=False)
     permit = sponsorship.vacancy_status(description)
     employer = sponsorship.employer_status(company or {})
@@ -39,6 +39,10 @@ def assess(title, description, company):
         "location_note": match["location_note"],
         "off_target": match["off_target"],
         "read": match["read"],
+        "confidence": match["confidence"],
+        "confidence_text": match["confidence_text"],
+        "provisional": match["provisional"],
+        "employer_group": match["employer_group"],
         "language": {
             "dutch": speech["dutch"],
             "text": speech["dutch_text"],
