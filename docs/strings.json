@@ -119,5 +119,7 @@
   "language_note": "Language evidence: {text}",
   "sponsor_note": "Sponsorship evidence: {text}",
   "employer_note": "Employer: {text}",
-  "score_parts": "Score: responsibilities {a}, sector {b}, level {c}, customers and carriers {d}, systems {e}, location {f}"
+  "score_parts": "Score: responsibilities {a}, sector {b}, level {c}, customers and carriers {d}, systems {e}, location {f}",
+  "label_provisional": "Provisional, description not read",
+  "confidence_note": "Evidence: {text}"
 }

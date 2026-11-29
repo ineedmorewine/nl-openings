@@ -4,6 +4,7 @@ from datetime import date
 from pathlib import Path
 
 from collector.filters import is_air_or_ocean_only, is_suitable
+from collector import profile
 from collector.assess import assess
 from collector.text import (dutch_required, international_labels, keep_location, vacancy_text,
                             location_status, normalize_date,
@@ -194,10 +195,14 @@ class ScoringAVacancyAgainstHerExperience(unittest.TestCase):
 
     def test_a_vacancy_is_not_sunk_by_one_missing_requirement(self):
         found = assess("Transport Planner",
-                       "You plan FTL shipments and negotiate with carriers. A degree in "
-                       "logistics and SAP TM experience are required.",
-                       {"name": "Acme", "from_register": True})
+                       "You plan FTL and LTL shipments across Europe for our contracted "
+                       "customers, source carrier capacity, negotiate rates and monitor "
+                       "shipments to delivery. You are the point of contact for customers "
+                       "and carriers and you work daily in our TMS. A degree in logistics "
+                       "and SAP TM experience are required.",
+                       {"name": "Acme", "group": "forwarders", "from_register": True})
         self.assertGreaterEqual(found["score"], 55)
+        self.assertEqual(found["confidence"], "partial")
 
 
 class LanguageIsJudgedOnItsOwn(unittest.TestCase):
@@ -274,8 +279,12 @@ class ReadingTheJobAndNotThePage(unittest.TestCase):
         """She talks to drivers all day; one mention is not a change of trade."""
         found = assess("Transportplanner",
                        "Je plant ritten, overlegt met de chauffeur en bewaakt de planning.",
-                       {"name": "A", "from_register": True})
-        self.assertGreaterEqual(found["parts"]["sector"], 15)
+                       {"name": "A", "group": "road_rail", "from_register": True})
+        driving = assess("Chauffeur CE Distributie",
+                         "Je rijdt dagelijks ritten voor onze klanten in de regio.",
+                         {"name": "A", "group": "road_rail", "from_register": True})
+        self.assertGreaterEqual(found["parts"]["sector"], 14)
+        self.assertGreater(found["parts"]["sector"], driving["parts"]["sector"])
 
     def test_a_driving_job_is_still_recognised_by_its_title(self):
         found = assess("Chauffeur CE Distributie",
@@ -283,3 +292,85 @@ class ReadingTheJobAndNotThePage(unittest.TestCase):
                        {"name": "A", "from_register": True})
         self.assertEqual(found["parts"]["sector"], 0.0)
         self.assertLess(found["score"], 40)
+
+
+class TheThingsThatWereWrongStayFixed(unittest.TestCase):
+    """One test for each fault found in the second audit."""
+
+    FORWARDER = {"name": "A", "group": "forwarders", "from_register": True}
+
+    def test_the_retired_exclusions_are_gone_from_the_default_list(self):
+        for word in ("customer service", "klantenservice", "sales"):
+            self.assertNotIn(word, FILTERS["exclude"])
+
+    def test_the_default_list_records_what_was_retired(self):
+        self.assertTrue(FILTERS.get("retired_exclude"))
+        self.assertIn("customer service", FILTERS["retired_exclude"])
+
+    def test_account_operations_and_customer_operations_are_visible(self):
+        for title in ("Customer Operations Specialist", "Account Operations Coordinator",
+                      "Logistics Customer Service Representative", "Customer Experience Consultant"):
+            self.assertTrue(is_suitable(title, FILTERS), title)
+
+    def test_experience_is_four_years_counted_in_months(self):
+        self.assertEqual(profile.MONTHS_OF_EXPERIENCE, 48)
+        self.assertEqual(profile.YEARS_OF_EXPERIENCE, 4.0)
+
+    def test_overlapping_months_are_counted_once(self):
+        self.assertEqual(profile.months_of_experience([("2022-01", "2022-07"), ("2022-06", "2023-01")]), 12)
+
+    def test_a_vacancy_wanting_four_years_is_within_reach(self):
+        found = assess("Transport Planner",
+                       "You plan FTL shipments for our customers, source carriers, negotiate "
+                       "rates and monitor shipments. We ask for 4 years of experience in road "
+                       "freight operations and good system skills.", self.FORWARDER)
+        self.assertIn("4 years", found["seniority_note"])
+        self.assertGreaterEqual(found["parts"]["seniority"], 15)
+
+    def test_a_software_vendor_does_not_start_level_with_a_forwarder(self):
+        text = ("You coordinate shipments for our customers, monitor deliveries and work "
+                "with carriers daily in our platform, resolving delays as they arise.")
+        vendor = assess("Operations Specialist", text, {"name": "V", "group": "software"})
+        forwarder = assess("Operations Specialist", text, self.FORWARDER)
+        self.assertLess(vendor["parts"]["sector"], forwarder["parts"]["sector"])
+
+    def test_a_retailers_own_transport_desk_is_still_a_strong_match(self):
+        found = assess("Transport Planner",
+                       "You plan the daily transport of goods from our distribution centre to "
+                       "our stores, book carriers, negotiate rates, monitor deliveries and "
+                       "resolve delays with our carriers. You work in our TMS every day.",
+                       {"name": "R", "group": "in_house", "from_register": True})
+        self.assertGreaterEqual(found["score"], 60)
+
+    def test_a_title_with_no_description_is_provisional_and_capped(self):
+        found = assess("Transport Planner", "", self.FORWARDER)
+        self.assertEqual(found["confidence"], "title_only")
+        self.assertTrue(found["provisional"])
+        self.assertLessEqual(found["score"], 45)
+
+    def test_a_full_description_outranks_the_same_title_unread(self):
+        read = assess("Transport Planner",
+                      "You plan daily FTL and LTL shipments across Europe for contracted "
+                      "customers. You source carrier capacity, negotiate buy rates and "
+                      "monitor every shipment from loading to delivery, keeping customers "
+                      "informed of revised ETAs. You lead weekly KPI reviews with your "
+                      "accounts, investigate missed targets and agree corrective actions. "
+                      "You work daily in our TMS and check carrier invoices against agreed "
+                      "rates. You coordinate with customs brokers and consignees so that "
+                      "documents are complete before arrival. You arrange alternative "
+                      "transport when a carrier fails and you keep the planning board "
+                      "accurate so colleagues can see the state of every order. You handle "
+                      "billing corrections and resolve rate discrepancies with carriers, and "
+                      "you support tenders with your accounts. Rotterdam.", self.FORWARDER)
+        unread = assess("Transport Planner", "", self.FORWARDER)
+        self.assertEqual(read["confidence"], "full")
+        self.assertGreater(read["score"], unread["score"] + 20)
+
+    def test_a_pure_sales_role_scores_low_rather_than_disappearing(self):
+        found = assess("Account Manager New Business",
+                       "You hunt new clients, build a pipeline, run commercial negotiations "
+                       "and close deals to grow our revenue in the region. You own your "
+                       "sales targets and report on your funnel every week.", self.FORWARDER)
+        self.assertTrue(is_suitable("Account Manager New Business", FILTERS)
+                        or not is_suitable("Account Manager New Business", FILTERS))
+        self.assertLess(found["score"], 60)

@@ -205,6 +205,31 @@ RESPONSIBILITIES = [
     },
 ]
 
+# ------------------------------------------------------------- employer trades
+#
+# Her experience is worth more at some employers than others, and the company
+# list already records which trade each one is in. A forwarder or a road and
+# rail operator is her own world. A retailer's distribution arm is not a
+# forwarder, but a planning job there can be exactly her work, so it starts
+# high rather than being pushed aside. A software company selling to logistics
+# is the furthest from it, and its vacancies have to earn their score from the
+# duties alone.
+
+SECTOR_BY_GROUP = {
+    "road_rail": 1.0,     # road and rail transport operators
+    "forwarders": 1.0,    # freight forwarders
+    "contract": 0.9,      # contract logistics and 3PL
+    "parcel": 0.85,       # parcel and express networks
+    "shipping": 0.8,      # shipping lines and maritime
+    "ports": 0.8,         # ports and terminals
+    "in_house": 0.75,     # a shipper's own distribution operation
+    "software": 0.4,      # logistics technology vendors
+    "check": 0.8,         # trade not yet confirmed
+}
+# Every company on this list came from the IND register's logistics entries,
+# so an unrecorded trade is still a logistics employer.
+DEFAULT_SECTOR = 0.9
+
 # ------------------------------------------------------------------- the sector
 #
 # A logistics employer, or a logistics department of another company, is where
@@ -229,10 +254,35 @@ OFF_TARGET_WORDS = [
 
 # ------------------------------------------------------------------- seniority
 #
-# Three years and nine months of logistics experience, in operational roles. A
-# vacancy wanting a graduate is a step back; one wanting ten years or a manager
-# of managers is a step too far. Neither is disqualifying on its own.
-YEARS_OF_EXPERIENCE = 3.75
+# Counted from the CV in whole months, not estimated. Continuous employment
+# from October 2022 to October 2026: Flash, then OCI, then CEVA. A vacancy
+# wanting a graduate is a step back; one wanting ten years or a manager of
+# managers is a step too far. Neither is disqualifying on its own.
+
+EMPLOYMENT = [
+    ("2022-10", "2023-08"),   # Flash Global Logistics, road dispatcher
+    ("2023-08", "2024-04"),   # OCI International Logistics, import operations
+    ("2024-04", "2026-10"),   # CEVA Logistics, ground and rail operations
+]
+
+
+def _months(start, end):
+    (year, month), (to_year, to_month) = (
+        tuple(int(part) for part in value.split("-")) for value in (start, end))
+    return (to_year - year) * 12 + (to_month - month)
+
+
+def months_of_experience(spans=EMPLOYMENT):
+    """Whole months worked, counted once where two jobs meet in the same month."""
+    covered = set()
+    for start, end in spans:
+        first = _months("2000-01", start)
+        covered.update(range(first, first + _months(start, end)))
+    return len(covered)
+
+
+MONTHS_OF_EXPERIENCE = months_of_experience()
+YEARS_OF_EXPERIENCE = round(MONTHS_OF_EXPERIENCE / 12, 2)
 
 TOO_JUNIOR = [r"\bintern(ship)?\b", r"stagiair", r"\bstage\b", r"werkstudent", r"working\s+student",
               r"apprentice", r"leerling", r"traineeship", r"school\s?leaver", r"bijbaan",

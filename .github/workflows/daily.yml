@@ -27,10 +27,14 @@ jobs:
         # Used only for careers pages that build their vacancy list after
         # loading, which are empty when downloaded.
         run: python -m playwright install --with-deps chromium
-      - name: Test
+      - name: Test the collector and the matching engine
         env:
           NL_OPENINGS_NO_BROWSER: "1"
         run: python -m unittest discover -s tests -t .
+      - name: Test the page's own filtering
+        # The browser applies the same keyword rules and repairs older saved
+        # copies of them; both were untested in this workflow until now.
+        run: node --test tests/*.test.mjs
       - name: Collect
         run: python -m collector.run
       - name: Save results
