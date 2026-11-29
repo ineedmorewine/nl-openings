@@ -105,8 +105,9 @@ function arrivedOnLastRun(job) {
 // The three things an ad can say that matter to someone applying from outside
 // the country. Said, not implied: silence is not a no.
 function mentionsAbroad(job) {
-  const lab = job.labels || {};
-  return Boolean(lab.sponsorship || lab.relocation || lab.english_workplace);
+  const sponsor = (job.match || {}).sponsor || {};
+  const speech = (job.match || {}).language || {};
+  return ["visa", "relocation"].includes(sponsor.vacancy) || speech.english === "english_workplace";
 }
 
 function passesFilters(job) {
@@ -149,13 +150,7 @@ function openToHer(job) {
     if (assessment.language.english_friendly === true) return true;
     return ["visa", "relocation"].includes(assessment.sponsor.vacancy);
   }
-  const lab = job.labels || {};
-  if (lab.no_sponsorship) return false;
-  // Open to people from abroad, but not to her: an advertisement asking for
-  // fluent Chinese is not an opening she can take.
-  if (lab.other_language) return false;
-  if (lab.sponsorship || lab.relocation || lab.english_workplace) return true;
-  return lab.dutch_required === false && lab.written_in_dutch === false;
+  return false;
 }
 
 function byScore(a, b) {
@@ -174,8 +169,8 @@ function jobsForTab(tab) {
   if (tab === "open-to-you") {
     // Best first: what the employer said out loud, then the rest.
     const weight = (job) => {
-      const lab = job.labels || {};
-      return (lab.sponsorship ? 0 : lab.relocation ? 1 : lab.english_workplace ? 2 : 3);
+      const sponsor = (job.match || {}).sponsor || {};
+      return sponsor.vacancy === "visa" ? 0 : sponsor.vacancy === "relocation" ? 1 : 2;
     };
     return matching.filter(openToHer)
       .sort((a, b) => weight(a) - weight(b) || recencyDay(b).localeCompare(recencyDay(a)));
@@ -248,19 +243,28 @@ function renderJob(job) {
   const labels = [];
   if (arrivedOnLastRun(job)) labels.push(el("span", { className: "label arrived", text: t("arrived_last_run") }));
   if (mark.applied) labels.push(el("span", { className: "label applied", text: t("applied") }));
-  if (job.labels && job.labels.dutch_required) labels.push(el("span", { className: "label dutch", text: t("label_dutch_required") }));
-  if (job.labels && job.labels.written_in_dutch && !job.labels.dutch_required) {
+  const speech = (job.match || {}).language || {};
+  if (speech.level && speech.level !== "dutch_unclear" && speech.level !== "unreadable") {
+    labels.push(el("span", {
+      className: `label ${["dutch_high", "dutch_mandatory"].includes(speech.level) ? "dutch" : "abroad"}`,
+      text: speech.level_text || speech.text,
+    }));
+  }
+  if (job.labels && job.labels.written_in_dutch && !speech.level) {
     labels.push(el("span", { className: "label", text: t("label_written_in_dutch") }));
   }
   // What the ad itself says about hiring someone who is not already in the
   // country. Nothing here is inferred: a job without these labels simply did
   // not raise the subject, which is the usual case.
-  const lab = job.labels || {};
-  if (lab.sponsorship) labels.push(el("span", { className: "label abroad", text: t("label_sponsorship") }));
-  if (lab.relocation) labels.push(el("span", { className: "label abroad", text: t("label_relocation") }));
-  if (lab.english_workplace) labels.push(el("span", { className: "label abroad", text: t("label_english_workplace") }));
-  if (lab.no_sponsorship) labels.push(el("span", { className: "label dutch", text: t("label_no_sponsorship") }));
-  if (lab.other_language) labels.push(el("span", { className: "label dutch", text: t("label_other_language") }));
+  // Everything below comes from the same assessment as the score, so a
+  // posting can no longer show a current score beside a stale verdict.
+  const sponsor = (job.match || {}).sponsor || {};
+  if (sponsor.vacancy === "visa") labels.push(el("span", { className: "label abroad", text: t("label_sponsorship") }));
+  if (sponsor.vacancy === "relocation") labels.push(el("span", { className: "label abroad", text: t("label_relocation") }));
+  if (sponsor.vacancy === "refused") labels.push(el("span", { className: "label dutch", text: t("label_no_sponsorship") }));
+  if (speech.english === "english_workplace") labels.push(el("span", { className: "label abroad", text: t("label_english_workplace") }));
+  if (speech.other) labels.push(el("span", { className: "label dutch", text: t("label_other_language") }));
+  if (speech.german === "german_mandatory") labels.push(el("span", { className: "label dutch", text: t("label_german_required") }));
   if (!job.location) labels.push(el("span", { className: "label", text: t("label_location_missing") }));
 
   const match = job.match || null;
