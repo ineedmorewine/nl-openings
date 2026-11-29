@@ -61,10 +61,17 @@ TIERS = {1: TIER_1, 2: TIER_2, 3: TIER_3}
 # Each entry: what the work is, how an advertisement says it (English and
 # Dutch), and the line of her CV that proves she has done it. "weight" is how
 # central the work is to her experience, used when scoring overlap.
+#
+# "core" marks the duties that are transport operations and nothing else.
+# Customer contact, reporting, systems and international work appear in half
+# the office jobs in the country: on their own they say nothing. Action's
+# Commercial Planner, which forecasts how much merchandise to buy, scored 69
+# on exactly those four until this distinction existed.
 
 RESPONSIBILITIES = [
     {
         "id": "transport_planning",
+        "core": True,
         "label": "Planning and executing road transport orders",
         "weight": 3,
         "patterns": [r"transport plan", r"plan(ning|nen)?\s+(of\s+)?(transport|loads|shipments|ritten)",
@@ -75,6 +82,7 @@ RESPONSIBILITIES = [
     },
     {
         "id": "ftl_ltl",
+        "core": True,
         "label": "FTL, LTL and groupage road freight",
         "weight": 3,
         "patterns": [r"\bftl\b", r"\bltl\b", r"full\s+truck", r"part\s+load", r"deelladingen",
@@ -85,6 +93,7 @@ RESPONSIBILITIES = [
     },
     {
         "id": "rail_intermodal",
+        "core": True,
         "label": "Rail and intermodal transport",
         "weight": 3,
         "patterns": [r"\brail\b", r"spoor", r"intermodal", r"intermodaal", r"combined\s+transport",
@@ -95,6 +104,7 @@ RESPONSIBILITIES = [
     },
     {
         "id": "carrier_management",
+        "core": True,
         "label": "Sourcing carriers and negotiating rates",
         "weight": 3,
         "patterns": [r"carrier", r"vervoerder", r"charter", r"subcontractor", r"onderaannemer",
@@ -107,6 +117,7 @@ RESPONSIBILITIES = [
     },
     {
         "id": "shipment_monitoring",
+        "core": True,
         "label": "Monitoring shipments and managing delays",
         "weight": 3,
         "patterns": [r"monitor", r"track\s+and\s+trace", r"bewaken", r"volgen\s+van\s+zendingen",
@@ -117,6 +128,7 @@ RESPONSIBILITIES = [
     },
     {
         "id": "customer_operations",
+        "core": False,
         "label": "Operational contact for business customers",
         "weight": 3,
         "patterns": [r"customer\s+(contact|operations|service|experience|care)", r"klantcontact",
@@ -127,6 +139,7 @@ RESPONSIBILITIES = [
     },
     {
         "id": "account_recovery",
+        "core": False,
         "label": "Recovering accounts and resolving service issues",
         "weight": 2,
         "patterns": [r"complaint", r"klacht", r"issue\s+resolution", r"problemen\s+oplossen",
@@ -137,6 +150,7 @@ RESPONSIBILITIES = [
     },
     {
         "id": "kpi_reporting",
+        "core": False,
         "label": "KPI reviews and operational reporting",
         "weight": 2,
         "patterns": [r"\bkpi\b", r"reporting", r"rapportage", r"performance\s+review",
@@ -146,6 +160,7 @@ RESPONSIBILITIES = [
     },
     {
         "id": "documents_customs",
+        "core": True,
         "label": "Checking transport documents and working with customs brokers",
         "weight": 2,
         # Verification and coordination only. She checks documents and works with
@@ -160,6 +175,7 @@ RESPONSIBILITIES = [
     },
     {
         "id": "systems",
+        "core": False,
         "label": "Transport management and ERP systems",
         "weight": 2,
         "patterns": [r"\btms\b", r"transport\s+management\s+system", r"\berp\b", r"alpega",
@@ -169,6 +185,7 @@ RESPONSIBILITIES = [
     },
     {
         "id": "invoicing",
+        "core": False,
         "label": "Invoice checks and billing corrections",
         "weight": 1,
         "patterns": [r"invoic", r"facturatie", r"billing", r"factuur", r"charges",
@@ -178,6 +195,7 @@ RESPONSIBILITIES = [
     },
     {
         "id": "international",
+        "core": False,
         "label": "Cross-border and international operations",
         "weight": 2,
         "patterns": [r"international", r"internationaal", r"cross.border", r"europe",
@@ -187,6 +205,7 @@ RESPONSIBILITIES = [
     },
     {
         "id": "time_critical",
+        "core": True,
         "label": "Time-critical and spot freight",
         "weight": 2,
         "patterns": [r"time.critical", r"urgent", r"spoed", r"express", r"\bspot\b",
@@ -196,6 +215,7 @@ RESPONSIBILITIES = [
     },
     {
         "id": "automotive",
+        "core": False,
         "label": "Automotive and manufacturing accounts",
         "weight": 1,
         "patterns": [r"automotive", r"automobiel", r"manufactur", r"production\s+logistics",

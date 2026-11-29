@@ -42,6 +42,8 @@ SYSTEMS_GROUP = {"systems", "documents_customs", "kpi_reporting"}
 TIER_FLOOR = {1: 55, 2: 40, 3: 25}
 PROVISIONAL_FLOOR = {1: 35, 2: 28, 3: 20}
 PROVISIONAL_CEILING = 45
+# An office job in a logistics company that names no transport duty.
+NO_CORE_CEILING = 55
 EXCERPT = 170
 
 # How much of the advertisement we actually hold.
@@ -88,6 +90,7 @@ def matched_responsibilities(title, description):
                     "id": item["id"],
                     "label": item["label"],
                     "weight": item["weight"],
+                    "core": item.get("core", False),
                     "ad": _excerpt(haystack, hit),
                     "cv": item["cv"],
                 })
@@ -179,6 +182,12 @@ def score_vacancy(title, description, company=None):
     # is measured against a realistic share of it rather than all of it.
     overlap = min(1.0, got / (total_weight * 0.45))
 
+    # Without one transport duty there is no transport job, however much
+    # customer contact, reporting and systems work the advertisement mentions.
+    core_found = [item for item in found if item["core"]]
+    if not core_found:
+        overlap = min(overlap, 0.4)
+
     sector, off_target = _sector_score(title, description, sector_weight)
     seniority, seniority_note = _seniority(title, description)
     location, location_note = _location(description)
@@ -198,6 +207,7 @@ def score_vacancy(title, description, company=None):
     score = round(sum(parts.values()))
 
     confidence = evidence_confidence(description)
+    no_core = not core_found and bool(description)
     tier = title_tier(title)
     if tier and not off_target:
         # A title that names her own job cannot score as a stranger's, however
@@ -208,6 +218,10 @@ def score_vacancy(title, description, company=None):
         score = max(score, floor)
     if confidence == "title_only":
         score = min(score, PROVISIONAL_CEILING)
+    if no_core:
+        # It may still be worth her time, so it stays on the list; it cannot
+        # present itself as a close match to work it never mentions.
+        score = min(score, NO_CORE_CEILING)
     if tier is None:
         tier = 1 if score >= 70 else 2 if score >= 50 else 3 if score >= 30 else None
 
@@ -215,6 +229,7 @@ def score_vacancy(title, description, company=None):
         "score": min(100, score),
         "tier": tier,
         "confidence": confidence,
+        "no_core_duty": no_core,
         "confidence_text": CONFIDENCE[confidence],
         "provisional": confidence == "title_only",
         "sector_weight": sector_weight,
@@ -224,5 +239,6 @@ def score_vacancy(title, description, company=None):
         "seniority_note": seniority_note,
         "location_note": location_note,
         "off_target": off_target,
+        "core_duties": [item["id"] for item in core_found],
         "read": bool(description),
     }
