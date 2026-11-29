@@ -11,6 +11,7 @@ the matched responsibilities with the sentence that matched, and the language
 and sponsorship evidence.
 """
 from . import language, scoring, sponsorship
+from .text import vacancy_text
 
 # Raised whenever the profile, the scoring or the classifications change, so
 # postings already on the list are judged again under the new rules instead of
@@ -20,6 +21,9 @@ ASSESSMENT_RULES = 1
 
 def assess(title, description, company):
     """Score and classify one vacancy. Safe to call with no text at all."""
+    # The page is not the job: strip the cookie notices and legal furniture
+    # before anything is read, or they end up quoted back as evidence.
+    description = vacancy_text(description)
     match = scoring.score_vacancy(title, description)
     speech = language.classify(description, written_in_dutch=False)
     permit = sponsorship.vacancy_status(description)

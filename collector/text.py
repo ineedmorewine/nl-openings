@@ -289,3 +289,64 @@ def parse_relative_posted(text, today=None):
     if match and "+" not in folded:
         return (today - timedelta(days=int(match.group(1)))).isoformat()
     return None
+
+
+# ------------------------------------------------- the advertisement, alone
+
+# A careers page is mostly not the job. Cookie notices, privacy tables,
+# recruiter-scam warnings and equal-opportunity statements all arrive in the
+# same block of text, and reading them as the vacancy produced evidence like
+# "new relic purpose: collects information" against her reporting experience,
+# while a single stray "driver" in a cookie table pushed a forwarder's sector
+# score to zero.
+_BOILERPLATE = re.compile(
+    r"cookie|consent|privacy|gdpr|avg\b|google analytics|new relic|hotjar|linkedin insight|"
+    r"beware of unsolicited|unsolicited (e-?mails|applications|cvs)|recruitment agencies|"
+    r"acquisitie naar aanleiding|equal opportunit|discriminat|regardless of race|"
+    r"all qualified applicants|we are an equal|diversity and inclusion|"
+    r"deze website|session id|tracking|ip address|ip-adres|browser|third part|"
+    r"terms of use|algemene voorwaarden|copyright|all rights reserved|"
+    r"javascript|enable javascript|skip to main|sign in|log in to apply|"
+    # Rows of a cookie table, which arrive without the word "cookie" on them.
+    r"collects information about the (website|users)|activity on the website|"
+    r"\bprocessor:|\bpurpose:|\bexpiry\b|akamai|cloudflare|cloudfront|"
+    r"user experience and to tailor|(used )?to deliver personalized|"
+    r"adobe analytics|preferred language or region|serving the visitor|"
+    r"for reporting and optimi|visitor|pixel|beacon",
+    re.I)
+
+MAX_DESCRIPTION = 9000
+
+
+CHUNK = 320
+
+
+def vacancy_text(text):
+    """Keep the parts of a page that describe the job, drop the furniture.
+
+    Many careers pages arrive as one unbroken block, with no line to split on,
+    so the page is cut into short runs of words and each run is judged on its
+    own. A run that reads like a notice goes; the rest is the advertisement.
+    Capped afterwards, because no honest vacancy runs to nine thousand
+    characters and the tail of a long page is never the job.
+    """
+    if not text:
+        return ""
+    pieces, kept = [], []
+    # Sentences first, so a duty standing next to a notice is not thrown out
+    # with it; only text that runs on without punctuation is cut by length.
+    for block in re.split(r"[\n\r]+|(?<=[.!?;])\s+|(?<=•)\s*", text):
+        block = block.strip()
+        while len(block) > CHUNK:
+            cut = block.rfind(" ", 0, CHUNK) or CHUNK
+            pieces.append(block[:cut])
+            block = block[cut:].strip()
+        if block:
+            pieces.append(block)
+    for piece in pieces:
+        if not _BOILERPLATE.search(piece):
+            kept.append(piece)
+    cleaned = " ".join(kept).strip()
+    # If the furniture was the whole page, there is no advertisement to read:
+    # say so with an empty string rather than handing back the cookie notice.
+    return cleaned[:MAX_DESCRIPTION]
