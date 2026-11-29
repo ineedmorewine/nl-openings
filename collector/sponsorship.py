@@ -19,12 +19,15 @@ REGISTER_URL = "https://ind.nl/en/public-register-recognised-sponsors/public-reg
 
 # --------------------------------------------------------------- the employer
 
+# Five states, kept distinct because they mean different things to an
+# applicant. A brand is not a legal entity, and a parent's recognition is not
+# a subsidiary's.
 EMPLOYER_STATES = {
-    "confirmed": "On the IND register under this legal entity",
-    "brand": "Brand of a registered legal entity",
-    "group": "Parent or subsidiary of a registered entity, needs checking",
-    "absent": "Not found on the register",
-    "unverified": "Register status not verified",
+    "confirmed": "Legal entity confirmed on the IND register",
+    "brand": "Brand mapped to one recognised legal entity",
+    "group": "Brand mapped to several possible legal entities, employer unconfirmed",
+    "absent": "Legal entity not found on the current register",
+    "unverified": "Employer identity not verified",
 }
 
 
@@ -42,7 +45,10 @@ def employer_status(company):
         # so an employer with entities named is on it. Reading a flag that the
         # configuration never had reported every employer as unverified.
         if len(entities) == 1:
-            state = "confirmed"
+            # One registered entity behind the brand. Confirmed when the brand
+            # is that entity's own name, otherwise a mapping we made.
+            same = fold(entities[0]).replace(" b.v.", "").replace(" n.v.", "").strip()
+            state = "confirmed" if same.startswith(fold(company.get("name") or "")[:12]) else "brand"
         elif len(entities) > 1:
             # Several registered entities behind one brand: which one would
             # employ her is a question the register cannot answer for us.

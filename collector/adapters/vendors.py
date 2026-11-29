@@ -220,6 +220,34 @@ def _oracle_api(host, site, offset):
             f"offset={offset},sortBy=POSTING_DATES_DESC")
 
 
+def _oracle_detail(host, site, job_id):
+    """The requisition's own record, which carries the advertisement text."""
+    return (f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails"
+            f"?onlyData=true&expand=all"
+            f"&finder=ByRequisitionId;requisitionId={job_id},siteNumber={site}")
+
+
+def oracle_describe(net, params, job):
+    """Open one Oracle posting for its text.
+
+    Without this, every vacancy on an Oracle site was judged on its title
+    alone: 33 of DP World's postings were scored that way.
+    """
+    host, site = params["host"], params.get("site", "CX_1")
+    payload = net.get_json(_oracle_detail(host, site, job["ext_id"]))
+    items = (payload or {}).get("items") or []
+    first = items[0] if items else {}
+    pieces = [first.get(key) or "" for key in
+              ("ExternalDescriptionStr", "ShortDescriptionStr", "CorporateDescriptionStr",
+               "ExternalQualificationsStr", "ExternalResponsibilitiesStr")]
+    text = strip_html(" ".join(piece for piece in pieces if piece))
+    found = {"description": text}
+    where = first.get("PrimaryLocation")
+    if where and not job.get("location"):
+        found["location"] = where
+    return found
+
+
 def _oracle_requisitions(payload):
     items = (payload or {}).get("items") or []
     if not items:

@@ -20,7 +20,7 @@ ADAPTERS = {
     "icims": SimpleNamespace(fetch=vendors.icims_fetch, describe=vendors.icims_describe),
     "jsonld": jsonld,
     "lever": lever,
-    "oracle": SimpleNamespace(fetch=vendors.oracle_fetch),
+    "oracle": SimpleNamespace(fetch=vendors.oracle_fetch, describe=vendors.oracle_describe),
     "personio": personio,
     "phenom": SimpleNamespace(fetch=vendors.phenom_fetch),
     "recruitee": recruitee,

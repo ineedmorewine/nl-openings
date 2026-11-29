@@ -6,6 +6,7 @@ from pathlib import Path
 from collector.filters import is_air_or_ocean_only, is_suitable
 from collector import profile
 from collector.assess import assess
+from collector.run import describe_the_likely_ones_first
 from collector.scoring import duties_only
 from collector.text import (dutch_required, international_labels, keep_location, vacancy_text,
                             location_status, normalize_date,
@@ -454,3 +455,41 @@ class TheEmployersBlurbIsNotTheJob(unittest.TestCase):
         found = assess("Transportplanner", self.PLANNER,
                        {"name": "Group", "entities": ["A B.V.", "B B.V."]})
         self.assertEqual(found["sponsor"]["employer"], "group")
+
+
+class TheThingsPhaseFourFound(unittest.TestCase):
+    FORWARDER = {"name": "A", "group": "forwarders", "entities": ["A Logistics B.V."]}
+
+    def test_the_budget_goes_to_the_likely_vacancies_first(self):
+        """Action's 600 shop jobs used the whole allowance before a planner was reached."""
+        postings = [{"title": "Verkoopmedewerker"}, {"title": "Transportplanner"},
+                    {"title": "Vakkenvuller"}, {"title": "Customer Operations Specialist"}]
+        order = [job["title"] for job in describe_the_likely_ones_first(
+            postings, {"include": ["planner", "customer operations"], "exclude": []}, [])]
+        self.assertEqual(order[0], "Transportplanner")
+        self.assertEqual(order[1], "Customer Operations Specialist")
+
+    def test_an_unread_posting_is_not_a_judgement_that_dutch_is_unnecessary(self):
+        found = assess("Transportplanner", "", self.FORWARDER)
+        self.assertFalse(found["language"]["read"])
+        self.assertIsNone(found["language"]["english_friendly"])
+
+    def test_a_read_posting_silent_on_dutch_is_a_finding(self):
+        found = assess("Transportplanner",
+                       "Je plant dagelijks ritten, zoekt capaciteit bij vervoerders en "
+                       "bewaakt de zendingen tot levering voor onze klanten.", self.FORWARDER)
+        self.assertTrue(found["language"]["read"])
+        self.assertEqual(found["language"]["dutch"], "dutch_unclear")
+        self.assertIsNone(found["language"]["english_friendly"])
+
+    def test_a_brand_over_several_registered_entities_stays_unconfirmed(self):
+        found = assess("Planner", "You plan shipments.",
+                       {"name": "DSV", "entities": ["DSV Road B.V.", "DSV Air & Sea Nederland B.V."]})
+        self.assertEqual(found["sponsor"]["employer"], "group")
+        self.assertEqual(len(found["sponsor"]["entities"]), 2)
+
+    def test_recognition_never_becomes_an_offer_of_sponsorship(self):
+        found = assess("Planner", "You plan shipments for our customers every day.",
+                       self.FORWARDER)
+        self.assertEqual(found["sponsor"]["employer"], "confirmed")
+        self.assertEqual(found["sponsor"]["vacancy"], "silent")
