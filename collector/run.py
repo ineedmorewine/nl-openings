@@ -294,17 +294,27 @@ def rendered_second_opinion(renderer, company, discovery_cache, source=None):
     return {"jobs": jobs, "params": {"urls": [j["url"] for j in jobs]}, "report": report}
 
 
+def usable_source(source):
+    """A recruitment system we can actually read, or nothing.
+
+    'source' in the configuration means a pinned recruitment system and must
+    be a record with a type. A free-text note left in that field once reached
+    the adapter lookup and ended a three-hour collection on its first company.
+    """
+    return source if isinstance(source, dict) and source.get("type") else None
+
+
 def resolve_source(net, company, discovery_cache, today):
     """Return (source, discovered, failure_status). failure_status is None when a source exists.
 
     Mutates nothing: a company whose address had to be looked up carries it in
     the dict returned to the caller through ``company["domain"]``.
     """
-    if company.get("source"):
-        return company["source"], False, None
+    if usable_source(company.get("source")):
+        return usable_source(company["source"]), False, None
     cached = discovery_cache.get(company["id"])
-    if cached and cached.get("source"):
-        return cached["source"], True, None
+    if cached and usable_source(cached.get("source")):
+        return usable_source(cached["source"]), True, None
     if not company.get("domain") and not company.get("careers_url"):
         # No website on file. Look one up, and keep it only if the page names
         # the company back, so a wrong address is never written down as fact.

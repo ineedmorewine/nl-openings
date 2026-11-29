@@ -4,9 +4,11 @@ from datetime import date
 from pathlib import Path
 
 from collector.filters import is_air_or_ocean_only, is_suitable
+from pathlib import Path as _Path
+
 from collector import directory, profile
 from collector.assess import assess
-from collector.run import describe_the_likely_ones_first
+from collector.run import describe_the_likely_ones_first, usable_source
 from collector.scoring import duties_only
 from collector.text import (dutch_required, international_labels, keep_location, vacancy_text,
                             location_status, normalize_date,
@@ -26,6 +28,9 @@ ENGLISH_AD = ("As an intermodal planner you will be responsible for the planning
               "customers, and you are the first point of contact for the terminal. We are looking "
               "for someone with experience in rail or road operations. Fluent English is required "
               "and Dutch is a plus. This is a full time role in our Venlo office with a good package.")
+
+
+REPO = _Path(__file__).resolve().parent.parent
 
 
 class FilterCases(unittest.TestCase):
@@ -532,3 +537,23 @@ class TheSourceDirectoryTellsTheTruthAboutMonitoring(unittest.TestCase):
         self.assertEqual(found["monitored"], 2)
         self.assertEqual(found["needs_attention"], 2)
         self.assertEqual(found["configured"], 4)
+
+
+class OneBadConfigEntryCannotEndACollection(unittest.TestCase):
+    """A free-text note left in the 'source' field ended a three-hour run."""
+
+    def test_a_note_in_the_source_field_is_not_a_recruitment_system(self):
+        self.assertIsNone(usable_source("IND register, reviewed by hand"))
+
+    def test_a_record_without_a_type_is_refused(self):
+        self.assertIsNone(usable_source({"base_url": "https://acme.nl"}))
+
+    def test_a_real_pinned_system_still_works(self):
+        pinned = {"type": "greenhouse", "company": "acme"}
+        self.assertEqual(usable_source(pinned), pinned)
+
+    def test_no_configured_company_carries_a_note_in_that_field(self):
+        raw = json.loads((REPO / "config" / "companies.json").read_text())
+        companies = raw["companies"] if isinstance(raw, dict) else raw
+        for company in companies:
+            self.assertIsNot(type(company.get("source")), str, company["id"])
