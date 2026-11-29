@@ -447,3 +447,34 @@ button.linklike {
 .ad-says, .cv-says, .why .note { margin: 2px 0; color: var(--muted); }
 .cv-says { color: var(--moss); }
 
+/* ---------------------------------------------------- monitoring coverage */
+
+.coverage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+}
+
+.coverage dt { font-size: 13px; color: var(--muted); }
+.coverage dd {
+  margin: 2px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.source-record {
+  margin: -4px 0 10px;
+  padding: 0 14px 10px;
+  font-size: 13px;
+  color: var(--muted);
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background: var(--sheet);
+}
+

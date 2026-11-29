@@ -4,7 +4,7 @@ from datetime import date
 from pathlib import Path
 
 from collector.filters import is_air_or_ocean_only, is_suitable
-from collector import profile
+from collector import directory, profile
 from collector.assess import assess
 from collector.run import describe_the_likely_ones_first
 from collector.scoring import duties_only
@@ -493,3 +493,42 @@ class TheThingsPhaseFourFound(unittest.TestCase):
                        self.FORWARDER)
         self.assertEqual(found["sponsor"]["employer"], "confirmed")
         self.assertEqual(found["sponsor"]["vacancy"], "silent")
+
+
+class TheSourceDirectoryTellsTheTruthAboutMonitoring(unittest.TestCase):
+    """Attempted is not monitored, and nothing open is not a failure."""
+
+    COMPANY = {"id": "acme", "name": "Acme", "entities": ["Acme Logistics B.V."],
+               "domain": "acme.nl", "group": "forwarders"}
+
+    def row(self, entry, **kwargs):
+        return directory.record(self.COMPANY, entry, kwargs.get("last_ok", ""),
+                                kwargs.get("last_try", ""), False, True)
+
+    def test_read_with_vacancies_is_monitored(self):
+        self.assertEqual(self.row({"status": "ok", "nl_jobs": 4})["state"], "monitored")
+
+    def test_read_with_nothing_open_is_its_own_state_not_a_failure(self):
+        found = self.row({"status": "ok", "nl_jobs": 0})
+        self.assertEqual(found["state"], "zero_open")
+        self.assertNotEqual(found["state"], "unreachable")
+
+    def test_an_unreachable_site_is_never_counted_as_checked(self):
+        found = self.row({"status": "site_unreachable"})
+        self.assertEqual(found["state"], "unreachable")
+        self.assertEqual(found["vacancies"], 0)
+        self.assertTrue(found["next_action"])
+
+    def test_the_last_success_survives_a_run_that_could_not_reach_the_site(self):
+        found = self.row({"status": "site_unreachable", "checked_at": "2026-11-30T02:00+00:00"},
+                         last_ok="2026-11-28T02:00+00:00", last_try="2026-11-30T02:00+00:00")
+        self.assertEqual(found["last_success"], "2026-11-28T02:00+00:00")
+        self.assertEqual(found["last_attempt"], "2026-11-30T02:00+00:00")
+
+    def test_the_summary_separates_monitored_from_needing_attention(self):
+        rows = [self.row({"status": "ok", "nl_jobs": 2}), self.row({"status": "ok", "nl_jobs": 0}),
+                self.row({"status": "site_unreachable"}), self.row({"status": "no_address"})]
+        found = directory.summary(rows)
+        self.assertEqual(found["monitored"], 2)
+        self.assertEqual(found["needs_attention"], 2)
+        self.assertEqual(found["configured"], 4)

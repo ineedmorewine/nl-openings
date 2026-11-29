@@ -122,5 +122,14 @@
   "score_parts": "Score: responsibilities {a}, sector {b}, level {c}, customers and carriers {d}, systems {e}, location {f}",
   "label_provisional": "Provisional, description not read",
   "confidence_note": "Evidence: {text}",
-  "label_german_required": "German required"
+  "label_german_required": "German required",
+  "cover_configured": "Companies configured",
+  "cover_24h": "Read in the last 24 hours",
+  "cover_7d": "Read in the last 7 days",
+  "cover_zero": "Read, nothing open",
+  "cover_attention": "Needing attention",
+  "cover_unconfigured": "No careers page yet",
+  "source_record": "{state} · {ats} · last read {success} · {jobs} vacancies{why}",
+  "source_no_ats": "no recruitment system identified",
+  "source_never": "never"
 }
