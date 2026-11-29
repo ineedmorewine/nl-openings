@@ -16,7 +16,7 @@ from .text import vacancy_text
 # Raised whenever the profile, the scoring or the classifications change, so
 # postings already on the list are judged again under the new rules instead of
 # keeping an answer from the old ones.
-ASSESSMENT_RULES = 3
+ASSESSMENT_RULES = 4
 
 
 def assess(title, description, company):
@@ -46,6 +46,10 @@ def assess(title, description, company):
         "provisional": match["provisional"],
         "employer_group": match["employer_group"],
         "language": {
+            # Whether we could judge at all. "Dutch not mentioned" in an
+            # advertisement we read is a finding; the same words about a
+            # posting we never opened are an absence of evidence.
+            "read": speech["read"],
             "dutch": speech["dutch"],
             "text": speech["dutch_text"],
             "evidence": speech["evidence"],

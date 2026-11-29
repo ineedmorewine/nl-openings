@@ -23,6 +23,7 @@ from .discovery import career_links, detect_source, discover, find_domain, homep
 from .render import BrowserUnavailable, PageRenderer
 from .assess import ASSESSMENT_RULES, assess
 from .filters import is_suitable
+from .scoring import title_tier
 from .net import Net
 from .text import dutch_required, international_labels, keep_location, written_in_dutch
 
@@ -95,6 +96,23 @@ def language_labels(text):
     return {"rules": LABEL_RULES,
             "dutch_required": dutch_required(text), "written_in_dutch": written_in_dutch(text),
             **(international_labels(text) or {})}
+
+
+def describe_the_likely_ones_first(raw_jobs, filters, extra):
+    """Order a company's postings so the budget is spent where it matters.
+
+    Opening a posting costs a page, and there is a limit per company. Action
+    advertises six hundred shop and warehouse jobs, which used the whole
+    allowance before a single relevant vacancy was reached: 450 of the 515
+    postings judged on their title alone were Action's. Postings whose title
+    names her work are opened first, then the rest.
+    """
+    def rank(raw):
+        title = (raw.get("title") or "").strip()
+        tier = title_tier(title) or 9
+        return (tier, 0 if is_suitable(title, filters, extra) else 1, title)
+
+    return sorted(raw_jobs, key=rank)
 
 
 def labels_are_current(labels):
@@ -397,7 +415,7 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
 
     jobs, described = {}, 0
     extra = company.get("extra_keywords") or []
-    for raw in raw_jobs:
+    for raw in describe_the_likely_ones_first(raw_jobs, filters, extra):
         url = (raw.get("url") or "").strip()
         title = (raw.get("title") or "").strip()
         if not title or not url.startswith("http"):
