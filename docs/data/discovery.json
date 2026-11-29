@@ -139,22 +139,27 @@
    "https://www.samskip.com/careers",
    "https://www.samskip.com/en/careers",
    "https://www.samskip.com/careers/",
+   "https://www.samskip.com/nl/werken-bij",
+   "https://www.samskip.com/werken-bij",
+   "https://www.samskip.com/vacatures",
+   "https://www.samskip.com/nl/vacatures",
+   "https://www.samskip.com/jobs",
+   "https://www.samskip.com/en/jobs",
+   "https://www.samskip.com/career",
+   "https://www.samskip.com/en/career",
    "https://samskip.com/careers",
    "https://samskip.com/en/careers",
    "https://samskip.com/careers/",
+   "https://samskip.com/nl/werken-bij",
+   "https://samskip.com/werken-bij",
+   "https://samskip.com/vacatures",
+   "https://samskip.com/nl/vacatures",
    "https://www.samskip.com/working-at-samskip/",
    "https://samskip.careers.hibob.com/",
    "https://samskip.careers.hibob.com/jobs"
   ],
   "reason": "no_careers_system_found",
-  "notes": [
-   "https://www.samskip.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.samskip.com/nl/werken-bij",
-   "https://www.samskip.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.samskip.com/werken-bij",
-   "https://www.samskip.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.samskip.com/vacatures",
-   "https://www.samskip.com/nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.samskip.com/nl/vacatures",
-   "https://www.samskip.com/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.samskip.com/jobs",
-   "https://www.samskip.com/en/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.samskip.com/en/jobs"
-  ],
+  "notes": [],
   "checked_at": "2026-11-29"
  },
  "sennder": {
@@ -586,7 +591,7 @@
   ],
   "reason": "no_careers_system_found",
   "notes": [],
-  "checked_at": "2026-11-28"
+  "checked_at": "2026-11-29"
  },
  "penske-logistics": {
   "source": {
@@ -709,40 +714,6 @@
   "reason": "found",
   "checked_at": "2026-10-01"
  },
- "monta": {
-  "source": {
-   "type": "jsonld",
-   "url": "https://www.werkenbijmonta.nl/vacature/388/logistiek-medewerker-inbound/"
-  },
-  "vendor": null,
-  "checked_pages": [
-   "https://monta.nl/",
-   "https://www.monta.nl/",
-   "https://www.werkenbijmonta.nl/vacatures/",
-   "https://www.werkenbijmonta.nl/stageplaatsen/",
-   "https://www.werkenbijmonta.nl/solliciterenbijmonta/",
-   "https://www.werkenbijmonta.nl/over-ons/",
-   "https://www.werkenbijmonta.nl/waarom-werken-bij-monta/",
-   "https://www.werkenbijmonta.nl/blog/",
-   "https://www.werkenbijmonta.nl/",
-   "https://www.werkenbijmonta.nl/vacature/388/logistiek-medewerker-inbound"
-  ],
-  "reached_pages": [
-   "https://monta.nl/",
-   "https://www.monta.nl/",
-   "https://www.werkenbijmonta.nl/vacatures/",
-   "https://www.werkenbijmonta.nl/stageplaatsen/",
-   "https://www.werkenbijmonta.nl/solliciterenbijmonta/",
-   "https://www.werkenbijmonta.nl/over-ons/",
-   "https://www.werkenbijmonta.nl/waarom-werken-bij-monta/",
-   "https://www.werkenbijmonta.nl/blog/",
-   "https://www.werkenbijmonta.nl/",
-   "https://www.werkenbijmonta.nl/vacature/388/logistiek-medewerker-inbound"
-  ],
-  "reason": "found",
-  "notes": [],
-  "checked_at": "2026-10-27"
- },
  "newcold": {
   "source": null,
   "vendor": null,
@@ -792,7 +763,7 @@
    "https://www.newcold.com/nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.newcold.com/nl/vacatures",
    "https://www.newcold.com/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.newcold.com/jobs"
   ],
-  "checked_at": "2026-11-28"
+  "checked_at": "2026-11-29"
  },
  "dhl-group": {
   "source": {
@@ -891,7 +862,7 @@
    "https://www.msc.com/en/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.msc.com/en/careers",
    "https://www.msc.com/en/careers/working-at-msc -> HTTPError: 403 Client Error: Forbidden for url: https://www.msc.com/en/careers/working-at-msc"
   ],
-  "checked_at": "2026-11-28"
+  "checked_at": "2026-11-29"
  },
  "hmm": {
   "source": null,
@@ -919,13 +890,13 @@
    "https://hmm21.com/nl/vacatures"
   ],
   "reached_pages": [
-   "https://www.hmm21.com/"
+   "https://hmm21.com/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
-   "https://hmm21.com/ -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)",
+   "https://www.hmm21.com/ -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)",
    "https://www.hmm21.com/careers -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)",
-   "https://www.hmm21.com/en/careers -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)",
+   "https://www.hmm21.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.hmm21.com/en/careers",
    "https://www.hmm21.com/careers/ -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)",
    "https://www.hmm21.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.hmm21.com/nl/werken-bij",
    "https://www.hmm21.com/werken-bij -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)"
@@ -1161,7 +1132,7 @@
    "https://www.nextlogic.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.nextlogic.nl/werken-bij",
    "https://www.nextlogic.nl/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.nextlogic.nl/jobs"
   ],
-  "checked_at": "2026-11-28"
+  "checked_at": "2026-11-29"
  },
  "mendrix": {
   "source": null,
@@ -1181,7 +1152,7 @@
    "https://mendrix.nl/ -> HTTPError: 404 Client Error: Not Found for url: https://mendrix.nl/",
    "https://www.mendrix.nl/ -> HTTPError: 404 Client Error: Not Found for url: https://www.mendrix.nl/"
   ],
-  "checked_at": "2026-11-28"
+  "checked_at": "2026-11-29"
  },
  "cofano": {
   "source": null,
@@ -1400,14 +1371,16 @@
    "https://anji-logistics.com/nl/werken-bij",
    "https://anji-logistics.com/werken-bij",
    "https://anji-logistics.com/vacatures",
-   "https://www.anji-logistics.com/en/contact/jobs"
+   "https://www.anji-logistics.com/en/contact/jobs",
+   "http://www.anji-logistics.com/en/"
   ],
   "reached_pages": [
    "https://www.anji-logistics.com/",
    "https://www.anji-logistics.com/contact/jobs",
    "https://www.anji-logistics.com/nl/werken-bij",
    "https://www.anji-logistics.com/werken-bij",
-   "https://www.anji-logistics.com/en/contact/jobs"
+   "https://www.anji-logistics.com/en/contact/jobs",
+   "http://www.anji-logistics.com/en/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -1969,8 +1942,8 @@
    "https://mitsubishi-logistics.co.jp/werken-bij",
    "https://mitsubishi-logistics.co.jp/vacatures",
    "https://mitsubishi-logistics.co.jp/nl/vacatures",
-   "https://mitsubishi-logistics-europe.com/nl/banen/",
-   "https://mitsubishi-logistics-europe.com/jobs-e/"
+   "https://mitsubishi-logistics-europe.com/jobs-e/",
+   "https://mitsubishi-logistics-europe.com/nl/banen/"
   ],
   "reached_pages": [
    "https://www.mitsubishi-logistics.co.jp/"
@@ -1984,7 +1957,7 @@
    "https://www.mitsubishi-logistics.co.jp/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.mitsubishi-logistics.co.jp/nl/werken-bij",
    "https://www.mitsubishi-logistics.co.jp/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.mitsubishi-logistics.co.jp/werken-bij"
   ],
-  "checked_at": "2026-11-28"
+  "checked_at": "2026-11-29"
  },
  "mol-logistics": {
   "source": null,
@@ -2036,7 +2009,7 @@
    "https://www.mol-logistics-group.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.mol-logistics-group.com/careers",
    "https://www.mol-logistics-group.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.mol-logistics-group.com/en/careers"
   ],
-  "checked_at": "2026-11-28"
+  "checked_at": "2026-11-29"
  },
  "morgan-cargo": {
   "source": null,
@@ -2051,7 +2024,7 @@
    "https://morgancargo.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://morgancargo.com/",
    "https://www.morgancargo.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.morgancargo.com/"
   ],
-  "checked_at": "2026-11-28"
+  "checked_at": "2026-11-29"
  },
  "nedair-freight": {
   "source": {
@@ -2646,18 +2619,29 @@
   ],
   "reached_pages": [
    "https://oranjetransport.nl/",
-   "https://www.oranjetransport.nl/"
+   "https://www.oranjetransport.nl/",
+   "https://www.oranjetransport.nl/careers",
+   "https://www.oranjetransport.nl/en/careers",
+   "https://www.oranjetransport.nl/careers/",
+   "https://www.oranjetransport.nl/nl/werken-bij",
+   "https://www.oranjetransport.nl/werken-bij",
+   "https://www.oranjetransport.nl/vacatures",
+   "https://www.oranjetransport.nl/nl/vacatures",
+   "https://www.oranjetransport.nl/jobs",
+   "https://www.oranjetransport.nl/en/jobs",
+   "https://www.oranjetransport.nl/career",
+   "https://www.oranjetransport.nl/en/career",
+   "https://oranjetransport.nl/careers",
+   "https://oranjetransport.nl/en/careers",
+   "https://oranjetransport.nl/careers/",
+   "https://oranjetransport.nl/nl/werken-bij",
+   "https://oranjetransport.nl/werken-bij",
+   "https://oranjetransport.nl/vacatures",
+   "https://oranjetransport.nl/nl/vacatures"
   ],
   "reason": "no_careers_system_found",
-  "notes": [
-   "https://www.oranjetransport.nl/careers -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/careers",
-   "https://www.oranjetransport.nl/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/en/careers",
-   "https://www.oranjetransport.nl/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/careers/",
-   "https://www.oranjetransport.nl/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/nl/werken-bij",
-   "https://www.oranjetransport.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/werken-bij",
-   "https://www.oranjetransport.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/vacatures"
-  ],
-  "checked_at": "2026-11-28"
+  "notes": [],
+  "checked_at": "2026-11-29"
  },
  "soderberg-transport": {
   "source": null,
@@ -3046,8 +3030,7 @@
    "https://www.fujitrans.co.jp/en/careers",
    "https://www.fujitrans.co.jp/careers/",
    "https://www.fujitrans.co.jp/nl/werken-bij",
-   "https://www.fujitrans.cz/career/",
-   "https://www.fujitrans.co.jp/en/recruit_line_start/"
+   "https://www.fujitrans.cz/career/"
   ],
   "reached_pages": [
    "https://fujitrans.co.jp/",
@@ -3066,8 +3049,7 @@
    "https://recruit.fujitrans.co.jp/driver_recruitment/koukoku_kaiun/",
    "https://recruit.fujitrans.co.jp/sailor_recruitment/engineer/",
    "https://recruit.fujitrans.co.jp/sailor_recruitment/crew/",
-   "https://www.fujitrans.cz/career/",
-   "https://www.fujitrans.co.jp/en/recruit_line_start/"
+   "https://www.fujitrans.cz/career/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -3353,7 +3335,7 @@
    "https://www.myon.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://myon.nl/werken-bij",
    "https://www.myon.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://myon.nl/vacatures"
   ],
-  "checked_at": "2026-11-28"
+  "checked_at": "2026-11-29"
  },
  "qbex-logistics": {
   "source": null,
@@ -3431,16 +3413,29 @@
   "reached_pages": [
    "https://rapidlogistics.nl/",
    "https://www.rapidlogistics.nl/",
+   "https://www.rapidlogistics.nl/careers",
+   "https://www.rapidlogistics.nl/en/careers",
+   "https://www.rapidlogistics.nl/careers/",
+   "https://www.rapidlogistics.nl/nl/werken-bij",
+   "https://www.rapidlogistics.nl/werken-bij",
+   "https://www.rapidlogistics.nl/vacatures",
+   "https://www.rapidlogistics.nl/nl/vacatures",
+   "https://www.rapidlogistics.nl/jobs",
+   "https://www.rapidlogistics.nl/en/jobs",
+   "https://www.rapidlogistics.nl/career",
+   "https://www.rapidlogistics.nl/en/career",
+   "https://rapidlogistics.nl/careers",
+   "https://rapidlogistics.nl/en/careers",
+   "https://rapidlogistics.nl/careers/",
+   "https://rapidlogistics.nl/nl/werken-bij",
+   "https://rapidlogistics.nl/werken-bij",
+   "https://rapidlogistics.nl/vacatures",
+   "https://rapidlogistics.nl/nl/vacatures",
    "https://rapidlogistics.nl/working-at/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
-   "https://www.rapidlogistics.nl/careers -> HTTPError: 404 Client Error: Not Found for url: https://rapidlogistics.nl/careers",
-   "https://www.rapidlogistics.nl/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://rapidlogistics.nl/en/careers",
-   "https://www.rapidlogistics.nl/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://rapidlogistics.nl/careers/",
-   "https://www.rapidlogistics.nl/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rapidlogistics.nl/nl/werken-bij",
-   "https://www.rapidlogistics.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rapidlogistics.nl/werken-bij",
-   "https://www.rapidlogistics.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://rapidlogistics.nl/vacatures"
+   "https://rapid-logistics.com/careers_archive/ -> HTTPError: 404 Client Error: Not Found for url: https://rapid-logistics.com/careers_archive/"
   ],
   "checked_at": "2026-11-29"
  },
@@ -3809,38 +3804,47 @@
    "https://www.fulfilmentsolutions.nl/nl/werken-bij",
    "https://www.fulfilmentsolutions.nl/werken-bij",
    "https://www.fulfilmentsolutions.nl/vacatures",
-   "https://www.fulfilmentsolutions.nl/vacatures/",
-   "https://www.fulfilmentsolutions.nl/en/vacancies/",
-   "https://www.fulfilmentsolutions.nl/blog/vacature-talentplanner-office/",
-   "https://www.fulfilmentsolutions.nl/blog/category/vacatures-nl/",
-   "https://pinterest.com/pin/create/button?url=https://www.fulfilmentsolutions.nl/blog/vacature-talentplanner-office/&media=https://www.fulfilmentsolutions.nl/wp-content/uploads/2023/09/Talentplan-office-Gemiddeld-1024x683.jpg&description=Talent%20Plan%20Office",
    "https://www.fulfilmentsolutions.nl/nl/vacatures",
    "https://www.fulfilmentsolutions.nl/jobs",
    "https://www.fulfilmentsolutions.nl/en/jobs",
    "https://www.fulfilmentsolutions.nl/career",
    "https://www.fulfilmentsolutions.nl/en/career",
    "https://fulfilmentsolutions.nl/careers",
-   "https://fulfilmentsolutions.nl/en/careers"
+   "https://fulfilmentsolutions.nl/en/careers",
+   "https://fulfilmentsolutions.nl/careers/",
+   "https://fulfilmentsolutions.nl/nl/werken-bij",
+   "https://fulfilmentsolutions.nl/werken-bij",
+   "https://fulfilmentsolutions.nl/vacatures",
+   "https://fulfilmentsolutions.nl/nl/vacatures",
+   "https://www.fulfilmentsolutions.nl/vacatures/",
+   "https://www.fulfilmentsolutions.nl/en/vacancies/"
   ],
   "reached_pages": [
    "https://fulfilmentsolutions.nl/",
    "https://www.fulfilmentsolutions.nl/",
+   "https://www.fulfilmentsolutions.nl/careers",
+   "https://www.fulfilmentsolutions.nl/en/careers",
+   "https://www.fulfilmentsolutions.nl/careers/",
+   "https://www.fulfilmentsolutions.nl/nl/werken-bij",
+   "https://www.fulfilmentsolutions.nl/werken-bij",
    "https://www.fulfilmentsolutions.nl/vacatures",
+   "https://www.fulfilmentsolutions.nl/nl/vacatures",
+   "https://www.fulfilmentsolutions.nl/jobs",
+   "https://www.fulfilmentsolutions.nl/en/jobs",
+   "https://www.fulfilmentsolutions.nl/career",
+   "https://www.fulfilmentsolutions.nl/en/career",
+   "https://fulfilmentsolutions.nl/careers",
+   "https://fulfilmentsolutions.nl/en/careers",
+   "https://fulfilmentsolutions.nl/careers/",
+   "https://fulfilmentsolutions.nl/nl/werken-bij",
+   "https://fulfilmentsolutions.nl/werken-bij",
+   "https://fulfilmentsolutions.nl/vacatures",
+   "https://fulfilmentsolutions.nl/nl/vacatures",
    "https://www.fulfilmentsolutions.nl/vacatures/",
-   "https://www.fulfilmentsolutions.nl/en/vacancies/",
-   "https://www.fulfilmentsolutions.nl/blog/vacature-talentplanner-office/",
-   "https://www.fulfilmentsolutions.nl/blog/category/vacatures-nl/",
-   "https://pinterest.com/pin/create/button?url=https://www.fulfilmentsolutions.nl/blog/vacature-talentplanner-office/&media=https://www.fulfilmentsolutions.nl/wp-content/uploads/2023/09/Talentplan-office-Gemiddeld-1024x683.jpg&description=Talent%20Plan%20Office"
+   "https://www.fulfilmentsolutions.nl/en/vacancies/"
   ],
   "reason": "no_careers_system_found",
-  "notes": [
-   "https://www.fulfilmentsolutions.nl/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.fulfilmentsolutions.nl/careers",
-   "https://www.fulfilmentsolutions.nl/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.fulfilmentsolutions.nl/en/careers",
-   "https://www.fulfilmentsolutions.nl/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://www.fulfilmentsolutions.nl/careers/",
-   "https://www.fulfilmentsolutions.nl/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.fulfilmentsolutions.nl/nl/werken-bij",
-   "https://www.fulfilmentsolutions.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.fulfilmentsolutions.nl/werken-bij",
-   "https://www.fulfilmentsolutions.nl/nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.fulfilmentsolutions.nl/nl/vacatures"
-  ],
+  "notes": [],
   "checked_at": "2026-11-29"
  },
  "ice-cold-storage": {
@@ -5259,27 +5263,6 @@
    "https://www.dimerco.com/en/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/en/careers",
    "https://www.dimerco.com/careers/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/careers/",
    "https://www.dimerco.com/nl/werken-bij -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/nl/werken-bij"
-  ],
-  "checked_at": "2026-11-29"
- },
- "port-of-amsterdam": {
-  "source": {
-   "type": "careerpage",
-   "url": "https://werkenbij.portofamsterdam.com/vacatures"
-  },
-  "vendor": null,
-  "checked_pages": [
-   "https://portofamsterdam.com/",
-   "https://www.portofamsterdam.com/",
-   "https://werkenbij.portofamsterdam.com/vacatures"
-  ],
-  "reached_pages": [
-   "https://werkenbij.portofamsterdam.com/vacatures"
-  ],
-  "reason": "found",
-  "notes": [
-   "https://portofamsterdam.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.portofamsterdam.com/",
-   "https://www.portofamsterdam.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.portofamsterdam.com/"
   ],
   "checked_at": "2026-11-29"
  }
