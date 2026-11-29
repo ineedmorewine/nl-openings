@@ -5,7 +5,7 @@ from pathlib import Path
 
 from collector.filters import is_air_or_ocean_only, is_suitable
 from collector.assess import assess
-from collector.text import (dutch_required, international_labels, keep_location,
+from collector.text import (dutch_required, international_labels, keep_location, vacancy_text,
                             location_status, normalize_date,
                             parse_relative_posted, strip_html, written_in_dutch)
 
@@ -248,3 +248,38 @@ class SponsorshipIsJudgedSeparately(unittest.TestCase):
     def test_an_unchecked_employer_says_so(self):
         found = assess("Planner", "You plan shipments.", {"name": "A"})
         self.assertEqual(found["sponsor"]["employer"], "unverified")
+
+
+class ReadingTheJobAndNotThePage(unittest.TestCase):
+    """Real careers pages arrive wrapped in notices that are not the vacancy."""
+
+    PAGE = ("Required cookies provider description enabled SAP as service provider. "
+            "Processor: New Relic purpose: collects information about the website. "
+            "You plan daily FTL shipments and negotiate rates with carriers. "
+            "Job seekers should beware of unsolicited emails from anyone claiming to be a recruiter.")
+
+    def test_the_notices_are_dropped_and_the_duties_kept(self):
+        kept = vacancy_text(self.PAGE)
+        self.assertIn("negotiate rates with carriers", kept)
+        self.assertNotIn("New Relic", kept)
+        self.assertNotIn("cookies", kept)
+
+    def test_a_cookie_notice_is_never_quoted_as_evidence(self):
+        found = assess("Transport Planner", self.PAGE, {"name": "A", "from_register": True})
+        for item in found["responsibilities"]:
+            self.assertNotIn("cookie", item["ad"])
+            self.assertNotIn("new relic", item["ad"])
+
+    def test_a_planner_may_mention_drivers_without_becoming_a_driving_job(self):
+        """She talks to drivers all day; one mention is not a change of trade."""
+        found = assess("Transportplanner",
+                       "Je plant ritten, overlegt met de chauffeur en bewaakt de planning.",
+                       {"name": "A", "from_register": True})
+        self.assertGreaterEqual(found["parts"]["sector"], 15)
+
+    def test_a_driving_job_is_still_recognised_by_its_title(self):
+        found = assess("Chauffeur CE Distributie",
+                       "Je rijdt dagelijks ritten voor onze klanten in de regio.",
+                       {"name": "A", "from_register": True})
+        self.assertEqual(found["parts"]["sector"], 0.0)
+        self.assertLess(found["score"], 40)

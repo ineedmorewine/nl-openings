@@ -87,14 +87,23 @@ def _sector_score(title, description, logistics_employer=True):
     simply says "you coordinate shipments for our customers" was scoring as if
     it belonged to another industry.
     """
+    folded_title = fold(title)
     haystack = fold(f"{title}\n{description or ''}")
     hits = sum(1 for word in profile.SECTOR_WORDS if re.search(word, haystack))
-    off = [word for word in profile.OFF_TARGET_WORDS if re.search(word, haystack)]
     score = min(1.0, (0.7 if logistics_employer else 0.0) + hits * 0.1)
-    if off:
-        # The word "logistics" on a warehouse or workshop job earns little.
-        score = min(score, 0.25 if len(off) == 1 else 0.0)
-    return score, off
+
+    # A planner's advertisement naturally mentions drivers and warehouses: she
+    # speaks to them all day. One passing mention proves nothing. The job is
+    # off-target when its own title says so, or when the work is described in
+    # those terms again and again.
+    in_title = [word for word in profile.OFF_TARGET_WORDS if re.search(word, folded_title)]
+    insistent = [word for word in profile.OFF_TARGET_WORDS
+                 if len(re.findall(word, haystack)) >= 3]
+    if in_title:
+        score = 0.0
+    elif insistent:
+        score = min(score, 0.4)
+    return score, in_title + [word for word in insistent if word not in in_title]
 
 
 def _seniority(title, description):

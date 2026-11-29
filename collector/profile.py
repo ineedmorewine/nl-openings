@@ -224,7 +224,7 @@ OFF_TARGET_WORDS = [
     r"magazijnmedewerker", r"productiemedewerker", r"schoonmaak", r"monteur", r"mechanic",
     r"\bdriver\b", r"chauffeur", r"bezorger", r"courier\s+driver", r"retail\s+assistant",
     r"shop\s+assistant", r"verkoopmedewerker", r"software\s+engineer", r"developer",
-    r"data\s+engineer", r"recruiter", r"accountant", r"werkvoorbereider",
+    r"data\s+engineer", r"accountant", r"werkvoorbereider",
 ]
 
 # ------------------------------------------------------------------- seniority
