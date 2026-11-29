@@ -44,6 +44,8 @@ PROVISIONAL_FLOOR = {1: 35, 2: 28, 3: 20}
 PROVISIONAL_CEILING = 45
 # An office job in a logistics company that names no transport duty.
 NO_CORE_CEILING = 55
+# A job whose title says it manages a team or a department.
+MANAGEMENT_CEILING = 62
 EXCERPT = 170
 
 # How much of the advertisement we actually hold.
@@ -78,9 +80,24 @@ def _excerpt(text, match):
     return piece.strip()
 
 
+_BLURB = re.compile("|".join(profile.EMPLOYER_BLURB), re.I)
+
+
+def duties_only(text):
+    """The advertisement with the employer's self-description taken out.
+
+    A company blurb names every service the group sells, and those words were
+    being counted as duties of the job: DSV's "air, sea, rail, courier or road"
+    gave a warehouse team leader credit for rail and carrier experience.
+    """
+    kept = [part for part in re.split(r"(?<=[.!?;•])\s+|\n+", text or "")
+            if part.strip() and not _BLURB.search(part)]
+    return " ".join(kept)
+
+
 def matched_responsibilities(title, description):
     """Which of her responsibilities this vacancy asks for, with the words that say so."""
-    haystack = fold(f"{title}\n{description or ''}")
+    haystack = fold(f"{title}\n{duties_only(description or '')}")
     found = []
     for item in profile.RESPONSIBILITIES:
         for pattern in item["patterns"]:
@@ -218,6 +235,8 @@ def score_vacancy(title, description, company=None):
         score = max(score, floor)
     if confidence == "title_only":
         score = min(score, PROVISIONAL_CEILING)
+    if re.search("|".join(profile.MANAGEMENT_TITLE), fold(title)):
+        score = min(score, MANAGEMENT_CEILING)
     if no_core:
         # It may still be worth her time, so it stays on the list; it cannot
         # present itself as a close match to work it never mentions.

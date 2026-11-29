@@ -270,7 +270,30 @@ OFF_TARGET_WORDS = [
     r"\bdriver\b", r"chauffeur", r"bezorger", r"courier\s+driver", r"retail\s+assistant",
     r"shop\s+assistant", r"verkoopmedewerker", r"software\s+engineer", r"developer",
     r"data\s+engineer", r"accountant", r"werkvoorbereider",
+    # Titles that are plainly another job, however logistics-flavoured the
+    # advertisement around them is.
+    r"warehouse\s+(manager|teamleider|supervisor)", r"magazijn\s?(manager|chef)",
+    r"telesales", r"business\s+development\s+(director|manager)", r"\bai\s+engineer\b",
+    r"applied\s+ai", r"office\s+manager", r"management\s+assistent",
 ]
+
+# Sentences that describe the employer rather than the job. DSV's blurb, "we
+# move goods by air, sea, rail, courier or road", was matching rail and carrier
+# work on every one of its vacancies, warehouse jobs included.
+EMPLOYER_BLURB = [
+    r"\bwe are\b", r"\bwij zijn\b", r"\bwe zijn\b", r"our (company|organi|network|people)",
+    r"onze (organisatie|mensen|collega)", r"wereldwijd", r"world ?wide", r"over de hele wereld",
+    r"every corner of the world", r"plek ter wereld", r"\bfounded\b", r"opgericht",
+    r"market leader", r"marktleider", r"leading (provider|global)", r"global leader",
+    r"\d{2,3}[.,]?\d{3}\s+(employees|collega|medewerkers|people)",
+    r"what moves you", r"brengen carri", r"offices in \d", r"countries and territories",
+    r"\bat dsv\b", r"\bbij dsv\b", r"about us", r"over ons",
+]
+
+# A job that runs other people is a step up from hers. It stays visible, but it
+# cannot present itself as a close match.
+MANAGEMENT_TITLE = [r"\bmanager\b", r"\bdirector\b", r"head of", r"teamleider", r"supervisor",
+                    r"\blead\b", r"afdelingshoofd", r"chef\b"]
 
 # ------------------------------------------------------------------- seniority
 #

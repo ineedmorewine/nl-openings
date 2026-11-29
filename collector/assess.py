@@ -16,7 +16,7 @@ from .text import vacancy_text
 # Raised whenever the profile, the scoring or the classifications change, so
 # postings already on the list are judged again under the new rules instead of
 # keeping an answer from the old ones.
-ASSESSMENT_RULES = 2
+ASSESSMENT_RULES = 3
 
 
 def assess(title, description, company):
@@ -65,6 +65,8 @@ def assess(title, description, company):
             "employer": employer["state"],
             "employer_text": employer["text"],
             "entity": employer["entity"],
+            "entities": employer.get("entities") or [],
+            "brand": employer.get("brand"),
             "worth_applying": sponsorship.worth_applying(permit["state"], employer["state"]),
         },
     }

@@ -36,14 +36,23 @@ def employer_status(company):
     than implying a recognition nobody checked.
     """
     state = (company.get("register") or "").strip()
-    if state in EMPLOYER_STATES:
-        return {"state": state, "text": EMPLOYER_STATES[state],
-                "entity": company.get("legal_entity") or company.get("name"),
-                "source": REGISTER_URL}
-    # Drawn from the register by name, with the legal entity not separately read.
-    state = "confirmed" if company.get("from_register") else "unverified"
+    entities = company.get("entities") or []
+    if state not in EMPLOYER_STATES:
+        # The company list carries the legal entities copied from the register,
+        # so an employer with entities named is on it. Reading a flag that the
+        # configuration never had reported every employer as unverified.
+        if len(entities) == 1:
+            state = "confirmed"
+        elif len(entities) > 1:
+            # Several registered entities behind one brand: which one would
+            # employ her is a question the register cannot answer for us.
+            state = "group"
+        else:
+            state = "unverified"
     return {"state": state, "text": EMPLOYER_STATES[state],
-            "entity": company.get("legal_entity") or company.get("name"),
+            "entity": company.get("legal_entity") or (entities[0] if entities else company.get("name")),
+            "entities": entities,
+            "brand": company.get("name"),
             "source": REGISTER_URL}
 
 
