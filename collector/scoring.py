@@ -1,0 +1,173 @@
+"""Score a vacancy against her experience, and show the working.
+
+Out of 100, from six parts:
+
+    responsibility overlap        35
+    logistics sector relevance    20
+    experience and seniority      15
+    customer, carrier, accounts   15
+    systems, documents, reporting 10
+    location and arrangement       5
+
+Every point is traceable: each matched responsibility carries the sentence from
+the advertisement that matched and the line of her CV that backs it. A vacancy
+is never rejected for one missing requirement, and the score says nothing about
+language or visas, which are judged separately and on their own terms.
+"""
+import re
+
+from . import profile
+from .text import fold
+
+WEIGHTS = {
+    "responsibilities": 35,
+    "sector": 20,
+    "seniority": 15,
+    "customer_carrier": 15,
+    "systems": 10,
+    "location": 5,
+}
+
+# Responsibilities that are customer, carrier or account work, scored again
+# under their own heading because she was the account's operational owner.
+CUSTOMER_CARRIER = {"customer_operations", "carrier_management", "account_recovery", "invoicing"}
+# Responsibilities that are systems, documents and reporting work.
+SYSTEMS_GROUP = {"systems", "documents_customs", "kpi_reporting"}
+
+TIER_FLOOR = {1: 55, 2: 40, 3: 25}
+EXCERPT = 170
+
+
+def _sentences(text):
+    return [s.strip() for s in re.split(r"(?<=[.!?•;])\s+|\n+", text or "") if s.strip()]
+
+
+def _excerpt(text, match):
+    """The sentence an advertisement used, so a match can be checked by eye."""
+    start = max(0, match.start() - 90)
+    piece = " ".join(text[start:match.start() + EXCERPT - 90].split())
+    return piece.strip()
+
+
+def matched_responsibilities(title, description):
+    """Which of her responsibilities this vacancy asks for, with the words that say so."""
+    haystack = fold(f"{title}\n{description or ''}")
+    found = []
+    for item in profile.RESPONSIBILITIES:
+        for pattern in item["patterns"]:
+            hit = re.search(pattern, haystack)
+            if hit:
+                found.append({
+                    "id": item["id"],
+                    "label": item["label"],
+                    "weight": item["weight"],
+                    "ad": _excerpt(haystack, hit),
+                    "cv": item["cv"],
+                })
+                break
+    return found
+
+
+def title_tier(title):
+    """The closest tier this title belongs to, or None when no title matches."""
+    folded = fold(title)
+    for tier in (1, 2, 3):
+        for name in profile.TIERS[tier]:
+            if name in folded:
+                return tier
+    return None
+
+
+def _sector_score(title, description, logistics_employer=True):
+    """How much of this is her industry.
+
+    The employer counts for most of it. Every company on this list was taken
+    from the IND register's logistics entries, so a vacancy there is in the
+    trade whether or not its text repeats the word, and an advertisement that
+    simply says "you coordinate shipments for our customers" was scoring as if
+    it belonged to another industry.
+    """
+    haystack = fold(f"{title}\n{description or ''}")
+    hits = sum(1 for word in profile.SECTOR_WORDS if re.search(word, haystack))
+    off = [word for word in profile.OFF_TARGET_WORDS if re.search(word, haystack)]
+    score = min(1.0, (0.7 if logistics_employer else 0.0) + hits * 0.1)
+    if off:
+        # The word "logistics" on a warehouse or workshop job earns little.
+        score = min(score, 0.25 if len(off) == 1 else 0.0)
+    return score, off
+
+
+def _seniority(title, description):
+    """How well the level fits, and what to say about it."""
+    haystack = fold(f"{title}\n{description or ''}")
+    if any(re.search(p, haystack) for p in profile.TOO_JUNIOR):
+        return 0.15, "written for a student or trainee"
+    wanted = [int(m.group(1)) for m in re.finditer(profile.YEARS_WANTED, haystack)
+              if int(m.group(1)) <= 25]
+    if any(re.search(p, haystack) for p in profile.TOO_SENIOR):
+        return 0.3, "a level above her, which is worth a look but not a safe bet"
+    if wanted:
+        asked = min(wanted)
+        if asked <= profile.YEARS_OF_EXPERIENCE:
+            return 1.0, f"asks for {asked} years, which she has"
+        if asked <= profile.YEARS_OF_EXPERIENCE + 2:
+            return 0.65, f"asks for {asked} years against her {profile.YEARS_OF_EXPERIENCE:g}"
+        return 0.3, f"asks for {asked} years, well above her {profile.YEARS_OF_EXPERIENCE:g}"
+    return 0.75, "no stated number of years"
+
+
+def _location(description):
+    haystack = fold(description or "")
+    for place in profile.STRONGEST_PLACES:
+        if re.search(place, haystack):
+            return 1.0, "in a region where her corridor work is the local trade"
+    if re.search(r"remote|thuiswerk|hybride|hybrid", haystack):
+        return 0.9, "partly remote or hybrid"
+    return 0.8, "elsewhere in the Netherlands"
+
+
+def score_vacancy(title, description, logistics_employer=True):
+    """The full judgement on one vacancy, with its reasons."""
+    found = matched_responsibilities(title, description)
+    total_weight = sum(item["weight"] for item in profile.RESPONSIBILITIES)
+    got = sum(item["weight"] for item in found)
+    # A vacancy cannot be expected to name every part of her job, so the overlap
+    # is measured against a realistic share of it rather than all of it.
+    overlap = min(1.0, got / (total_weight * 0.45))
+
+    sector, off_target = _sector_score(title, description, logistics_employer)
+    seniority, seniority_note = _seniority(title, description)
+    location, location_note = _location(description)
+
+    matched_ids = {item["id"] for item in found}
+    customer = min(1.0, len(matched_ids & CUSTOMER_CARRIER) / 2.0)
+    systems = min(1.0, len(matched_ids & SYSTEMS_GROUP) / 2.0)
+
+    parts = {
+        "responsibilities": overlap * WEIGHTS["responsibilities"],
+        "sector": sector * WEIGHTS["sector"],
+        "seniority": seniority * WEIGHTS["seniority"],
+        "customer_carrier": customer * WEIGHTS["customer_carrier"],
+        "systems": systems * WEIGHTS["systems"],
+        "location": location * WEIGHTS["location"],
+    }
+    score = round(sum(parts.values()))
+
+    tier = title_tier(title)
+    if tier and not off_target:
+        # A title that names her own job cannot score as a stranger's, however
+        # thin the advertisement is: some employers write three lines.
+        score = max(score, TIER_FLOOR[tier])
+    if tier is None:
+        tier = 1 if score >= 70 else 2 if score >= 50 else 3 if score >= 30 else None
+
+    return {
+        "score": min(100, score),
+        "tier": tier,
+        "parts": {key: round(value, 1) for key, value in parts.items()},
+        "responsibilities": [{k: item[k] for k in ("id", "label", "ad", "cv")} for item in found],
+        "seniority_note": seniority_note,
+        "location_note": location_note,
+        "off_target": off_target,
+        "read": bool(description),
+    }

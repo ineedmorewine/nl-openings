@@ -106,5 +106,18 @@
   "tab_sources_hint": "Read: the vacancies were collected. Not read: the site could not be read, so check it yourself with the link.",
   "group_read_with_matches": "Read, with jobs for you",
   "group_read_no_matches": "Read, nothing for you right now",
-  "group_not_read": "Could not be read"
+  "group_not_read": "Could not be read",
+  "tier_1": "Core match",
+  "tier_2": "Adjacent match",
+  "tier_3": "Selective match",
+  "label_english_ok": "English is enough",
+  "out_of_100": "/100",
+  "why_matched": "Why this matched ({n} parts of your experience)",
+  "ad_says": "The advertisement: {text}",
+  "cv_says": "Your experience: {text}",
+  "seniority_note": "Level: {note}",
+  "language_note": "Language evidence: {text}",
+  "sponsor_note": "Sponsorship evidence: {text}",
+  "employer_note": "Employer: {text}",
+  "score_parts": "Score: responsibilities {a}, sector {b}, level {c}, customers and carriers {d}, systems {e}, location {f}"
 }
