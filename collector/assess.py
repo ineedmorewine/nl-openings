@@ -50,6 +50,8 @@ def assess(title, description, company):
             # advertisement we read is a finding; the same words about a
             # posting we never opened are an absence of evidence.
             "read": speech["read"],
+            "level": language.classify_level(speech),
+            "level_text": language.CLASSES[language.classify_level(speech)],
             "dutch": speech["dutch"],
             "text": speech["dutch_text"],
             "evidence": speech["evidence"],

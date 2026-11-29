@@ -1,0 +1,91 @@
+"""One record per configured employer, saying exactly how well we can watch it.
+
+The point of this file is that "attempted" and "monitored" are different
+things, and so are "checked and found nothing" and "could not be checked".
+Everything here is written from what the collection actually did, never from
+the configuration's intentions.
+"""
+from .sponsorship import employer_status
+
+# What we can honestly say about an employer, in the order we would rather be in.
+STATES = {
+    "monitored": "Fully configured and monitored",
+    "zero_open": "Checked successfully, no open vacancies",
+    "unsupported_ats": "Careers page verified, its recruitment system is not supported",
+    "incomplete": "Careers page found, reading it not finished",
+    "no_careers_page": "Website verified, no careers page found",
+    "unreachable": "Website could not be reached",
+    "unidentified": "Company identity unresolved, no verified website",
+}
+
+# How a collection outcome maps onto those states.
+FROM_STATUS = {
+    "no_careers_system_found": "no_careers_page",
+    "site_unreachable": "unreachable",
+    "no_address": "unidentified",
+    "read_failed": "incomplete",
+}
+
+
+def state_for(entry, vacancies):
+    """The honest state of one employer, from its last collection result."""
+    if entry.get("status") == "ok":
+        return "monitored" if vacancies else "zero_open"
+    return FROM_STATUS.get(entry.get("status"), "unidentified")
+
+
+def record(company, entry, last_ok, last_try, renders_in_browser, reads_descriptions):
+    """Everything known about watching one employer, in one flat record."""
+    entry = entry or {}
+    vacancies = entry.get("nl_jobs") or 0
+    state = state_for(entry, vacancies)
+    identity = employer_status(company)
+    return {
+        "id": company["id"],
+        "brand": company.get("name"),
+        "legal_entities": company.get("entities") or [],
+        "identity": identity["state"],
+        "identity_text": identity["text"],
+        "website": company.get("domain") or "",
+        "careers_url": entry.get("careers_link") or company.get("careers_url") or "",
+        "ats": (entry.get("method") or "").split(" ")[0],
+        "method": entry.get("method") or "",
+        "needs_browser": bool(renders_in_browser),
+        "reads_descriptions": bool(reads_descriptions),
+        "vacancies": vacancies,
+        "last_attempt": last_try or entry.get("checked_at") or "",
+        "last_success": last_ok or "",
+        "state": state,
+        "state_text": STATES[state],
+        "why": (entry.get("detail") or entry.get("rendering") or "")[:200],
+        "next_action": next_action(state, company, entry),
+    }
+
+
+def next_action(state, company, entry):
+    """What would actually move this employer forward, in plain words."""
+    if state in ("monitored", "zero_open"):
+        return ""
+    if state == "unidentified":
+        return "Find and confirm the company's own website"
+    if state == "unreachable":
+        return "Check whether the site blocks us or is simply down"
+    if state == "no_careers_page":
+        return "Find the careers page by hand and pin it in the configuration"
+    return "Finish reading the careers page that was found"
+
+
+def summary(records):
+    """The counts the page shows, each from the records themselves."""
+    counts = {state: 0 for state in STATES}
+    for item in records:
+        counts[item["state"]] += 1
+    return {
+        "configured": len(records),
+        "by_state": counts,
+        "monitored": counts["monitored"] + counts["zero_open"],
+        "needs_attention": sum(counts[state] for state in
+                               ("unsupported_ats", "incomplete", "no_careers_page",
+                                "unreachable", "unidentified")),
+        "vacancies": sum(item["vacancies"] for item in records),
+    }
