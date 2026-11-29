@@ -2265,7 +2265,7 @@
    "https://www.careers.tollgroup.com/careers/discover-careers-location/Netherlands -> HTTPError: 403 Client Error: Forbidden for url: https://www.careers.tollgroup.com/careers/discover-ca",
    "https://www.careers.tollgroup.com/careers/areas-work/global-forwarding -> HTTPError: 403 Client Error: Forbidden for url: https://www.careers.tollgroup.com/careers/areas-work/"
   ],
-  "checked_at": "2026-11-28"
+  "checked_at": "2026-11-29"
  },
  "yamato-transport-europe": {
   "source": null,
@@ -3661,7 +3661,7 @@
    "https://tlogistics.nl/ -> SSLError: HTTPSConnectionPool(host='tlogistics.nl', port=443): Max retries exceeded with url: / (Cau",
    "https://www.tlogistics.nl/ -> SSLError: HTTPSConnectionPool(host='www.tlogistics.nl', port=443): Max retries exceeded with url: / "
   ],
-  "checked_at": "2026-11-28"
+  "checked_at": "2026-11-29"
  },
  "world-asia-logistics": {
   "source": null,
@@ -4059,7 +4059,7 @@
    "https://www.topcargo.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.topcargo.nl/werken-bij",
    "https://www.topcargo.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.topcargo.nl/vacatures"
   ],
-  "checked_at": "2026-11-28"
+  "checked_at": "2026-11-29"
  },
  "transporting-wheels": {
   "source": null,
@@ -4074,7 +4074,7 @@
    "https://transportingwheels.nl/ -> ConnectionError: HTTPSConnectionPool(host='transportingwheels.nl', port=443): Max retries exceeded with url",
    "https://www.transportingwheels.nl/ -> ConnectionError: HTTPSConnectionPool(host='www.transportingwheels.nl', port=443): Max retries exceeded with"
   ],
-  "checked_at": "2026-11-28"
+  "checked_at": "2026-11-29"
  },
  "klg-europe": {
   "source": {
@@ -4718,7 +4718,7 @@
    "https://www.titologistics.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.titologistics.com/werken-bij",
    "https://www.titologistics.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.titologistics.com/vacatures"
   ],
-  "checked_at": "2026-11-28"
+  "checked_at": "2026-11-29"
  },
  "dutch-qargo": {
   "source": null,
@@ -5345,7 +5345,7 @@
   ],
   "reason": "found",
   "notes": [
-   "https://portofamsterdam.com/ -> SSLError: HTTPSConnectionPool(host='portofamsterdam.com', port=443): Max retries exceeded with url: ",
+   "https://portofamsterdam.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.portofamsterdam.com/",
    "https://www.portofamsterdam.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.portofamsterdam.com/"
   ],
   "checked_at": "2026-11-29"
