@@ -46,7 +46,7 @@ jobs:
                             else renderer.render(url))
               except Exception as error:
                   markup = f"FAILED {type(error).__name__}: {error}"
-              (out / f"{name}.html").write_text(markup[:400000], encoding="utf-8")
+              (out / f"{name}.html").write_text(markup[:4000000], encoding="utf-8")
               print(f"{url} -> {len(markup)} characters", flush=True)
           renderer.close()
           PY

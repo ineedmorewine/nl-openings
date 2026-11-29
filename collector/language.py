@@ -77,6 +77,20 @@ ENGLISH_RULES = [
     ]),
 ]
 
+# The eight states a vacancy can be in, in the order of how much they tell us.
+# Kept separate on purpose: "Dutch preferred" is not "English is enough", and a
+# posting we could not read is not a posting that asked for nothing.
+CLASSES = {
+    "english_workplace": "English is the working language",
+    "english_enough": "English confirmed, Dutch not mandatory",
+    "dutch_preferred": "Dutch preferred, not required",
+    "dutch_b1": "Dutch B1 required, borderline and worth asking about",
+    "dutch_mandatory": "Dutch required, level unstated, a risk rather than a proved gap",
+    "dutch_high": "Dutch B2 or higher required, a confirmed gap",
+    "dutch_unclear": "Dutch not mentioned, requirement unclear",
+    "unreadable": "No description available, cannot assess",
+}
+
 # How each outcome reads on the site, and whether it stops her applying.
 MEANING = {
     "dutch_not_required": ("English is enough, Dutch not required", False),
@@ -143,6 +157,34 @@ def classify(description, written_in_dutch=False):
         "gap": gap,
         "read": True,
     }
+
+
+def classify_level(found):
+    """Which of the eight states this vacancy is in. Exactly one, always.
+
+    The level is not the same question as whether she can apply. Dutch
+    required without a level is a risk: it may mean B1, it may mean native.
+    It is recorded as a risk rather than counted as a proved gap.
+    """
+    if not found or not found.get("read"):
+        return "unreadable"
+    # German and other languages are not part of this axis: they are recorded
+    # in their own fields and shown as their own labels, so folding them in
+    # here would report a Chinese requirement as a Dutch one.
+    dutch = found["dutch"]
+    if dutch in ("dutch_b2", "dutch_c1"):
+        return "dutch_high"
+    if dutch == "dutch_mandatory":
+        return "dutch_mandatory"
+    if dutch == "dutch_b1":
+        return "dutch_b1"
+    if dutch == "dutch_preferred":
+        return "dutch_preferred"
+    if dutch == "dutch_not_required":
+        return "english_enough"
+    if found.get("english") == "english_workplace":
+        return "english_workplace"
+    return "dutch_unclear"
 
 
 def english_friendly(found):

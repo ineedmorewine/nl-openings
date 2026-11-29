@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from .adapters import ADAPTERS, careerpage
-from . import expatboard
+from . import directory, expatboard
 from .discovery import career_links, detect_source, discover, find_domain, homepages
 from .render import BrowserUnavailable, PageRenderer
 from .assess import ASSESSMENT_RULES, assess
@@ -35,6 +35,7 @@ SOURCES_FILE = DATA_DIR / "sources.json"
 DISCOVERY_FILE = DATA_DIR / "discovery.json"
 FILTERS_FILE = DATA_DIR / "filters.json"
 BOARD_FILE = DATA_DIR / "board_jobs.json"
+DIRECTORY_FILE = DATA_DIR / "directory.json"
 BOARD_SECONDS = 300
 
 
@@ -575,6 +576,29 @@ def main(argv=None):
     save_json(JOBS_FILE, {"generated_at": now, "jobs": all_jobs})
     save_json(SOURCES_FILE, {"generated_at": now, "sources": sources})
     save_json(DISCOVERY_FILE, discovery_cache)
+
+    # One record per employer, carrying when it was last read successfully, so
+    # the page can show what is actually being watched rather than what was
+    # attempted. The success times survive a run that could not reach a site.
+    was = {item["id"]: item for item in
+           load_json(DIRECTORY_FILE, {"companies": []}).get("companies", [])}
+    entries = {entry["id"]: entry for entry in sources}
+    directory_rows = []
+    for company in companies:
+        entry = entries.get(company["id"], {})
+        before = was.get(company["id"], {})
+        succeeded = entry.get("status") == "ok"
+        directory_rows.append(directory.record(
+            company, entry,
+            last_ok=(entry.get("checked_at") if succeeded else before.get("last_success")),
+            last_try=entry.get("checked_at") or before.get("last_attempt"),
+            renders_in_browser="rendered" in (entry.get("method") or ""),
+            reads_descriptions=hasattr(ADAPTERS.get((entry.get("method") or "").split(" ")[0]),
+                                       "describe"),
+        ))
+    save_json(DIRECTORY_FILE, {"generated_at": now,
+                               "summary": directory.summary(directory_rows),
+                               "companies": directory_rows})
 
     # The Welcome to NL board, read after the companies and kept in its own
     # file: a separate source, and a failure there must not cost the day's work.

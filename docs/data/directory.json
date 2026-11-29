@@ -1,0 +1,60 @@
+{
+ "generated_at": "2026-11-29T22:18+00:00",
+ "summary": {
+  "configured": 2,
+  "by_state": {
+   "monitored": 1,
+   "zero_open": 0,
+   "unsupported_ats": 0,
+   "incomplete": 0,
+   "no_careers_page": 0,
+   "unreachable": 0,
+   "unidentified": 1
+  },
+  "monitored": 1,
+  "needs_attention": 1,
+  "vacancies": 1
+ },
+ "companies": [
+  {
+   "id": "acme",
+   "brand": "Acme",
+   "legal_entities": [],
+   "identity": "unverified",
+   "identity_text": "Employer identity not verified",
+   "website": "acme.nl",
+   "careers_url": "https://acme.nl/",
+   "ats": "recruitee",
+   "method": "recruitee",
+   "needs_browser": false,
+   "reads_descriptions": false,
+   "vacancies": 1,
+   "last_attempt": "2026-11-29T22:18+00:00",
+   "last_success": "2026-11-29T22:18+00:00",
+   "state": "monitored",
+   "state_text": "Fully configured and monitored",
+   "why": "",
+   "next_action": ""
+  },
+  {
+   "id": "nowhere",
+   "brand": "Nowhere",
+   "legal_entities": [],
+   "identity": "unverified",
+   "identity_text": "Employer identity not verified",
+   "website": "",
+   "careers_url": "",
+   "ats": "",
+   "method": "",
+   "needs_browser": false,
+   "reads_descriptions": false,
+   "vacancies": 0,
+   "last_attempt": "2026-11-29T22:18+00:00",
+   "last_success": "",
+   "state": "unidentified",
+   "state_text": "Company identity unresolved, no verified website",
+   "why": "",
+   "next_action": "Find and confirm the company's own website"
+  }
+ ]
+}
