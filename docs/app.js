@@ -16,6 +16,8 @@ const state = {
   filters: {},
   marks: {},
   board: [],
+  directory: [],
+  directoryById: new Map(),
   ui: { tab: "new", search: "", group: "", sort: "newest", airOcean: false, abroad: false, everything: false,
     minScore: "", tier: "", language: "", sponsor: "", sortBy: "date", showHidden: false },
 };
@@ -531,6 +533,31 @@ function renderSourceRow(source, matching) {
   ]);
 }
 
+function hoursAgo(stamp) {
+  if (!stamp) return Infinity;
+  const when = Date.parse(stamp);
+  return Number.isNaN(when) ? Infinity : (Date.now() - when) / 3600000;
+}
+
+function coverageSummary() {
+  // Counted from the directory the collector writes: a company is monitored
+  // when its careers page was read, whether or not it had anything open.
+  const rows = state.directory;
+  if (!rows.length) return null;
+  const monitored = rows.filter((row) => ["monitored", "zero_open"].includes(row.state));
+  const figures = [
+    [t("cover_configured"), rows.length],
+    [t("cover_24h"), monitored.filter((row) => hoursAgo(row.last_success) <= 24).length],
+    [t("cover_7d"), monitored.filter((row) => hoursAgo(row.last_success) <= 168).length],
+    [t("cover_zero"), rows.filter((row) => row.state === "zero_open").length],
+    [t("cover_attention"), rows.filter((row) => !["monitored", "zero_open"].includes(row.state)).length],
+    [t("cover_unconfigured"), rows.filter((row) => !row.careers_url).length],
+  ];
+  return el("dl", { className: "coverage" }, figures.flatMap(([label, value]) => [
+    el("dt", { text: label }), el("dd", { text: String(value) }),
+  ]));
+}
+
 function renderSources() {
   $("count").textContent = "";
   const matches = matchesPerCompany();
@@ -550,13 +577,24 @@ function renderSources() {
       (a, b) => (matches.get(b.id) || 0) - (matches.get(a.id) || 0) || a.name.localeCompare(b.name)],
   ];
 
-  const children = [el("p", { className: "sources-intro", text: t("tab_sources_hint") })];
+  const children = [el("p", { className: "sources-intro", text: t("tab_sources_hint") }),
+                    coverageSummary()];
   for (const [key, heading, sort] of sections) {
     const group = buckets[key];
     if (!group.length) continue;
     children.push(el("h2", { className: "sources-heading", text: `${t(heading)} (${group.length})` }));
     for (const source of [...group].sort(sort)) {
       children.push(renderSourceRow(source, matches.get(source.id) || 0));
+      const record = state.directoryById.get(source.id);
+      if (record) {
+        children.push(el("p", { className: "source-record", text: t("source_record", {
+          state: record.state_text,
+          ats: record.ats || t("source_no_ats"),
+          success: record.last_success ? formatDay(record.last_success) : t("source_never"),
+          jobs: record.vacancies,
+          why: record.why ? ` ${record.why}` : "",
+        }) }));
+      }
     }
   }
   $("list").replaceChildren(...children);
@@ -679,6 +717,9 @@ async function start() {
     ]);
     // A second source, added later: an older collection has no file for it yet.
     const board = await loadJson("data/board_jobs.json").catch(() => ({ jobs: [] }));
+    const directory = await loadJson("data/directory.json").catch(() => ({ companies: [] }));
+    state.directory = directory.companies || [];
+    state.directoryById = new Map(state.directory.map((row) => [row.id, row]));
     state.board = board.jobs || [];
     state.jobs = jobs.jobs || [];
     state.generatedAt = jobs.generated_at;
