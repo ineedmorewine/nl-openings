@@ -16,6 +16,8 @@ STATES = {
     "no_careers_page": "Website verified, no careers page found",
     "unreachable": "Website could not be reached",
     "unidentified": "Company identity unresolved, no verified website",
+    "none_published": "Checked by hand, the company publishes no vacancies anywhere",
+    "set_aside": "Not an employer for this profession, left out on purpose",
 }
 
 # How a collection outcome maps onto those states.
@@ -27,8 +29,19 @@ FROM_STATUS = {
 }
 
 
-def state_for(entry, vacancies):
-    """The honest state of one employer, from its last collection result."""
+def state_for(entry, vacancies, company=None):
+    """The honest state of one employer, from its last collection result.
+
+    Two of these come from looking at the site by hand rather than from the
+    collection: a company that publishes nothing is not a company we failed to
+    read, and one that turned out to sell trucks rather than move freight is
+    not a gap in coverage.
+    """
+    company = company or {}
+    if company.get("watch") is False:
+        return "set_aside"
+    if company.get("careers_status") == "none_published":
+        return "none_published"
     if entry.get("status") == "ok":
         return "monitored" if vacancies else "zero_open"
     return FROM_STATUS.get(entry.get("status"), "unidentified")
@@ -38,7 +51,7 @@ def record(company, entry, last_ok, last_try, renders_in_browser, reads_descript
     """Everything known about watching one employer, in one flat record."""
     entry = entry or {}
     vacancies = entry.get("nl_jobs") or 0
-    state = state_for(entry, vacancies)
+    state = state_for(entry, vacancies, company)
     identity = employer_status(company)
     return {
         "id": company["id"],
@@ -64,7 +77,7 @@ def record(company, entry, last_ok, last_try, renders_in_browser, reads_descript
 
 def next_action(state, company, entry):
     """What would actually move this employer forward, in plain words."""
-    if state in ("monitored", "zero_open"):
+    if state in ("monitored", "zero_open", "none_published", "set_aside"):
         return ""
     if state == "unidentified":
         return "Find and confirm the company's own website"
@@ -87,5 +100,6 @@ def summary(records):
         "needs_attention": sum(counts[state] for state in
                                ("unsupported_ats", "incomplete", "no_careers_page",
                                 "unreachable", "unidentified")),
+        "settled": sum(counts[state] for state in ("none_published", "set_aside")),
         "vacancies": sum(item["vacancies"] for item in records),
     }

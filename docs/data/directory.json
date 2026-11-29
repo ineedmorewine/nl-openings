@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T23:44+00:00",
+ "generated_at": "2026-11-29T23:50+00:00",
  "summary": {
   "configured": 2,
   "by_state": {
@@ -9,10 +9,13 @@
    "incomplete": 0,
    "no_careers_page": 0,
    "unreachable": 0,
-   "unidentified": 1
+   "unidentified": 1,
+   "none_published": 0,
+   "set_aside": 0
   },
   "monitored": 1,
   "needs_attention": 1,
+  "settled": 0,
   "vacancies": 1
  },
  "companies": [
@@ -29,8 +32,8 @@
    "needs_browser": false,
    "reads_descriptions": false,
    "vacancies": 1,
-   "last_attempt": "2026-11-29T23:44+00:00",
-   "last_success": "2026-11-29T23:44+00:00",
+   "last_attempt": "2026-11-29T23:50+00:00",
+   "last_success": "2026-11-29T23:50+00:00",
    "state": "monitored",
    "state_text": "Fully configured and monitored",
    "why": "",
@@ -49,7 +52,7 @@
    "needs_browser": false,
    "reads_descriptions": false,
    "vacancies": 0,
-   "last_attempt": "2026-11-29T23:44+00:00",
+   "last_attempt": "2026-11-29T23:50+00:00",
    "last_success": "",
    "state": "unidentified",
    "state_text": "Company identity unresolved, no verified website",

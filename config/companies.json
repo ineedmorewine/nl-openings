@@ -104,7 +104,9 @@
       "domain": "zwaluwlogistiek.nl",
       "careers_url": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_status": "none_published",
+      "why": "A four-page site for a small Apeldoorn forwarder, with no careers section of any kind"
     },
     {
       "id": "den-hartogh",
@@ -174,7 +176,9 @@
       "domain": "emrogers.co.uk",
       "careers_url": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "watch": false,
+      "why": "A truck and trailer dealership, not a transport operator"
     },
     {
       "id": "einride",
@@ -184,9 +188,10 @@
       ],
       "group": "road_rail",
       "domain": "einride.tech",
-      "careers_url": null,
+      "careers_url": "https://careers.einride.tech",
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_verified": "2026-11-30, read from the company's own navigation"
     },
     {
       "id": "emons-group",
@@ -363,9 +368,10 @@
       ],
       "group": "road_rail",
       "domain": "sennder.com",
-      "careers_url": null,
+      "careers_url": "https://www.sennder.com/career",
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_verified": "2026-11-30, read from the company's own navigation"
     },
     {
       "id": "soderberg-transport",
@@ -469,9 +475,10 @@
       ],
       "group": "forwarders",
       "domain": "apexglobe.com",
-      "careers_url": null,
+      "careers_url": "https://www.apexglobe.com/careers.html",
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_verified": "2026-11-30, read from the company's own navigation"
     },
     {
       "id": "apl-logistics",
@@ -504,9 +511,10 @@
       ],
       "group": "forwarders",
       "domain": "bdpint.com",
-      "careers_url": null,
+      "careers_url": "https://psabdp.com/careers/career-opportunities",
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_verified": "2026-11-30, read from the company's own navigation"
     },
     {
       "id": "berg-van-rijk-logistics",
