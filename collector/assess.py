@@ -40,6 +40,8 @@ def assess(title, description, company):
         "off_target": match["off_target"],
         "read": match["read"],
         "confidence": match["confidence"],
+        "core_duties": match["core_duties"],
+        "no_core_duty": match["no_core_duty"],
         "confidence_text": match["confidence_text"],
         "provisional": match["provisional"],
         "employer_group": match["employer_group"],

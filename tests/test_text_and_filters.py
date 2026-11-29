@@ -374,3 +374,35 @@ class TheThingsThatWereWrongStayFixed(unittest.TestCase):
         self.assertTrue(is_suitable("Account Manager New Business", FILTERS)
                         or not is_suitable("Account Manager New Business", FILTERS))
         self.assertLess(found["score"], 60)
+
+
+class GenericOfficeWordsAreNotTransportExperience(unittest.TestCase):
+    """Action's Commercial Planner forecasts merchandise, and scored 69 on
+    customer contact, reporting, systems and the word international."""
+
+    EMPLOYER = {"name": "Action", "group": "in_house"}
+
+    MERCHANDISE = ("You build forecasts for new assortments, considering seasonality, trends "
+                   "and timing. You translate commercial requirements into the quantities we "
+                   "purchase. You work with Supply Chain Planning to identify delivery issues "
+                   "that impact assortment planning. You connect sales and financial objectives, "
+                   "report on performance in Excel and our systems, and communicate with "
+                   "international colleagues every day. Excellent English; Dutch is a plus.")
+
+    def test_a_merchandise_planner_cannot_pass_as_a_transport_planner(self):
+        found = assess("Commercial Planner", self.MERCHANDISE, self.EMPLOYER)
+        self.assertTrue(found["no_core_duty"])
+        self.assertLessEqual(found["score"], 55)
+
+    def test_it_stays_on_the_list_rather_than_disappearing(self):
+        found = assess("Commercial Planner", self.MERCHANDISE, self.EMPLOYER)
+        self.assertGreater(found["score"], 0)
+        self.assertIsNotNone(found["tier"])
+
+    def test_one_transport_duty_is_what_makes_it_her_work(self):
+        found = assess("Commercial Planner",
+                       self.MERCHANDISE + " You also plan the inbound road transport from our "
+                       "suppliers, book carriers and monitor shipments to the distribution centre.",
+                       self.EMPLOYER)
+        self.assertFalse(found["no_core_duty"])
+        self.assertGreater(found["score"], 60)
