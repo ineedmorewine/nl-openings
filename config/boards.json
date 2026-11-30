@@ -1,0 +1,114 @@
+{
+  "checked_on": "2026-12-01",
+  "how_this_was_decided": "Each platform's own robots.txt was read in full on the runner, verbatim, on 2026-12-01. Where a platform names Claude's agents directly, that rule decides the matter. Nothing here is inferred from a platform's reputation or from what other scrapers do. A platform that refuses automated access is recorded as refusing it, not quietly worked around with a different user agent.",
+  "statuses": {
+    "collectable": "Automated collection is permitted by the platform's own rules",
+    "listing_only": "Listings may be read, individual postings may not, so no description can be assessed",
+    "refused": "The platform's rules forbid automated access by our agent",
+    "tos_restricted": "Automated access is forbidden by the platform's terms regardless of robots.txt",
+    "needs_confirmation": "Permitted in principle, exact permitted path not yet confirmed"
+  },
+  "boards": [
+    {
+      "id": "linkedin",
+      "name": "LinkedIn Jobs",
+      "countries": ["NL", "DE"],
+      "category": "international_job_board",
+      "url": "https://www.linkedin.com/jobs/",
+      "status": "refused",
+      "evidence": "robots.txt names ClaudeBot, Claude-Web and Claude-User with Disallow: / and sets User-agent: * to Disallow: / with a notice to email whitelist-crawl@linkedin.com to apply for whitelisting.",
+      "method": "tracked_search_links",
+      "note": "Not automatically monitored. The platform offers saved searches and job alerts by email, which is the route it intends for this."
+    },
+    {
+      "id": "indeed-nl",
+      "name": "Indeed Netherlands",
+      "countries": ["NL"],
+      "category": "generalist_job_board",
+      "url": "https://nl.indeed.com/",
+      "status": "tos_restricted",
+      "evidence": "robots.txt disallows the localised job listing paths, and Indeed's terms forbid automated collection. Its public job search API was withdrawn.",
+      "method": "tracked_search_links",
+      "note": "Not automatically monitored."
+    },
+    {
+      "id": "indeed-de",
+      "name": "Indeed Germany",
+      "countries": ["DE"],
+      "category": "generalist_job_board",
+      "url": "https://de.indeed.com/",
+      "status": "tos_restricted",
+      "evidence": "Serves the same robots.txt as the Dutch site, which disallows /jobs/DE/ among the localised listing paths.",
+      "method": "tracked_search_links",
+      "note": "Not automatically monitored."
+    },
+    {
+      "id": "nationale-vacaturebank",
+      "name": "Nationale Vacaturebank",
+      "countries": ["NL"],
+      "category": "generalist_job_board",
+      "url": "https://www.nationalevacaturebank.nl/",
+      "status": "refused",
+      "evidence": "robots.txt contains User-agent: ClaudeBot followed by Disallow: /, which refuses this platform to our agent across the whole site.",
+      "method": "tracked_search_links",
+      "note": "Not automatically monitored. The refusal is specific to agents like ours, so collecting under another identity would be defeating it rather than complying."
+    },
+    {
+      "id": "iamexpat",
+      "name": "IamExpat Jobs",
+      "countries": ["NL"],
+      "category": "international_candidates",
+      "url": "https://www.iamexpat.nl/career/jobs-netherlands",
+      "status": "listing_only",
+      "evidence": "robots.txt disallows /job/, /jobProvider/, /search/ and /jobs-iframe/, with Crawl-delay: 1. The listing page itself is not disallowed.",
+      "method": "listing_titles_only",
+      "note": "Individual postings cannot be opened, so no description can be read and every vacancy would be title-only. Worth collecting only if a title-only record is useful, and it must be labelled as such."
+    },
+    {
+      "id": "undutchables",
+      "name": "Undutchables",
+      "countries": ["NL"],
+      "category": "recruitment_agency",
+      "url": "https://undutchables.nl/",
+      "status": "collectable",
+      "evidence": "robots.txt disallows only /vacancies?* along with asset and cache paths, and publishes a sitemap at https://undutchables.nl/sitemaps-1-sitemap.xml.",
+      "method": "sitemap",
+      "search_config": "https://undutchables.nl/sitemaps-1-sitemap.xml",
+      "note": "An agency, so the advertised employer is often withheld. The posting's own employer information is kept whenever it is stated."
+    },
+    {
+      "id": "stepstone",
+      "name": "StepStone Germany",
+      "countries": ["DE"],
+      "category": "generalist_job_board",
+      "url": "https://www.stepstone.de/",
+      "status": "needs_confirmation",
+      "evidence": "robots.txt disallows /jobs/*?* and several filtered listing paths, which rules out driving its search. Individual posting pages are not among the disallowed paths.",
+      "method": "sitemap",
+      "note": "Reading postings may be permitted while searching is not. The exact permitted path is unconfirmed, so nothing is collected until it is."
+    },
+    {
+      "id": "arbeitsagentur",
+      "name": "Bundesagentur fur Arbeit Jobsuche",
+      "countries": ["DE"],
+      "category": "public_employment_service",
+      "url": "https://www.arbeitsagentur.de/jobsuche/",
+      "status": "collectable",
+      "evidence": "robots.txt sets an empty Disallow with Allow: / and publishes three sitemaps, so the public job pages are open to automated access.",
+      "method": "public_pages",
+      "note": "There is no official API. The endpoint widely used by third parties is an undocumented internal one reached with a client key taken from the agency's own app, so it is not used here."
+    },
+    {
+      "id": "xing",
+      "name": "XING Jobs",
+      "countries": ["DE"],
+      "category": "professional_network",
+      "url": "https://www.xing.com/jobs",
+      "status": "collectable",
+      "evidence": "robots.txt groups ClaudeBot, Claude-User and Claude-SearchBot with GPTBot and PerplexityBot, and gives that group Allow: /jobs/search/ and Allow: /jobs/search?*, overriding the generic Disallow on those paths.",
+      "method": "search_pages",
+      "search_config": "https://www.xing.com/jobs/search?keywords=",
+      "note": "Named permission for agents like ours on exactly the path needed."
+    }
+  ]
+}

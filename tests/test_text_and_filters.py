@@ -716,3 +716,40 @@ class RecruitingSomewhereWeCannotWatchIsNotAGap(unittest.TestCase):
         totals = directory.summary(rows)
         self.assertEqual(totals["settled"], 1)
         self.assertEqual(totals["needs_attention"], 1)
+
+
+class TheBoardRegistryIsHonestAboutWhatIsPermitted(unittest.TestCase):
+    """Each platform's own rules decide whether it can be collected. These
+    tests fix the findings in place so a later change cannot quietly turn a
+    refusal into a source."""
+
+    def setUp(self):
+        self.boards = {b["id"]: b for b in
+                       json.loads((REPO / "config" / "boards.json").read_text())["boards"]}
+
+    def test_every_board_states_a_status_and_its_evidence(self):
+        allowed = {"collectable", "listing_only", "refused",
+                   "tos_restricted", "needs_confirmation"}
+        for key, board in self.boards.items():
+            self.assertIn(board["status"], allowed, key)
+            self.assertTrue(board["evidence"].strip(), key)
+            self.assertTrue(board["countries"], key)
+
+    def test_the_platforms_that_named_claude_are_recorded_as_refusing(self):
+        """LinkedIn and Nationale Vacaturebank both name Claude's agents with
+        Disallow: / so neither may be collected under any user agent."""
+        for key in ("linkedin", "nationale-vacaturebank"):
+            self.assertEqual(self.boards[key]["status"], "refused", key)
+            self.assertEqual(self.boards[key]["method"], "tracked_search_links", key)
+
+    def test_a_refused_board_carries_no_collection_configuration(self):
+        for key, board in self.boards.items():
+            if board["status"] in ("refused", "tos_restricted"):
+                self.assertNotIn("search_config", board,
+                                 f"{key} must not carry a way to collect it")
+
+    def test_a_collectable_board_says_how(self):
+        for key, board in self.boards.items():
+            if board["status"] == "collectable":
+                self.assertIn(board["method"],
+                              ("sitemap", "public_pages", "search_pages"), key)
