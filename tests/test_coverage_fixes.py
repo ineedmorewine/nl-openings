@@ -1103,7 +1103,7 @@ class AVerdictCanBeRevisitedWithoutReopeningThePage(unittest.TestCase):
 
     def test_the_kept_text_rescores_the_job_when_the_rules_move_on(self):
         self.run_collection()
-        with mock.patch.object(run, "ASSESSMENT_RULES", run.ASSESSMENT_RULES + 1):
+        with mock.patch.object(run, "ASSESSMENT_RULES", run.ASSESSMENT_RULES + "-moved-on"):
             jobs = self.run_collection(serve_postings=False)
         match = jobs[0]["match"]
         self.assertIn("carrier_management", match["core_duties"])

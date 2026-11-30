@@ -667,3 +667,31 @@ class PlanningPeopleIsNotPlanningFreight(unittest.TestCase):
         duties = [r["id"] for r in scoring.matched_responsibilities(
             "", "een planning met behulp van ons workforce management systeem")]
         self.assertNotIn("systems", duties)
+
+
+class TheRulesVersionCannotBeForgotten(unittest.TestCase):
+    """A hand-raised number was left unchanged when the staffing correction
+    shipped, so every stored verdict counted as current and a whole collection
+    recalculated nothing."""
+
+    def test_changing_a_rule_changes_the_fingerprint(self):
+        import importlib
+        from collector import assess, profile
+        before = assess.ASSESSMENT_RULES
+        profile.OFF_TARGET_WORDS.append(r"a-rule-added-by-a-test")
+        try:
+            self.assertNotEqual(importlib.reload(assess).ASSESSMENT_RULES, before)
+        finally:
+            profile.OFF_TARGET_WORDS.pop()
+            importlib.reload(assess)
+
+    def test_the_fingerprint_is_stable_when_nothing_changes(self):
+        import importlib
+        from collector import assess
+        self.assertEqual(assess.ASSESSMENT_RULES,
+                         importlib.reload(assess).ASSESSMENT_RULES)
+
+    def test_a_verdict_carries_the_fingerprint_that_produced_it(self):
+        from collector import assess
+        result = assess.assess("Transport Planner", "planning road transport orders", {})
+        self.assertEqual(result["rules"], assess.ASSESSMENT_RULES)

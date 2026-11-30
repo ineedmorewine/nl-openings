@@ -10,13 +10,36 @@ a file too large to send to a browser, and the useful part is small: the score,
 the matched responsibilities with the sentence that matched, and the language
 and sponsorship evidence.
 """
-from . import language, scoring, sponsorship
+import hashlib
+import json
+
+from . import language, profile, scoring, sponsorship
 from .text import vacancy_text
 
-# Raised whenever the profile, the scoring or the classifications change, so
-# postings already on the list are judged again under the new rules instead of
-# keeping an answer from the old ones.
-ASSESSMENT_RULES = 5
+
+def _rules_fingerprint():
+    """A short digest of everything a verdict depends on.
+
+    This used to be a number raised by hand, and the hand forgot. The staffing
+    correction shipped with the number unchanged, so every stored verdict
+    counted as current and nothing was recalculated: DSV's Personeelsplanner
+    stayed at 80 through a full collection. A digest cannot be forgotten.
+    """
+    parts = [
+        [[item["id"], item["core"], item["weight"], item["patterns"]]
+         for item in profile.RESPONSIBILITIES],
+        profile.OFF_TARGET_WORDS, profile.EMPLOYER_BLURB, profile.MANAGEMENT_TITLE,
+        sorted(profile.SECTOR_BY_GROUP.items()), profile.MONTHS_OF_EXPERIENCE,
+        sorted(scoring.WEIGHTS.items()), sorted(scoring.TIER_FLOOR.items()),
+        [language.DUTCH_RULES, language.OTHER_LANGUAGE_RULES, language.ENGLISH_RULES],
+    ]
+    blob = json.dumps(parts, sort_keys=True, default=str).encode("utf-8")
+    return "r" + hashlib.sha256(blob).hexdigest()[:10]
+
+
+# Changes with the profile, the scoring or the classifications, so postings
+# already on the list are judged again instead of keeping an older answer.
+ASSESSMENT_RULES = _rules_fingerprint()
 
 
 def assess(title, description, company):
