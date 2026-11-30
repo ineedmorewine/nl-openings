@@ -1,8 +1,13 @@
 # A one-off look at pages the collector cannot read.
 #
-# Run by hand with a list of addresses. Each one is opened in a browser and its
-# finished HTML is committed to the "diagnostics" branch, so the markup can be
-# studied instead of guessed at. Nothing here touches the site or its data.
+# Run by hand with a list of addresses. Each one is opened in a browser and
+# what matters is reported in the log: the candidate careers links it carries,
+# and the body itself when it is short enough to be an error rather than a page.
+#
+# Raw markup is no longer committed. Third-party pages embed their own API keys
+# in their HTML, so a capture of them was blocked by push protection, and
+# keeping other people's keys in this repository is not something to work
+# around.
 name: Inspect pages
 
 on:
@@ -26,35 +31,55 @@ jobs:
           python-version: "3.11"
       - run: pip install -r collector/requirements.txt
       - run: python -m playwright install --with-deps chromium
-      - name: Open each page
+      - name: Open each page and report what it carries
         env:
           URLS: ${{ inputs.urls }}
           QUERY: ${{ inputs.query }}
         run: |
           python - <<'PY'
-          import os, pathlib, re
+          import os, re
           from collector.render import PageRenderer, search_board
 
-          out = pathlib.Path("diagnostics")
-          out.mkdir(exist_ok=True)
+          # Words that mark a link as leading to vacancies, in both languages.
+          CAREERS = re.compile(
+              r"vacature|werken[- ]bij|carriere|carri%C3%A8re|career|jobs?\b|"
+              r"vacancies|recruit|join[- ]us|solliciteer|arbeid",
+              re.I)
+          SHORT = 2000
+
+          def links(markup, page_url):
+              found = []
+              for href, text in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',
+                                           markup, re.S | re.I):
+                  words = " ".join(re.sub(r"<[^>]+>", " ", text).split())[:60]
+                  if CAREERS.search(href) or CAREERS.search(words):
+                      found.append((href, words))
+              seen, unique = set(), []
+              for href, words in found:
+                  if href not in seen:
+                      seen.add(href)
+                      unique.append((href, words))
+              return unique[:12]
+
           renderer = PageRenderer(len(os.environ["URLS"].split()) + 2)
           for url in os.environ["URLS"].split():
-              name = re.sub(r"[^a-z0-9]+", "-", url.lower()).strip("-")[:90]
               query = os.environ.get("QUERY") or ""
               try:
                   markup = (search_board(renderer, url, query) if query
                             else renderer.render(url))
               except Exception as error:
-                  markup = f"FAILED {type(error).__name__}: {error}"
-              (out / f"{name}.html").write_text(markup[:4000000], encoding="utf-8")
-              print(f"{url} -> {len(markup)} characters", flush=True)
+                  print(f"\n=== {url}\n    FAILED {type(error).__name__}: {error}",
+                        flush=True)
+                  continue
+              print(f"\n=== {url}  ({len(markup)} characters)", flush=True)
+              if len(markup) < SHORT:
+                  # Too short to be a page. Usually an error worth reading whole.
+                  print("    body:", " ".join(markup.split())[:1200], flush=True)
+                  continue
+              hits = links(markup, url)
+              if not hits:
+                  print("    no candidate careers link in the page", flush=True)
+              for href, words in hits:
+                  print(f"    {href}   [{words}]", flush=True)
           renderer.close()
           PY
-      - name: Keep the pages on a branch of their own
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B diagnostics
-          git add -f diagnostics
-          git commit -m "Pages opened for inspection" || exit 0
-          git push -f origin diagnostics
