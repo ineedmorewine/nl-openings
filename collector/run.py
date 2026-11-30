@@ -70,7 +70,16 @@ def load_json(path, default):
 
 
 def save_json(path, data):
-    Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    """Write one data file, creating its folder if it is not there yet.
+
+    A new output file was added in a folder that git does not track, because
+    git does not track empty folders. The collection ran for two and a half
+    hours, read every company, and then threw the whole result away on the
+    first write. No output should be lost to a missing folder.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def is_strict(company, careers_page=None):

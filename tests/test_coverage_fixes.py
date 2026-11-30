@@ -1141,3 +1141,20 @@ class ReadingDescriptionsIsAnOutcomeNotAnIntention(unittest.TestCase):
         entry = {"descriptions_attempted": 0, "descriptions_read": 0}
         self.assertTrue(run.descriptions_work(entry, {"reads_descriptions": True}))
         self.assertFalse(run.descriptions_work(entry, {"reads_descriptions": False}))
+
+
+class NoResultIsLostToAMissingFolder(unittest.TestCase):
+    """A collection ran for two and a half hours, read every company, then
+    failed on its first write because data/ is not tracked by git."""
+
+    def test_saving_creates_the_folder_it_needs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "not" / "there" / "yet.json"
+            run.save_json(target, {"kept": True})
+            self.assertEqual(_json.loads(target.read_text()), {"kept": True})
+
+    def test_every_output_folder_exists_in_the_repository(self):
+        """The folder a committed output writes into must be tracked."""
+        for name in ("JOBS_FILE", "DESCRIPTIONS_FILE", "DIRECTORY_FILE"):
+            folder = Path(getattr(run, name)).parent
+            self.assertTrue(folder.is_dir(), f"{name} writes into a missing {folder}")
