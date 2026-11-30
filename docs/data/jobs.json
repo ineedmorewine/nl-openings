@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T13:35+00:00",
+ "generated_at": "2026-11-30T16:06+00:00",
  "jobs": [
   {
    "id": "maersk:/job/Netherlands-Rotterdam-3199-KD/Financial-Operations-Administrator_R204834",
@@ -202,6 +202,219 @@
    "baseline": false
   },
   {
+   "id": "maersk:/job/Netherlands-Rotterdam-3199-KD/Quality-Specialist---Cold-Storage---Logistics--Maasvlakte-_R204894",
+   "company_id": "maersk",
+   "title": "Quality Specialist – Cold Storage & Logistics (Maasvlakte)",
+   "location": "Netherlands, Rotterdam, 3199 KD",
+   "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Careers/job/Netherlands-Rotterdam-3199-KD/Quality-Specialist---Cold-Storage---Logistics--Maasvlakte-_R204894",
+   "posted_at": "2026-11-30",
+   "labels": {
+    "rules": 3,
+    "dutch_required": true,
+    "written_in_dutch": false,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": false,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 73,
+    "tier": 1,
+    "parts": {
+     "responsibilities": 21.9,
+     "sector": 20.0,
+     "seniority": 9.8,
+     "customer_carrier": 7.5,
+     "systems": 10.0,
+     "location": 4.0
+    },
+    "responsibilities": [
+     {
+      "id": "shipment_monitoring",
+      "label": "Monitoring shipments and managing delays",
+      "ad": "and haccp. support pharmaceutical quality and eu gdp requirements, including temperature monitoring, mapping, calibration and relevant qualification activities. monitor"
+     },
+     {
+      "id": "account_recovery",
+      "label": "Recovering accounts and resolving service issues",
+      "ad": ", customer, certification and regulatory audits and inspections. register and investigate complaints, deviations and non-conformities, including root-cause analysis and 5"
+     },
+     {
+      "id": "kpi_reporting",
+      "label": "KPI reviews and operational reporting",
+      "ad": "egister and investigate complaints, deviations and non-conformities, including root-cause analysis and 5-why. support capa and change-control processes and follow up on a"
+     },
+     {
+      "id": "documents_customs",
+      "label": "Checking transport documents and working with customs brokers",
+      "ad": "quality manager and operations to ensure food and pharmaceutical products, processes and documentation meet applicable customer, regulatory and certification requirement"
+     }
+    ],
+    "seniority_note": "asks for 5 years against her 4",
+    "location_note": "elsewhere in the Netherlands",
+    "off_target": [],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [
+     "shipment_monitoring",
+     "documents_customs"
+    ],
+    "no_core_duty": false,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "forwarders",
+    "language": {
+     "read": true,
+     "level": "dutch_mandatory",
+     "level_text": "Dutch required, level unstated, a risk rather than a proved gap",
+     "dutch": "dutch_mandatory",
+     "text": "Dutch required, level unstated",
+     "evidence": "d ability to work effectively with operational teams. good command of dutch and english, written and spoken. good working knowledge of microsoft office. expe",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": true,
+     "english_friendly": false
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "group",
+     "employer_text": "Brand mapped to several possible legal entities, employer unconfirmed",
+     "entity": "Maersk Logistics & Services International B.V.",
+     "entities": [
+      "Maersk Logistics & Services International B.V.",
+      "Maersk Logistics and Services Netherlands B.V.",
+      "Maersk Line Netherlands B.V.",
+      "Hamburg Sud Nederland"
+     ],
+     "brand": "Maersk",
+     "worth_applying": null
+    }
+   },
+   "first_seen": "2026-11-30",
+   "baseline": false
+  },
+  {
+   "id": "maersk:/job/Netherlands-Rotterdam-3199-KD/Warehouse-Supervisor---Cold-Store--Maasvlakte-_R204895",
+   "company_id": "maersk",
+   "title": "Warehouse Supervisor – Cold Store (Maasvlakte)",
+   "location": "Netherlands, Rotterdam, 3199 KD",
+   "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Careers/job/Netherlands-Rotterdam-3199-KD/Warehouse-Supervisor---Cold-Store--Maasvlakte-_R204895",
+   "posted_at": "2026-11-30",
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": false,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": false,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 62,
+    "tier": 2,
+    "parts": {
+     "responsibilities": 31.6,
+     "sector": 0.0,
+     "seniority": 11.2,
+     "customer_carrier": 7.5,
+     "systems": 10.0,
+     "location": 5.0
+    },
+    "responsibilities": [
+     {
+      "id": "shipment_monitoring",
+      "label": "Monitoring shipments and managing delays",
+      "ad": ", and motivate warehouse operators and drivers to achieve operational and safety targets. monitor productivity, workflow, and operational priorities throughout the day an"
+     },
+     {
+      "id": "customer_operations",
+      "label": "Operational contact for business customers",
+      "ad": "necks and escalate issues proactively to warehouse management. work closely together with customer service, planning, customs, and other operational departments to ensure"
+     },
+     {
+      "id": "kpi_reporting",
+      "label": "KPI reviews and operational reporting",
+      "ad": "n our operation, safety, quality, service, and operational excellence are key priorities. reporting directly to the warehouse manager, you will play a key role in managin"
+     },
+     {
+      "id": "systems",
+      "label": "Transport management and ERP systems",
+      "ad": "ort inventory accuracy by ensuring correct stock handling and system registrations in the wms. identify operational bottlenecks and escalate issues proactively to warehou"
+     },
+     {
+      "id": "international",
+      "label": "Cross-border and international operations",
+      "ad": "decisive under operational pressure. proficiency in english (dutch is a plus). a dynamic international working environment within maersk. career development opportunitie"
+     },
+     {
+      "id": "automotive",
+      "label": "Automotive and manufacturing accounts",
+      "ad": "se supervisor or similar operational leadership role within logistics, cold storage, food manufacturing, or fmcg environments. experience working in cold store operations"
+     }
+    ],
+    "seniority_note": "no stated number of years",
+    "location_note": "in a region where her corridor work is the local trade",
+    "off_target": [
+     "warehouse\\s+(manager|teamleider|supervisor)"
+    ],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [
+     "shipment_monitoring"
+    ],
+    "no_core_duty": false,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "forwarders",
+    "language": {
+     "read": true,
+     "level": "dutch_preferred",
+     "level_text": "Dutch preferred, not required",
+     "dutch": "dutch_preferred",
+     "text": "Dutch preferred, not required",
+     "evidence": "ured and decisive under operational pressure. proficiency in english (dutch is a plus). what we offer opportunity to work in a newly developed and advanced",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": true
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "group",
+     "employer_text": "Brand mapped to several possible legal entities, employer unconfirmed",
+     "entity": "Maersk Logistics & Services International B.V.",
+     "entities": [
+      "Maersk Logistics & Services International B.V.",
+      "Maersk Logistics and Services Netherlands B.V.",
+      "Maersk Line Netherlands B.V.",
+      "Hamburg Sud Nederland"
+     ],
+     "brand": "Maersk",
+     "worth_applying": null
+    }
+   },
+   "first_seen": "2026-11-30",
+   "baseline": false
+  },
+  {
    "id": "nedair-freight:/job/Apeldoorn-Commercieel-Medewerker-Binnendienst-Apel-7327-AB/1461629733/",
    "company_id": "nedair-freight",
    "title": "Commercieel Medewerker Binnendienst",
@@ -250,6 +463,346 @@
     ],
     "seniority_note": "asks for 2 years, which she has",
     "location_note": "partly remote or hybrid",
+    "off_target": [],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [],
+    "no_core_duty": true,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "forwarders",
+    "language": {
+     "read": true,
+     "level": "dutch_mandatory",
+     "level_text": "Dutch required, level unstated, a risk rather than a proved gap",
+     "dutch": "dutch_mandatory",
+     "text": "Dutch required, level unstated",
+     "evidence": "fice; ervaring met een erp-systeem (zoals syntess atrium) is een pre. je beheerst de nederlandse taal uitstekend in woord en geschrift, ook weet jij je prima te redd",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": true,
+     "english_friendly": false
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "confirmed",
+     "employer_text": "Legal entity confirmed on the IND register",
+     "entity": "Nedair Freight B.V.",
+     "entities": [
+      "Nedair Freight B.V."
+     ],
+     "brand": "Nedair Freight",
+     "worth_applying": true
+    }
+   },
+   "first_seen": "2026-11-30",
+   "baseline": false
+  },
+  {
+   "id": "p-o-ferrymasters:28578",
+   "company_id": "p-o-ferrymasters",
+   "title": "Senior Specialist Category Procurement (m/w/d)",
+   "location": "Netherlands",
+   "url": "https://ehpv.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/28578",
+   "posted_at": "2026-11-30",
+   "labels": null,
+   "labels_checked": false,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 29,
+    "tier": null,
+    "parts": {
+     "responsibilities": 0.0,
+     "sector": 14.0,
+     "seniority": 11.2,
+     "customer_carrier": 0.0,
+     "systems": 0.0,
+     "location": 4.0
+    },
+    "responsibilities": [],
+    "seniority_note": "no stated number of years",
+    "location_note": "elsewhere in the Netherlands",
+    "off_target": [],
+    "read": false,
+    "confidence": "title_only",
+    "core_duties": [],
+    "no_core_duty": false,
+    "confidence_text": "Title only, not enough to judge properly",
+    "provisional": true,
+    "employer_group": "road_rail",
+    "language": {
+     "read": false,
+     "level": "unreadable",
+     "level_text": "No description available, cannot assess",
+     "dutch": "dutch_unclear",
+     "text": "Dutch not mentioned, requirement unclear",
+     "evidence": "",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": null,
+     "gap": false,
+     "english_friendly": null
+    },
+    "sponsor": {
+     "vacancy": "unread",
+     "vacancy_text": "Advertisement not read",
+     "evidence": "",
+     "employer": "brand",
+     "employer_text": "Brand mapped to one recognised legal entity",
+     "entity": "P & O Ferrymasters",
+     "entities": [
+      "P & O Ferrymasters"
+     ],
+     "brand": "P&O Ferrymasters",
+     "worth_applying": null
+    }
+   },
+   "first_seen": "2026-11-30",
+   "baseline": false
+  },
+  {
+   "id": "uber-freight:5483361008",
+   "company_id": "uber-freight",
+   "title": "Logistics Specialist II, Netherlands",
+   "location": "Leusden, UT 3833LB, Netherlands",
+   "url": "https://job-boards.greenhouse.io/uberfreight/jobs/5483361008",
+   "posted_at": "2026-11-30",
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": false,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": false,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 100,
+    "tier": 3,
+    "parts": {
+     "responsibilities": 35.0,
+     "sector": 20.0,
+     "seniority": 15.0,
+     "customer_carrier": 15.0,
+     "systems": 10.0,
+     "location": 4.5
+    },
+    "responsibilities": [
+     {
+      "id": "carrier_management",
+      "label": "Sourcing carriers and negotiating rates",
+      "ad": "n order to facilitate the lifecycle of an order effective and timely freight coverage and carrier selection through systemic routing guide and spot shipments communicate"
+     },
+     {
+      "id": "shipment_monitoring",
+      "label": "Monitoring shipments and managing delays",
+      "ad": "rs throughout order lifecycle (shipper, carriers, customer service representatives, etc.) monitoring and resolving shipment data errors meet and exceed customer expectati"
+     },
+     {
+      "id": "customer_operations",
+      "label": "Operational contact for business customers",
+      "ad": "f products in the most efficient and cost-effective manner, all while providing excellent customer service. what the candidate will do use the transportation management s"
+     },
+     {
+      "id": "kpi_reporting",
+      "label": "KPI reviews and operational reporting",
+      "ad": "t data errors meet and exceed customer expectations for on time pick-up and delivery lead kpi review meetings with carriers to improve service and ensure alignment on exp"
+     },
+     {
+      "id": "systems",
+      "label": "Transport management and ERP systems",
+      "ad": "nt customer service. what the candidate will do use the transportation management system (tms) to its fullest potential in order to facilitate the lifecycle of an order e"
+     },
+     {
+      "id": "invoicing",
+      "label": "Invoice checks and billing corrections",
+      "ad": "rovement opportunities and support implementation of approved initiatives resolve carrier invoice discrepancies in tms train new customer and vendor users on the tms, dem"
+     },
+     {
+      "id": "time_critical",
+      "label": "Time-critical and spot freight",
+      "ad": "tive and timely freight coverage and carrier selection through systemic routing guide and spot shipments communicate effectively with all stakeholders throughout order li"
+     }
+    ],
+    "seniority_note": "asks for 2 years, which she has",
+    "location_note": "partly remote or hybrid",
+    "off_target": [],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [
+     "carrier_management",
+     "shipment_monitoring",
+     "time_critical"
+    ],
+    "no_core_duty": false,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "road_rail",
+    "language": {
+     "read": true,
+     "level": "dutch_unclear",
+     "level_text": "Dutch not mentioned, requirement unclear",
+     "dutch": "dutch_unclear",
+     "text": "Dutch not mentioned, requirement unclear",
+     "evidence": "",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": null
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "confirmed",
+     "employer_text": "Legal entity confirmed on the IND register",
+     "entity": "Uber Freight Europe Holdings B.V.",
+     "entities": [
+      "Uber Freight Europe Holdings B.V."
+     ],
+     "brand": "Uber Freight",
+     "worth_applying": true
+    }
+   },
+   "first_seen": "2026-11-30",
+   "baseline": false
+  },
+  {
+   "id": "world-courier:R2620594",
+   "company_id": "world-courier",
+   "title": "Chauffeur B",
+   "location": "Meppel, Netherlands, Meppel, Netherlands",
+   "url": "https://myhrabc.wd5.myworkdayjobs.com/Global/job/WEMEA--Netherlands--Meppel--Oliemolenweg/Chauffeur-B_R2620594/apply",
+   "posted_at": "2026-11-30",
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": null,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": false,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 15,
+    "tier": null,
+    "parts": {
+     "responsibilities": 0.0,
+     "sector": 0.0,
+     "seniority": 11.2,
+     "customer_carrier": 0.0,
+     "systems": 0.0,
+     "location": 4.0
+    },
+    "responsibilities": [],
+    "seniority_note": "no stated number of years",
+    "location_note": "elsewhere in the Netherlands",
+    "off_target": [
+     "chauffeur"
+    ],
+    "read": true,
+    "confidence": "partial",
+    "core_duties": [],
+    "no_core_duty": true,
+    "confidence_text": "Partial description read",
+    "provisional": false,
+    "employer_group": "parcel",
+    "language": {
+     "read": true,
+     "level": "dutch_unclear",
+     "level_text": "Dutch not mentioned, requirement unclear",
+     "dutch": "dutch_unclear",
+     "text": "Dutch not mentioned, requirement unclear",
+     "evidence": "",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": null
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "confirmed",
+     "employer_text": "Legal entity confirmed on the IND register",
+     "entity": "World Courier Holland B.V.",
+     "entities": [
+      "World Courier Holland B.V."
+     ],
+     "brand": "World Courier",
+     "worth_applying": true
+    }
+   },
+   "first_seen": "2026-11-30",
+   "baseline": false
+  },
+  {
+   "id": "abbott:/job/Netherlands---Zwolle/Internship-Junior-Specialist-Record-To-Report_31168343",
+   "company_id": "abbott",
+   "title": "Internship Junior Specialist Record To Report",
+   "location": "Netherlands - Zwolle",
+   "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/Netherlands---Zwolle/Internship-Junior-Specialist-Record-To-Report_31168343",
+   "posted_at": "2026-11-30",
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": false,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": false,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 31,
+    "tier": 3,
+    "parts": {
+     "responsibilities": 9.7,
+     "sector": 10.5,
+     "seniority": 2.2,
+     "customer_carrier": 0.0,
+     "systems": 5.0,
+     "location": 4.0
+    },
+    "responsibilities": [
+     {
+      "id": "kpi_reporting",
+      "label": "KPI reviews and operational reporting",
+      "ad": "rforms a variety of entry-level duties and assists higher-level personnel in research and analysis related to areas such as administrative regulations, policies, processe"
+     },
+     {
+      "id": "international",
+      "label": "Cross-border and international operations",
+      "ad": "ay range may vary from the range posted. job family: administrative support division: ifo international finance location: netherlands > zwolle : grote voort 247 additiona"
+     }
+    ],
+    "seniority_note": "written for a student or trainee",
+    "location_note": "elsewhere in the Netherlands",
     "off_target": [],
     "read": true,
     "confidence": "full",
@@ -426,6 +979,410 @@
       "World Courier Holland B.V."
      ],
      "brand": "World Courier",
+     "worth_applying": true
+    }
+   },
+   "first_seen": "2026-11-30",
+   "baseline": false
+  },
+  {
+   "id": "abbott:/job/Netherlands---Weesp/Product-Transfer-and-TPM-QA-Specialist-at-Abbott-Weesp_31167966",
+   "company_id": "abbott",
+   "title": "Product Transfer and TPM QA Specialist at Abbott Weesp",
+   "location": "Netherlands - Weesp",
+   "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/Netherlands---Weesp/Product-Transfer-and-TPM-QA-Specialist-at-Abbott-Weesp_31167966",
+   "posted_at": "2026-11-30",
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": false,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": true,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 78,
+    "tier": 1,
+    "parts": {
+     "responsibilities": 34.0,
+     "sector": 12.5,
+     "seniority": 9.8,
+     "customer_carrier": 7.5,
+     "systems": 10.0,
+     "location": 4.0
+    },
+    "responsibilities": [
+     {
+      "id": "shipment_monitoring",
+      "label": "Monitoring shipments and managing delays",
+      "ad": "ort quality oversight activities for abbott's european third-party manufacturing network. monitor and evaluate tpm quality performance through data analysis, trend monito"
+     },
+     {
+      "id": "account_recovery",
+      "label": "Recovering accounts and resolving service issues",
+      "ad": "cal agreements (qtas) with manufacturing partners. provide qa support for investigations, complaints, deviations, capas, validation activities, and product release-relate"
+     },
+     {
+      "id": "kpi_reporting",
+      "label": "KPI reviews and operational reporting",
+      "ad": "and evaluate tpm quality performance through data analysis, trend monitoring, and quality performance reviews. support the renewal and maintenance of quality technical ag"
+     },
+     {
+      "id": "documents_customs",
+      "label": "Checking transport documents and working with customs brokers",
+      "ad": "ct projects. participate in acquisition, licensing, and integration activities, including documentation reviews and remediation planning where required. provide expert su"
+     },
+     {
+      "id": "systems",
+      "label": "Transport management and ERP systems",
+      "ad": "requirements. strong troubleshooting and issue-resolution skills. analytical mindset with excellent problem-solving capabilities. experience applying quality risk managem"
+     },
+     {
+      "id": "international",
+      "label": "Cross-border and international operations",
+      "ad": "ansfers, regulatory compliance, and product lifecycle management. you'll collaborate with international stakeholders across quality, regulatory affairs, operations, suppl"
+     },
+     {
+      "id": "automotive",
+      "label": "Automotive and manufacturing accounts",
+      "ad": "you will play a key role in ensuring the quality, compliance, and continuity of products manufactured by our european third-party manufacturing (tpm) partners. this is a"
+     }
+    ],
+    "seniority_note": "asks for 5 years against her 4",
+    "location_note": "elsewhere in the Netherlands",
+    "off_target": [],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [
+     "shipment_monitoring",
+     "documents_customs"
+    ],
+    "no_core_duty": false,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "in_house",
+    "language": {
+     "read": true,
+     "level": "english_enough",
+     "level_text": "English confirmed, Dutch not mandatory",
+     "dutch": "dutch_not_required",
+     "text": "English is enough, Dutch not required",
+     "evidence": "and spoken. french language skills are considered a strong advantage. dutch is not required for this position. what abbott offers you at abbott, you'll be part o",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": true
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "confirmed",
+     "employer_text": "Legal entity confirmed on the IND register",
+     "entity": "Abbott Logistics B.V.",
+     "entities": [
+      "Abbott Logistics B.V."
+     ],
+     "brand": "Abbott",
+     "worth_applying": true
+    }
+   },
+   "first_seen": "2026-11-30",
+   "baseline": false
+  },
+  {
+   "id": "abbott:/job/Netherlands---Weesp/TPM-QA-Specialist-at-Abbott-Weesp_31168519",
+   "company_id": "abbott",
+   "title": "TPM QA Specialist at Abbott Weesp",
+   "location": "Netherlands - Weesp",
+   "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/Netherlands---Weesp/TPM-QA-Specialist-at-Abbott-Weesp_31168519",
+   "posted_at": "2026-11-30",
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": false,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": true,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 68,
+    "tier": 2,
+    "parts": {
+     "responsibilities": 29.2,
+     "sector": 12.5,
+     "seniority": 4.5,
+     "customer_carrier": 7.5,
+     "systems": 10.0,
+     "location": 4.0
+    },
+    "responsibilities": [
+     {
+      "id": "shipment_monitoring",
+      "label": "Monitoring shipments and managing delays",
+      "ad": "lity management activities for assigned third-party manufacturers across the emea region. monitor quality performance through data analysis, trend reporting, and periodic"
+     },
+     {
+      "id": "account_recovery",
+      "label": "Recovering accounts and resolving service issues",
+      "ad": "nd reporting, and periodic quality reviews. support investigations related to deviations, complaints, non-conformances, and implementation of corrective and preventive ac"
+     },
+     {
+      "id": "kpi_reporting",
+      "label": "KPI reviews and operational reporting",
+      "ad": "acturers across the emea region. monitor quality performance through data analysis, trend reporting, and periodic quality reviews. support investigations related to devia"
+     },
+     {
+      "id": "systems",
+      "label": "Transport management and ERP systems",
+      "ad": "ng partners, cross-functional teams, and global stakeholders. you will help drive quality excellence while supporting strategic initiatives such as technology transfers,"
+     },
+     {
+      "id": "international",
+      "label": "Cross-border and international operations",
+      "ad": "an exciting opportunity for an experienced quality professional who thrives in a dynamic international environment and enjoys collaborating with manufacturing partners,"
+     },
+     {
+      "id": "automotive",
+      "label": "Automotive and manufacturing accounts",
+      "ad": "essional who thrives in a dynamic international environment and enjoys collaborating with manufacturing partners, cross-functional teams, and global stakeholders. you wil"
+     }
+    ],
+    "seniority_note": "asks for 7 years, well above her 4",
+    "location_note": "elsewhere in the Netherlands",
+    "off_target": [],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [
+     "shipment_monitoring"
+    ],
+    "no_core_duty": false,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "in_house",
+    "language": {
+     "read": true,
+     "level": "english_enough",
+     "level_text": "English confirmed, Dutch not mandatory",
+     "dutch": "dutch_not_required",
+     "text": "English is enough, Dutch not required",
+     "evidence": "and spoken. french language skills are considered a strong advantage. dutch is not required for this position. what abbott offers you at abbott, you'll have the",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": true
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "confirmed",
+     "employer_text": "Legal entity confirmed on the IND register",
+     "entity": "Abbott Logistics B.V.",
+     "entities": [
+      "Abbott Logistics B.V."
+     ],
+     "brand": "Abbott",
+     "worth_applying": true
+    }
+   },
+   "first_seen": "2026-11-30",
+   "baseline": false
+  },
+  {
+   "id": "abbott:/job/Netherlands---Breda/Warehouse-Operator_31166886-1",
+   "company_id": "abbott",
+   "title": "Warehouse Operator",
+   "location": "Netherlands - Breda",
+   "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/Netherlands---Breda/Warehouse-Operator_31166886-1",
+   "posted_at": "2026-11-30",
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": false,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": false,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 57,
+    "tier": 2,
+    "parts": {
+     "responsibilities": 12.2,
+     "sector": 20.0,
+     "seniority": 15.0,
+     "customer_carrier": 0.0,
+     "systems": 5.0,
+     "location": 5.0
+    },
+    "responsibilities": [
+     {
+      "id": "shipment_monitoring",
+      "label": "Monitoring shipments and managing delays",
+      "ad": "porting housekeeping, waste processing, and general warehouse operations. identifying and escalating process deviations, safety concerns, or quality issues. participating"
+     },
+     {
+      "id": "systems",
+      "label": "Transport management and ERP systems",
+      "ad": "pt, or similar warehouse equipment. experience working with warehouse management systems (wms). a strong commitment to safety, quality, and compliance. the ability to wor"
+     }
+    ],
+    "seniority_note": "asks for 2 years, which she has",
+    "location_note": "in a region where her corridor work is the local trade",
+    "off_target": [],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [
+     "shipment_monitoring"
+    ],
+    "no_core_duty": false,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "in_house",
+    "language": {
+     "read": true,
+     "level": "dutch_unclear",
+     "level_text": "Dutch not mentioned, requirement unclear",
+     "dutch": "dutch_unclear",
+     "text": "Dutch not mentioned, requirement unclear",
+     "evidence": "",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": null
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "confirmed",
+     "employer_text": "Legal entity confirmed on the IND register",
+     "entity": "Abbott Logistics B.V.",
+     "entities": [
+      "Abbott Logistics B.V."
+     ],
+     "brand": "Abbott",
+     "worth_applying": true
+    }
+   },
+   "first_seen": "2026-11-30",
+   "baseline": false
+  },
+  {
+   "id": "abbott:/job/Netherlands---Olst/Operator-D-bij-Abbott-Olst_31168530",
+   "company_id": "abbott",
+   "title": "Operator D bij Abbott Olst",
+   "location": "Netherlands - Olst",
+   "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/Netherlands---Olst/Operator-D-bij-Abbott-Olst_31168530",
+   "posted_at": "2026-11-30",
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": true,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": false,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 56,
+    "tier": 2,
+    "parts": {
+     "responsibilities": 19.4,
+     "sector": 12.5,
+     "seniority": 9.8,
+     "customer_carrier": 0.0,
+     "systems": 10.0,
+     "location": 4.0
+    },
+    "responsibilities": [
+     {
+      "id": "shipment_monitoring",
+      "label": "Monitoring shipments and managing delays",
+      "ad": "amelen, analyseren en rapporteren van productie- en prestatiegegevens ten behoeve van kpi-monitoring en continue verbetering. technisch begeleiden, coachen en ontwikkelen"
+     },
+     {
+      "id": "kpi_reporting",
+      "label": "KPI reviews and operational reporting",
+      "ad": "verzamelen, analyseren en rapporteren van productie- en prestatiegegevens ten behoeve van kpi-monitoring en continue verbetering. technisch begeleiden, coachen en ontwikk"
+     },
+     {
+      "id": "systems",
+      "label": "Transport management and ERP systems",
+      "ad": "verbeteren. als operator d krijg je een belangrijke rol in het aansturen van operationele excellentie op de werkvloer en draag je direct bij aan de productie van hoogwaar"
+     },
+     {
+      "id": "automotive",
+      "label": "Automotive and manufacturing accounts",
+      "ad": "n is n/a in specific locations, the pay range may vary from the range posted. job family: manufacturing division: epd established pharma location: netherlands > olst : oa"
+     }
+    ],
+    "seniority_note": "asks for 5 years against her 4",
+    "location_note": "elsewhere in the Netherlands",
+    "off_target": [],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [
+     "shipment_monitoring"
+    ],
+    "no_core_duty": false,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "in_house",
+    "language": {
+     "read": true,
+     "level": "dutch_unclear",
+     "level_text": "Dutch not mentioned, requirement unclear",
+     "dutch": "dutch_unclear",
+     "text": "Dutch not mentioned, requirement unclear",
+     "evidence": "",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": null
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "confirmed",
+     "employer_text": "Legal entity confirmed on the IND register",
+     "entity": "Abbott Logistics B.V.",
+     "entities": [
+      "Abbott Logistics B.V."
+     ],
+     "brand": "Abbott",
      "worth_applying": true
     }
    },
@@ -2173,6 +3130,326 @@
    "baseline": false
   },
   {
+   "id": "action:/job/Assistent-bedrijfsleider/1447125900/",
+   "company_id": "action",
+   "title": "Assistent bedrijfsleider",
+   "location": "NL",
+   "url": "https://apply.action.com/job/Assistent-bedrijfsleider/1447125900/",
+   "posted_at": null,
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": true,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": false,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 33,
+    "tier": 3,
+    "parts": {
+     "responsibilities": 4.9,
+     "sector": 12.5,
+     "seniority": 11.2,
+     "customer_carrier": 0.0,
+     "systems": 0.0,
+     "location": 4.0
+    },
+    "responsibilities": [
+     {
+      "id": "international",
+      "label": "Cross-border and international operations",
+      "ad": "ributie bv verdergaan naar primaire inhoud taal cestina (ceska republika) deutsch english uk english us espanol (espana) francais hrvatski (republika hrvatska) italiano ("
+     }
+    ],
+    "seniority_note": "no stated number of years",
+    "location_note": "elsewhere in the Netherlands",
+    "off_target": [],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [],
+    "no_core_duty": true,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "in_house",
+    "language": {
+     "read": true,
+     "level": "dutch_preferred",
+     "level_text": "Dutch preferred, not required",
+     "dutch": "dutch_preferred",
+     "text": "Dutch preferred, not required",
+     "evidence": "je het prima om regelmatig ’s avonds en in het weekend te werken. je spreekt en schrijft goed nederlands. het overzicht en de rust bewaren? initiatieven nemen om zaken slimme",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": true
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "confirmed",
+     "employer_text": "Legal entity confirmed on the IND register",
+     "entity": "Action Service & Distributie",
+     "entities": [
+      "Action Service & Distributie"
+     ],
+     "brand": "Action",
+     "worth_applying": true
+    }
+   },
+   "first_seen": "2026-11-30",
+   "baseline": false
+  },
+  {
+   "id": "action:/job/Assistent-bedrijfsleider/1447126000/",
+   "company_id": "action",
+   "title": "Assistent bedrijfsleider",
+   "location": "NL",
+   "url": "https://apply.action.com/job/Assistent-bedrijfsleider/1447126000/",
+   "posted_at": null,
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": true,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": false,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 33,
+    "tier": 3,
+    "parts": {
+     "responsibilities": 4.9,
+     "sector": 12.5,
+     "seniority": 11.2,
+     "customer_carrier": 0.0,
+     "systems": 0.0,
+     "location": 4.0
+    },
+    "responsibilities": [
+     {
+      "id": "international",
+      "label": "Cross-border and international operations",
+      "ad": "ributie bv verdergaan naar primaire inhoud taal cestina (ceska republika) deutsch english uk english us espanol (espana) francais hrvatski (republika hrvatska) italiano ("
+     }
+    ],
+    "seniority_note": "no stated number of years",
+    "location_note": "elsewhere in the Netherlands",
+    "off_target": [],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [],
+    "no_core_duty": true,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "in_house",
+    "language": {
+     "read": true,
+     "level": "dutch_preferred",
+     "level_text": "Dutch preferred, not required",
+     "dutch": "dutch_preferred",
+     "text": "Dutch preferred, not required",
+     "evidence": "je het prima om regelmatig ’s avonds en in het weekend te werken. je spreekt en schrijft goed nederlands. het overzicht en de rust bewaren? initiatieven nemen om zaken slimme",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": true
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "confirmed",
+     "employer_text": "Legal entity confirmed on the IND register",
+     "entity": "Action Service & Distributie",
+     "entities": [
+      "Action Service & Distributie"
+     ],
+     "brand": "Action",
+     "worth_applying": true
+    }
+   },
+   "first_seen": "2026-11-30",
+   "baseline": false
+  },
+  {
+   "id": "action:/job/Assistent-bedrijfsleider/1447126100/",
+   "company_id": "action",
+   "title": "Assistent bedrijfsleider",
+   "location": "NL",
+   "url": "https://apply.action.com/job/Assistent-bedrijfsleider/1447126100/",
+   "posted_at": null,
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": true,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": false,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 33,
+    "tier": 3,
+    "parts": {
+     "responsibilities": 4.9,
+     "sector": 12.5,
+     "seniority": 11.2,
+     "customer_carrier": 0.0,
+     "systems": 0.0,
+     "location": 4.0
+    },
+    "responsibilities": [
+     {
+      "id": "international",
+      "label": "Cross-border and international operations",
+      "ad": "ributie bv verdergaan naar primaire inhoud taal cestina (ceska republika) deutsch english uk english us espanol (espana) francais hrvatski (republika hrvatska) italiano ("
+     }
+    ],
+    "seniority_note": "no stated number of years",
+    "location_note": "elsewhere in the Netherlands",
+    "off_target": [],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [],
+    "no_core_duty": true,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "in_house",
+    "language": {
+     "read": true,
+     "level": "dutch_preferred",
+     "level_text": "Dutch preferred, not required",
+     "dutch": "dutch_preferred",
+     "text": "Dutch preferred, not required",
+     "evidence": "je het prima om regelmatig ’s avonds en in het weekend te werken. je spreekt en schrijft goed nederlands. het overzicht en de rust bewaren? initiatieven nemen om zaken slimme",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": true
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "confirmed",
+     "employer_text": "Legal entity confirmed on the IND register",
+     "entity": "Action Service & Distributie",
+     "entities": [
+      "Action Service & Distributie"
+     ],
+     "brand": "Action",
+     "worth_applying": true
+    }
+   },
+   "first_seen": "2026-11-30",
+   "baseline": false
+  },
+  {
+   "id": "action:/job/Assistent-bedrijfsleider/1447126200/",
+   "company_id": "action",
+   "title": "Assistent bedrijfsleider",
+   "location": "NL",
+   "url": "https://apply.action.com/job/Assistent-bedrijfsleider/1447126200/",
+   "posted_at": null,
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": true,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": false,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 33,
+    "tier": 3,
+    "parts": {
+     "responsibilities": 4.9,
+     "sector": 12.5,
+     "seniority": 11.2,
+     "customer_carrier": 0.0,
+     "systems": 0.0,
+     "location": 4.0
+    },
+    "responsibilities": [
+     {
+      "id": "international",
+      "label": "Cross-border and international operations",
+      "ad": "ributie bv verdergaan naar primaire inhoud taal cestina (ceska republika) deutsch english uk english us espanol (espana) francais hrvatski (republika hrvatska) italiano ("
+     }
+    ],
+    "seniority_note": "no stated number of years",
+    "location_note": "elsewhere in the Netherlands",
+    "off_target": [],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [],
+    "no_core_duty": true,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "in_house",
+    "language": {
+     "read": true,
+     "level": "dutch_preferred",
+     "level_text": "Dutch preferred, not required",
+     "dutch": "dutch_preferred",
+     "text": "Dutch preferred, not required",
+     "evidence": "je het prima om regelmatig ’s avonds en in het weekend te werken. je spreekt en schrijft goed nederlands. het overzicht en de rust bewaren? initiatieven nemen om zaken slimme",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": true
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "confirmed",
+     "employer_text": "Legal entity confirmed on the IND register",
+     "entity": "Action Service & Distributie",
+     "entities": [
+      "Action Service & Distributie"
+     ],
+     "brand": "Action",
+     "worth_applying": true
+    }
+   },
+   "first_seen": "2026-11-30",
+   "baseline": false
+  },
+  {
    "id": "action:/job/BOL-Stagiaire/1449276500/",
    "company_id": "action",
    "title": "BOL Stagiaire",
@@ -2264,70 +3541,50 @@
    "location": "NL",
    "url": "https://apply.action.com/job/BOL-Stagiaire/1444416700/",
    "posted_at": null,
-   "labels": {
-    "rules": 3,
-    "dutch_required": false,
-    "written_in_dutch": true,
-    "sponsorship": false,
-    "no_sponsorship": false,
-    "relocation": false,
-    "english_workplace": false,
-    "other_language": false
-   },
-   "labels_checked": true,
+   "labels": null,
+   "labels_checked": false,
    "match": {
     "rules": "r5d05322f05",
-    "score": 40,
-    "tier": 3,
+    "score": 17,
+    "tier": null,
     "parts": {
-     "responsibilities": 12.2,
-     "sector": 14.5,
+     "responsibilities": 0.0,
+     "sector": 10.5,
      "seniority": 2.2,
-     "customer_carrier": 7.5,
+     "customer_carrier": 0.0,
      "systems": 0.0,
      "location": 4.0
     },
-    "responsibilities": [
-     {
-      "id": "customer_operations",
-      "label": "Operational contact for business customers",
-      "ad": "zaamheden en vormt samen met je collega’s het hart van de winkelvloer. je bent het eerste aanspreekpunt voor onze klanten en zorgt dat zij op een klantvriendelijke manier"
-     },
-     {
-      "id": "international",
-      "label": "Cross-border and international operations",
-      "ad": "ributie bv verdergaan naar primaire inhoud taal cestina (ceska republika) deutsch english uk english us espanol (espana) francais hrvatski (republika hrvatska) italiano ("
-     }
-    ],
+    "responsibilities": [],
     "seniority_note": "written for a student or trainee",
     "location_note": "elsewhere in the Netherlands",
     "off_target": [],
-    "read": true,
-    "confidence": "full",
+    "read": false,
+    "confidence": "title_only",
     "core_duties": [],
-    "no_core_duty": true,
-    "confidence_text": "Full description read",
-    "provisional": false,
+    "no_core_duty": false,
+    "confidence_text": "Title only, not enough to judge properly",
+    "provisional": true,
     "employer_group": "in_house",
     "language": {
-     "read": true,
-     "level": "dutch_mandatory",
-     "level_text": "Dutch required, level unstated, a risk rather than a proved gap",
-     "dutch": "dutch_mandatory",
-     "text": "Dutch required, level unstated",
-     "evidence": "i.v.m. de werkzaamheden. vanaf 16 jaar volgen dan kassawerkzaamheden; goede beheersing over de nederlandse taal. jij als stagiair bij action naast een stagevergoeding volgens",
+     "read": false,
+     "level": "unreadable",
+     "level_text": "No description available, cannot assess",
+     "dutch": "dutch_unclear",
+     "text": "Dutch not mentioned, requirement unclear",
+     "evidence": "",
      "german": null,
      "german_text": null,
      "english": null,
      "other": null,
      "other_text": null,
-     "other_evidence": "",
-     "gap": true,
-     "english_friendly": false
+     "other_evidence": null,
+     "gap": false,
+     "english_friendly": null
     },
     "sponsor": {
-     "vacancy": "silent",
-     "vacancy_text": "No sponsorship information in the advertisement",
+     "vacancy": "unread",
+     "vacancy_text": "Advertisement not read",
      "evidence": "",
      "employer": "confirmed",
      "employer_text": "Legal entity confirmed on the IND register",
@@ -2349,70 +3606,50 @@
    "location": "NL",
    "url": "https://apply.action.com/job/BOL-Stagiaire/1444416800/",
    "posted_at": null,
-   "labels": {
-    "rules": 3,
-    "dutch_required": false,
-    "written_in_dutch": true,
-    "sponsorship": false,
-    "no_sponsorship": false,
-    "relocation": false,
-    "english_workplace": false,
-    "other_language": false
-   },
-   "labels_checked": true,
+   "labels": null,
+   "labels_checked": false,
    "match": {
     "rules": "r5d05322f05",
-    "score": 40,
-    "tier": 3,
+    "score": 17,
+    "tier": null,
     "parts": {
-     "responsibilities": 12.2,
-     "sector": 14.5,
+     "responsibilities": 0.0,
+     "sector": 10.5,
      "seniority": 2.2,
-     "customer_carrier": 7.5,
+     "customer_carrier": 0.0,
      "systems": 0.0,
      "location": 4.0
     },
-    "responsibilities": [
-     {
-      "id": "customer_operations",
-      "label": "Operational contact for business customers",
-      "ad": "zaamheden en vormt samen met je collega’s het hart van de winkelvloer. je bent het eerste aanspreekpunt voor onze klanten en zorgt dat zij op een klantvriendelijke manier"
-     },
-     {
-      "id": "international",
-      "label": "Cross-border and international operations",
-      "ad": "ributie bv verdergaan naar primaire inhoud taal cestina (ceska republika) deutsch english uk english us espanol (espana) francais hrvatski (republika hrvatska) italiano ("
-     }
-    ],
+    "responsibilities": [],
     "seniority_note": "written for a student or trainee",
     "location_note": "elsewhere in the Netherlands",
     "off_target": [],
-    "read": true,
-    "confidence": "full",
+    "read": false,
+    "confidence": "title_only",
     "core_duties": [],
-    "no_core_duty": true,
-    "confidence_text": "Full description read",
-    "provisional": false,
+    "no_core_duty": false,
+    "confidence_text": "Title only, not enough to judge properly",
+    "provisional": true,
     "employer_group": "in_house",
     "language": {
-     "read": true,
-     "level": "dutch_mandatory",
-     "level_text": "Dutch required, level unstated, a risk rather than a proved gap",
-     "dutch": "dutch_mandatory",
-     "text": "Dutch required, level unstated",
-     "evidence": "i.v.m. de werkzaamheden. vanaf 16 jaar volgen dan kassawerkzaamheden; goede beheersing over de nederlandse taal. jij als stagiair bij action naast een stagevergoeding volgens",
+     "read": false,
+     "level": "unreadable",
+     "level_text": "No description available, cannot assess",
+     "dutch": "dutch_unclear",
+     "text": "Dutch not mentioned, requirement unclear",
+     "evidence": "",
      "german": null,
      "german_text": null,
      "english": null,
      "other": null,
      "other_text": null,
-     "other_evidence": "",
-     "gap": true,
-     "english_friendly": false
+     "other_evidence": null,
+     "gap": false,
+     "english_friendly": null
     },
     "sponsor": {
-     "vacancy": "silent",
-     "vacancy_text": "No sponsorship information in the advertisement",
+     "vacancy": "unread",
+     "vacancy_text": "Advertisement not read",
      "evidence": "",
      "employer": "confirmed",
      "employer_text": "Legal entity confirmed on the IND register",
@@ -2434,70 +3671,50 @@
    "location": "NL",
    "url": "https://apply.action.com/job/BOL-Stagiaire/1444416900/",
    "posted_at": null,
-   "labels": {
-    "rules": 3,
-    "dutch_required": false,
-    "written_in_dutch": true,
-    "sponsorship": false,
-    "no_sponsorship": false,
-    "relocation": false,
-    "english_workplace": false,
-    "other_language": false
-   },
-   "labels_checked": true,
+   "labels": null,
+   "labels_checked": false,
    "match": {
     "rules": "r5d05322f05",
-    "score": 40,
-    "tier": 3,
+    "score": 17,
+    "tier": null,
     "parts": {
-     "responsibilities": 12.2,
-     "sector": 14.5,
+     "responsibilities": 0.0,
+     "sector": 10.5,
      "seniority": 2.2,
-     "customer_carrier": 7.5,
+     "customer_carrier": 0.0,
      "systems": 0.0,
      "location": 4.0
     },
-    "responsibilities": [
-     {
-      "id": "customer_operations",
-      "label": "Operational contact for business customers",
-      "ad": "zaamheden en vormt samen met je collega’s het hart van de winkelvloer. je bent het eerste aanspreekpunt voor onze klanten en zorgt dat zij op een klantvriendelijke manier"
-     },
-     {
-      "id": "international",
-      "label": "Cross-border and international operations",
-      "ad": "ributie bv verdergaan naar primaire inhoud taal cestina (ceska republika) deutsch english uk english us espanol (espana) francais hrvatski (republika hrvatska) italiano ("
-     }
-    ],
+    "responsibilities": [],
     "seniority_note": "written for a student or trainee",
     "location_note": "elsewhere in the Netherlands",
     "off_target": [],
-    "read": true,
-    "confidence": "full",
+    "read": false,
+    "confidence": "title_only",
     "core_duties": [],
-    "no_core_duty": true,
-    "confidence_text": "Full description read",
-    "provisional": false,
+    "no_core_duty": false,
+    "confidence_text": "Title only, not enough to judge properly",
+    "provisional": true,
     "employer_group": "in_house",
     "language": {
-     "read": true,
-     "level": "dutch_mandatory",
-     "level_text": "Dutch required, level unstated, a risk rather than a proved gap",
-     "dutch": "dutch_mandatory",
-     "text": "Dutch required, level unstated",
-     "evidence": "i.v.m. de werkzaamheden. vanaf 16 jaar volgen dan kassawerkzaamheden; goede beheersing over de nederlandse taal. jij als stagiair bij action naast een stagevergoeding volgens",
+     "read": false,
+     "level": "unreadable",
+     "level_text": "No description available, cannot assess",
+     "dutch": "dutch_unclear",
+     "text": "Dutch not mentioned, requirement unclear",
+     "evidence": "",
      "german": null,
      "german_text": null,
      "english": null,
      "other": null,
      "other_text": null,
-     "other_evidence": "",
-     "gap": true,
-     "english_friendly": false
+     "other_evidence": null,
+     "gap": false,
+     "english_friendly": null
     },
     "sponsor": {
-     "vacancy": "silent",
-     "vacancy_text": "No sponsorship information in the advertisement",
+     "vacancy": "unread",
+     "vacancy_text": "Advertisement not read",
      "evidence": "",
      "employer": "confirmed",
      "employer_text": "Legal entity confirmed on the IND register",
@@ -8577,6 +9794,81 @@
    "baseline": false
   },
   {
+   "id": "dhl-group:AV-394385",
+   "company_id": "dhl-group",
+   "title": "Handling Operator",
+   "location": "Houten, Utrecht, Netherlands, Houten, Utrecht, Houten",
+   "url": "https://dpdhlgroup.avature.net/nl_NL/jobs/ApplicationMethods?jobId=394385&source=careers.dhl.com",
+   "posted_at": "2026-11-30",
+   "labels": {
+    "rules": 3,
+    "dutch_required": null,
+    "written_in_dutch": null
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 27,
+    "tier": null,
+    "parts": {
+     "responsibilities": 0.0,
+     "sector": 11.9,
+     "seniority": 11.2,
+     "customer_carrier": 0.0,
+     "systems": 0.0,
+     "location": 4.0
+    },
+    "responsibilities": [],
+    "seniority_note": "no stated number of years",
+    "location_note": "elsewhere in the Netherlands",
+    "off_target": [],
+    "read": true,
+    "confidence": "title_only",
+    "core_duties": [],
+    "no_core_duty": true,
+    "confidence_text": "Title only, not enough to judge properly",
+    "provisional": true,
+    "employer_group": "parcel",
+    "language": {
+     "read": true,
+     "level": "dutch_unclear",
+     "level_text": "Dutch not mentioned, requirement unclear",
+     "dutch": "dutch_unclear",
+     "text": "Dutch not mentioned, requirement unclear",
+     "evidence": "",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": null
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "group",
+     "employer_text": "Brand mapped to several possible legal entities, employer unconfirmed",
+     "entity": "DHL Freight (Netherlands) B.V.",
+     "entities": [
+      "DHL Freight (Netherlands) B.V.",
+      "DHL Global Forwarding (Netherlands) B.V.",
+      "DHL Supply Chain (Netherlands) B.V.",
+      "DHL Supply Chain Management B.V.",
+      "DHL eCommerce (Netherlands) B.V.",
+      "DHL Express",
+      "Deutsche Post International B.V."
+     ],
+     "brand": "DHL Group",
+     "worth_applying": null
+    }
+   },
+   "first_seen": "2026-11-30",
+   "baseline": false
+  },
+  {
    "id": "dhl-group:AV-384368",
    "company_id": "dhl-group",
    "title": "Project Specialist – Network Control Center",
@@ -11008,86 +12300,6 @@
    "title": "Assistent bedrijfsleider",
    "location": "NL",
    "url": "https://apply.action.com/job/Assistent-bedrijfsleider/1452101500/",
-   "posted_at": null,
-   "labels": {
-    "rules": 3,
-    "dutch_required": false,
-    "written_in_dutch": true,
-    "sponsorship": false,
-    "no_sponsorship": false,
-    "relocation": false,
-    "english_workplace": false,
-    "other_language": false
-   },
-   "labels_checked": true,
-   "match": {
-    "rules": "r5d05322f05",
-    "score": 33,
-    "tier": 3,
-    "parts": {
-     "responsibilities": 4.9,
-     "sector": 12.5,
-     "seniority": 11.2,
-     "customer_carrier": 0.0,
-     "systems": 0.0,
-     "location": 4.0
-    },
-    "responsibilities": [
-     {
-      "id": "international",
-      "label": "Cross-border and international operations",
-      "ad": "ributie bv verdergaan naar primaire inhoud taal cestina (ceska republika) deutsch english uk english us espanol (espana) francais hrvatski (republika hrvatska) italiano ("
-     }
-    ],
-    "seniority_note": "no stated number of years",
-    "location_note": "elsewhere in the Netherlands",
-    "off_target": [],
-    "read": true,
-    "confidence": "full",
-    "core_duties": [],
-    "no_core_duty": true,
-    "confidence_text": "Full description read",
-    "provisional": false,
-    "employer_group": "in_house",
-    "language": {
-     "read": true,
-     "level": "dutch_preferred",
-     "level_text": "Dutch preferred, not required",
-     "dutch": "dutch_preferred",
-     "text": "Dutch preferred, not required",
-     "evidence": "je het prima om regelmatig ’s avonds en in het weekend te werken. je spreekt en schrijft goed nederlands. het overzicht en de rust bewaren? initiatieven nemen om zaken slimme",
-     "german": null,
-     "german_text": null,
-     "english": null,
-     "other": null,
-     "other_text": null,
-     "other_evidence": "",
-     "gap": false,
-     "english_friendly": true
-    },
-    "sponsor": {
-     "vacancy": "silent",
-     "vacancy_text": "No sponsorship information in the advertisement",
-     "evidence": "",
-     "employer": "confirmed",
-     "employer_text": "Legal entity confirmed on the IND register",
-     "entity": "Action Service & Distributie",
-     "entities": [
-      "Action Service & Distributie"
-     ],
-     "brand": "Action",
-     "worth_applying": true
-    }
-   },
-   "first_seen": "2026-11-29",
-   "baseline": false
-  },
-  {
-   "id": "action:/job/Assistent-bedrijfsleider/1452101600/",
-   "company_id": "action",
-   "title": "Assistent bedrijfsleider",
-   "location": "NL",
-   "url": "https://apply.action.com/job/Assistent-bedrijfsleider/1452101600/",
    "posted_at": null,
    "labels": {
     "rules": 3,
@@ -37906,71 +39118,6 @@
    "baseline": false
   },
   {
-   "id": "action:/job/Vulploegmedewerker/1452893600/",
-   "company_id": "action",
-   "title": "Vulploegmedewerker",
-   "location": "NL",
-   "url": "https://apply.action.com/job/Vulploegmedewerker/1452893600/",
-   "posted_at": null,
-   "labels": null,
-   "labels_checked": false,
-   "match": {
-    "rules": "r5d05322f05",
-    "score": 26,
-    "tier": null,
-    "parts": {
-     "responsibilities": 0.0,
-     "sector": 10.5,
-     "seniority": 11.2,
-     "customer_carrier": 0.0,
-     "systems": 0.0,
-     "location": 4.0
-    },
-    "responsibilities": [],
-    "seniority_note": "no stated number of years",
-    "location_note": "elsewhere in the Netherlands",
-    "off_target": [],
-    "read": false,
-    "confidence": "title_only",
-    "core_duties": [],
-    "no_core_duty": false,
-    "confidence_text": "Title only, not enough to judge properly",
-    "provisional": true,
-    "employer_group": "in_house",
-    "language": {
-     "read": false,
-     "level": "unreadable",
-     "level_text": "No description available, cannot assess",
-     "dutch": "dutch_unclear",
-     "text": "Dutch not mentioned, requirement unclear",
-     "evidence": "",
-     "german": null,
-     "german_text": null,
-     "english": null,
-     "other": null,
-     "other_text": null,
-     "other_evidence": null,
-     "gap": false,
-     "english_friendly": null
-    },
-    "sponsor": {
-     "vacancy": "unread",
-     "vacancy_text": "Advertisement not read",
-     "evidence": "",
-     "employer": "confirmed",
-     "employer_text": "Legal entity confirmed on the IND register",
-     "entity": "Action Service & Distributie",
-     "entities": [
-      "Action Service & Distributie"
-     ],
-     "brand": "Action",
-     "worth_applying": true
-    }
-   },
-   "first_seen": "2026-11-29",
-   "baseline": false
-  },
-  {
    "id": "action:/job/Vulploegmedewerker/1452893700/",
    "company_id": "action",
    "title": "Vulploegmedewerker",
@@ -43236,71 +44383,6 @@
    "baseline": false
   },
   {
-   "id": "action:/job/Winkelmedewerker/1453985700/",
-   "company_id": "action",
-   "title": "Winkelmedewerker",
-   "location": "NL",
-   "url": "https://apply.action.com/job/Winkelmedewerker/1453985700/",
-   "posted_at": null,
-   "labels": null,
-   "labels_checked": false,
-   "match": {
-    "rules": "r5d05322f05",
-    "score": 26,
-    "tier": null,
-    "parts": {
-     "responsibilities": 0.0,
-     "sector": 10.5,
-     "seniority": 11.2,
-     "customer_carrier": 0.0,
-     "systems": 0.0,
-     "location": 4.0
-    },
-    "responsibilities": [],
-    "seniority_note": "no stated number of years",
-    "location_note": "elsewhere in the Netherlands",
-    "off_target": [],
-    "read": false,
-    "confidence": "title_only",
-    "core_duties": [],
-    "no_core_duty": false,
-    "confidence_text": "Title only, not enough to judge properly",
-    "provisional": true,
-    "employer_group": "in_house",
-    "language": {
-     "read": false,
-     "level": "unreadable",
-     "level_text": "No description available, cannot assess",
-     "dutch": "dutch_unclear",
-     "text": "Dutch not mentioned, requirement unclear",
-     "evidence": "",
-     "german": null,
-     "german_text": null,
-     "english": null,
-     "other": null,
-     "other_text": null,
-     "other_evidence": null,
-     "gap": false,
-     "english_friendly": null
-    },
-    "sponsor": {
-     "vacancy": "unread",
-     "vacancy_text": "Advertisement not read",
-     "evidence": "",
-     "employer": "confirmed",
-     "employer_text": "Legal entity confirmed on the IND register",
-     "entity": "Action Service & Distributie",
-     "entities": [
-      "Action Service & Distributie"
-     ],
-     "brand": "Action",
-     "worth_applying": true
-    }
-   },
-   "first_seen": "2026-11-29",
-   "baseline": false
-  },
-  {
    "id": "action:/job/Winkelmedewerker/1453985800/",
    "company_id": "action",
    "title": "Winkelmedewerker",
@@ -43761,71 +44843,6 @@
    "title": "Winkelmedewerker",
    "location": "NL",
    "url": "https://apply.action.com/job/Winkelmedewerker/1454129600/",
-   "posted_at": null,
-   "labels": null,
-   "labels_checked": false,
-   "match": {
-    "rules": "r5d05322f05",
-    "score": 26,
-    "tier": null,
-    "parts": {
-     "responsibilities": 0.0,
-     "sector": 10.5,
-     "seniority": 11.2,
-     "customer_carrier": 0.0,
-     "systems": 0.0,
-     "location": 4.0
-    },
-    "responsibilities": [],
-    "seniority_note": "no stated number of years",
-    "location_note": "elsewhere in the Netherlands",
-    "off_target": [],
-    "read": false,
-    "confidence": "title_only",
-    "core_duties": [],
-    "no_core_duty": false,
-    "confidence_text": "Title only, not enough to judge properly",
-    "provisional": true,
-    "employer_group": "in_house",
-    "language": {
-     "read": false,
-     "level": "unreadable",
-     "level_text": "No description available, cannot assess",
-     "dutch": "dutch_unclear",
-     "text": "Dutch not mentioned, requirement unclear",
-     "evidence": "",
-     "german": null,
-     "german_text": null,
-     "english": null,
-     "other": null,
-     "other_text": null,
-     "other_evidence": null,
-     "gap": false,
-     "english_friendly": null
-    },
-    "sponsor": {
-     "vacancy": "unread",
-     "vacancy_text": "Advertisement not read",
-     "evidence": "",
-     "employer": "confirmed",
-     "employer_text": "Legal entity confirmed on the IND register",
-     "entity": "Action Service & Distributie",
-     "entities": [
-      "Action Service & Distributie"
-     ],
-     "brand": "Action",
-     "worth_applying": true
-    }
-   },
-   "first_seen": "2026-11-29",
-   "baseline": false
-  },
-  {
-   "id": "action:/job/Winkelmedewerker/1454130700/",
-   "company_id": "action",
-   "title": "Winkelmedewerker",
-   "location": "NL",
-   "url": "https://apply.action.com/job/Winkelmedewerker/1454130700/",
    "posted_at": null,
    "labels": null,
    "labels_checked": false,
@@ -54947,118 +55964,6 @@
    "baseline": false
   },
   {
-   "id": "c-h-robinson:/job/Rotterdam-Netherlands/Ocean-Import-Operations-Agent_R50154",
-   "company_id": "c-h-robinson",
-   "title": "Ocean Import Operations Agent",
-   "location": "Rotterdam Netherlands",
-   "url": "https://chrobinson.wd5.myworkdayjobs.com/CHRobinson/job/Rotterdam-Netherlands/Ocean-Import-Operations-Agent_R50154",
-   "posted_at": "2026-11-25",
-   "labels": {
-    "rules": 3,
-    "dutch_required": false,
-    "written_in_dutch": false,
-    "sponsorship": false,
-    "no_sponsorship": false,
-    "relocation": false,
-    "english_workplace": false,
-    "other_language": false
-   },
-   "labels_checked": true,
-   "match": {
-    "rules": "r5d05322f05",
-    "score": 94,
-    "tier": 2,
-    "parts": {
-     "responsibilities": 34.0,
-     "sector": 20.0,
-     "seniority": 11.2,
-     "customer_carrier": 15.0,
-     "systems": 10.0,
-     "location": 4.0
-    },
-    "responsibilities": [
-     {
-      "id": "customer_operations",
-      "label": "Operational contact for business customers",
-      "ad": "ith our international team members and third-party agents to ensure efficiency, excellent customer service and creative problem resolution. build great relationships with"
-     },
-     {
-      "id": "account_recovery",
-      "label": "Recovering accounts and resolving service issues",
-      "ad": "solution. build great relationships with customers, responding timely and following up on issue resolution provide reporting and documentation support to internal and ext"
-     },
-     {
-      "id": "kpi_reporting",
-      "label": "KPI reviews and operational reporting",
-      "ad": "ationships with customers, responding timely and following up on issue resolution provide reporting and documentation support to internal and external customers. particip"
-     },
-     {
-      "id": "documents_customs",
-      "label": "Checking transport documents and working with customs brokers",
-      "ad": "thrives in a lightning-fast environment, finding swift resolutions to transportation and documentation problems. you’ll be very hands-on with your customers, working clo"
-     },
-     {
-      "id": "systems",
-      "label": "Transport management and ERP systems",
-      "ad": ", let’s talk more about what you’ll be working on. responsibilities: maintain operational excellence: understand the processes, documentation, and terminology involved in"
-     },
-     {
-      "id": "invoicing",
-      "label": "Invoice checks and billing corrections",
-      "ad": "provals, processing pre-alerts, governmental filings, executing delivery, ensuring proper invoicing, etc. facilitate relationships: collaborate with our international tea"
-     },
-     {
-      "id": "international",
-      "label": "Cross-border and international operations",
-      "ad": "rational excellence: understand the processes, documentation, and terminology involved in international shipping from time of purchase order issuance through the delivery"
-     }
-    ],
-    "seniority_note": "no stated number of years",
-    "location_note": "elsewhere in the Netherlands",
-    "off_target": [],
-    "read": true,
-    "confidence": "full",
-    "core_duties": [
-     "documents_customs"
-    ],
-    "no_core_duty": false,
-    "confidence_text": "Full description read",
-    "provisional": false,
-    "employer_group": "forwarders",
-    "language": {
-     "read": true,
-     "level": "dutch_unclear",
-     "level_text": "Dutch not mentioned, requirement unclear",
-     "dutch": "dutch_unclear",
-     "text": "Dutch not mentioned, requirement unclear",
-     "evidence": "",
-     "german": null,
-     "german_text": null,
-     "english": null,
-     "other": null,
-     "other_text": null,
-     "other_evidence": "",
-     "gap": false,
-     "english_friendly": null
-    },
-    "sponsor": {
-     "vacancy": "silent",
-     "vacancy_text": "No sponsorship information in the advertisement",
-     "evidence": "",
-     "employer": "confirmed",
-     "employer_text": "Legal entity confirmed on the IND register",
-     "entity": "C.H. Robinson Europe B.V.",
-     "entities": [
-      "C.H. Robinson Europe B.V."
-     ],
-     "brand": "C.H. Robinson",
-     "worth_applying": true
-    }
-   },
-   "first_seen": "2026-11-25",
-   "baseline": false
-  },
-  {
    "id": "dachser:/dachser_europe/job/Waddinxveen-Magazijnmedewerker-Lucht-en-Zeevracht-2742RB/1378473755/",
    "company_id": "dachser",
    "title": "Magazijnmedewerker Lucht en Zeevracht",
@@ -60931,7 +61836,7 @@
    "posted_at": "2026-11-20",
    "labels": {
     "rules": 3,
-    "dutch_required": false,
+    "dutch_required": true,
     "written_in_dutch": false,
     "sponsorship": false,
     "no_sponsorship": false,
@@ -60983,19 +61888,19 @@
     "employer_group": "forwarders",
     "language": {
      "read": true,
-     "level": "dutch_unclear",
-     "level_text": "Dutch not mentioned, requirement unclear",
-     "dutch": "dutch_unclear",
-     "text": "Dutch not mentioned, requirement unclear",
-     "evidence": "",
+     "level": "dutch_mandatory",
+     "level_text": "Dutch required, level unstated, a risk rather than a proved gap",
+     "dutch": "dutch_mandatory",
+     "text": "Dutch required, level unstated",
+     "evidence": ". intellectual curiosity and willingness to learn a complex industry. fluent in english and dutch, both written and verbal. what you receive back: an opportunity to co",
      "german": null,
      "german_text": null,
      "english": null,
      "other": null,
      "other_text": null,
      "other_evidence": "",
-     "gap": false,
-     "english_friendly": null
+     "gap": true,
+     "english_friendly": false
     },
     "sponsor": {
      "vacancy": "silent",
@@ -84639,106 +85544,6 @@
     }
    },
    "first_seen": "2026-11-18",
-   "baseline": false
-  },
-  {
-   "id": "maersk:/job/Netherlands-Rotterdam-3011-XB/Customer-Experience-Consultant_R202242-1",
-   "company_id": "maersk",
-   "title": "Customer Experience Consultant",
-   "location": "Netherlands, Rotterdam, 3011 XB",
-   "url": "https://maersk.wd3.myworkdayjobs.com/Maersk_Careers/job/Netherlands-Rotterdam-3011-XB/Customer-Experience-Consultant_R202242-1",
-   "posted_at": "2026-11-06",
-   "labels": {
-    "rules": 3,
-    "dutch_required": false,
-    "written_in_dutch": false,
-    "sponsorship": false,
-    "no_sponsorship": false,
-    "relocation": false,
-    "english_workplace": false,
-    "other_language": false
-   },
-   "labels_checked": true,
-   "match": {
-    "rules": "r5d05322f05",
-    "score": 73,
-    "tier": 1,
-    "parts": {
-     "responsibilities": 24.3,
-     "sector": 20.0,
-     "seniority": 11.2,
-     "customer_carrier": 7.5,
-     "systems": 5.0,
-     "location": 5.0
-    },
-    "responsibilities": [
-     {
-      "id": "shipment_monitoring",
-      "label": "Monitoring shipments and managing delays",
-      "ad": "nd shipment lifecycle across multiple transport modes and logistics products. proactively monitor shipments and service performance, ensuring that agreed service levels a"
-     },
-     {
-      "id": "customer_operations",
-      "label": "Operational contact for business customers",
-      "ad": "customer experience consultant looking for your next challenge with maersk? do y"
-     },
-     {
-      "id": "kpi_reporting",
-      "label": "KPI reviews and operational reporting",
-      "ad": "ics products. proactively monitor shipments and service performance, ensuring that agreed service levels are achieved. take ownership of customer issues and drive timely"
-     },
-     {
-      "id": "international",
-      "label": "Cross-border and international operations",
-      "ad": "o-end logistics solutions across multiple transport modes and products. work in a dynamic international environment with colleagues and stakeholders across different coun"
-     }
-    ],
-    "seniority_note": "no stated number of years",
-    "location_note": "in a region where her corridor work is the local trade",
-    "off_target": [],
-    "read": true,
-    "confidence": "full",
-    "core_duties": [
-     "shipment_monitoring"
-    ],
-    "no_core_duty": false,
-    "confidence_text": "Full description read",
-    "provisional": false,
-    "employer_group": "forwarders",
-    "language": {
-     "read": true,
-     "level": "dutch_unclear",
-     "level_text": "Dutch not mentioned, requirement unclear",
-     "dutch": "dutch_unclear",
-     "text": "Dutch not mentioned, requirement unclear",
-     "evidence": "",
-     "german": null,
-     "german_text": null,
-     "english": null,
-     "other": null,
-     "other_text": null,
-     "other_evidence": "",
-     "gap": false,
-     "english_friendly": null
-    },
-    "sponsor": {
-     "vacancy": "silent",
-     "vacancy_text": "No sponsorship information in the advertisement",
-     "evidence": "",
-     "employer": "group",
-     "employer_text": "Brand mapped to several possible legal entities, employer unconfirmed",
-     "entity": "Maersk Logistics & Services International B.V.",
-     "entities": [
-      "Maersk Logistics & Services International B.V.",
-      "Maersk Logistics and Services Netherlands B.V.",
-      "Maersk Line Netherlands B.V.",
-      "Hamburg Sud Nederland"
-     ],
-     "brand": "Maersk",
-     "worth_applying": null
-    }
-   },
-   "first_seen": "2026-11-07",
    "baseline": false
   },
   {
@@ -119518,95 +120323,6 @@
    "baseline": false
   },
   {
-   "id": "dfds:1f77928f-403a-4bd6-bd89-afc2fa79f326",
-   "company_id": "dfds",
-   "title": "Head of Special Cargo",
-   "location": "Vlaardingen, Netherlands",
-   "url": "https://dfdscontinent.teamtailor.com/jobs/8283023-head-of-special-cargo",
-   "posted_at": "2026-08-28",
-   "labels": {
-    "rules": 3,
-    "dutch_required": false,
-    "written_in_dutch": false,
-    "sponsorship": false,
-    "no_sponsorship": false,
-    "relocation": false,
-    "english_workplace": false,
-    "other_language": false
-   },
-   "labels_checked": true,
-   "match": {
-    "rules": "r5d05322f05",
-    "score": 41,
-    "tier": 3,
-    "parts": {
-     "responsibilities": 12.2,
-     "sector": 20.0,
-     "seniority": 4.5,
-     "customer_carrier": 0.0,
-     "systems": 0.0,
-     "location": 4.0
-    },
-    "responsibilities": [
-     {
-      "id": "shipment_monitoring",
-      "label": "Monitoring shipments and managing delays",
-      "ad": "e of the special cargo business. drive a strong customer and performance-focused culture. monitor key business kpis and identify opportunities for improvement. work close"
-     },
-     {
-      "id": "international",
-      "label": "Cross-border and international operations",
-      "ad": "ut the dfds network to achieve commercial, operational, and financial objectives. in this international role, you bring people together, create focus, and ensure collabor"
-     }
-    ],
-    "seniority_note": "a level above her, which is worth a look but not a safe bet",
-    "location_note": "elsewhere in the Netherlands",
-    "off_target": [],
-    "read": true,
-    "confidence": "full",
-    "core_duties": [
-     "shipment_monitoring"
-    ],
-    "no_core_duty": false,
-    "confidence_text": "Full description read",
-    "provisional": false,
-    "employer_group": "road_rail",
-    "language": {
-     "read": true,
-     "level": "dutch_preferred",
-     "level_text": "Dutch preferred, not required",
-     "dutch": "dutch_preferred",
-     "text": "Dutch preferred, not required",
-     "evidence": "international and complex stakeholder environment. fluent in english; dutch is an advantage. a collaborative and approachable leader who knows how to motivate te",
-     "german": null,
-     "german_text": null,
-     "english": null,
-     "other": null,
-     "other_text": null,
-     "other_evidence": "",
-     "gap": false,
-     "english_friendly": true
-    },
-    "sponsor": {
-     "vacancy": "silent",
-     "vacancy_text": "No sponsorship information in the advertisement",
-     "evidence": "",
-     "employer": "group",
-     "employer_text": "Brand mapped to several possible legal entities, employer unconfirmed",
-     "entity": "DFDS Distri Holding B.V.",
-     "entities": [
-      "DFDS Distri Holding B.V.",
-      "DFDS Logistics Winterswijk B.V.",
-      "DFDS Seaways B.V."
-     ],
-     "brand": "DFDS",
-     "worth_applying": null
-    }
-   },
-   "first_seen": "2026-11-01",
-   "baseline": false
-  },
-  {
    "id": "dhl-group:AV-355986",
    "company_id": "dhl-group",
    "title": "Chauffeur CE nacht",
@@ -121680,93 +122396,6 @@
    },
    "first_seen": "2026-10-03",
    "baseline": false
-  },
-  {
-   "id": "abbott:/job/Netherlands---Weesp/Jr-Maintenance-Contract-Specialist_31158056",
-   "company_id": "abbott",
-   "title": "Jr. Maintenance Contract Specialist",
-   "location": "Netherlands - Weesp",
-   "url": "https://abbott.wd5.myworkdayjobs.com/abbottcareers/job/Netherlands---Weesp/Jr-Maintenance-Contract-Specialist_31158056",
-   "posted_at": "2026-08-04",
-   "labels": {
-    "rules": 3,
-    "dutch_required": false,
-    "written_in_dutch": true,
-    "sponsorship": false,
-    "no_sponsorship": false,
-    "relocation": false,
-    "english_workplace": false,
-    "other_language": false
-   },
-   "labels_checked": true,
-   "match": {
-    "rules": "r5d05322f05",
-    "score": 34,
-    "tier": 3,
-    "parts": {
-     "responsibilities": 12.2,
-     "sector": 10.5,
-     "seniority": 2.2,
-     "customer_carrier": 0.0,
-     "systems": 5.0,
-     "location": 4.0
-    },
-    "responsibilities": [
-     {
-      "id": "shipment_monitoring",
-      "label": "Monitoring shipments and managing delays",
-      "ad": "t beheren van bestaande onderhoudscontracten gedurende de volledige contractlevenscyclus. monitoren van contractprestaties aan de hand van kpi's, sla's en overeengekomen"
-     },
-     {
-      "id": "kpi_reporting",
-      "label": "KPI reviews and operational reporting",
-      "ad": "vereisten naar heldere en meetbare contractuele behoeften. definieren van service levels, kpi's en prestatie-indicatoren voor externe serviceleveranciers. zorgdragen voor"
-     }
-    ],
-    "seniority_note": "written for a student or trainee",
-    "location_note": "elsewhere in the Netherlands",
-    "off_target": [],
-    "read": true,
-    "confidence": "full",
-    "core_duties": [
-     "shipment_monitoring"
-    ],
-    "no_core_duty": false,
-    "confidence_text": "Full description read",
-    "provisional": false,
-    "employer_group": "in_house",
-    "language": {
-     "read": true,
-     "level": "dutch_mandatory",
-     "level_text": "Dutch required, level unstated, a risk rather than a proved gap",
-     "dutch": "dutch_mandatory",
-     "text": "Dutch required, level unstated",
-     "evidence": "staat technische informatie te vertalen naar praktische oplossingen. goede beheersing van de nederlandse en engelse taal. interesse? solliciteer direct met je cv! voor vrage",
-     "german": null,
-     "german_text": null,
-     "english": null,
-     "other": null,
-     "other_text": null,
-     "other_evidence": "",
-     "gap": true,
-     "english_friendly": false
-    },
-    "sponsor": {
-     "vacancy": "silent",
-     "vacancy_text": "No sponsorship information in the advertisement",
-     "evidence": "",
-     "employer": "confirmed",
-     "employer_text": "Legal entity confirmed on the IND register",
-     "entity": "Abbott Logistics B.V.",
-     "entities": [
-      "Abbott Logistics B.V."
-     ],
-     "brand": "Abbott",
-     "worth_applying": true
-    }
-   },
-   "first_seen": "2026-09-17",
-   "baseline": true
   },
   {
    "id": "amazon:10491529",
