@@ -17,6 +17,7 @@ STATES = {
     "unreachable": "Website could not be reached",
     "unidentified": "Company identity unresolved, no verified website",
     "none_published": "Checked by hand, the company publishes no vacancies anywhere",
+    "elsewhere": "Checked by hand, recruits only through job boards or a parent group site",
     "set_aside": "Not an employer for this profession, left out on purpose",
 }
 
@@ -42,6 +43,12 @@ def state_for(entry, vacancies, company=None):
         return "set_aside"
     if company.get("careers_status") == "none_published":
         return "none_published"
+    # Checked by hand and found to recruit somewhere we cannot watch. This is
+    # not a careers page we failed to find, so it does not belong among the
+    # gaps still worth working on.
+    if company.get("careers_status") in ("publishes_via_job_boards",
+                                         "parent_group_recruitment_only"):
+        return "elsewhere"
     if entry.get("status") == "ok":
         return "monitored" if vacancies else "zero_open"
     return FROM_STATUS.get(entry.get("status"), "unidentified")
@@ -77,7 +84,7 @@ def record(company, entry, last_ok, last_try, renders_in_browser, reads_descript
 
 def next_action(state, company, entry):
     """What would actually move this employer forward, in plain words."""
-    if state in ("monitored", "zero_open", "none_published", "set_aside"):
+    if state in ("monitored", "zero_open", "none_published", "set_aside", "elsewhere"):
         return ""
     if state == "unidentified":
         return "Find and confirm the company's own website"
@@ -100,6 +107,7 @@ def summary(records):
         "needs_attention": sum(counts[state] for state in
                                ("unsupported_ats", "incomplete", "no_careers_page",
                                 "unreachable", "unidentified")),
-        "settled": sum(counts[state] for state in ("none_published", "set_aside")),
+        "settled": sum(counts[state] for state in
+                        ("none_published", "set_aside", "elsewhere")),
         "vacancies": sum(item["vacancies"] for item in records),
     }

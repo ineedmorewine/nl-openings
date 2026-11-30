@@ -361,7 +361,8 @@
       "domain": "samskip.com",
       "source": null,
       "extra_keywords": [],
-      "careers_status": "careers_url_was_an_image"
+      "careers_url": "https://careers.samskip.com/",
+      "careers_verified": "2026-11-30"
     },
     {
       "id": "sennder",
@@ -1109,7 +1110,8 @@
       "group": "forwarders",
       "domain": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_status": "publishes_via_job_boards"
     },
     {
       "id": "lx-pantos",
@@ -1121,7 +1123,9 @@
       "domain": "lxpantos.com",
       "careers_url": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_status": "parent_group_recruitment_only",
+      "careers_note": "Group recruitment site in Korea, no Dutch vacancies"
     },
     {
       "id": "mach-2-pharmafreight",
@@ -1133,7 +1137,8 @@
       "domain": "mach2.nl",
       "careers_url": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_status": "publishes_via_job_boards"
     },
     {
       "id": "maersk",
@@ -1186,7 +1191,9 @@
       "domain": "mitsubishi-logistics.co.jp",
       "careers_url": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_status": "parent_group_recruitment_only",
+      "careers_note": "Japanese parent site, no Dutch careers page"
     },
     {
       "id": "mn-logistics-international",
@@ -1197,7 +1204,8 @@
       "group": "forwarders",
       "domain": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_status": "publishes_via_job_boards"
     },
     {
       "id": "mol-logistics",
@@ -1210,7 +1218,9 @@
       "domain": "mol-logistics-group.com",
       "careers_url": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_status": "parent_group_recruitment_only",
+      "careers_note": "Group recruitment site in Japan, no Dutch vacancies"
     },
     {
       "id": "morgan-cargo",
@@ -1257,7 +1267,8 @@
       "domain": "myon.nl",
       "careers_url": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_status": "publishes_via_job_boards"
     },
     {
       "id": "nedair-freight",
@@ -1293,7 +1304,8 @@
       "domain": "nnrglobal.com",
       "careers_url": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_status": "publishes_via_job_boards"
     },
     {
       "id": "oocl",

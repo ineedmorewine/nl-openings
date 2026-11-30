@@ -695,3 +695,24 @@ class TheRulesVersionCannotBeForgotten(unittest.TestCase):
         from collector import assess
         result = assess.assess("Transport Planner", "planning road transport orders", {})
         self.assertEqual(result["rules"], assess.ASSESSMENT_RULES)
+
+
+class RecruitingSomewhereWeCannotWatchIsNotAGap(unittest.TestCase):
+    """Eight companies were checked one at a time and found to advertise only
+    on Dutch job boards or on a parent group's site in Korea or Japan. Counting
+    those as careers pages we failed to find overstates the work left to do."""
+
+    def test_a_company_that_recruits_via_job_boards_is_settled(self):
+        from collector import directory
+        state = directory.state_for({"status": "no_careers_system_found"}, 0,
+                                    {"careers_status": "publishes_via_job_boards"})
+        self.assertEqual(state, "elsewhere")
+        self.assertEqual(directory.next_action(state, {}, {}), "")
+
+    def test_it_counts_as_settled_and_not_as_needing_attention(self):
+        from collector import directory
+        rows = [{"state": "elsewhere", "vacancies": 0},
+                {"state": "no_careers_page", "vacancies": 0}]
+        totals = directory.summary(rows)
+        self.assertEqual(totals["settled"], 1)
+        self.assertEqual(totals["needs_attention"], 1)
