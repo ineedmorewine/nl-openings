@@ -44,6 +44,10 @@ DIRECTORY_FILE = DATA_DIR / "directory.json"
 DESCRIPTIONS_FILE = ROOT / "data" / "descriptions.json"
 KEPT_DESCRIPTION = 4000
 BOARD_SECONDS = 300
+# No single employer may hold the run. A collection spent three hours on 107
+# companies and was still reading when it was stopped, because the time budget
+# was only consulted between companies and one of them never came back.
+COMPANY_SECONDS = 8 * 60
 
 
 def _out_of_time(signum, frame):
@@ -600,10 +604,21 @@ def main(argv=None):
             all_jobs.extend(previous_by_company.get(cid, []))
             continue
 
-        status, jobs = collect_company(net, company, discovery_cache, filters,
-                                       previous_by_id, today, renderer,
-                                       kept_descriptions,
-                                       started + TIME_BUDGET_SECONDS)
+        try:
+            signal.signal(signal.SIGALRM, _out_of_time)
+            signal.alarm(COMPANY_SECONDS)
+            status, jobs = collect_company(net, company, discovery_cache, filters,
+                                           previous_by_id, today, renderer,
+                                           kept_descriptions,
+                                           started + TIME_BUDGET_SECONDS)
+        except Exception as error:
+            # Whatever went wrong here, the rest of the companies and the day's
+            # results are worth more than this one.
+            status = {"status": "read_failed",
+                      "detail": f"{type(error).__name__}: {str(error)[:120]}"}
+            jobs = previous_by_company.get(cid, [])
+        finally:
+            signal.alarm(0)
         entry.update(status)
         entry["careers_link"] = careers_link(company, discovery_cache)
 

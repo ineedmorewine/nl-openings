@@ -1,3 +1,4 @@
+import signal
 import time
 import unittest
 
@@ -1230,3 +1231,47 @@ class OneCompanyCannotSpendTheWholeRun(unittest.TestCase):
                 {}, run.load_json(run.FILTERS_FILE, {}), {}, "2026-11-30",
                 None, {}, deadline=time.monotonic() + 600)
         self.assertEqual(opened, ["https://x/1"])
+
+
+class NoEmployerMayHoldTheRun(unittest.TestCase):
+    """A collection spent three hours on 107 companies and was still reading
+    when it had to be stopped, losing everything it had gathered, because one
+    company never returned and the budget was only checked between them."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        self.paths = sandbox.redirected(base)
+        self.paths["COMPANIES_FILE"].write_text(_json.dumps({"companies": [
+            {"id": "slow", "name": "Slow", "group": "road_rail", "domain": "slow.com",
+             "careers_url": "https://slow.com/careers"},
+            {"id": "quick", "name": "Quick", "group": "road_rail", "domain": "quick.com",
+             "careers_url": "https://quick.com/careers"}]}))
+        self.paths["DISCOVERY_FILE"].write_text("{}")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_a_company_that_never_returns_is_abandoned_not_the_run(self):
+        def collect(net, company, *args, **kwargs):
+            if company["id"] == "slow":
+                signal.raise_signal(signal.SIGALRM)
+            return {"status": "ok", "method": "fake"}, [
+                {"id": "quick:1", "company_id": "quick", "title": "Transport Planner",
+                 "url": "https://quick.com/1", "location": "Venlo",
+                 "first_seen": "2026-11-30", "last_seen": "2026-11-30"}]
+
+        with mock.patch.multiple(run, **self.paths), \
+                mock.patch.object(run, "COMPANY_SECONDS", 60), \
+                mock.patch.object(run, "collect_company", collect), \
+                mock.patch.object(run, "Net", lambda: FakeNet({})):
+            run.main([])
+
+        sources = {s["id"]: s for s in
+                   _json.loads(self.paths["SOURCES_FILE"].read_text())["sources"]}
+        self.assertEqual(sources["slow"]["status"], "read_failed")
+        self.assertIn("detail", sources["slow"])
+        self.assertEqual(sources["quick"]["status"], "ok",
+                         "the company after the stuck one must still be read")
+        self.assertTrue(_json.loads(self.paths["JOBS_FILE"].read_text())["jobs"],
+                        "the day's results must survive one company failing")
