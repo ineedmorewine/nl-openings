@@ -227,25 +227,14 @@ def _oracle_detail(host, site, job_id):
             f"&finder=ByRequisitionId;requisitionId={job_id},siteNumber={site}")
 
 
-def oracle_describe(net, params, job):
-    """Open one Oracle posting for its text.
-
-    Without this, every vacancy on an Oracle site was judged on its title
-    alone: 33 of DP World's postings were scored that way.
-    """
-    host, site = params["host"], params.get("site", "CX_1")
-    payload = net.get_json(_oracle_detail(host, site, job["ext_id"]))
-    items = (payload or {}).get("items") or []
-    first = items[0] if items else {}
-    pieces = [first.get(key) or "" for key in
-              ("ExternalDescriptionStr", "ShortDescriptionStr", "CorporateDescriptionStr",
-               "ExternalQualificationsStr", "ExternalResponsibilitiesStr")]
-    text = strip_html(" ".join(piece for piece in pieces if piece))
-    found = {"description": text}
-    where = first.get("PrimaryLocation")
-    if where and not job.get("location"):
-        found["location"] = where
-    return found
+# Oracle postings cannot be read, and this records what was tried so it is
+# not derived again. The requisition detail endpoint rejects its own finder
+# in every form: ByRequisitionId with Id, with requisitionId, with
+# requisitionNumber, quoted and unquoted, all answered "is niet geldig".
+# Rendering the posting page in a browser returns 578,000 characters of
+# markup carrying 673 characters of visible text, a cookie notice and a
+# session-timeout screen. So DP World's vacancies are judged on their titles,
+# and the adapter no longer claims otherwise.
 
 
 def _oracle_requisitions(payload):

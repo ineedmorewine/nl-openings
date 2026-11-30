@@ -20,7 +20,8 @@ ADAPTERS = {
     "icims": SimpleNamespace(fetch=vendors.icims_fetch, describe=vendors.icims_describe),
     "jsonld": jsonld,
     "lever": lever,
-    "oracle": SimpleNamespace(fetch=vendors.oracle_fetch, describe=vendors.oracle_describe),
+    # No describe step: see the note in vendors.py on Oracle postings.
+    "oracle": SimpleNamespace(fetch=vendors.oracle_fetch),
     "personio": personio,
     "phenom": SimpleNamespace(fetch=vendors.phenom_fetch),
     "recruitee": recruitee,
