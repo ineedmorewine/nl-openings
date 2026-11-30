@@ -370,7 +370,7 @@ def resolve_source(net, company, discovery_cache, today):
 
 
 def collect_company(net, company, discovery_cache, filters, previous_by_id, today,
-                    renderer=None, kept_descriptions=None):
+                    renderer=None, kept_descriptions=None, deadline=None):
     """Return (status_entry, jobs). jobs is None when the company could not be read today."""
     kept_descriptions = kept_descriptions if kept_descriptions is not None else {}
     source, discovered, failure = resolve_source(net, company, discovery_cache, today)
@@ -491,6 +491,11 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
             # for Dutch is a fact about the ad, and it is only learnt by reading
             # it. A posting read once keeps its labels, so this costs one page
             # in the posting's life, not one page a day.
+            if deadline and time.monotonic() > deadline:
+                # The run is out of time. Judging the rest on their titles is
+                # worse than a full reading and far better than being killed
+                # mid-collection with the whole run discarded.
+                describe = None
             if not text and describe and described < budget:
                 described += 1
                 try:
@@ -597,7 +602,8 @@ def main(argv=None):
 
         status, jobs = collect_company(net, company, discovery_cache, filters,
                                        previous_by_id, today, renderer,
-                                       kept_descriptions)
+                                       kept_descriptions,
+                                       started + TIME_BUDGET_SECONDS)
         entry.update(status)
         entry["careers_link"] = careers_link(company, discovery_cache)
 

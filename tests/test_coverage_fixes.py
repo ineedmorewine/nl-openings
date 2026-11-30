@@ -1,3 +1,4 @@
+import time
 import unittest
 
 from collector.adapters import careerpage, rmk, vendors
@@ -1176,3 +1177,56 @@ class AnAdapterWithNoDescribeStepReadsNothing(unittest.TestCase):
             {"descriptions_attempted": 5, "descriptions_read": 5}, {}, adapter))
         self.assertFalse(run.descriptions_work(
             {"descriptions_attempted": 5, "descriptions_read": 0}, {}, adapter))
+
+
+class OneCompanyCannotSpendTheWholeRun(unittest.TestCase):
+    """The time budget was only checked between companies, so a single large
+    careers portal could run past it until the job was killed and the whole
+    collection discarded. A UPS-sized portal did exactly that."""
+
+    def test_past_the_deadline_postings_are_judged_on_their_titles(self):
+        opened = []
+
+        class Adapter:
+            @staticmethod
+            def fetch(*args):
+                return [{"title": f"Transport Planner {n}", "url": f"https://x/{n}",
+                         "location": "Venlo"} for n in range(5)]
+
+            @staticmethod
+            def describe(net, params, raw):
+                opened.append(raw["url"])
+                return {"description": "planning road transport orders in Venlo"}
+
+        with mock.patch.dict(run.ADAPTERS, {"fake": Adapter}), \
+                mock.patch.object(run, "resolve_source",
+                                  lambda *a: ({"type": "fake"}, None, None)):
+            status, jobs = run.collect_company(
+                FakeNet({}), {"id": "x", "name": "X", "group": "road_rail"},
+                {}, run.load_json(run.FILTERS_FILE, {}), {}, "2026-11-30",
+                None, {}, deadline=time.monotonic() - 1)
+        self.assertEqual(opened, [], "no posting should be opened past the deadline")
+        self.assertTrue(jobs, "the vacancies themselves are still collected")
+
+    def test_within_the_deadline_postings_are_still_opened(self):
+        opened = []
+
+        class Adapter:
+            @staticmethod
+            def fetch(*args):
+                return [{"title": "Transport Planner", "url": "https://x/1",
+                         "location": "Venlo"}]
+
+            @staticmethod
+            def describe(net, params, raw):
+                opened.append(raw["url"])
+                return {"description": "planning road transport orders in Venlo"}
+
+        with mock.patch.dict(run.ADAPTERS, {"fake": Adapter}), \
+                mock.patch.object(run, "resolve_source",
+                                  lambda *a: ({"type": "fake"}, None, None)):
+            run.collect_company(
+                FakeNet({}), {"id": "x", "name": "X", "group": "road_rail"},
+                {}, run.load_json(run.FILTERS_FILE, {}), {}, "2026-11-30",
+                None, {}, deadline=time.monotonic() + 600)
+        self.assertEqual(opened, ["https://x/1"])
