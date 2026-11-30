@@ -57,7 +57,9 @@
       "group": "road_rail",
       "domain": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_url": "https://boekestijntransport.com/vacancies",
+      "careers_verified": "2026-11-30"
     },
     {
       "id": "boreas-logistics",
@@ -1542,7 +1544,9 @@
       "domain": "titologistics.com",
       "careers_url": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "watch": false,
+      "set_aside_reason": "US road haulage, hires drivers in Illinois only"
     },
     {
       "id": "tlogistics",
@@ -1710,7 +1714,9 @@
       "group": "contract",
       "domain": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "watch": false,
+      "set_aside_reason": "Customer support desk, publishes no vacancies"
     },
     {
       "id": "construction-logistics-group",
@@ -2501,7 +2507,8 @@
       "domain": "cargoking.nl",
       "careers_url": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_status": "site_certificate_invalid"
     },
     {
       "id": "ecom-clear",
@@ -2571,9 +2578,10 @@
       ],
       "group": "check",
       "domain": "topcargo.nl",
-      "careers_url": null,
+      "careers_url": "https://topcargo.nl/Career.cshtml",
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_verified": "2026-11-30"
     },
     {
       "id": "transporting-wheels",

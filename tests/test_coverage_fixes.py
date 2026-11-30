@@ -1121,3 +1121,23 @@ class AVerdictCanBeRevisitedWithoutReopeningThePage(unittest.TestCase):
         after = _json.loads(self.paths["DESCRIPTIONS_FILE"].read_text())
         self.assertNotIn("acme:https://acme.com/careers/long-gone", after)
         self.assertIn("acme:https://acme.com/careers/transport-planner", after)
+
+
+class ReadingDescriptionsIsAnOutcomeNotAnIntention(unittest.TestCase):
+    """DP World's adapter has a describe step, so the directory listed it as a
+    company whose descriptions are read, while all 28 of its vacancies were
+    scored on their titles: Oracle rejects every form of its own finder."""
+
+    def test_an_adapter_that_returns_no_text_is_not_credited(self):
+        entry = {"descriptions_attempted": 12, "descriptions_read": 0}
+        self.assertFalse(run.descriptions_work(entry, {"reads_descriptions": True}))
+
+    def test_an_adapter_that_returns_text_is_credited(self):
+        entry = {"descriptions_attempted": 12, "descriptions_read": 9}
+        self.assertTrue(run.descriptions_work(entry, {}))
+
+    def test_a_run_that_opened_nothing_keeps_what_was_known(self):
+        """Every posting already had text, so today proves nothing either way."""
+        entry = {"descriptions_attempted": 0, "descriptions_read": 0}
+        self.assertTrue(run.descriptions_work(entry, {"reads_descriptions": True}))
+        self.assertFalse(run.descriptions_work(entry, {"reads_descriptions": False}))

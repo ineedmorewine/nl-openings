@@ -188,6 +188,18 @@ def second_opinion(net, company, discovery_cache, source=None):
     return {"jobs": jobs, "params": params} if jobs else None
 
 
+def descriptions_work(entry, before):
+    """Whether reading this employer's advertisements actually yields text.
+
+    An adapter having a describe step is an intention. What belongs in the
+    directory is the outcome, carried over from the last run that tried.
+    """
+    attempted = entry.get("descriptions_attempted")
+    if attempted:
+        return bool(entry.get("descriptions_read"))
+    return bool(before.get("reads_descriptions"))
+
+
 def least_recently_checked_first(companies, previous_sources):
     """Order the run so the same companies are not always the ones left out.
 
@@ -432,7 +444,7 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
             raw_jobs, adapter, params = fallback["jobs"], careerpage, fallback["params"]
             method = f"{method}+careerpage"
 
-    jobs, described = {}, 0
+    jobs, described, described_ok = {}, 0, 0
     extra = company.get("extra_keywords") or []
     for raw in describe_the_likely_ones_first(raw_jobs, filters, extra):
         url = (raw.get("url") or "").strip()
@@ -477,6 +489,8 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
                     url = raw.get("url") or url
                 except Exception:
                     text = ""
+                if text:
+                    described_ok += 1
             labels = language_labels(text)
             checked = labels is not None
             # Judged while the advertisement is in hand: its text is far too
@@ -510,7 +524,14 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
             "labels_checked": checked,
             "match": assessment,
         }
-    return {"status": "ok", "method": method}, list(jobs.values())
+    # Attempts and successes are both recorded. DP World's adapter has a
+    # describe step, so the directory called it a company whose descriptions
+    # are read, while every one of its 28 vacancies was judged on its title:
+    # Oracle rejects every form of its own requisition finder.
+    return ({"status": "ok", "method": method,
+             "descriptions_attempted": described,
+             "descriptions_read": described_ok},
+            list(jobs.values()))
 
 
 def main(argv=None):
@@ -618,8 +639,7 @@ def main(argv=None):
             last_ok=(entry.get("checked_at") if succeeded else before.get("last_success")),
             last_try=entry.get("checked_at") or before.get("last_attempt"),
             renders_in_browser="rendered" in (entry.get("method") or ""),
-            reads_descriptions=hasattr(ADAPTERS.get((entry.get("method") or "").split(" ")[0]),
-                                       "describe"),
+            reads_descriptions=descriptions_work(entry, before),
         ))
     save_json(DIRECTORY_FILE, {"generated_at": now,
                                "summary": directory.summary(directory_rows),
