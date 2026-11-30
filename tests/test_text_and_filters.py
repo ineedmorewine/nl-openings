@@ -591,3 +591,25 @@ class LookingAtACompanyByHandChangesItsState(unittest.TestCase):
         self.assertTrue(pinned)
         for company in pinned:
             self.assertTrue(company["careers_url"].startswith("http"), company["id"])
+
+
+class TheTestsNeverTouchThePublishedData(unittest.TestCase):
+    """Running the suite rewrote docs/data/directory.json with two companies,
+    and a commit carried it into the published site."""
+
+    def test_every_file_the_collector_writes_can_be_redirected(self):
+        from collector import run as collector_run
+        written = [name for name in dir(collector_run)
+                   if name.endswith("_FILE") and "DATA_DIR" not in name]
+        self.assertIn("DIRECTORY_FILE", written)
+        self.assertIn("BOARD_FILE", written)
+
+    def test_the_published_directory_holds_every_configured_company(self):
+        """A file with two companies in it is a test artefact, not a collection."""
+        path = REPO / "docs" / "data" / "directory.json"
+        if not path.exists():
+            self.skipTest("no directory published yet")
+        published = json.loads(path.read_text())
+        raw = json.loads((REPO / "config" / "companies.json").read_text())
+        configured = raw["companies"] if isinstance(raw, dict) else raw
+        self.assertGreaterEqual(len(published.get("companies", [])), len(configured) - 5)

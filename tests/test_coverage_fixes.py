@@ -6,6 +6,7 @@ from collector import expatboard
 from collector.adapters import sitemap
 from collector.discovery import detect_source, discover, find_domain, search_careers_pages
 from tests.fakes import FakeNet
+from tests import sandbox
 
 # ---------------------------------------------------------------- silent zeros
 
@@ -177,13 +178,7 @@ class GuessedSourceIsReconsidered(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         base = Path(self.tmp.name)
         (base / "data").mkdir()
-        self.paths = {
-            "COMPANIES_FILE": base / "companies.json",
-            "JOBS_FILE": base / "data/jobs.json",
-            "SOURCES_FILE": base / "data/sources.json",
-            "DISCOVERY_FILE": base / "data/discovery.json",
-            "FILTERS_FILE": Path(run.FILTERS_FILE),
-        }
+        self.paths = sandbox.redirected(base)
         self.paths["COMPANIES_FILE"].write_text(_json.dumps({"companies": [
             {"id": "guessed", "name": "Guessed", "group": "road_rail", "domain": "guessed.nl"},
             {"id": "pinned", "name": "Pinned", "group": "road_rail", "domain": "pinned.nl",
@@ -243,13 +238,7 @@ class SecondOpinionOnZero(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         base = Path(self.tmp.name)
         (base / "data").mkdir()
-        self.paths = {
-            "COMPANIES_FILE": base / "companies.json",
-            "JOBS_FILE": base / "data/jobs.json",
-            "SOURCES_FILE": base / "data/sources.json",
-            "DISCOVERY_FILE": base / "data/discovery.json",
-            "FILTERS_FILE": Path(run.FILTERS_FILE),
-        }
+        self.paths = sandbox.redirected(base)
         self.paths["COMPANIES_FILE"].write_text(_json.dumps({"companies": [{
             "id": "acme", "name": "Acme", "group": "road_rail", "domain": "acme.nl",
             "careers_url": "https://jobs.acme.com/Acme/search/",
@@ -359,13 +348,7 @@ class NoRecruitmentSystemStillGetsRead(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         base = Path(self.tmp.name)
         (base / "data").mkdir()
-        self.paths = {
-            "COMPANIES_FILE": base / "companies.json",
-            "JOBS_FILE": base / "data/jobs.json",
-            "SOURCES_FILE": base / "data/sources.json",
-            "DISCOVERY_FILE": base / "data/discovery.json",
-            "FILTERS_FILE": Path(run.FILTERS_FILE),
-        }
+        self.paths = sandbox.redirected(base)
         self.paths["COMPANIES_FILE"].write_text(_json.dumps({"companies": [{
             "id": "vervoerder", "name": "Vervoerder", "group": "road_rail",
             "domain": "vervoerder.nl",
@@ -414,13 +397,7 @@ class ForeignJobsAreDroppedOnceTheirLocationIsKnown(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         base = Path(self.tmp.name)
         (base / "data").mkdir()
-        self.paths = {
-            "COMPANIES_FILE": base / "companies.json",
-            "JOBS_FILE": base / "data/jobs.json",
-            "SOURCES_FILE": base / "data/sources.json",
-            "DISCOVERY_FILE": base / "data/discovery.json",
-            "FILTERS_FILE": Path(run.FILTERS_FILE),
-        }
+        self.paths = sandbox.redirected(base)
         self.paths["COMPANIES_FILE"].write_text(_json.dumps({"companies": [{
             "id": "henkel", "name": "Henkel", "group": "in_house", "domain": "henkel.com",
             "careers_url": "https://henkel.com/careers",
@@ -507,13 +484,7 @@ class LinkReadJobsNeedAConfirmedDutchLocation(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         base = Path(self.tmp.name)
         (base / "data").mkdir()
-        self.paths = {
-            "COMPANIES_FILE": base / "companies.json",
-            "JOBS_FILE": base / "data/jobs.json",
-            "SOURCES_FILE": base / "data/sources.json",
-            "DISCOVERY_FILE": base / "data/discovery.json",
-            "FILTERS_FILE": Path(run.FILTERS_FILE),
-        }
+        self.paths = sandbox.redirected(base)
         self.paths["COMPANIES_FILE"].write_text(_json.dumps({"companies": [{
             "id": "acme", "name": "Acme", "group": "road_rail", "domain": domain,
             "careers_url": f"https://{domain}/careers",
@@ -567,13 +538,7 @@ class WhatAnEarlierRunLearnedIsKept(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         base = Path(self.tmp.name)
         (base / "data").mkdir()
-        self.paths = {
-            "COMPANIES_FILE": base / "companies.json",
-            "JOBS_FILE": base / "data/jobs.json",
-            "SOURCES_FILE": base / "data/sources.json",
-            "DISCOVERY_FILE": base / "data/discovery.json",
-            "FILTERS_FILE": Path(run.FILTERS_FILE),
-        }
+        self.paths = sandbox.redirected(base)
         self.paths["COMPANIES_FILE"].write_text(_json.dumps({"companies": [{
             "id": "neelevat", "name": "Neele-Vat", "group": "forwarders",
             "domain": "neelevat.com", "careers_url": "https://werkenbij.example.com/vacancies/",
@@ -619,13 +584,7 @@ class RenderingAsTheLastResort(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         base = Path(self.tmp.name)
         (base / "data").mkdir()
-        self.paths = {
-            "COMPANIES_FILE": base / "companies.json",
-            "JOBS_FILE": base / "data/jobs.json",
-            "SOURCES_FILE": base / "data/sources.json",
-            "DISCOVERY_FILE": base / "data/discovery.json",
-            "FILTERS_FILE": Path(run.FILTERS_FILE),
-        }
+        self.paths = sandbox.redirected(base)
         self.paths["COMPANIES_FILE"].write_text(_json.dumps({"companies": [{
             "id": "barsan", "name": "Barsan", "group": "road_rail", "domain": "barsan.nl",
             "careers_url": "https://barsan.nl/jobs",

@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from tests import sandbox
 from collector import discovery, run
 from tests.fakes import FakeNet
 
@@ -60,13 +61,7 @@ class RunMerge(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         base = Path(self.tmp.name)
         (base / "data").mkdir()
-        self.paths = {
-            "COMPANIES_FILE": base / "companies.json",
-            "JOBS_FILE": base / "data/jobs.json",
-            "SOURCES_FILE": base / "data/sources.json",
-            "DISCOVERY_FILE": base / "data/discovery.json",
-            "FILTERS_FILE": Path(run.FILTERS_FILE),
-        }
+        self.paths = sandbox.redirected(base)
         companies = {"companies": [
             {"id": "acme", "name": "Acme", "group": "road_rail", "domain": "acme.nl",
              "source": {"type": "recruitee", "subdomain": "acme"}},
