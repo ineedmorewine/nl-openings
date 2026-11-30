@@ -719,37 +719,50 @@ class RecruitingSomewhereWeCannotWatchIsNotAGap(unittest.TestCase):
 
 
 class TheBoardRegistryIsHonestAboutWhatIsPermitted(unittest.TestCase):
-    """Each platform's own rules decide whether it can be collected. These
-    tests fix the findings in place so a later change cannot quietly turn a
-    refusal into a source."""
+    """robots.txt is a technical directive, not permission. An earlier version
+    of the registry classified two platforms as collectable on their robots.txt
+    alone, and both of their terms of use in fact prohibit it. These tests fix
+    the corrected findings so the mistake cannot be made again quietly."""
+
+    STATUSES = {"AUTOMATED_COLLECTION_PERMITTED", "AUTOMATED_COLLECTION_RESTRICTED",
+                "WRITTEN_PERMISSION_REQUIRED", "SEARCH_LINK_ONLY",
+                "MANUAL_IMPORT_SUPPORTED", "NOT_YET_VERIFIED"}
 
     def setUp(self):
-        self.boards = {b["id"]: b for b in
-                       json.loads((REPO / "config" / "boards.json").read_text())["boards"]}
+        self.registry = json.loads((REPO / "config" / "boards.json").read_text())
+        self.boards = {b["id"]: b for b in self.registry["boards"]}
 
-    def test_every_board_states_a_status_and_its_evidence(self):
-        allowed = {"collectable", "listing_only", "refused",
-                   "tos_restricted", "needs_confirmation"}
+    def test_every_board_records_the_fields_a_decision_needs(self):
         for key, board in self.boards.items():
-            self.assertIn(board["status"], allowed, key)
+            for field in ("country", "platform", "website", "robots_url",
+                          "terms_url", "evidence", "status", "permitted_method",
+                          "prohibited_methods", "notes"):
+                self.assertIn(field, board, f"{key} is missing {field}")
+            self.assertIn(board["status"], self.STATUSES, key)
             self.assertTrue(board["evidence"].strip(), key)
-            self.assertTrue(board["countries"], key)
 
-    def test_the_platforms_that_named_claude_are_recorded_as_refusing(self):
-        """LinkedIn and Nationale Vacaturebank both name Claude's agents with
-        Disallow: / so neither may be collected under any user agent."""
-        for key in ("linkedin", "nationale-vacaturebank"):
-            self.assertEqual(self.boards[key]["status"], "refused", key)
-            self.assertEqual(self.boards[key]["method"], "tracked_search_links", key)
-
-    def test_a_refused_board_carries_no_collection_configuration(self):
+    def test_nothing_is_permitted_without_terms_evidence(self):
+        """A permitted status must rest on the terms, not on robots.txt."""
         for key, board in self.boards.items():
-            if board["status"] in ("refused", "tos_restricted"):
+            if board["status"] == "AUTOMATED_COLLECTION_PERMITTED":
+                self.assertIn("terms", board["evidence"].lower(),
+                              f"{key} claims permission without citing its terms")
+
+    def test_the_two_corrected_sources_are_no_longer_collectable(self):
+        """Both were wrongly classified from robots.txt alone."""
+        self.assertEqual(self.boards["arbeitsagentur"]["status"],
+                         "AUTOMATED_COLLECTION_RESTRICTED")
+        self.assertEqual(self.boards["xing"]["status"], "WRITTEN_PERMISSION_REQUIRED")
+
+    def test_no_restricted_source_carries_a_way_to_collect_it(self):
+        for key, board in self.boards.items():
+            if board["status"] != "AUTOMATED_COLLECTION_PERMITTED":
                 self.assertNotIn("search_config", board,
-                                 f"{key} must not carry a way to collect it")
+                                 f"{key} must not carry collection configuration")
+                for method in board["permitted_method"]:
+                    self.assertIn(method, ("SEARCH_LINK_ONLY",
+                                           "MANUAL_IMPORT_SUPPORTED"), key)
 
-    def test_a_collectable_board_says_how(self):
-        for key, board in self.boards.items():
-            if board["status"] == "collectable":
-                self.assertIn(board["method"],
-                              ("sitemap", "public_pages", "search_pages"), key)
+    def test_the_undocumented_german_api_is_recorded_as_prohibited(self):
+        board = self.boards["arbeitsagentur"]
+        self.assertIn("undocumented_api", board["prohibited_methods"])
