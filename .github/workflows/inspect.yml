@@ -76,6 +76,13 @@ jobs:
                   # Too short to be a page. Usually an error worth reading whole.
                   print("    body:", " ".join(markup.split())[:1200], flush=True)
                   continue
+              # The longest run of visible text. A vacancy page that a browser
+              # has finished rendering carries its description here even when
+              # the site's own API refuses to hand it over.
+              visible = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", markup)
+              visible = " ".join(re.sub(r"<[^>]+>", " ", visible).split())
+              print(f"    text: {len(visible)} characters", flush=True)
+              print("    excerpt:", visible[:700], flush=True)
               hits = links(markup, url)
               if not hits:
                   print("    no candidate careers link in the page", flush=True)
