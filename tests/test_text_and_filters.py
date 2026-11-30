@@ -766,3 +766,34 @@ class TheBoardRegistryIsHonestAboutWhatIsPermitted(unittest.TestCase):
     def test_the_undocumented_german_api_is_recorded_as_prohibited(self):
         board = self.boards["arbeitsagentur"]
         self.assertIn("undocumented_api", board["prohibited_methods"])
+
+
+class TheDutchRegisterIsNotAppliedToGermany(unittest.TestCase):
+    """Germany has no IND and no equivalent register, so none of the five
+    recognition states can be asserted about a German employer."""
+
+    def test_a_german_employer_gets_no_ind_verdict(self):
+        from collector import sponsorship
+        result = sponsorship.employer_status(
+            {"id": "dachser-de", "name": "Dachser SE", "country": "DE", "entities": []})
+        self.assertEqual(result["state"], "no_register")
+        self.assertNotIn("confirmed", result["text"].lower())
+
+    def test_a_dutch_employer_is_still_judged_on_the_register(self):
+        from collector import sponsorship
+        result = sponsorship.employer_status(
+            {"id": "dsv", "name": "DSV", "country": "NL", "entities": ["DSV Solutions B.V."]})
+        self.assertIn(result["state"], ("confirmed", "brand"))
+
+    def test_an_entry_with_no_country_is_treated_as_dutch(self):
+        """Every existing entry predates the country field."""
+        from collector import sponsorship
+        result = sponsorship.employer_status(
+            {"id": "x", "name": "X", "entities": ["X B.V."]})
+        self.assertNotEqual(result["state"], "no_register")
+
+    def test_every_configured_employer_names_its_country(self):
+        raw = json.loads((REPO / "config" / "companies.json").read_text())
+        companies = raw["companies"] if isinstance(raw, dict) else raw
+        for company in companies:
+            self.assertIn(company.get("country"), ("NL", "DE"), company["id"])

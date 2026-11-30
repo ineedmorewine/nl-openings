@@ -31,13 +31,26 @@ EMPLOYER_STATES = {
 }
 
 
+# Germany has no IND and no equivalent public register of recognised sponsors,
+# so none of the states above can be asserted about a German employer. What can
+# be said is only what the employer or the advertisement actually states.
+GERMANY_EMPLOYER_STATES = {
+    "no_register": "Germany has no sponsor register, so nothing is implied about this employer",
+}
+
+
 def employer_status(company):
     """What the configuration records about this employer's recognition.
 
     The company list was built from the IND register, so an entry naming its
     registered legal entity is confirmed. Anything else says so plainly rather
-    than implying a recognition nobody checked.
+    than implying a recognition nobody checked. The register is Dutch, so it is
+    never applied to an employer in another country.
     """
+    if (company or {}).get("country", "NL") != "NL":
+        return {"state": "no_register",
+                "text": GERMANY_EMPLOYER_STATES["no_register"],
+                "entities": [], "brand": (company or {}).get("name", "")}
     state = (company.get("register") or "").strip()
     entities = company.get("entities") or []
     if state not in EMPLOYER_STATES:
