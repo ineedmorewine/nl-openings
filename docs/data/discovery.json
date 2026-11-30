@@ -161,9 +161,10 @@
   "source": null,
   "vendor": null,
   "checked_pages": [
-   "https://www.sennder.com/career",
+   "https://sennder.com/career",
    "https://sennder.com/",
    "https://www.sennder.com/",
+   "https://www.sennder.com/career",
    "https://www.sennder.com/careers",
    "https://www.sennder.com/en/careers",
    "https://www.sennder.com/careers/",
@@ -180,13 +181,13 @@
    "https://sennder.com/nl/werken-bij",
    "https://sennder.com/werken-bij",
    "https://sennder.com/vacatures",
-   "https://sennder.com/nl/vacatures",
    "https://www.sennder.com/nl/open-positions"
   ],
   "reached_pages": [
-   "https://www.sennder.com/career",
+   "https://sennder.com/career",
    "https://sennder.com/",
    "https://www.sennder.com/",
+   "https://www.sennder.com/career",
    "https://www.sennder.com/en/career",
    "https://www.sennder.com/nl/open-positions"
   ],
@@ -336,8 +337,7 @@
    "https://cjlogistics.com/werken-bij",
    "https://cjlogistics.com/vacatures",
    "https://cjlogistics.com/nl/vacatures",
-   "https://www.cjlogistics.com/en/page/about/cj-way",
-   "https://america.cjlogistics.com/careers"
+   "https://www.cjlogistics.com/en/page/about/cj-way"
   ],
   "reached_pages": [
    "https://cjlogistics.com/",
@@ -352,8 +352,7 @@
    "https://cjlogistics.com/careers/",
    "https://cjlogistics.com/werken-bij",
    "https://cjlogistics.com/vacatures",
-   "https://www.cjlogistics.com/en/page/about/cj-way",
-   "https://america.cjlogistics.com/careers"
+   "https://www.cjlogistics.com/en/page/about/cj-way"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -487,7 +486,8 @@
    "https://lxpantos.com/nl/werken-bij",
    "https://lxpantos.com/werken-bij",
    "https://lxpantos.com/vacatures",
-   "https://lxpantos.com/nl/vacatures"
+   "https://lxpantos.com/nl/vacatures",
+   "https://www.lxpantos.com/en/company/recruitment/ideal-talent.do"
   ],
   "reached_pages": [
    "https://lxpantos.com/",
@@ -509,7 +509,8 @@
    "https://lxpantos.com/nl/werken-bij",
    "https://lxpantos.com/werken-bij",
    "https://lxpantos.com/vacatures",
-   "https://lxpantos.com/nl/vacatures"
+   "https://lxpantos.com/nl/vacatures",
+   "https://www.lxpantos.com/en/company/recruitment/ideal-talent.do"
   ],
   "reason": "no_careers_system_found",
   "notes": [],
@@ -558,7 +559,8 @@
    "https://nnrglobal.com/nl/werken-bij",
    "https://nnrglobal.com/werken-bij",
    "https://nnrglobal.com/vacatures",
-   "https://nnrglobal.com/nl/vacatures"
+   "https://nnrglobal.com/nl/vacatures",
+   "https://www.nnrglobal.com/faq/how-can-i-join-the-nnrs-team/"
   ],
   "reached_pages": [
    "https://nnrglobal.com/",
@@ -580,7 +582,8 @@
    "https://nnrglobal.com/nl/werken-bij",
    "https://nnrglobal.com/werken-bij",
    "https://nnrglobal.com/vacatures",
-   "https://nnrglobal.com/nl/vacatures"
+   "https://nnrglobal.com/nl/vacatures",
+   "https://www.nnrglobal.com/faq/how-can-i-join-the-nnrs-team/"
   ],
   "reason": "no_careers_system_found",
   "notes": [],
@@ -623,7 +626,8 @@
    "https://ups.com/nl/werken-bij",
    "https://ups.com/werken-bij",
    "https://ups.com/vacatures",
-   "https://ups.com/nl/vacatures"
+   "https://ups.com/nl/vacatures",
+   "https://about.ups.com/nl/nl/our-company/great-employer.html"
   ],
   "reached_pages": [
    "https://ups.com/",
@@ -648,7 +652,9 @@
    "https://ups.com/nl/vacatures"
   ],
   "reason": "no_careers_system_found",
-  "notes": [],
+  "notes": [
+   "https://about.ups.com/nl/nl/our-company/great-employer.html -> HTTPError: 403 Client Error: Forbidden for url: https://about.ups.com/nl/nl/our-company/great-employe"
+  ],
   "checked_at": "2026-11-30"
  },
  "yusen-logistics": {
@@ -918,14 +924,12 @@
    "https://yangming.com/vacatures",
    "https://yangming.com/nl/vacatures",
    "https://www.yangming.com/en/about_us/jobs_and_career/work_at_yang_ming",
-   "https://e-solution.yangming.com/LocalSite/Local_News_Info_Rwd_Country.aspx?funcDTL_Key=316&localver=NL",
-   "https://e-solution.yangming.com/LocalSite/Local_News_Info_Rwd_Country.aspx?funcDTL_Key=331&localver=BE"
+   "https://e-solution.yangming.com/LocalSite/Local_News_Info_Rwd_Country.aspx?funcDTL_Key=316&localver=NL"
   ],
   "reached_pages": [
    "https://www.yangming.com/",
    "https://www.yangming.com/en/about_us/jobs_and_career/work_at_yang_ming",
-   "https://e-solution.yangming.com/LocalSite/Local_News_Info_Rwd_Country.aspx?funcDTL_Key=316&localver=NL",
-   "https://e-solution.yangming.com/LocalSite/Local_News_Info_Rwd_Country.aspx?funcDTL_Key=331&localver=BE"
+   "https://e-solution.yangming.com/LocalSite/Local_News_Info_Rwd_Country.aspx?funcDTL_Key=316&localver=NL"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -1015,9 +1019,7 @@
    "https://werkenbiject.nl/job-not-found/open-sollicitatie/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/",
    "https://werkenbiject.nl/job-not-found/open-sollicitatie/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/",
    "https://werkenbiject.nl/job-not-found/open-sollicitatie/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/",
-   "https://werkenbiject.nl/job-not-found/open-sollicitatie/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/",
-   "https://www.ect.nl/nl/werken-bij-ect",
-   "https://www.ect.nl/en/about-us/working-ect"
+   "https://werkenbiject.nl/job-not-found/open-sollicitatie/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/"
   ],
   "reached_pages": [
    "https://ect.nl/",
@@ -1039,9 +1041,7 @@
    "https://werkenbiject.nl/job-not-found/open-sollicitatie/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/",
    "https://werkenbiject.nl/job-not-found/open-sollicitatie/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/",
    "https://werkenbiject.nl/job-not-found/open-sollicitatie/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/",
-   "https://werkenbiject.nl/job-not-found/open-sollicitatie/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/",
-   "https://www.ect.nl/nl/werken-bij-ect",
-   "https://www.ect.nl/en/about-us/working-ect"
+   "https://werkenbiject.nl/job-not-found/open-sollicitatie/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/Www.werkenbiject.nl/"
   ],
   "reason": "no_careers_system_found",
   "notes": [],
@@ -1105,8 +1105,7 @@
    "https://nextlogic.nl/careers/",
    "https://nextlogic.nl/nl/werken-bij",
    "https://nextlogic.nl/werken-bij",
-   "https://nextlogic.nl/vacatures",
-   "https://www.nextlogic.biz/?q=content/careers-nextlogic"
+   "https://nextlogic.nl/vacatures"
   ],
   "reached_pages": [
    "https://nextlogic.nl/",
@@ -1114,8 +1113,7 @@
    "https://www.nextlogic.nl/vacatures/",
    "https://www.nextlogic.nl/vacatures",
    "https://www.nextlogic.nl/nl/vacatures",
-   "https://nextlogic.nl/vacatures",
-   "https://www.nextlogic.biz/?q=content/careers-nextlogic"
+   "https://nextlogic.nl/vacatures"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -1135,16 +1133,43 @@
    "https://mendrix.nl/",
    "https://www.mendrix.nl/",
    "https://werkenbijmendrix.nl/",
-   "https://werkenbijmendrix.nl/eng-delphi-engineer-at-mendrix/"
+   "https://werkenbijmendrix.nl/alle-ervaringen/",
+   "https://werkenbijmendrix.nl/marketing-lead/",
+   "https://www.mendrix.nl/careers",
+   "https://www.mendrix.nl/en/careers",
+   "https://www.mendrix.nl/careers/",
+   "https://www.mendrix.nl/nl/werken-bij",
+   "https://www.mendrix.nl/werken-bij",
+   "https://www.mendrix.nl/vacatures",
+   "https://www.mendrix.nl/nl/vacatures",
+   "https://www.mendrix.nl/jobs",
+   "https://www.mendrix.nl/en/jobs",
+   "https://www.mendrix.nl/career",
+   "https://www.mendrix.nl/en/career",
+   "https://mendrix.nl/careers",
+   "https://mendrix.nl/en/careers",
+   "https://mendrix.nl/careers/",
+   "https://mendrix.nl/nl/werken-bij",
+   "https://werkenbijmendrix.nl/delphi-engineer-bij-mendrix/"
   ],
   "reached_pages": [
+   "https://mendrix.nl/",
+   "https://www.mendrix.nl/",
    "https://werkenbijmendrix.nl/",
-   "https://werkenbijmendrix.nl/eng-delphi-engineer-at-mendrix/"
+   "https://werkenbijmendrix.nl/alle-ervaringen/",
+   "https://werkenbijmendrix.nl/marketing-lead/",
+   "https://www.mendrix.nl/vacatures",
+   "https://www.mendrix.nl/nl/vacatures",
+   "https://werkenbijmendrix.nl/delphi-engineer-bij-mendrix/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
-   "https://mendrix.nl/ -> HTTPError: 404 Client Error: Not Found for url: https://mendrix.nl/",
-   "https://www.mendrix.nl/ -> HTTPError: 404 Client Error: Not Found for url: https://www.mendrix.nl/"
+   "https://www.mendrix.nl/careers -> HTTPError: 404 Client Error: Not Found for url: https://mendrix.nl/careers",
+   "https://www.mendrix.nl/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://mendrix.nl/wp-content/plugins/gtranslate/url_",
+   "https://www.mendrix.nl/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://mendrix.nl/careers/",
+   "https://www.mendrix.nl/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://mendrix.nl/werken-bij",
+   "https://www.mendrix.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://mendrix.nl/werken-bij",
+   "https://www.mendrix.nl/jobs -> HTTPError: 404 Client Error: Not Found for url: https://mendrix.nl/jobs"
   ],
   "checked_at": "2026-11-30"
  },
@@ -1485,14 +1510,16 @@
    "https://eusu-logistics.com/en/careers",
    "https://eusu-logistics.com/careers/",
    "https://eusu-logistics.com/nl/werken-bij",
-   "https://www.eusu-logistics.com/en/sub/recruit/interview.asp"
+   "https://www.eusu-logistics.com/en/sub/recruit/interview.asp",
+   "https://www.eusu-logistics.com/en/"
   ],
   "reached_pages": [
    "https://www.eusu-logistics.com/",
    "https://www.eusu-logistics.com/kr/sub/recruit/interview.asp",
    "https://www.eusu-logistics.com/kr/sub/recruit/recruit.asp",
    "https://www.eusu-logistics.com/kr/sub/recruit/welfare.asp",
-   "https://www.eusu-logistics.com/en/sub/recruit/interview.asp"
+   "https://www.eusu-logistics.com/en/sub/recruit/interview.asp",
+   "https://www.eusu-logistics.com/en/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -2229,7 +2256,8 @@
    "https://yamatoeurope.com/en/careers",
    "https://yamatoeurope.com/careers/",
    "https://yamatoeurope.com/nl/werken-bij",
-   "https://yamatoeurope.com/werken-bij"
+   "https://yamatoeurope.com/werken-bij",
+   "https://www.yamatoeurope.com/about-yamato/careers-2/"
   ],
   "reached_pages": [
    "https://yamatoeurope.com/",
@@ -2237,7 +2265,8 @@
    "https://www.yamatoeurope.com/vacancies",
    "https://www.yamatoeurope.com/en/careers",
    "https://www.yamatoeurope.com/wp-content/uploads/2018/05/careers.jpg",
-   "https://yamatoeurope.com/en/careers"
+   "https://yamatoeurope.com/en/careers",
+   "https://www.yamatoeurope.com/about-yamato/careers-2/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -2331,7 +2360,8 @@
    "https://lines.coscoshipping.com/werken-bij",
    "https://lines.coscoshipping.com/vacatures",
    "https://lines.coscoshipping.com/nl/vacatures",
-   "https://world.lines.coscoshipping.com/home/Recruiting/recruiting/recruiting"
+   "https://world.lines.coscoshipping.com/home/Recruiting/recruiting/recruiting",
+   "https://lines.coscoshipping.com/homeen/karriere.html"
   ],
   "reached_pages": [
    "https://lines.coscoshipping.com/",
@@ -2343,7 +2373,8 @@
    "https://lines.coscoshipping.com/werken-bij",
    "https://lines.coscoshipping.com/vacatures",
    "https://lines.coscoshipping.com/nl/vacatures",
-   "https://world.lines.coscoshipping.com/home/Recruiting/recruiting/recruiting"
+   "https://world.lines.coscoshipping.com/home/Recruiting/recruiting/recruiting",
+   "https://lines.coscoshipping.com/homeen/karriere.html"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -2560,6 +2591,7 @@
   "source": null,
   "vendor": null,
   "checked_pages": [
+   "https://www.oranjetransport.nl/vacatures",
    "https://oranjetransport.nl/",
    "https://www.oranjetransport.nl/",
    "https://www.oranjetransport.nl/careers",
@@ -2567,7 +2599,6 @@
    "https://www.oranjetransport.nl/careers/",
    "https://www.oranjetransport.nl/nl/werken-bij",
    "https://www.oranjetransport.nl/werken-bij",
-   "https://www.oranjetransport.nl/vacatures",
    "https://www.oranjetransport.nl/nl/vacatures",
    "https://www.oranjetransport.nl/jobs",
    "https://www.oranjetransport.nl/en/jobs",
@@ -2587,12 +2618,12 @@
   ],
   "reason": "no_careers_system_found",
   "notes": [
+   "https://www.oranjetransport.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/vacatures",
    "https://www.oranjetransport.nl/careers -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/careers",
    "https://www.oranjetransport.nl/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/en/careers",
    "https://www.oranjetransport.nl/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/careers/",
    "https://www.oranjetransport.nl/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/nl/werken-bij",
-   "https://www.oranjetransport.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/werken-bij",
-   "https://www.oranjetransport.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/vacatures"
+   "https://www.oranjetransport.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/werken-bij"
   ],
   "checked_at": "2026-11-30"
  },
@@ -2831,7 +2862,8 @@
   ],
   "reached_pages": [
    "https://cet-logistics.com/",
-   "https://www.cet-logistics.com/"
+   "https://www.cet-logistics.com/",
+   "https://www.cet-logistics.com/en/carreiras"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -2915,12 +2947,10 @@
    "https://fairways.nl/",
    "https://www.fairways.nl/",
    "http://www.fairways-logistics.com/",
-   "https://www.fairwayshipping.com/vacancies",
    "https://www.fairwayshipping.com/vacancies/operator-waterklerk"
   ],
   "reached_pages": [
    "http://www.fairways-logistics.com/",
-   "https://www.fairwayshipping.com/vacancies",
    "https://www.fairwayshipping.com/vacancies/operator-waterklerk"
   ],
   "reason": "no_careers_system_found",
@@ -3225,7 +3255,7 @@
    "https://www.loyalcargoservices.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://loyalcargoservices.com/werken-bij",
    "https://www.loyalcargoservices.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://loyalcargoservices.com/vacatures"
   ],
-  "checked_at": "2026-11-29"
+  "checked_at": "2026-11-30"
  },
  "mpc-shipping-logistics": {
   "source": {
@@ -3449,13 +3479,15 @@
    "https://sevenhills.nl/vacatures",
    "https://sevenhills.nl/nl/vacatures",
    "https://sevenhillslogistics.nl/vacatures/",
-   "https://sevenhillsdelft.nl/vacatures-2/"
+   "https://sevenhillsdelft.nl/vacatures-2/",
+   "https://sevenhillslogistics.nl/"
   ],
   "reached_pages": [
    "https://sevenhills.nl/",
    "https://www.sevenhills.nl/",
    "https://sevenhillslogistics.nl/vacatures/",
-   "https://sevenhillsdelft.nl/vacatures-2/"
+   "https://sevenhillsdelft.nl/vacatures-2/",
+   "https://sevenhillslogistics.nl/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -3628,7 +3660,7 @@
    "https://www.myworldasia.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.myworldasia.com/werken-bij",
    "https://www.myworldasia.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.myworldasia.com/vacatures"
   ],
-  "checked_at": "2026-11-29"
+  "checked_at": "2026-11-30"
  },
  "world-freight-logistics": {
   "source": null,
@@ -4722,7 +4754,8 @@
    "https://emrogers.co.uk/nl/werken-bij",
    "https://emrogers.co.uk/werken-bij",
    "https://emrogers.co.uk/vacatures",
-   "https://emrogers.co.uk/nl/vacatures"
+   "https://emrogers.co.uk/nl/vacatures",
+   "https://emrogerstransport.com/"
   ],
   "reached_pages": [
    "https://emrogers.co.uk/",
@@ -5510,6 +5543,78 @@
    "https://portofamsterdam.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.portofamsterdam.com/",
    "https://www.portofamsterdam.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.portofamsterdam.com/"
   ],
+  "checked_at": "2026-11-30"
+ },
+ "ocean-network-express": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://one-line.com/",
+   "https://www.one-line.com/",
+   "https://www.one-line.com/en/careers",
+   "https://www.one-line.com/careers",
+   "https://www.one-line.com/careers/",
+   "https://www.one-line.com/nl/werken-bij",
+   "https://www.one-line.com/werken-bij",
+   "https://www.one-line.com/vacatures",
+   "https://www.one-line.com/nl/vacatures",
+   "https://www.one-line.com/jobs",
+   "https://www.one-line.com/en/jobs",
+   "https://www.one-line.com/career",
+   "https://www.one-line.com/en/career",
+   "https://one-line.com/careers",
+   "https://one-line.com/en/careers",
+   "https://one-line.com/careers/",
+   "https://one-line.com/nl/werken-bij",
+   "https://one-line.com/werken-bij",
+   "https://one-line.com/vacatures",
+   "https://one-line.com/nl/vacatures",
+   "https://careers.eua.one-line.com/Department/All%20Vacancies",
+   "https://careers.eua.one-line.com/",
+   "https://one-global.one-line-services.com.cn/en/careers"
+  ],
+  "reached_pages": [
+   "https://one-line.com/",
+   "https://www.one-line.com/",
+   "https://www.one-line.com/en/careers",
+   "https://www.one-line.com/careers",
+   "https://www.one-line.com/careers/",
+   "https://one-line.com/careers",
+   "https://one-line.com/en/careers",
+   "https://one-line.com/careers/",
+   "https://careers.eua.one-line.com/Department/All%20Vacancies",
+   "https://careers.eua.one-line.com/",
+   "https://one-global.one-line-services.com.cn/en/careers"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://www.one-line.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.one-line.com/en/nl/werken-bij",
+   "https://www.one-line.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.one-line.com/en/werken-bij",
+   "https://www.one-line.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.one-line.com/en/vacatures",
+   "https://www.one-line.com/nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.one-line.com/en/nl/vacatures",
+   "https://www.one-line.com/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.one-line.com/en/jobs",
+   "https://www.one-line.com/en/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.one-line.com/en/jobs"
+  ],
+  "checked_at": "2026-11-30"
+ },
+ "freight-international-holding": {
+  "source": {
+   "type": "careerpage",
+   "url": "https://cyberfreight.nl/vacatures/"
+  },
+  "vendor": null,
+  "checked_pages": [
+   "https://cyberfreight.nl/",
+   "https://www.cyberfreight.nl/",
+   "https://cyberfreight.nl/vacatures/"
+  ],
+  "reached_pages": [
+   "https://cyberfreight.nl/",
+   "https://www.cyberfreight.nl/",
+   "https://cyberfreight.nl/vacatures/"
+  ],
+  "reason": "found",
+  "notes": [],
   "checked_at": "2026-11-30"
  }
 }
