@@ -1052,3 +1052,72 @@ class TheWelcomeToNlBoardIsReadOnItsOwn(unittest.TestCase):
         was = [{"id": "welcome-to-nl:dsv:transport planner", "first_seen": "2026-10-20"}]
         found = [{"id": "welcome-to-nl:dsv:transport planner", "first_seen": "2026-11-02"}]
         self.assertEqual(expatboard.merge(was, found, "2026-11-02")[0]["first_seen"], "2026-10-20")
+
+
+class AVerdictCanBeRevisitedWithoutReopeningThePage(unittest.TestCase):
+    """443 of 1591 vacancies were carrying verdicts from three rule versions
+    back, because a stale verdict could only be refreshed by opening the
+    posting again and the reading budget rarely allowed it. The advertisement
+    text is now kept, outside docs/ so the site never downloads it."""
+
+    listing = '<a href="/careers/transport-planner">Transport Planner</a>'
+    posting = ("<html><body><p>Location: Venlo</p><p>You organize transports from "
+               "A to Z and maintain contact with carriers. You plan daily road "
+               "transport orders, book capacity from carriers and negotiate rates "
+               "for each lane. You monitor shipments in transit, resolve delays "
+               "with drivers and keep customers informed of the arrival time. "
+               "You check the transport documents once the driver has them and "
+               "you follow up on quotations and transport requests. You work in "
+               "a transport management system and report on weekly volumes, "
+               "costs and on-time performance for the customers you look "
+               "after.</p></body></html>")
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        (base / "data").mkdir(exist_ok=True)
+        self.paths = sandbox.redirected(base)
+        self.paths["COMPANIES_FILE"].write_text(_json.dumps({"companies": [{
+            "id": "acme", "name": "Acme", "group": "road_rail", "domain": "acme.com",
+            "careers_url": "https://acme.com/careers"}]}))
+        self.paths["DISCOVERY_FILE"].write_text("{}")
+        self.routes = {"https://acme.com/careers": self.listing,
+                       "https://acme.com/careers/transport-planner": self.posting}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_collection(self, serve_postings=True):
+        routes = dict(self.routes) if serve_postings else {
+            "https://acme.com/careers": self.listing}
+        with mock.patch.multiple(run, **self.paths), \
+                mock.patch.object(run, "Net", lambda: FakeNet(routes)):
+            run.main([])
+        return _json.loads(self.paths["JOBS_FILE"].read_text())["jobs"]
+
+    def test_the_advertisement_text_is_kept_after_the_first_reading(self):
+        self.run_collection()
+        kept = _json.loads(self.paths["DESCRIPTIONS_FILE"].read_text())
+        self.assertEqual(len(kept), 1)
+        self.assertIn("carriers", next(iter(kept.values())))
+
+    def test_the_kept_text_rescores_the_job_when_the_rules_move_on(self):
+        self.run_collection()
+        with mock.patch.object(run, "ASSESSMENT_RULES", run.ASSESSMENT_RULES + 1):
+            jobs = self.run_collection(serve_postings=False)
+        match = jobs[0]["match"]
+        self.assertIn("carrier_management", match["core_duties"])
+        self.assertNotEqual(match["confidence"], "title_only")
+        self.assertTrue(any(r["id"] == "carrier_management"
+                            for r in match["responsibilities"]))
+
+    def test_text_with_no_vacancy_behind_it_is_not_kept_forever(self):
+        """Retained vacancies keep their text; an orphaned entry is cleared."""
+        self.run_collection()
+        kept = _json.loads(self.paths["DESCRIPTIONS_FILE"].read_text())
+        kept["acme:https://acme.com/careers/long-gone"] = "text for a closed job"
+        self.paths["DESCRIPTIONS_FILE"].write_text(_json.dumps(kept))
+        self.run_collection()
+        after = _json.loads(self.paths["DESCRIPTIONS_FILE"].read_text())
+        self.assertNotIn("acme:https://acme.com/careers/long-gone", after)
+        self.assertIn("acme:https://acme.com/careers/transport-planner", after)

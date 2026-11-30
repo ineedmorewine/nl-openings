@@ -107,7 +107,7 @@ RESPONSIBILITIES = [
         "core": True,
         "label": "Sourcing carriers and negotiating rates",
         "weight": 3,
-        "patterns": [r"carrier", r"vervoerder", r"charter", r"subcontractor", r"onderaannemer",
+        "patterns": [r"\bcarriers?\b", r"vervoerder", r"charter", r"subcontractor", r"onderaannemer",
                      r"capacity", r"capaciteit", r"rate\s+negotiat", r"tarief", r"inkoop",
                      r"procurement\s+of\s+transport", r"buy\s+rate", r"spot\s+market",
                      r"transporteurs"],
@@ -280,7 +280,21 @@ OFF_TARGET_WORDS = [
 # Sentences that describe the employer rather than the job. DSV's blurb, "we
 # move goods by air, sea, rail, courier or road", was matching rail and carrier
 # work on every one of its vacancies, warehouse jobs included.
-EMPLOYER_BLURB = [
+# "What we offer you" and "about us" prose. Treated as a class of text rather
+# than a list of one company's phrasings: a benefits sentence mentioning career
+# growth, or a group blurb listing every transport mode the company sells, is
+# not work the advertised job involves.
+WHAT_THEY_OFFER = [
+    r"\bwe offer\b", r"\bwij bieden\b", r"\bwe bieden\b", r"\bwat wij bieden\b",
+    r"arbeidsvoorwaarden", r"vakantiedagen", r"\bpensioen\b", r"\bsalaris\b",
+    r"\bbenefits\b", r"\bacademy\b", r"opleidingsbudget",
+    r"carri[e\u00e8]re\w*\s+(pad|kansen|mogelijkheden)", r"groeien", r"doorgroei",
+    r"uitdagende baan", r"dynamic environment", r"world.?class",
+    r"op zoek naar mensen", r"wilt uitbouwen", r"impact wilt maken",
+    r"network of partners", r"no place in the world",
+]
+
+EMPLOYER_BLURB = WHAT_THEY_OFFER + [
     r"\bwe are\b", r"\bwij zijn\b", r"\bwe zijn\b", r"our (company|organi|network|people)",
     r"onze (organisatie|mensen|collega)", r"wereldwijd", r"world ?wide", r"over de hele wereld",
     r"every corner of the world", r"plek ter wereld", r"\bfounded\b", r"opgericht",

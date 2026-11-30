@@ -16,7 +16,7 @@ from .text import vacancy_text
 # Raised whenever the profile, the scoring or the classifications change, so
 # postings already on the list are judged again under the new rules instead of
 # keeping an answer from the old ones.
-ASSESSMENT_RULES = 4
+ASSESSMENT_RULES = 5
 
 
 def assess(title, description, company):

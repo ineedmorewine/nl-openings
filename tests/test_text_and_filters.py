@@ -3,6 +3,7 @@ import unittest
 from datetime import date
 from pathlib import Path
 
+from collector import scoring
 from collector.filters import is_air_or_ocean_only, is_suitable
 from pathlib import Path as _Path
 
@@ -613,3 +614,35 @@ class TheTestsNeverTouchThePublishedData(unittest.TestCase):
         raw = json.loads((REPO / "config" / "companies.json").read_text())
         configured = raw["companies"] if isinstance(raw, dict) else raw
         self.assertGreaterEqual(len(published.get("companies", [])), len(configured) - 5)
+
+
+class WordsThatOnlyLookLikeDuties(unittest.TestCase):
+    """Found by checking the published DSV ads against their scores."""
+
+    def test_the_dutch_word_for_career_is_not_a_freight_carrier(self):
+        """"carriere" contains "carrier", and matched a core duty without a
+        word boundary, so every Dutch ad mentioning career growth looked like
+        carrier management. A staff planner scored 95 on the strength of it."""
+        for sentence in ("Het is een omgeving waar mensen, carrieres en ideeen tot bloei komen.",
+                         "Als je je carriere wilt uitbouwen.",
+                         "invloed uitoefenen op jouw carriere pad"):
+            duties = [r["id"] for r in scoring.matched_responsibilities("", sentence)]
+            self.assertNotIn("carrier_management", duties, sentence)
+
+    def test_a_real_carrier_sentence_still_counts(self):
+        duties = [r["id"] for r in scoring.matched_responsibilities(
+            "", "You organize transports from A to Z, maintain contact with carriers and customers.")]
+        self.assertIn("carrier_management", duties)
+
+    def test_what_the_employer_offers_is_not_what_the_job_involves(self):
+        """A benefits paragraph and a group services blurb are both dropped."""
+        for blurb in ("With our network of partners, there is no place in the world "
+                      "we cannot reach via transport by air, sea, rail, courier or road.",
+                      "Kennis en training via onze DSV Academy. Zo kan jij groeien."):
+            self.assertEqual(scoring.duties_only(blurb).strip(), "")
+
+    def test_duty_sentences_survive_the_stripping(self):
+        kept = scoring.duties_only(
+            "Capacity from carriers; preparing and following up on quotations "
+            "and transport requests; monitoring transports.")
+        self.assertIn("monitoring transports", kept)

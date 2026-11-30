@@ -36,6 +36,13 @@ DISCOVERY_FILE = DATA_DIR / "discovery.json"
 FILTERS_FILE = DATA_DIR / "filters.json"
 BOARD_FILE = DATA_DIR / "board_jobs.json"
 DIRECTORY_FILE = DATA_DIR / "directory.json"
+# The text of each advertisement, kept outside docs/ so the site never
+# downloads it. Without it a change to the scoring rules can only reach a
+# vacancy when its posting happens to be opened again, and the reading budget
+# means most never are: 443 of 1591 vacancies were still carrying the verdicts
+# of three rule versions ago.
+DESCRIPTIONS_FILE = ROOT / "data" / "descriptions.json"
+KEPT_DESCRIPTION = 4000
 BOARD_SECONDS = 300
 
 
@@ -338,8 +345,9 @@ def resolve_source(net, company, discovery_cache, today):
 
 
 def collect_company(net, company, discovery_cache, filters, previous_by_id, today,
-                    renderer=None):
+                    renderer=None, kept_descriptions=None):
     """Return (status_entry, jobs). jobs is None when the company could not be read today."""
+    kept_descriptions = kept_descriptions if kept_descriptions is not None else {}
     source, discovered, failure = resolve_source(net, company, discovery_cache, today)
     if failure:
         # A site that refuses our download often answers a real browser, so an
@@ -446,7 +454,7 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
                 and (assessment or {}).get("rules") == ASSESSMENT_RULES):
             labels, checked = previous.get("labels"), True
         else:
-            text = raw.get("description") or ""
+            text = raw.get("description") or kept_descriptions.get(job_id) or ""
             describe = getattr(adapter, "describe", None)
             # Opening a posting is the only way to learn where it is, so a
             # link-read source is given more of them: without a location its
@@ -475,6 +483,8 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
             # large to keep for a thousand postings, but the reasons drawn from
             # it are small, and they are what she needs to see.
             assessment = assess(title, text, company)
+            if text:
+                kept_descriptions[job_id] = text[:KEPT_DESCRIPTION]
 
         # A reader that lists links cannot see where a job is until the posting
         # itself is opened. Once the location is known, a foreign one must be
@@ -513,6 +523,7 @@ def main(argv=None):
     now = datetime.now(timezone.utc).isoformat(timespec="minutes")
 
     companies = load_json(COMPANIES_FILE, {"companies": []})["companies"]
+    kept_descriptions = load_json(DESCRIPTIONS_FILE, {})
     filters = load_json(FILTERS_FILE, {})
     previous_jobs = load_json(JOBS_FILE, {"jobs": []}).get("jobs", [])
     previous_sources = {s["id"]: s for s in load_json(SOURCES_FILE, {"sources": []}).get("sources", [])}
@@ -551,7 +562,8 @@ def main(argv=None):
             continue
 
         status, jobs = collect_company(net, company, discovery_cache, filters,
-                                       previous_by_id, today, renderer)
+                                       previous_by_id, today, renderer,
+                                       kept_descriptions)
         entry.update(status)
         entry["careers_link"] = careers_link(company, discovery_cache)
 
@@ -586,6 +598,9 @@ def main(argv=None):
     save_json(JOBS_FILE, {"generated_at": now, "jobs": all_jobs})
     save_json(SOURCES_FILE, {"generated_at": now, "sources": sources})
     save_json(DISCOVERY_FILE, discovery_cache)
+    # Only the advertisements still open are worth keeping text for.
+    live = {job["id"] for job in all_jobs}
+    save_json(DESCRIPTIONS_FILE, {k: v for k, v in kept_descriptions.items() if k in live})
 
     # One record per employer, carrying when it was last read successfully, so
     # the page can show what is actually being watched rather than what was
