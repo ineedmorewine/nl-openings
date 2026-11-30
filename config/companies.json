@@ -193,7 +193,7 @@
       "careers_url": "https://careers.einride.tech",
       "source": null,
       "extra_keywords": [],
-      "careers_verified": "2026-11-30, read from the company's own navigation"
+      "careers_verified": "2026-11-30"
     },
     {
       "id": "emons-group",
@@ -323,9 +323,10 @@
       ],
       "group": "road_rail",
       "domain": "oranjetransport.nl",
-      "careers_url": null,
+      "careers_url": "https://www.oranjetransport.nl/vacatures",
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_verified": "2026-11-30"
     },
     {
       "id": "p-o-ferrymasters",
@@ -358,9 +359,9 @@
       ],
       "group": "road_rail",
       "domain": "samskip.com",
-      "careers_url": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_status": "careers_url_was_an_image"
     },
     {
       "id": "sennder",
@@ -370,10 +371,10 @@
       ],
       "group": "road_rail",
       "domain": "sennder.com",
-      "careers_url": "https://www.sennder.com/career",
+      "careers_url": "https://sennder.com/career",
       "source": null,
       "extra_keywords": [],
-      "careers_verified": "2026-11-30, read from the company's own navigation"
+      "careers_verified": "2026-11-30"
     },
     {
       "id": "soderberg-transport",
