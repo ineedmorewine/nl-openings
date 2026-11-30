@@ -341,8 +341,7 @@
    "https://cjlogistics.com/werken-bij",
    "https://cjlogistics.com/vacatures",
    "https://cjlogistics.com/nl/vacatures",
-   "https://www.cjlogistics.com/en/page/about/cj-way",
-   "https://america.cjlogistics.com/careers"
+   "https://www.cjlogistics.com/en/page/about/cj-way"
   ],
   "reached_pages": [
    "https://cjlogistics.com/",
@@ -357,8 +356,7 @@
    "https://cjlogistics.com/careers/",
    "https://cjlogistics.com/werken-bij",
    "https://cjlogistics.com/vacatures",
-   "https://www.cjlogistics.com/en/page/about/cj-way",
-   "https://america.cjlogistics.com/careers"
+   "https://www.cjlogistics.com/en/page/about/cj-way"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -2367,7 +2365,8 @@
    "https://lines.coscoshipping.com/werken-bij",
    "https://lines.coscoshipping.com/vacatures",
    "https://lines.coscoshipping.com/nl/vacatures",
-   "https://world.lines.coscoshipping.com/home/Recruiting/recruiting/recruiting"
+   "https://world.lines.coscoshipping.com/home/Recruiting/recruiting/recruiting",
+   "https://lines.coscoshipping.com/homeen/karriere.html"
   ],
   "reached_pages": [
    "https://lines.coscoshipping.com/",
@@ -2379,7 +2378,8 @@
    "https://lines.coscoshipping.com/werken-bij",
    "https://lines.coscoshipping.com/vacatures",
    "https://lines.coscoshipping.com/nl/vacatures",
-   "https://world.lines.coscoshipping.com/home/Recruiting/recruiting/recruiting"
+   "https://world.lines.coscoshipping.com/home/Recruiting/recruiting/recruiting",
+   "https://lines.coscoshipping.com/homeen/karriere.html"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -2874,8 +2874,7 @@
    "https://cet-logistics.com/werken-bij",
    "https://cet-logistics.com/vacatures",
    "https://cet-logistics.com/nl/vacatures",
-   "https://www.cet-logistics.com/en/carreiras",
-   "https://www.cet-logistics.com/en"
+   "https://www.cet-logistics.com/en/carreiras"
   ],
   "reached_pages": [
    "https://cet-logistics.com/",
@@ -5204,66 +5203,437 @@
   "notes": [],
   "checked_at": "2026-11-25"
  },
- "abbvie": {
+ "anthony-veder": {
   "source": {
    "type": "careerpage",
-   "url": "https://careers.abbvie.com/en/jobs"
+   "url": "https://anthonyveder.com/vacancies/"
   },
   "vendor": null,
   "checked_pages": [
-   "https://abbvie.com/",
-   "https://www.abbvie.com/",
-   "https://www.abbvie.nl/werken-bij-abbVie.html",
-   "https://careers.abbvie.com/en/jobs"
+   "https://anthonyveder.com/",
+   "https://www.anthonyveder.com/",
+   "https://anthonyveder.com/vacancies/"
   ],
   "reached_pages": [
-   "https://careers.abbvie.com/en/jobs"
+   "https://anthonyveder.com/",
+   "https://www.anthonyveder.com/",
+   "https://anthonyveder.com/vacancies/"
   ],
   "reason": "found",
-  "notes": [
-   "https://abbvie.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.abbvie.com/",
-   "https://www.abbvie.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.abbvie.com/",
-   "https://www.abbvie.nl/werken-bij-abbVie.html -> HTTPError: 403 Client Error: Forbidden for url: https://www.abbvie.nl/werken-bij-abbVie.html"
-  ],
-  "checked_at": "2026-11-28"
+  "notes": [],
+  "checked_at": "2026-11-29"
  },
- "dimerco-express": {
+ "at-forwarding": {
   "source": null,
   "vendor": null,
   "checked_pages": [
-   "https://dimerco.com/",
-   "https://www.dimerco.com/",
-   "https://dimerco.com/careers/",
-   "https://www.dimerco.com/careers",
-   "https://www.dimerco.com/en/careers",
-   "https://www.dimerco.com/careers/",
-   "https://www.dimerco.com/nl/werken-bij",
-   "https://www.dimerco.com/werken-bij",
-   "https://www.dimerco.com/vacatures",
-   "https://www.dimerco.com/nl/vacatures",
-   "https://www.dimerco.com/jobs",
-   "https://www.dimerco.com/en/jobs",
-   "https://www.dimerco.com/career",
-   "https://www.dimerco.com/en/career",
-   "https://dimerco.com/careers",
-   "https://dimerco.com/en/careers",
-   "https://dimerco.com/nl/werken-bij",
-   "https://dimerco.com/werken-bij",
-   "https://dimerco.com/vacatures",
-   "https://dimerco.com/nl/vacatures"
+   "https://atforwarding.eu/",
+   "https://www.atforwarding.eu/",
+   "https://www.atforwarding.eu/careers",
+   "https://www.atforwarding.eu/en/careers",
+   "https://www.atforwarding.eu/careers/",
+   "https://www.atforwarding.eu/nl/werken-bij",
+   "https://www.atforwarding.eu/werken-bij",
+   "https://www.atforwarding.eu/vacatures",
+   "https://www.atforwarding.eu/nl/vacatures",
+   "https://www.atforwarding.eu/jobs",
+   "https://www.atforwarding.eu/en/jobs",
+   "https://www.atforwarding.eu/career",
+   "https://www.atforwarding.eu/en/career",
+   "https://atforwarding.eu/careers",
+   "https://atforwarding.eu/en/careers",
+   "https://atforwarding.eu/careers/",
+   "https://atforwarding.eu/nl/werken-bij",
+   "https://atforwarding.eu/werken-bij",
+   "https://atforwarding.eu/vacatures",
+   "https://atforwarding.eu/nl/vacatures"
   ],
   "reached_pages": [
-   "https://dimerco.com/"
+   "https://atforwarding.eu/",
+   "https://www.atforwarding.eu/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
-   "https://www.dimerco.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/",
-   "https://dimerco.com/careers/ -> HTTPError: 403 Client Error: Forbidden for url: https://dimerco.com/careers/",
-   "https://www.dimerco.com/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/careers",
-   "https://www.dimerco.com/en/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/en/careers",
-   "https://www.dimerco.com/careers/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/careers/",
-   "https://www.dimerco.com/nl/werken-bij -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/nl/werken-bij"
+   "https://www.atforwarding.eu/careers -> HTTPError: 404 Client Error: Not Found for url: https://atforwarding.eu/careers",
+   "https://www.atforwarding.eu/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://atforwarding.eu/en/careers",
+   "https://www.atforwarding.eu/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://atforwarding.eu/careers/",
+   "https://www.atforwarding.eu/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://atforwarding.eu/nl/werken-bij",
+   "https://www.atforwarding.eu/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://atforwarding.eu/werken-bij",
+   "https://www.atforwarding.eu/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://atforwarding.eu/vacatures"
   ],
+  "checked_at": "2026-11-29"
+ },
+ "breadbox-shipping": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://breadbox-shipping.com/",
+   "https://www.breadbox-shipping.com/",
+   "https://www.breadbox-shipping.com/career/",
+   "https://www.breadbox-shipping.com/careers",
+   "https://www.breadbox-shipping.com/en/careers",
+   "https://www.breadbox-shipping.com/careers/",
+   "https://www.breadbox-shipping.com/nl/werken-bij",
+   "https://www.breadbox-shipping.com/werken-bij",
+   "https://www.breadbox-shipping.com/vacatures",
+   "https://www.breadbox-shipping.com/nl/vacatures",
+   "https://www.breadbox-shipping.com/jobs",
+   "https://www.breadbox-shipping.com/en/jobs",
+   "https://www.breadbox-shipping.com/career",
+   "https://www.breadbox-shipping.com/en/career",
+   "https://breadbox-shipping.com/careers",
+   "https://breadbox-shipping.com/en/careers",
+   "https://breadbox-shipping.com/careers/",
+   "https://breadbox-shipping.com/nl/werken-bij",
+   "https://breadbox-shipping.com/werken-bij",
+   "https://breadbox-shipping.com/vacatures",
+   "https://app.breadbox-shipping.com/public/document/11/breadbox-shipping-lines-open-positions-1160.pdf"
+  ],
+  "reached_pages": [
+   "https://breadbox-shipping.com/",
+   "https://www.breadbox-shipping.com/",
+   "https://www.breadbox-shipping.com/career/",
+   "https://www.breadbox-shipping.com/jobs",
+   "https://www.breadbox-shipping.com/career",
+   "https://www.breadbox-shipping.com/en/career",
+   "https://app.breadbox-shipping.com/public/document/11/breadbox-shipping-lines-open-positions-1160.pdf"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://www.breadbox-shipping.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.breadbox-shipping.com/careers",
+   "https://www.breadbox-shipping.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.breadbox-shipping.com/en/careers",
+   "https://www.breadbox-shipping.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://www.breadbox-shipping.com/careers/",
+   "https://www.breadbox-shipping.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.breadbox-shipping.com/nl/werken-bij",
+   "https://www.breadbox-shipping.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.breadbox-shipping.com/werken-bij",
+   "https://www.breadbox-shipping.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.breadbox-shipping.com/vacatures"
+  ],
+  "checked_at": "2026-11-29"
+ },
+ "china-cargo-airlines": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://ckair.com/",
+   "https://www.ckair.com/",
+   "https://www.ckair.com/careers",
+   "https://www.ckair.com/en/careers",
+   "https://www.ckair.com/careers/",
+   "https://www.ckair.com/nl/werken-bij",
+   "https://www.ckair.com/werken-bij",
+   "https://www.ckair.com/vacatures",
+   "https://www.ckair.com/nl/vacatures",
+   "https://www.ckair.com/jobs",
+   "https://www.ckair.com/en/jobs",
+   "https://www.ckair.com/career",
+   "https://www.ckair.com/en/career",
+   "https://ckair.com/careers",
+   "https://ckair.com/en/careers",
+   "https://ckair.com/careers/",
+   "https://ckair.com/nl/werken-bij",
+   "https://ckair.com/werken-bij",
+   "https://ckair.com/vacatures",
+   "https://ckair.com/nl/vacatures"
+  ],
+  "reached_pages": [
+   "https://ckair.com/",
+   "https://www.ckair.com/",
+   "https://www.ckair.com/careers",
+   "https://www.ckair.com/en/careers",
+   "https://www.ckair.com/careers/",
+   "https://www.ckair.com/nl/werken-bij",
+   "https://www.ckair.com/werken-bij",
+   "https://www.ckair.com/vacatures",
+   "https://www.ckair.com/nl/vacatures",
+   "https://www.ckair.com/jobs",
+   "https://www.ckair.com/en/jobs",
+   "https://www.ckair.com/career",
+   "https://www.ckair.com/en/career"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://ckair.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://ckair.com/careers",
+   "https://ckair.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://ckair.com/en/careers",
+   "https://ckair.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://ckair.com/careers/",
+   "https://ckair.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://ckair.com/nl/werken-bij",
+   "https://ckair.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://ckair.com/werken-bij",
+   "https://ckair.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://ckair.com/vacatures"
+  ],
+  "checked_at": "2026-11-29"
+ },
+ "gofo-logistics": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://gofo.com/",
+   "https://www.gofo.com/",
+   "https://www.gofo.com/careers",
+   "https://www.gofo.com/en/careers",
+   "https://www.gofo.com/careers/",
+   "https://www.gofo.com/nl/werken-bij",
+   "https://www.gofo.com/werken-bij",
+   "https://www.gofo.com/vacatures",
+   "https://www.gofo.com/nl/vacatures",
+   "https://www.gofo.com/jobs",
+   "https://www.gofo.com/en/jobs",
+   "https://www.gofo.com/career",
+   "https://www.gofo.com/en/career",
+   "https://gofo.com/careers",
+   "https://gofo.com/en/careers",
+   "https://gofo.com/careers/",
+   "https://gofo.com/nl/werken-bij",
+   "https://gofo.com/werken-bij",
+   "https://gofo.com/vacatures",
+   "https://gofo.com/nl/vacatures",
+   "https://www.gofo.com/nl/careers/",
+   "https://www.gofo.com/nl/en/careers/"
+  ],
+  "reached_pages": [
+   "https://gofo.com/",
+   "https://www.gofo.com/",
+   "https://www.gofo.com/careers",
+   "https://www.gofo.com/en/careers",
+   "https://www.gofo.com/careers/",
+   "https://www.gofo.com/werken-bij",
+   "https://www.gofo.com/vacatures",
+   "https://www.gofo.com/jobs",
+   "https://www.gofo.com/en/jobs",
+   "https://www.gofo.com/career",
+   "https://www.gofo.com/en/career",
+   "https://gofo.com/careers",
+   "https://gofo.com/en/careers",
+   "https://gofo.com/careers/",
+   "https://gofo.com/werken-bij",
+   "https://gofo.com/vacatures",
+   "https://www.gofo.com/nl/careers/",
+   "https://www.gofo.com/nl/en/careers/"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://www.gofo.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.gofo.com/nl/werken-bij",
+   "https://www.gofo.com/nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.gofo.com/nl/vacatures",
+   "https://gofo.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.gofo.com/nl/werken-bij",
+   "https://gofo.com/nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.gofo.com/nl/vacatures"
+  ],
+  "checked_at": "2026-11-29"
+ },
+ "mnx-global-logistics": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://aog.com/",
+   "https://www.aog.com/",
+   "https://www.aog.com/careers",
+   "https://www.aog.com/en/careers",
+   "https://www.aog.com/careers/",
+   "https://www.aog.com/nl/werken-bij",
+   "https://www.aog.com/werken-bij",
+   "https://www.aog.com/vacatures",
+   "https://www.aog.com/nl/vacatures",
+   "https://www.aog.com/jobs",
+   "https://www.aog.com/en/jobs",
+   "https://www.aog.com/career",
+   "https://www.aog.com/en/career",
+   "https://aog.com/careers",
+   "https://aog.com/en/careers",
+   "https://aog.com/careers/",
+   "https://aog.com/nl/werken-bij",
+   "https://aog.com/werken-bij",
+   "https://aog.com/vacatures",
+   "https://aog.com/nl/vacatures"
+  ],
+  "reached_pages": [
+   "https://aog.com/",
+   "https://www.aog.com/"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://www.aog.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://aog.com/careers",
+   "https://www.aog.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://aog.com/en/careers",
+   "https://www.aog.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://aog.com/careers/",
+   "https://www.aog.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://aog.com/nl/werken-bij",
+   "https://www.aog.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://aog.com/werken-bij",
+   "https://www.aog.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://aog.com/vacatures"
+  ],
+  "checked_at": "2026-11-29"
+ },
+ "nippon-cargo-airlines": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://rotterdamtransport.com/",
+   "https://www.rotterdamtransport.com/",
+   "https://www.rotterdamtransport.com/careers",
+   "https://www.rotterdamtransport.com/en/careers",
+   "https://www.rotterdamtransport.com/careers/",
+   "https://www.rotterdamtransport.com/nl/werken-bij",
+   "https://www.rotterdamtransport.com/werken-bij",
+   "https://www.rotterdamtransport.com/vacatures",
+   "https://www.rotterdamtransport.com/nl/vacatures",
+   "https://www.rotterdamtransport.com/jobs",
+   "https://www.rotterdamtransport.com/en/jobs",
+   "https://www.rotterdamtransport.com/career",
+   "https://www.rotterdamtransport.com/en/career",
+   "https://rotterdamtransport.com/careers",
+   "https://rotterdamtransport.com/en/careers",
+   "https://rotterdamtransport.com/careers/",
+   "https://rotterdamtransport.com/nl/werken-bij",
+   "https://rotterdamtransport.com/werken-bij",
+   "https://rotterdamtransport.com/vacatures",
+   "https://rotterdamtransport.com/nl/vacatures"
+  ],
+  "reached_pages": [
+   "https://rotterdamtransport.com/",
+   "https://www.rotterdamtransport.com/"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://www.rotterdamtransport.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/careers",
+   "https://www.rotterdamtransport.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/en/careers",
+   "https://www.rotterdamtransport.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/careers/",
+   "https://www.rotterdamtransport.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/nl/werken-bij",
+   "https://www.rotterdamtransport.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/werken-bij",
+   "https://www.rotterdamtransport.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/vacatures"
+  ],
+  "checked_at": "2026-11-29"
+ },
+ "ns-transport": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://nstransportation.com/",
+   "https://www.nstransportation.com/",
+   "https://www.nstransportation.com/careers",
+   "https://www.nstransportation.com/en/careers",
+   "https://www.nstransportation.com/careers/",
+   "https://www.nstransportation.com/nl/werken-bij",
+   "https://www.nstransportation.com/werken-bij",
+   "https://www.nstransportation.com/vacatures",
+   "https://www.nstransportation.com/nl/vacatures",
+   "https://www.nstransportation.com/jobs",
+   "https://www.nstransportation.com/en/jobs",
+   "https://www.nstransportation.com/career",
+   "https://www.nstransportation.com/en/career",
+   "https://nstransportation.com/careers",
+   "https://nstransportation.com/en/careers",
+   "https://nstransportation.com/careers/",
+   "https://nstransportation.com/nl/werken-bij",
+   "https://nstransportation.com/werken-bij",
+   "https://nstransportation.com/vacatures",
+   "https://nstransportation.com/nl/vacatures"
+  ],
+  "reached_pages": [
+   "https://nstransportation.com/",
+   "https://www.nstransportation.com/"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://www.nstransportation.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/careers",
+   "https://www.nstransportation.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/en/careers",
+   "https://www.nstransportation.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/careers/",
+   "https://www.nstransportation.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/nl/werken-bij",
+   "https://www.nstransportation.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/werken-bij",
+   "https://www.nstransportation.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/vacatures"
+  ],
+  "checked_at": "2026-11-29"
+ },
+ "wwl-als": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://rotterdamtransport.com/",
+   "https://www.rotterdamtransport.com/",
+   "https://www.rotterdamtransport.com/careers",
+   "https://www.rotterdamtransport.com/en/careers",
+   "https://www.rotterdamtransport.com/careers/",
+   "https://www.rotterdamtransport.com/nl/werken-bij",
+   "https://www.rotterdamtransport.com/werken-bij",
+   "https://www.rotterdamtransport.com/vacatures",
+   "https://www.rotterdamtransport.com/nl/vacatures",
+   "https://www.rotterdamtransport.com/jobs",
+   "https://www.rotterdamtransport.com/en/jobs",
+   "https://www.rotterdamtransport.com/career",
+   "https://www.rotterdamtransport.com/en/career",
+   "https://rotterdamtransport.com/careers",
+   "https://rotterdamtransport.com/en/careers",
+   "https://rotterdamtransport.com/careers/",
+   "https://rotterdamtransport.com/nl/werken-bij",
+   "https://rotterdamtransport.com/werken-bij",
+   "https://rotterdamtransport.com/vacatures",
+   "https://rotterdamtransport.com/nl/vacatures"
+  ],
+  "reached_pages": [
+   "https://rotterdamtransport.com/",
+   "https://www.rotterdamtransport.com/"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://www.rotterdamtransport.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/careers",
+   "https://www.rotterdamtransport.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/en/careers",
+   "https://www.rotterdamtransport.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/careers/",
+   "https://www.rotterdamtransport.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/nl/werken-bij",
+   "https://www.rotterdamtransport.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/werken-bij",
+   "https://www.rotterdamtransport.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/vacatures"
+  ],
+  "checked_at": "2026-11-29"
+ },
+ "euro-senko": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://senco.nl/",
+   "https://www.senco.nl/",
+   "https://www.senco.nl/careers",
+   "https://www.senco.nl/en/careers",
+   "https://www.senco.nl/careers/",
+   "https://www.senco.nl/nl/werken-bij",
+   "https://www.senco.nl/werken-bij",
+   "https://www.senco.nl/vacatures",
+   "https://www.senco.nl/nl/vacatures",
+   "https://www.senco.nl/jobs",
+   "https://www.senco.nl/en/jobs",
+   "https://www.senco.nl/career",
+   "https://www.senco.nl/en/career",
+   "https://senco.nl/careers",
+   "https://senco.nl/en/careers",
+   "https://senco.nl/careers/",
+   "https://senco.nl/nl/werken-bij",
+   "https://senco.nl/werken-bij",
+   "https://senco.nl/vacatures",
+   "https://senco.nl/nl/vacatures"
+  ],
+  "reached_pages": [
+   "https://senco.nl/",
+   "https://www.senco.nl/"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://www.senco.nl/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.senco.nl/nl/careers",
+   "https://www.senco.nl/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.senco.nl/nl/en/careers",
+   "https://www.senco.nl/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://www.senco.nl/nl/careers/",
+   "https://www.senco.nl/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.senco.nl/nl/werken-bij",
+   "https://www.senco.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.senco.nl/nl/werken-bij",
+   "https://www.senco.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.senco.nl/nl/vacatures"
+  ],
+  "checked_at": "2026-11-29"
+ },
+ "freight-international-holding": {
+  "source": {
+   "type": "careerpage",
+   "url": "https://cyberfreight.nl/vacatures/"
+  },
+  "vendor": null,
+  "checked_pages": [
+   "https://cyberfreight.nl/",
+   "https://www.cyberfreight.nl/",
+   "https://cyberfreight.nl/vacatures/"
+  ],
+  "reached_pages": [
+   "https://cyberfreight.nl/",
+   "https://www.cyberfreight.nl/",
+   "https://cyberfreight.nl/vacatures/"
+  ],
+  "reason": "found",
+  "notes": [],
   "checked_at": "2026-11-29"
  }
 }
