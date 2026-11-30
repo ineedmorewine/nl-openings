@@ -72,6 +72,15 @@ jobs:
                         flush=True)
                   continue
               print(f"\n=== {url}  ({len(markup)} characters)", flush=True)
+              if url.rstrip("/").endswith("robots.txt"):
+                  # Whether a platform permits automated collection is decided
+                  # by its own rules, so they are reported verbatim and in full
+                  # rather than summarised.
+                  text = re.sub(r"(?is)<[^>]+>", "", markup)
+                  for line in text.splitlines():
+                      if line.strip():
+                          print("   ", line.strip()[:200], flush=True)
+                  continue
               if len(markup) < SHORT:
                   # Too short to be a page. Usually an error worth reading whole.
                   print("    body:", " ".join(markup.split())[:1200], flush=True)
