@@ -1,0 +1,685 @@
+{
+ "generated_at": "2026-12-01",
+ "sources": [
+  {
+   "id": "linkedin-nl",
+   "board_id": "linkedin",
+   "country": "NL",
+   "platform": "LinkedIn Jobs",
+   "website": "https://www.linkedin.com/jobs/",
+   "status": "AUTOMATED_COLLECTION_RESTRICTED",
+   "why": "Refused to our agent by name. Collecting under a different user agent would be defeating the refusal, not complying with it. LinkedIn's own saved searches and email job alerts are the route it intends.",
+   "monitored": false,
+   "searches": [
+    {
+     "term": "transport planner",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=transport+planner&location=Netherlands"
+    },
+    {
+     "term": "transportplanner",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=transportplanner&location=Netherlands"
+    },
+    {
+     "term": "transport coordinator",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=transport+coordinator&location=Netherlands"
+    },
+    {
+     "term": "logistics coordinator",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=logistics+coordinator&location=Netherlands"
+    },
+    {
+     "term": "logistiek coordinator",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=logistiek+coordinator&location=Netherlands"
+    },
+    {
+     "term": "expediteur",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=expediteur&location=Netherlands"
+    },
+    {
+     "term": "freight forwarder",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=freight+forwarder&location=Netherlands"
+    },
+    {
+     "term": "operations specialist logistiek",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=operations+specialist+logistiek&location=Netherlands"
+    },
+    {
+     "term": "international logistics",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=international+logistics&location=Netherlands"
+    },
+    {
+     "term": "intermodal transport",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=intermodal+transport&location=Netherlands"
+    },
+    {
+     "term": "rail freight",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=rail+freight&location=Netherlands"
+    },
+    {
+     "term": "import export coordinator",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=import+export+coordinator&location=Netherlands"
+    },
+    {
+     "term": "customer operations logistics",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=customer+operations+logistics&location=Netherlands"
+    },
+    {
+     "term": "supply chain operations",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=supply+chain+operations&location=Netherlands"
+    }
+   ]
+  },
+  {
+   "id": "indeed-nl-nl",
+   "board_id": "indeed-nl",
+   "country": "NL",
+   "platform": "Indeed Netherlands",
+   "website": "https://nl.indeed.com/",
+   "status": "AUTOMATED_COLLECTION_RESTRICTED",
+   "why": "Indeed operates a partner programme for licensed job distribution. That is a commercial arrangement, not something this platform can assume.",
+   "monitored": false,
+   "searches": [
+    {
+     "term": "transport planner",
+     "url": "https://nl.indeed.com/jobs?q=transport+planner&l=Nederland"
+    },
+    {
+     "term": "transportplanner",
+     "url": "https://nl.indeed.com/jobs?q=transportplanner&l=Nederland"
+    },
+    {
+     "term": "transport coordinator",
+     "url": "https://nl.indeed.com/jobs?q=transport+coordinator&l=Nederland"
+    },
+    {
+     "term": "logistics coordinator",
+     "url": "https://nl.indeed.com/jobs?q=logistics+coordinator&l=Nederland"
+    },
+    {
+     "term": "logistiek coordinator",
+     "url": "https://nl.indeed.com/jobs?q=logistiek+coordinator&l=Nederland"
+    },
+    {
+     "term": "expediteur",
+     "url": "https://nl.indeed.com/jobs?q=expediteur&l=Nederland"
+    },
+    {
+     "term": "freight forwarder",
+     "url": "https://nl.indeed.com/jobs?q=freight+forwarder&l=Nederland"
+    },
+    {
+     "term": "operations specialist logistiek",
+     "url": "https://nl.indeed.com/jobs?q=operations+specialist+logistiek&l=Nederland"
+    },
+    {
+     "term": "international logistics",
+     "url": "https://nl.indeed.com/jobs?q=international+logistics&l=Nederland"
+    },
+    {
+     "term": "intermodal transport",
+     "url": "https://nl.indeed.com/jobs?q=intermodal+transport&l=Nederland"
+    },
+    {
+     "term": "rail freight",
+     "url": "https://nl.indeed.com/jobs?q=rail+freight&l=Nederland"
+    },
+    {
+     "term": "import export coordinator",
+     "url": "https://nl.indeed.com/jobs?q=import+export+coordinator&l=Nederland"
+    },
+    {
+     "term": "customer operations logistics",
+     "url": "https://nl.indeed.com/jobs?q=customer+operations+logistics&l=Nederland"
+    },
+    {
+     "term": "supply chain operations",
+     "url": "https://nl.indeed.com/jobs?q=supply+chain+operations&l=Nederland"
+    }
+   ]
+  },
+  {
+   "id": "nationale-vacaturebank-nl",
+   "board_id": "nationale-vacaturebank",
+   "country": "NL",
+   "platform": "Nationale Vacaturebank",
+   "website": "https://www.nationalevacaturebank.nl/",
+   "status": "AUTOMATED_COLLECTION_RESTRICTED",
+   "why": "The refusal names agents like ours, so it is a deliberate choice by the operator rather than an incidental rule.",
+   "monitored": false,
+   "searches": [
+    {
+     "term": "transport planner",
+     "url": "https://www.nationalevacaturebank.nl/vacature/zoeken?zoekterm=transport+planner"
+    },
+    {
+     "term": "transportplanner",
+     "url": "https://www.nationalevacaturebank.nl/vacature/zoeken?zoekterm=transportplanner"
+    },
+    {
+     "term": "transport coordinator",
+     "url": "https://www.nationalevacaturebank.nl/vacature/zoeken?zoekterm=transport+coordinator"
+    },
+    {
+     "term": "logistics coordinator",
+     "url": "https://www.nationalevacaturebank.nl/vacature/zoeken?zoekterm=logistics+coordinator"
+    },
+    {
+     "term": "logistiek coordinator",
+     "url": "https://www.nationalevacaturebank.nl/vacature/zoeken?zoekterm=logistiek+coordinator"
+    },
+    {
+     "term": "expediteur",
+     "url": "https://www.nationalevacaturebank.nl/vacature/zoeken?zoekterm=expediteur"
+    },
+    {
+     "term": "freight forwarder",
+     "url": "https://www.nationalevacaturebank.nl/vacature/zoeken?zoekterm=freight+forwarder"
+    },
+    {
+     "term": "operations specialist logistiek",
+     "url": "https://www.nationalevacaturebank.nl/vacature/zoeken?zoekterm=operations+specialist+logistiek"
+    },
+    {
+     "term": "international logistics",
+     "url": "https://www.nationalevacaturebank.nl/vacature/zoeken?zoekterm=international+logistics"
+    },
+    {
+     "term": "intermodal transport",
+     "url": "https://www.nationalevacaturebank.nl/vacature/zoeken?zoekterm=intermodal+transport"
+    },
+    {
+     "term": "rail freight",
+     "url": "https://www.nationalevacaturebank.nl/vacature/zoeken?zoekterm=rail+freight"
+    },
+    {
+     "term": "import export coordinator",
+     "url": "https://www.nationalevacaturebank.nl/vacature/zoeken?zoekterm=import+export+coordinator"
+    },
+    {
+     "term": "customer operations logistics",
+     "url": "https://www.nationalevacaturebank.nl/vacature/zoeken?zoekterm=customer+operations+logistics"
+    },
+    {
+     "term": "supply chain operations",
+     "url": "https://www.nationalevacaturebank.nl/vacature/zoeken?zoekterm=supply+chain+operations"
+    }
+   ]
+  },
+  {
+   "id": "iamexpat-nl",
+   "board_id": "iamexpat",
+   "country": "NL",
+   "platform": "IamExpat Jobs",
+   "website": "https://www.iamexpat.nl/career/jobs-netherlands",
+   "status": "WRITTEN_PERMISSION_REQUIRED",
+   "why": "The offered RSS service is the one interface the operator intends for reuse, and a personal non-commercial feed read may fall inside it. Whether a jobs feed exists and whether it covers this use are both unconfirmed, so nothing is collected until they are.",
+   "monitored": false,
+   "searches": [
+    {
+     "term": "transport planner",
+     "url": "https://www.iamexpat.nl/career/jobs-netherlands/search?keywords=transport+planner"
+    },
+    {
+     "term": "transportplanner",
+     "url": "https://www.iamexpat.nl/career/jobs-netherlands/search?keywords=transportplanner"
+    },
+    {
+     "term": "transport coordinator",
+     "url": "https://www.iamexpat.nl/career/jobs-netherlands/search?keywords=transport+coordinator"
+    },
+    {
+     "term": "logistics coordinator",
+     "url": "https://www.iamexpat.nl/career/jobs-netherlands/search?keywords=logistics+coordinator"
+    },
+    {
+     "term": "logistiek coordinator",
+     "url": "https://www.iamexpat.nl/career/jobs-netherlands/search?keywords=logistiek+coordinator"
+    },
+    {
+     "term": "expediteur",
+     "url": "https://www.iamexpat.nl/career/jobs-netherlands/search?keywords=expediteur"
+    },
+    {
+     "term": "freight forwarder",
+     "url": "https://www.iamexpat.nl/career/jobs-netherlands/search?keywords=freight+forwarder"
+    },
+    {
+     "term": "operations specialist logistiek",
+     "url": "https://www.iamexpat.nl/career/jobs-netherlands/search?keywords=operations+specialist+logistiek"
+    },
+    {
+     "term": "international logistics",
+     "url": "https://www.iamexpat.nl/career/jobs-netherlands/search?keywords=international+logistics"
+    },
+    {
+     "term": "intermodal transport",
+     "url": "https://www.iamexpat.nl/career/jobs-netherlands/search?keywords=intermodal+transport"
+    },
+    {
+     "term": "rail freight",
+     "url": "https://www.iamexpat.nl/career/jobs-netherlands/search?keywords=rail+freight"
+    },
+    {
+     "term": "import export coordinator",
+     "url": "https://www.iamexpat.nl/career/jobs-netherlands/search?keywords=import+export+coordinator"
+    },
+    {
+     "term": "customer operations logistics",
+     "url": "https://www.iamexpat.nl/career/jobs-netherlands/search?keywords=customer+operations+logistics"
+    },
+    {
+     "term": "supply chain operations",
+     "url": "https://www.iamexpat.nl/career/jobs-netherlands/search?keywords=supply+chain+operations"
+    }
+   ]
+  },
+  {
+   "id": "undutchables-nl",
+   "board_id": "undutchables",
+   "country": "NL",
+   "platform": "Undutchables",
+   "website": "https://undutchables.nl/",
+   "status": "NOT_YET_VERIFIED",
+   "why": "The most promising of the ten on the technical evidence, and the only one worth asking about. A short written request to the agency would settle it, and as a recruitment agency it has a commercial reason to say yes.",
+   "monitored": false,
+   "searches": [
+    {
+     "term": "transport planner",
+     "url": "https://undutchables.nl/vacancies?search=transport+planner"
+    },
+    {
+     "term": "transportplanner",
+     "url": "https://undutchables.nl/vacancies?search=transportplanner"
+    },
+    {
+     "term": "transport coordinator",
+     "url": "https://undutchables.nl/vacancies?search=transport+coordinator"
+    },
+    {
+     "term": "logistics coordinator",
+     "url": "https://undutchables.nl/vacancies?search=logistics+coordinator"
+    },
+    {
+     "term": "logistiek coordinator",
+     "url": "https://undutchables.nl/vacancies?search=logistiek+coordinator"
+    },
+    {
+     "term": "expediteur",
+     "url": "https://undutchables.nl/vacancies?search=expediteur"
+    },
+    {
+     "term": "freight forwarder",
+     "url": "https://undutchables.nl/vacancies?search=freight+forwarder"
+    },
+    {
+     "term": "operations specialist logistiek",
+     "url": "https://undutchables.nl/vacancies?search=operations+specialist+logistiek"
+    },
+    {
+     "term": "international logistics",
+     "url": "https://undutchables.nl/vacancies?search=international+logistics"
+    },
+    {
+     "term": "intermodal transport",
+     "url": "https://undutchables.nl/vacancies?search=intermodal+transport"
+    },
+    {
+     "term": "rail freight",
+     "url": "https://undutchables.nl/vacancies?search=rail+freight"
+    },
+    {
+     "term": "import export coordinator",
+     "url": "https://undutchables.nl/vacancies?search=import+export+coordinator"
+    },
+    {
+     "term": "customer operations logistics",
+     "url": "https://undutchables.nl/vacancies?search=customer+operations+logistics"
+    },
+    {
+     "term": "supply chain operations",
+     "url": "https://undutchables.nl/vacancies?search=supply+chain+operations"
+    }
+   ]
+  },
+  {
+   "id": "linkedin-de",
+   "board_id": "linkedin",
+   "country": "DE",
+   "platform": "LinkedIn Jobs",
+   "website": "https://www.linkedin.com/jobs/",
+   "status": "AUTOMATED_COLLECTION_RESTRICTED",
+   "why": "Refused to our agent by name. Collecting under a different user agent would be defeating the refusal, not complying with it. LinkedIn's own saved searches and email job alerts are the route it intends.",
+   "monitored": false,
+   "searches": [
+    {
+     "term": "Transportplaner",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=Transportplaner&location=Germany"
+    },
+    {
+     "term": "Disponent",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=Disponent&location=Germany"
+    },
+    {
+     "term": "Speditionsdisponent",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=Speditionsdisponent&location=Germany"
+    },
+    {
+     "term": "Speditionskaufmann",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=Speditionskaufmann&location=Germany"
+    },
+    {
+     "term": "Sachbearbeiter Logistik",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=Sachbearbeiter+Logistik&location=Germany"
+    },
+    {
+     "term": "Logistikkoordinator",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=Logistikkoordinator&location=Germany"
+    },
+    {
+     "term": "Transportkoordinator",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=Transportkoordinator&location=Germany"
+    },
+    {
+     "term": "Internationale Logistik",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=Internationale+Logistik&location=Germany"
+    },
+    {
+     "term": "Import Export Sachbearbeiter",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=Import+Export+Sachbearbeiter&location=Germany"
+    },
+    {
+     "term": "Supply Chain Specialist",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=Supply+Chain+Specialist&location=Germany"
+    },
+    {
+     "term": "Fuhrparkdisponent",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=Fuhrparkdisponent&location=Germany"
+    },
+    {
+     "term": "Verkehrsplaner",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=Verkehrsplaner&location=Germany"
+    },
+    {
+     "term": "transport planner",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=transport+planner&location=Germany"
+    },
+    {
+     "term": "operations specialist logistics",
+     "url": "https://www.linkedin.com/jobs/search/?keywords=operations+specialist+logistics&location=Germany"
+    }
+   ]
+  },
+  {
+   "id": "indeed-de-de",
+   "board_id": "indeed-de",
+   "country": "DE",
+   "platform": "Indeed Germany",
+   "website": "https://de.indeed.com/",
+   "status": "AUTOMATED_COLLECTION_RESTRICTED",
+   "why": "Same position as the Dutch site.",
+   "monitored": false,
+   "searches": [
+    {
+     "term": "Transportplaner",
+     "url": "https://de.indeed.com/jobs?q=Transportplaner&l=Deutschland"
+    },
+    {
+     "term": "Disponent",
+     "url": "https://de.indeed.com/jobs?q=Disponent&l=Deutschland"
+    },
+    {
+     "term": "Speditionsdisponent",
+     "url": "https://de.indeed.com/jobs?q=Speditionsdisponent&l=Deutschland"
+    },
+    {
+     "term": "Speditionskaufmann",
+     "url": "https://de.indeed.com/jobs?q=Speditionskaufmann&l=Deutschland"
+    },
+    {
+     "term": "Sachbearbeiter Logistik",
+     "url": "https://de.indeed.com/jobs?q=Sachbearbeiter+Logistik&l=Deutschland"
+    },
+    {
+     "term": "Logistikkoordinator",
+     "url": "https://de.indeed.com/jobs?q=Logistikkoordinator&l=Deutschland"
+    },
+    {
+     "term": "Transportkoordinator",
+     "url": "https://de.indeed.com/jobs?q=Transportkoordinator&l=Deutschland"
+    },
+    {
+     "term": "Internationale Logistik",
+     "url": "https://de.indeed.com/jobs?q=Internationale+Logistik&l=Deutschland"
+    },
+    {
+     "term": "Import Export Sachbearbeiter",
+     "url": "https://de.indeed.com/jobs?q=Import+Export+Sachbearbeiter&l=Deutschland"
+    },
+    {
+     "term": "Supply Chain Specialist",
+     "url": "https://de.indeed.com/jobs?q=Supply+Chain+Specialist&l=Deutschland"
+    },
+    {
+     "term": "Fuhrparkdisponent",
+     "url": "https://de.indeed.com/jobs?q=Fuhrparkdisponent&l=Deutschland"
+    },
+    {
+     "term": "Verkehrsplaner",
+     "url": "https://de.indeed.com/jobs?q=Verkehrsplaner&l=Deutschland"
+    },
+    {
+     "term": "transport planner",
+     "url": "https://de.indeed.com/jobs?q=transport+planner&l=Deutschland"
+    },
+    {
+     "term": "operations specialist logistics",
+     "url": "https://de.indeed.com/jobs?q=operations+specialist+logistics&l=Deutschland"
+    }
+   ]
+  },
+  {
+   "id": "stepstone-de",
+   "board_id": "stepstone",
+   "country": "DE",
+   "platform": "StepStone Germany",
+   "website": "https://www.stepstone.de/",
+   "status": "AUTOMATED_COLLECTION_RESTRICTED",
+   "why": "The prohibition is explicit and recent, dated 6 November 2025.",
+   "monitored": false,
+   "searches": [
+    {
+     "term": "Transportplaner",
+     "url": "https://www.stepstone.de/jobs/transportplaner"
+    },
+    {
+     "term": "Disponent",
+     "url": "https://www.stepstone.de/jobs/disponent"
+    },
+    {
+     "term": "Speditionsdisponent",
+     "url": "https://www.stepstone.de/jobs/speditionsdisponent"
+    },
+    {
+     "term": "Speditionskaufmann",
+     "url": "https://www.stepstone.de/jobs/speditionskaufmann"
+    },
+    {
+     "term": "Sachbearbeiter Logistik",
+     "url": "https://www.stepstone.de/jobs/sachbearbeiter-logistik"
+    },
+    {
+     "term": "Logistikkoordinator",
+     "url": "https://www.stepstone.de/jobs/logistikkoordinator"
+    },
+    {
+     "term": "Transportkoordinator",
+     "url": "https://www.stepstone.de/jobs/transportkoordinator"
+    },
+    {
+     "term": "Internationale Logistik",
+     "url": "https://www.stepstone.de/jobs/internationale-logistik"
+    },
+    {
+     "term": "Import Export Sachbearbeiter",
+     "url": "https://www.stepstone.de/jobs/import-export-sachbearbeiter"
+    },
+    {
+     "term": "Supply Chain Specialist",
+     "url": "https://www.stepstone.de/jobs/supply-chain-specialist"
+    },
+    {
+     "term": "Fuhrparkdisponent",
+     "url": "https://www.stepstone.de/jobs/fuhrparkdisponent"
+    },
+    {
+     "term": "Verkehrsplaner",
+     "url": "https://www.stepstone.de/jobs/verkehrsplaner"
+    },
+    {
+     "term": "transport planner",
+     "url": "https://www.stepstone.de/jobs/transport-planner"
+    },
+    {
+     "term": "operations specialist logistics",
+     "url": "https://www.stepstone.de/jobs/operations-specialist-logistics"
+    }
+   ]
+  },
+  {
+   "id": "arbeitsagentur-de",
+   "board_id": "arbeitsagentur",
+   "country": "DE",
+   "platform": "Bundesagentur fur Arbeit Jobsuche",
+   "website": "https://www.arbeitsagentur.de/jobsuche/",
+   "status": "AUTOMATED_COLLECTION_RESTRICTED",
+   "why": "This corrects an earlier classification of this source as collectable, which rested on the robots.txt alone and was wrong. There is also no official API: the endpoint third parties use is an undocumented internal one reached with a key taken from the agency's own app, and section 2a(3) covers exactly that.",
+   "monitored": false,
+   "searches": [
+    {
+     "term": "Transportplaner",
+     "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=Transportplaner&wo=Deutschland"
+    },
+    {
+     "term": "Disponent",
+     "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=Disponent&wo=Deutschland"
+    },
+    {
+     "term": "Speditionsdisponent",
+     "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=Speditionsdisponent&wo=Deutschland"
+    },
+    {
+     "term": "Speditionskaufmann",
+     "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=Speditionskaufmann&wo=Deutschland"
+    },
+    {
+     "term": "Sachbearbeiter Logistik",
+     "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=Sachbearbeiter+Logistik&wo=Deutschland"
+    },
+    {
+     "term": "Logistikkoordinator",
+     "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=Logistikkoordinator&wo=Deutschland"
+    },
+    {
+     "term": "Transportkoordinator",
+     "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=Transportkoordinator&wo=Deutschland"
+    },
+    {
+     "term": "Internationale Logistik",
+     "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=Internationale+Logistik&wo=Deutschland"
+    },
+    {
+     "term": "Import Export Sachbearbeiter",
+     "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=Import+Export+Sachbearbeiter&wo=Deutschland"
+    },
+    {
+     "term": "Supply Chain Specialist",
+     "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=Supply+Chain+Specialist&wo=Deutschland"
+    },
+    {
+     "term": "Fuhrparkdisponent",
+     "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=Fuhrparkdisponent&wo=Deutschland"
+    },
+    {
+     "term": "Verkehrsplaner",
+     "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=Verkehrsplaner&wo=Deutschland"
+    },
+    {
+     "term": "transport planner",
+     "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=transport+planner&wo=Deutschland"
+    },
+    {
+     "term": "operations specialist logistics",
+     "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=operations+specialist+logistics&wo=Deutschland"
+    }
+   ]
+  },
+  {
+   "id": "xing-de",
+   "board_id": "xing",
+   "country": "DE",
+   "platform": "XING Jobs",
+   "website": "https://www.xing.com/jobs",
+   "status": "WRITTEN_PERMISSION_REQUIRED",
+   "why": "This corrects an earlier classification of this source as collectable. A named permission in robots.txt for one path is not permission for every kind of collection or for storing and republishing the content, and it cannot override terms that have not been read. The named Allow is real and worth pursuing in writing.",
+   "monitored": false,
+   "searches": [
+    {
+     "term": "Transportplaner",
+     "url": "https://www.xing.com/jobs/search?keywords=Transportplaner"
+    },
+    {
+     "term": "Disponent",
+     "url": "https://www.xing.com/jobs/search?keywords=Disponent"
+    },
+    {
+     "term": "Speditionsdisponent",
+     "url": "https://www.xing.com/jobs/search?keywords=Speditionsdisponent"
+    },
+    {
+     "term": "Speditionskaufmann",
+     "url": "https://www.xing.com/jobs/search?keywords=Speditionskaufmann"
+    },
+    {
+     "term": "Sachbearbeiter Logistik",
+     "url": "https://www.xing.com/jobs/search?keywords=Sachbearbeiter+Logistik"
+    },
+    {
+     "term": "Logistikkoordinator",
+     "url": "https://www.xing.com/jobs/search?keywords=Logistikkoordinator"
+    },
+    {
+     "term": "Transportkoordinator",
+     "url": "https://www.xing.com/jobs/search?keywords=Transportkoordinator"
+    },
+    {
+     "term": "Internationale Logistik",
+     "url": "https://www.xing.com/jobs/search?keywords=Internationale+Logistik"
+    },
+    {
+     "term": "Import Export Sachbearbeiter",
+     "url": "https://www.xing.com/jobs/search?keywords=Import+Export+Sachbearbeiter"
+    },
+    {
+     "term": "Supply Chain Specialist",
+     "url": "https://www.xing.com/jobs/search?keywords=Supply+Chain+Specialist"
+    },
+    {
+     "term": "Fuhrparkdisponent",
+     "url": "https://www.xing.com/jobs/search?keywords=Fuhrparkdisponent"
+    },
+    {
+     "term": "Verkehrsplaner",
+     "url": "https://www.xing.com/jobs/search?keywords=Verkehrsplaner"
+    },
+    {
+     "term": "transport planner",
+     "url": "https://www.xing.com/jobs/search?keywords=transport+planner"
+    },
+    {
+     "term": "operations specialist logistics",
+     "url": "https://www.xing.com/jobs/search?keywords=operations+specialist+logistics"
+    }
+   ]
+  }
+ ]
+}

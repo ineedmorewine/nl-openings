@@ -478,3 +478,66 @@ button.linklike {
   background: var(--sheet);
 }
 
+
+/* Search links: the platforms whose vacancies we may not read. Laid out as
+   chips because the term is the thing she clicks, not the platform. */
+.country-heading {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: calc(var(--space) * 1.5) 0 0;
+}
+
+.search-source {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--sheet);
+  padding: var(--space);
+  margin-top: var(--space);
+}
+
+.search-source h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.search-source .why {
+  margin: 4px 0 var(--space);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.search-terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.search-term {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--ground);
+  color: var(--ink);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.search-term:hover,
+.search-term:focus-visible {
+  border-color: var(--moss);
+  background: var(--sheet);
+}
+
+.search-source h3 a {
+  color: var(--ink);
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+
+.search-source h3 a:hover,
+.search-source h3 a:focus-visible {
+  text-decoration-color: var(--moss);
+}

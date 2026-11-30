@@ -797,3 +797,48 @@ class TheDutchRegisterIsNotAppliedToGermany(unittest.TestCase):
         companies = raw["companies"] if isinstance(raw, dict) else raw
         for company in companies:
             self.assertIn(company.get("country"), ("NL", "DE"), company["id"])
+
+
+class SearchLinksAreNotMonitoredSources(unittest.TestCase):
+    """Eight of the ten platforms may not be collected from, so they appear as
+    links that open their own search. A link reads nothing and must never be
+    counted as a source we monitor."""
+
+    def setUp(self):
+        from collector import searches
+        boards = json.loads((REPO / "config" / "boards.json").read_text())["boards"]
+        self.built = searches.build(boards)
+        self.by_id = {s["id"]: s for s in self.built}
+
+    def test_every_platform_gets_links_in_each_country_it_serves(self):
+        self.assertEqual(len(self.built), 10)
+        for source in self.built:
+            self.assertIn(source["country"], ("NL", "DE"))
+            self.assertTrue(source["searches"])
+
+    def test_none_of_them_claims_to_be_monitored(self):
+        for source in self.built:
+            self.assertFalse(source["monitored"], source["id"])
+
+    def test_each_carries_the_permission_status_that_made_it_a_link(self):
+        for source in self.built:
+            self.assertIn(source["status"],
+                          ("AUTOMATED_COLLECTION_RESTRICTED",
+                           "WRITTEN_PERMISSION_REQUIRED", "NOT_YET_VERIFIED"))
+
+    def test_a_link_only_opens_a_search_and_carries_no_data(self):
+        """The link is an address on the platform's own site, nothing more."""
+        for source in self.built:
+            for search in source["searches"]:
+                self.assertTrue(search["url"].startswith("https://"), source["id"])
+                self.assertIn("term", search)
+
+    def test_the_german_searches_use_german_titles(self):
+        german = self.by_id["xing-de"]
+        terms = {search["term"] for search in german["searches"]}
+        self.assertTrue({"Disponent", "Speditionsdisponent", "Transportplaner"} <= terms)
+
+    def test_the_dutch_searches_use_dutch_titles(self):
+        dutch = self.by_id["indeed-nl-nl"]
+        terms = {search["term"] for search in dutch["searches"]}
+        self.assertTrue({"expediteur", "transportplanner"} <= terms)

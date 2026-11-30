@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from .adapters import ADAPTERS, careerpage
-from . import directory, expatboard
+from . import directory, expatboard, searches
 from .discovery import career_links, detect_source, discover, find_domain, homepages
 from .render import BrowserUnavailable, PageRenderer
 from .assess import ASSESSMENT_RULES, assess
@@ -42,6 +42,8 @@ DIRECTORY_FILE = DATA_DIR / "directory.json"
 # means most never are: 443 of 1591 vacancies were still carrying the verdicts
 # of three rule versions ago.
 DESCRIPTIONS_FILE = ROOT / "data" / "descriptions.json"
+BOARDS_FILE = ROOT / "config" / "boards.json"
+SEARCHES_FILE = DATA_DIR / "searches.json"
 KEPT_DESCRIPTION = 4000
 BOARD_SECONDS = 300
 # No single employer may hold the run. A collection spent three hours on 107
@@ -676,6 +678,12 @@ def main(argv=None):
             reads_descriptions=descriptions_work(
                 entry, before, ADAPTERS.get((entry.get("method") or "").split(" ")[0])),
         ))
+    # Links to the platforms we may not collect from. Refreshed every run so a
+    # change to a permission status reaches the page with everything else.
+    boards = load_json(BOARDS_FILE, {"boards": []})
+    save_json(SEARCHES_FILE, {"generated_at": today,
+                              "sources": searches.build(boards["boards"])})
+
     save_json(DIRECTORY_FILE, {"generated_at": now,
                                "summary": directory.summary(directory_rows),
                                "companies": directory_rows})

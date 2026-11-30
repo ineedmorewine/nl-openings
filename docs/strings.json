@@ -131,5 +131,14 @@
   "cover_unconfigured": "No careers page yet",
   "source_record": "{state} · {ats} · last read {success} · {jobs} vacancies{why}",
   "source_no_ats": "no recruitment system identified",
-  "source_never": "never"
+  "source_never": "never",
+  "tab_searches": "Search links",
+  "lede_searches": "Platforms that do not allow us to read their vacancies. These open their own search, with your terms already filled in. Nothing here is monitored, so a vacancy will not appear in your list because of it.",
+  "empty_searches": "No search links yet.",
+  "count_search_sources": "{n} platforms",
+  "country_NL": "Netherlands",
+  "country_DE": "Germany",
+  "permission_AUTOMATED_COLLECTION_RESTRICTED": "This platform does not permit automated collection, so its vacancies are not read.",
+  "permission_WRITTEN_PERMISSION_REQUIRED": "Permission to collect from this platform has not been established, so its vacancies are not read.",
+  "permission_NOT_YET_VERIFIED": "Whether this platform permits collection is not yet known, so its vacancies are not read."
 }

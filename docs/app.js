@@ -231,7 +231,7 @@ function renderTabs() {
     button.replaceChildren(document.createTextNode(label));
     if (tab in counts) button.append(el("span", { className: "tab-count", text: String(counts[tab]) }));
   }
-  $("toolbar").hidden = state.ui.tab === "sources" || state.ui.tab === "board";
+  $("toolbar").hidden = ["sources", "board", "searches"].includes(state.ui.tab);
   $("sort").hidden = state.ui.tab !== "all";
 }
 
@@ -447,8 +447,44 @@ function renderBoard() {
     : [el("p", { className: "empty", text: t("empty_board") })]));
 }
 
+function renderSearchLinks() {
+  // The platforms we may not collect from. Each one opens its own search in
+  // her browser, which reads nothing and stores nothing here.
+  const lede = $("lede");
+  lede.textContent = t("lede_searches");
+  lede.hidden = false;
+  const byCountry = new Map();
+  for (const source of state.searches) {
+    if (!byCountry.has(source.country)) byCountry.set(source.country, []);
+    byCountry.get(source.country).push(source);
+  }
+  const sections = [];
+  for (const [country, sources] of byCountry) {
+    sections.push(el("h2", { className: "country-heading", text: t(`country_${country}`) }));
+    for (const source of sources) {
+      sections.push(el("article", { className: "search-source" }, [
+        el("h3", {}, [el("a", {
+          href: safeUrl(source.website), target: "_blank", rel: "noopener",
+          text: source.platform,
+        })]),
+        el("p", { className: "why", text: t(`permission_${source.status}`) }),
+        el("div", { className: "search-terms" }, source.searches.map((search) =>
+          el("a", {
+            className: "search-term", href: safeUrl(search.url),
+            target: "_blank", rel: "noopener", text: search.term,
+          }))),
+      ]));
+    }
+  }
+  $("count").replaceChildren(document.createTextNode(
+    t("count_search_sources", { n: state.searches.length })));
+  $("list").replaceChildren(...(sections.length ? sections
+    : [el("p", { className: "empty", text: t("empty_searches") })]));
+}
+
 function renderJobs() {
   if (state.ui.tab === "board") return renderBoard();
+  if (state.ui.tab === "searches") return renderSearchLinks();
   const list = $("list");
   if (!state.generatedAt) {
     $("count").textContent = "";
@@ -718,6 +754,8 @@ async function start() {
     // A second source, added later: an older collection has no file for it yet.
     const board = await loadJson("data/board_jobs.json").catch(() => ({ jobs: [] }));
     const directory = await loadJson("data/directory.json").catch(() => ({ companies: [] }));
+    const searches = await loadJson("data/searches.json").catch(() => ({ sources: [] }));
+    state.searches = searches.sources || [];
     state.directory = directory.companies || [];
     state.directoryById = new Map(state.directory.map((row) => [row.id, row]));
     state.board = board.jobs || [];
