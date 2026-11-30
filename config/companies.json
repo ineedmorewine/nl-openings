@@ -1351,9 +1351,10 @@
       ],
       "group": "forwarders",
       "domain": "qbex.nl",
-      "careers_url": null,
+      "careers_url": "https://qbex.nl/about-us/careers",
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_verified": "2026-11-30"
     },
     {
       "id": "rapid-logistics",
@@ -1365,7 +1366,8 @@
       "domain": "rapidlogistics.nl",
       "careers_url": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_status": "publishes_via_job_boards"
     },
     {
       "id": "rhenus",
@@ -1400,9 +1402,10 @@
       ],
       "group": "forwarders",
       "domain": "samsungsds.com",
-      "careers_url": null,
+      "careers_url": "https://www.samsungsds.com/eu/careers/careers.html",
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_verified": "2026-11-30"
     },
     {
       "id": "samyang-logistics-europe",
@@ -1594,9 +1597,10 @@
       ],
       "group": "forwarders",
       "domain": "ups.com",
-      "careers_url": null,
+      "careers_url": "https://www.jobs-ups.com/",
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_verified": "2026-11-30"
     },
     {
       "id": "world-asia-logistics",
@@ -1619,7 +1623,8 @@
       "domain": "worldfreight.nl",
       "careers_url": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_status": "publishes_via_job_boards"
     },
     {
       "id": "yamato-transport-europe",
@@ -1631,7 +1636,8 @@
       "domain": "yamatoeurope.com",
       "careers_url": null,
       "source": null,
-      "extra_keywords": []
+      "extra_keywords": [],
+      "careers_status": "site_times_out"
     },
     {
       "id": "yusen-logistics",
