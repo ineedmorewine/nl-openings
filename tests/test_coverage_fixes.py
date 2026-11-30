@@ -1158,3 +1158,21 @@ class NoResultIsLostToAMissingFolder(unittest.TestCase):
         for name in ("JOBS_FILE", "DESCRIPTIONS_FILE", "DIRECTORY_FILE"):
             folder = Path(getattr(run, name)).parent
             self.assertTrue(folder.is_dir(), f"{name} writes into a missing {folder}")
+
+
+class AnAdapterWithNoDescribeStepReadsNothing(unittest.TestCase):
+    """DP World went on reporting readable descriptions after the Oracle
+    describe step was removed, because the previous run's value was kept."""
+
+    def test_a_missing_step_overrides_what_an_earlier_run_recorded(self):
+        from types import SimpleNamespace
+        self.assertFalse(run.descriptions_work(
+            {}, {"reads_descriptions": True}, SimpleNamespace(fetch=lambda *a: [])))
+
+    def test_a_step_that_exists_is_still_judged_on_its_results(self):
+        from types import SimpleNamespace
+        adapter = SimpleNamespace(fetch=lambda *a: [], describe=lambda *a: {})
+        self.assertTrue(run.descriptions_work(
+            {"descriptions_attempted": 5, "descriptions_read": 5}, {}, adapter))
+        self.assertFalse(run.descriptions_work(
+            {"descriptions_attempted": 5, "descriptions_read": 0}, {}, adapter))

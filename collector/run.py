@@ -197,14 +197,18 @@ def second_opinion(net, company, discovery_cache, source=None):
     return {"jobs": jobs, "params": params} if jobs else None
 
 
-def descriptions_work(entry, before):
+def descriptions_work(entry, before, adapter=None):
     """Whether reading this employer's advertisements actually yields text.
 
     An adapter having a describe step is an intention. What belongs in the
     directory is the outcome, carried over from the last run that tried.
+    An adapter with no describe step at all cannot yield text, whatever an
+    earlier run recorded: DP World kept reporting readable descriptions from
+    a step that had since been removed as unworkable.
     """
-    attempted = entry.get("descriptions_attempted")
-    if attempted:
+    if adapter is not None and not hasattr(adapter, "describe"):
+        return False
+    if entry.get("descriptions_attempted"):
         return bool(entry.get("descriptions_read"))
     return bool(before.get("reads_descriptions"))
 
@@ -648,7 +652,8 @@ def main(argv=None):
             last_ok=(entry.get("checked_at") if succeeded else before.get("last_success")),
             last_try=entry.get("checked_at") or before.get("last_attempt"),
             renders_in_browser="rendered" in (entry.get("method") or ""),
-            reads_descriptions=descriptions_work(entry, before),
+            reads_descriptions=descriptions_work(
+                entry, before, ADAPTERS.get((entry.get("method") or "").split(" ")[0])),
         ))
     save_json(DIRECTORY_FILE, {"generated_at": now,
                                "summary": directory.summary(directory_rows),

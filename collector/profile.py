@@ -179,7 +179,8 @@ RESPONSIBILITIES = [
         "label": "Transport management and ERP systems",
         "weight": 2,
         "patterns": [r"\btms\b", r"transport\s+management\s+system", r"\berp\b", r"alpega",
-                     r"transwide", r"\bwms\b", r"sap", r"portal", r"systeem", r"excel"],
+                     r"transwide", r"\bwms\b", r"\bsap\b", r"klantportaal",
+                     r"logistiek\w*\s+systeem", r"transportsysteem", r"excel"],
         "cv": "Worked daily in Alpega TMS, Transwide, customer TMS portals and company ERP "
               "systems, including slot-booked loading through customer systems.",
     },
@@ -275,6 +276,12 @@ OFF_TARGET_WORDS = [
     r"warehouse\s+(manager|teamleider|supervisor)", r"magazijn\s?(manager|chef)",
     r"telesales", r"business\s+development\s+(director|manager)", r"\bai\s+engineer\b",
     r"applied\s+ai", r"office\s+manager", r"management\s+assistent",
+    # Planning people is a different job from planning freight, and the word
+    # "planner" alone does not tell them apart. DSV's Personeelsplanner, who
+    # rosters warehouse staff, outscored its own transport planners.
+    r"personeel\w*planner", r"personeelsplanning", r"workforce\s+plann",
+    r"\bintercedent\b", r"blue\s+collars?", r"uitzendkracht",
+    r"recruitment\s+consultant", r"\bplanner\s+uitzend",
 ]
 
 # Sentences that describe the employer rather than the job. DSV's blurb, "we

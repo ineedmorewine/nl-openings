@@ -646,3 +646,24 @@ class WordsThatOnlyLookLikeDuties(unittest.TestCase):
             "Capacity from carriers; preparing and following up on quotations "
             "and transport requests; monitoring transports.")
         self.assertIn("monitoring transports", kept)
+
+
+class PlanningPeopleIsNotPlanningFreight(unittest.TestCase):
+    """DSV's Personeelsplanner, who rosters warehouse staff, scored 80 and
+    outranked DSV's own transport planners."""
+
+    def test_a_staff_planner_is_off_target(self):
+        from collector import assess
+        text = ("Jij bent de go-to persoon voor de inzet van onze blue collars. "
+                "Op basis van competenties en beschikbaarheid maak jij een planning "
+                "met behulp van ons workforce management systeem. Je geeft advies "
+                "aan de warehouse managers en supervisors en analyseert de "
+                "kpi-rapportages van onze vestigingen elke week opnieuw.")
+        result = assess.assess("Personeelsplanner", text, {"group": "road_rail"})
+        self.assertTrue(result["off_target"])
+        self.assertLess(result["score"], 45)
+
+    def test_a_workforce_system_is_not_a_transport_system(self):
+        duties = [r["id"] for r in scoring.matched_responsibilities(
+            "", "een planning met behulp van ons workforce management systeem")]
+        self.assertNotIn("systems", duties)
