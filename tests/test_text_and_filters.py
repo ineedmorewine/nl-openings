@@ -1262,3 +1262,37 @@ class ANotFoundPageIsNotASource(unittest.TestCase):
 
         with self.assertRaises(careerpage.CareersPageNotFound):
             careerpage.fetch(FakeNet(), {"url": "https://noerpel.de/karriere/stellenboerse"}, True)
+
+
+class AnAddressKeepsWhateverIdentifiesTheVacancy(unittest.TestCase):
+    """Stripping every query parameter looked tidy and destroyed 19 of
+    Noerpel's 20 vacancies: its postings are told apart by a parameter, so
+    without the query they were all one page."""
+
+    def test_two_vacancies_told_apart_by_a_parameter_stay_apart(self):
+        from collector.text import canonical_url
+        first = canonical_url("https://work.noerpel.de/jobs/detail/?tx_x%5Bstelle%5D=16")
+        second = canonical_url("https://work.noerpel.de/jobs/detail/?tx_x%5Bstelle%5D=17")
+        self.assertNotEqual(first, second)
+
+    def test_tracking_parameters_are_dropped(self):
+        from collector.text import canonical_url
+        self.assertEqual(
+            canonical_url("https://portal/job/123?utm_source=indeed&refId=xyz"),
+            canonical_url("https://portal/job/123"))
+
+    def test_escaped_addresses_are_decoded(self):
+        """A listing's links arrive HTML-escaped, which breaks them when opened."""
+        from collector.text import canonical_url
+        self.assertNotIn("&amp;", canonical_url(
+            "https://work.noerpel.de/jobs/detail/?a=1&amp;b=2"))
+
+    def test_a_trailing_slash_and_case_do_not_make_a_second_vacancy(self):
+        from collector.text import canonical_url
+        self.assertEqual(canonical_url("https://Portal/Job/123/"),
+                         canonical_url("https://portal/job/123"))
+
+    def test_the_parameter_order_does_not_matter(self):
+        from collector.text import canonical_url
+        self.assertEqual(canonical_url("https://p/j?b=2&a=1"),
+                         canonical_url("https://p/j?a=1&b=2"))

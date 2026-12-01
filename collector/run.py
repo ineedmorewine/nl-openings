@@ -27,7 +27,7 @@ from .filters import is_suitable
 from .scoring import title_tier
 from .net import Net
 from .text import (dutch_required, international_labels, keep_location,
-                   location_status, written_in_dutch)
+                   location_status, written_in_dutch, canonical_url)
 
 ROOT = Path(__file__).resolve().parent.parent
 COMPANIES_FILE = ROOT / "config" / "companies.json"
@@ -704,7 +704,9 @@ def one_record_per_vacancy(jobs):
     """
     groups = {}
     for job in jobs:
-        key = (job.get("url") or "").split("?")[0].rstrip("/").lower() or job["id"]
+        # The address with its identifying parameters intact. Stripping every
+        # parameter collapsed 19 of Noerpel's 20 vacancies into one.
+        key = canonical_url(job.get("url")) or job["id"]
         groups.setdefault(key, []).append(job)
 
     kept = []

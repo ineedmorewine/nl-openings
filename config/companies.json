@@ -3116,13 +3116,14 @@
       "country": "DE",
       "group": "contract",
       "domain": "fiege.com",
-      "careers_url": "https://www.fiege.com/de/karriere/stellenangebote",
+      "careers_url": "https://karriere.fiege.com/de",
       "careers_verified": "2026-12-01",
       "entities": [],
       "segments": [
         "contract_logistics",
         "industrial_logistics"
-      ]
+      ],
+      "careers_note": "The address pinned earlier, fiege.com/de/karriere/stellenangebote, is the site's 404 page. Its real careers site is karriere.fiege.com."
     }
   ]
 }

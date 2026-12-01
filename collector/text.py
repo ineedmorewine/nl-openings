@@ -415,3 +415,36 @@ def looks_like_not_found(markup):
         if _re.search(pattern, title, _re.I) or _re.search(pattern, opening, _re.I):
             return True
     return False
+
+
+# ---------------------------------------------------------------- addresses
+
+# Parameters that identify where a click came from, never which job it is.
+TRACKING_PARAMS = {
+    "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
+    "src", "source", "ref", "refid", "referrer", "gh_src", "trackid",
+    "fbclid", "gclid", "mc_cid", "mc_eid", "lang_changed", "_ga",
+}
+
+
+def canonical_url(url):
+    """One address per vacancy, keeping whatever identifies it.
+
+    Stripping every query parameter looked tidy and destroyed 19 of Noerpel's
+    20 vacancies: its postings are told apart by tx_webxzvoove_show[stelle],
+    so without the query they are all one page. Only the parameters that say
+    where a click came from are dropped.
+    """
+    import html as _html
+    from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+    if not url:
+        return ""
+    # Listings often carry their links HTML-escaped, which leaves &amp; in the
+    # address and breaks it when opened.
+    parts = urlsplit(_html.unescape(url.strip()))
+    kept = [(name, value) for name, value in parse_qsl(parts.query, keep_blank_values=True)
+            if name.lower() not in TRACKING_PARAMS]
+    kept.sort()
+    path = parts.path.rstrip("/") or "/"
+    return urlunsplit((parts.scheme.lower(), parts.netloc.lower(), path,
+                       urlencode(kept), parts.fragment)).lower()

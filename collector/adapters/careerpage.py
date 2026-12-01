@@ -8,6 +8,7 @@ and opens each one to find the location and the ad text.
 It is deliberately the last thing tried: a real recruitment system always gives
 better data. Its job is to stop a company from being invisible.
 """
+import html
 import re
 from urllib.parse import urljoin, urlparse
 
@@ -110,7 +111,7 @@ def sample_links(markup, page_url, limit=6):
     """A few of the links a page offers, for working out why none looked like a job."""
     seen = []
     for href, _ in _ANCHOR.findall(markup or ""):
-        url = urljoin(page_url, href.strip()).split("#")[0]
+        url = urljoin(page_url, html.unescape(href.strip())).split("#")[0]
         path = urlparse(url).path
         if not path or path == "/":
             continue
@@ -133,7 +134,7 @@ def find_posting_links(markup, page_url):
     """Return [(url, title)] for links on this page that look like job postings."""
     found, seen = [], set()
     for href, label in _ANCHOR.findall(markup or ""):
-        url = urljoin(page_url, href.strip())
+        url = urljoin(page_url, html.unescape(href.strip()))
         if not same_site(url, page_url):
             continue
         url = url.split("#")[0]
