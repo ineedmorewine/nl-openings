@@ -1,3 +1,4 @@
+import inspect
 import json
 import unittest
 from datetime import date
@@ -956,3 +957,26 @@ class EveryEmployerVerdictHasTheSameShape(unittest.TestCase):
             {"id": "dachser-de", "name": "Dachser SE", "country": "DE", "entities": []})
         verdict = result.get("match", result)
         self.assertEqual(verdict["sponsor"]["employer"], "no_register")
+
+
+class NoBrowserCallIsUnbounded(unittest.TestCase):
+    """Two collections hung on the same company, inside a browser call. A
+    signal cannot interrupt a blocking Playwright call, so the per-company
+    alarm never fired. Every call on a page must carry its own limit."""
+
+    def test_the_page_is_given_a_default_timeout_before_it_is_used(self):
+        from collector import render
+        source = inspect.getsource(render.PageRenderer.render)
+        self.assertIn("set_default_timeout", source)
+        self.assertLess(source.index("set_default_timeout"), source.index("page.goto"),
+                        "the limit must be set before the page is driven")
+
+    def test_closing_a_page_cannot_hold_the_collection(self):
+        from collector import render
+        source = inspect.getsource(render.PageRenderer.render)
+        tail = source[source.index("finally:"):]
+        self.assertIn("except Exception", tail)
+
+    def test_the_search_path_sets_its_limit_too(self):
+        from collector import render
+        self.assertIn("set_default_timeout", inspect.getsource(render.search_board))

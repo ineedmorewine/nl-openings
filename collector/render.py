@@ -12,6 +12,7 @@ import os
 
 DEFAULT_TIMEOUT_MS = 15000
 # Waiting for the network to fall quiet is what lets a job list appear.
+ACTION_TIMEOUT_MS = 8000
 QUIET_NETWORK_MS = 2500
 DISABLED = os.environ.get("NL_OPENINGS_NO_BROWSER") == "1"
 
@@ -72,6 +73,11 @@ class PageRenderer:
                         "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
             locale="nl-NL",
         )
+        # Every later call on this page inherits this limit. Without it,
+        # page.content() and the cookie handling wait indefinitely, and a
+        # collection hung there twice: a signal cannot interrupt a blocking
+        # Playwright call, so the per-company alarm never fired.
+        page.set_default_timeout(ACTION_TIMEOUT_MS)
         try:
             page.goto(url, timeout=self.timeout_ms, wait_until="domcontentloaded")
             try:
@@ -85,7 +91,10 @@ class PageRenderer:
                     pass
             return page.content()
         finally:
-            page.close()
+            try:
+                page.close()
+            except Exception:
+                pass  # A page that will not close must not hold the collection.
 
     def close(self):
         for part in (self._browser, self._playwright):
@@ -129,7 +138,6 @@ def accept_cookies(page):
 
 
 SEARCH_WAIT_MS = 3000
-ACTION_TIMEOUT_MS = 8000
 MORE_LABELS = ["Show more jobs", "Load more", "Show more"]
 
 
