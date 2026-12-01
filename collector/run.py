@@ -688,10 +688,33 @@ def main(argv=None):
     PARTIAL_FILE.unlink(missing_ok=True)
 
 
+def one_record_per_vacancy(jobs):
+    """One record per posting, however many employers' pages carried it.
+
+    Related companies share a careers portal: DP World and P&O Ferrymasters,
+    Maersk and APM Terminals, Emons' Dutch and German entries. The same
+    posting was therefore listed several times. The posting's own address is
+    its identity, and the copy with a confirmed IND entity is the one kept,
+    because that is the one whose sponsorship answer is worth having.
+    """
+    def rank(job):
+        state = ((job.get("match") or {}).get("sponsor") or {}).get("employer")
+        order = {"confirmed": 0, "brand": 1, "group": 2}.get(state, 3)
+        return (order, -((job.get("match") or {}).get("score") or 0))
+
+    best = {}
+    for job in jobs:
+        key = (job.get("url") or "").split("?")[0].rstrip("/").lower() or job["id"]
+        if key not in best or rank(job) < rank(best[key]):
+            best[key] = job
+    return list(best.values())
+
+
 def publish(all_jobs, sources, discovery_cache, kept_descriptions, companies,
             filters, now, today):
     """Write every file the site reads. Called by a finished collection, or by
     --assemble over what a killed one managed to collect."""
+    all_jobs = one_record_per_vacancy(all_jobs)
     all_jobs.sort(key=lambda j: (j.get("posted_at") or j["first_seen"], j["first_seen"]), reverse=True)
     # Vacancies she submitted by hand, kept unless the employer's own careers
     # page has since produced the same posting.

@@ -47,8 +47,12 @@ def employer_status(company, country=None):
     than implying a recognition nobody checked. The register is Dutch, so it is
     never applied to an employer in another country.
     """
-    # Where the job is, when the vacancy says; otherwise where the employer is.
-    where = (country or (company or {}).get("country") or "NL").upper()
+    # Where the job is, when the vacancy says so. "unknown" and "foreign" are
+    # not countries: reading them as one sent every Dutch vacancy with no
+    # stated location down the Germany path and stripped its IND verdict.
+    told = (country or "").lower()
+    where = told.upper() if told in ("nl", "de") else \
+        ((company or {}).get("country") or "NL").upper()
     if where != "NL":
         name = (company or {}).get("name", "")
         return {"state": "no_register",

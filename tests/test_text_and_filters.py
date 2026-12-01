@@ -1023,3 +1023,61 @@ class AVacancysCountryIsWhereTheJobIs(unittest.TestCase):
         for company in companies:
             if company.get("country") == "DE":
                 self.assertNotIn(company.get("domain"), dutch, company["id"])
+
+
+class OneRecordPerVacancy(unittest.TestCase):
+    """Related companies share one careers portal, so the same posting was
+    listed under each of them: 157 vacancies appeared twice, then 63."""
+
+    def jobs(self):
+        return [
+            {"id": "a:1", "company_id": "dp-world", "title": "Transport Planner",
+             "url": "https://portal/job/123",
+             "match": {"score": 70, "sponsor": {"employer": "confirmed"}}},
+            {"id": "b:1", "company_id": "p-o-ferrymasters", "title": "Transport Planner",
+             "url": "https://portal/job/123?src=feed",
+             "match": {"score": 70, "sponsor": {"employer": "unverified"}}},
+            {"id": "c:1", "company_id": "other", "title": "Forwarder",
+             "url": "https://portal/job/456",
+             "match": {"score": 60, "sponsor": {"employer": "group"}}},
+        ]
+
+    def test_a_posting_carried_by_two_employers_is_listed_once(self):
+        from collector.run import one_record_per_vacancy
+        kept = one_record_per_vacancy(self.jobs())
+        self.assertEqual(len(kept), 2)
+
+    def test_the_copy_with_a_confirmed_entity_is_the_one_kept(self):
+        from collector.run import one_record_per_vacancy
+        kept = {j["url"].split("?")[0]: j for j in one_record_per_vacancy(self.jobs())}
+        self.assertEqual(kept["https://portal/job/123"]["company_id"], "dp-world")
+
+    def test_different_postings_are_both_kept(self):
+        from collector.run import one_record_per_vacancy
+        urls = {j["url"].split("?")[0] for j in one_record_per_vacancy(self.jobs())}
+        self.assertEqual(len(urls), 2)
+
+    def test_a_vacancy_with_no_address_is_not_merged_with_another(self):
+        from collector.run import one_record_per_vacancy
+        kept = one_record_per_vacancy([
+            {"id": "x", "company_id": "a", "title": "A", "url": "", "match": {"score": 1}},
+            {"id": "y", "company_id": "b", "title": "B", "url": "", "match": {"score": 2}}])
+        self.assertEqual(len(kept), 2)
+
+
+class GermanTitlesPassTheFilter(unittest.TestCase):
+    """A German employer's vacancies were all discarded: the include list held
+    Dutch and English titles, and of the German ones only "disponent"."""
+
+    def test_the_german_titles_she_searches_for_are_included(self):
+        from collector.filters import is_suitable
+        filters = json.loads((REPO / "docs" / "data" / "filters.json").read_text())
+        for title in ("Speditionskaufmann", "Transportplaner", "Logistikkoordinator",
+                      "Sachbearbeiter Logistik", "Speditionsdisponent",
+                      "Transportkoordinator", "Verkehrsplaner"):
+            self.assertTrue(is_suitable(title, filters), title)
+
+    def test_an_irrelevant_german_title_is_still_excluded(self):
+        from collector.filters import is_suitable
+        filters = json.loads((REPO / "docs" / "data" / "filters.json").read_text())
+        self.assertFalse(is_suitable("LKW-Fahrer", filters))
