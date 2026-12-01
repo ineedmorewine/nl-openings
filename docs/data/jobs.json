@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T15:55+00:00",
+ "generated_at": "2026-12-01T16:04+00:00",
  "jobs": [
   {
    "id": "action:/job/Regulatory-Affairs-Project-Coordinator/1446355400/",
@@ -38186,84 +38186,6 @@
    "baseline": false
   },
   {
-   "id": "noerpel-de:https://work.noerpel.de/fuer-bewerberinnen/jobs/detail/?tx_webxzvoove_show%5Baction%5D=show&amp;tx_webxzvoove_show%5Bcontroller%5D=Main&amp;tx_webxzvoove_show%5Bstelle%5D=16&amp;cHash=e6b58e4642190370d1d7f3e10cc4c42d",
-   "company_id": "noerpel-de",
-   "title": "CNC-Abkanter (m/w/d) 89073 Ulm (Donau) Vollzeit 01.12.2026",
-   "location": "",
-   "url": "https://work.noerpel.de/fuer-bewerberinnen/jobs/detail/?tx_webxzvoove_show%5Baction%5D=show&amp;tx_webxzvoove_show%5Bcontroller%5D=Main&amp;tx_webxzvoove_show%5Bstelle%5D=16&amp;cHash=e6b58e4642190370d1d7f3e10cc4c42d",
-   "posted_at": null,
-   "labels": {
-    "rules": 3,
-    "dutch_required": false,
-    "written_in_dutch": true,
-    "sponsorship": false,
-    "no_sponsorship": false,
-    "relocation": false,
-    "english_workplace": false,
-    "other_language": false
-   },
-   "labels_checked": true,
-   "match": {
-    "rules": "r5d05322f05",
-    "score": 41,
-    "tier": 3,
-    "parts": {
-     "responsibilities": 4.9,
-     "sector": 16.0,
-     "seniority": 11.2,
-     "customer_carrier": 0.0,
-     "systems": 5.0,
-     "location": 4.0
-    },
-    "responsibilities": [
-     {
-      "id": "kpi_reporting",
-      "label": "KPI reviews and operational reporting",
-      "ad": "emap compliance impressum & wir verwenden diese, um auf informationen zuzugreifen, sie zu analysieren und zu speichern, wie z.b. es steht ihnen frei, ihre zustimmung jede"
-     }
-    ],
-    "seniority_note": "no stated number of years",
-    "location_note": "elsewhere in the Netherlands",
-    "off_target": [],
-    "read": true,
-    "confidence": "full",
-    "core_duties": [],
-    "no_core_duty": true,
-    "confidence_text": "Full description read",
-    "provisional": false,
-    "employer_group": "road_rail",
-    "language": {
-     "read": true,
-     "level": "dutch_unclear",
-     "level_text": "Dutch not mentioned, requirement unclear",
-     "dutch": "dutch_unclear",
-     "text": "Dutch not mentioned, requirement unclear",
-     "evidence": "",
-     "german": null,
-     "german_text": null,
-     "english": null,
-     "other": null,
-     "other_text": null,
-     "other_evidence": "",
-     "gap": false,
-     "english_friendly": null
-    },
-    "sponsor": {
-     "vacancy": "silent",
-     "vacancy_text": "No sponsorship information in the advertisement",
-     "evidence": "",
-     "employer": "no_register",
-     "employer_text": "Germany has no sponsor register, so nothing is implied about this employer",
-     "entity": "Spedition Noerpel",
-     "entities": [],
-     "brand": "Spedition Noerpel",
-     "worth_applying": null
-    }
-   },
-   "first_seen": "2026-12-01",
-   "baseline": false
-  },
-  {
    "id": "abbott:/job/Netherlands---Zwolle/Internship-Junior-Specialist-Record-To-Report_31168343",
    "company_id": "abbott",
    "title": "Internship Junior Specialist Record To Report",
@@ -52334,6 +52256,84 @@
    "baseline": true
   },
   {
+   "id": "noerpel-de:https://work.noerpel.de/fuer-bewerberinnen/jobs/detail/?tx_webxzvoove_show%5Baction%5D=show&tx_webxzvoove_show%5Bcontroller%5D=Main&tx_webxzvoove_show%5Bstelle%5D=23&cHash=2fdfc4def5b04789d20e308a66338dd1",
+   "company_id": "noerpel-de",
+   "title": "Metallfacharbeiter (m/w/d) 88400 Biberach an der Riß 1-Schicht / Dauerschicht, 2-Schicht, 3-Schicht, Vollzeit 01.12.2026",
+   "location": "Biberach an der Riß, -, DE",
+   "url": "https://work.noerpel.de/fuer-bewerberinnen/jobs/detail/?tx_webxzvoove_show%5Baction%5D=show&tx_webxzvoove_show%5Bcontroller%5D=Main&tx_webxzvoove_show%5Bstelle%5D=23&cHash=2fdfc4def5b04789d20e308a66338dd1",
+   "posted_at": "2026-11-26",
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": true,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": false,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 38,
+    "tier": 3,
+    "parts": {
+     "responsibilities": 4.9,
+     "sector": 18.0,
+     "seniority": 11.2,
+     "customer_carrier": 0.0,
+     "systems": 0.0,
+     "location": 4.0
+    },
+    "responsibilities": [
+     {
+      "id": "international",
+      "label": "Cross-border and international operations",
+      "ad": "ransportierten sendungen bietet die noerpel-gruppe starke netzwerke in den nationalen und internationalen verkehren sowie ein breit gefachertes angebot in der kontraktlog"
+     }
+    ],
+    "seniority_note": "no stated number of years",
+    "location_note": "elsewhere in the Netherlands",
+    "off_target": [],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [],
+    "no_core_duty": true,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "road_rail",
+    "language": {
+     "read": true,
+     "level": "dutch_unclear",
+     "level_text": "Dutch not mentioned, requirement unclear",
+     "dutch": "dutch_unclear",
+     "text": "Dutch not mentioned, requirement unclear",
+     "evidence": "",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": null
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "no_register",
+     "employer_text": "Germany has no sponsor register, so nothing is implied about this employer",
+     "entity": "Spedition Noerpel",
+     "entities": [],
+     "brand": "Spedition Noerpel",
+     "worth_applying": null
+    }
+   },
+   "first_seen": "2026-12-01",
+   "baseline": false
+  },
+  {
    "id": "amazon:10615233",
    "company_id": "amazon",
    "title": "Senior Solutions Architect, Benelux",
@@ -53485,6 +53485,156 @@
    },
    "first_seen": "2026-12-01",
    "baseline": true
+  },
+  {
+   "id": "noerpel-de:https://work.noerpel.de/fuer-bewerberinnen/jobs/detail/?tx_webxzvoove_show%5Baction%5D=show&tx_webxzvoove_show%5Bcontroller%5D=Main&tx_webxzvoove_show%5Bstelle%5D=16&cHash=e6b58e4642190370d1d7f3e10cc4c42d",
+   "company_id": "noerpel-de",
+   "title": "CNC-Abkanter (m/w/d) 89073 Ulm (Donau) Vollzeit 01.12.2026",
+   "location": "Ulm (Donau), BW, DE",
+   "url": "https://work.noerpel.de/fuer-bewerberinnen/jobs/detail/?tx_webxzvoove_show%5Baction%5D=show&tx_webxzvoove_show%5Bcontroller%5D=Main&tx_webxzvoove_show%5Bstelle%5D=16&cHash=e6b58e4642190370d1d7f3e10cc4c42d",
+   "posted_at": "2026-11-25",
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": true,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": false,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 33,
+    "tier": 3,
+    "parts": {
+     "responsibilities": 0.0,
+     "sector": 18.0,
+     "seniority": 11.2,
+     "customer_carrier": 0.0,
+     "systems": 0.0,
+     "location": 4.0
+    },
+    "responsibilities": [],
+    "seniority_note": "no stated number of years",
+    "location_note": "elsewhere in the Netherlands",
+    "off_target": [],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [],
+    "no_core_duty": true,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "road_rail",
+    "language": {
+     "read": true,
+     "level": "dutch_unclear",
+     "level_text": "Dutch not mentioned, requirement unclear",
+     "dutch": "dutch_unclear",
+     "text": "Dutch not mentioned, requirement unclear",
+     "evidence": "",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": null
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "no_register",
+     "employer_text": "Germany has no sponsor register, so nothing is implied about this employer",
+     "entity": "Spedition Noerpel",
+     "entities": [],
+     "brand": "Spedition Noerpel",
+     "worth_applying": null
+    }
+   },
+   "first_seen": "2026-12-01",
+   "baseline": false
+  },
+  {
+   "id": "noerpel-de:https://work.noerpel.de/fuer-bewerberinnen/jobs/detail/?tx_webxzvoove_show%5Baction%5D=show&tx_webxzvoove_show%5Bcontroller%5D=Main&tx_webxzvoove_show%5Bstelle%5D=19&cHash=f7648e699de6eab67a2edc422a378e54",
+   "company_id": "noerpel-de",
+   "title": "Lagerhelfer (m/w/d) 89555 Steinheim am Albuch Vollzeit 01.12.2026",
+   "location": "Steinheim am Albuch, -, DE",
+   "url": "https://work.noerpel.de/fuer-bewerberinnen/jobs/detail/?tx_webxzvoove_show%5Baction%5D=show&tx_webxzvoove_show%5Bcontroller%5D=Main&tx_webxzvoove_show%5Bstelle%5D=19&cHash=f7648e699de6eab67a2edc422a378e54",
+   "posted_at": "2026-11-25",
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": true,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": false,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 38,
+    "tier": 3,
+    "parts": {
+     "responsibilities": 4.9,
+     "sector": 18.0,
+     "seniority": 11.2,
+     "customer_carrier": 0.0,
+     "systems": 0.0,
+     "location": 4.0
+    },
+    "responsibilities": [
+     {
+      "id": "international",
+      "label": "Cross-border and international operations",
+      "ad": "ransportierten sendungen bietet die noerpel-gruppe starke netzwerke in den nationalen und internationalen verkehren sowie ein breit gefachertes angebot in der kontraktlog"
+     }
+    ],
+    "seniority_note": "no stated number of years",
+    "location_note": "elsewhere in the Netherlands",
+    "off_target": [],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [],
+    "no_core_duty": true,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "road_rail",
+    "language": {
+     "read": true,
+     "level": "dutch_unclear",
+     "level_text": "Dutch not mentioned, requirement unclear",
+     "dutch": "dutch_unclear",
+     "text": "Dutch not mentioned, requirement unclear",
+     "evidence": "",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": null
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "no_register",
+     "employer_text": "Germany has no sponsor register, so nothing is implied about this employer",
+     "entity": "Spedition Noerpel",
+     "entities": [],
+     "brand": "Spedition Noerpel",
+     "worth_applying": null
+    }
+   },
+   "first_seen": "2026-12-01",
+   "baseline": false
   },
   {
    "id": "dsv:/job/Moerdijk-Supervisor-Process-Engineering-Nort-4782-JA/1451721633/",
