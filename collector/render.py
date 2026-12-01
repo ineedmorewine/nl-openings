@@ -89,7 +89,10 @@ class PageRenderer:
                     page.wait_for_load_state("networkidle", timeout=QUIET_NETWORK_MS)
                 except Exception:
                     pass
-            return page.content()
+            # page.content() takes no timeout and ignores the default one, so
+            # a page whose DOM keeps growing blocks forever. Three collections
+            # hung here. evaluate() does respect the default limit.
+            return page.evaluate("() => document.documentElement.outerHTML")
         finally:
             try:
                 page.close()

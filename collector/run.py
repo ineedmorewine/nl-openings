@@ -45,6 +45,10 @@ DESCRIPTIONS_FILE = ROOT / "data" / "descriptions.json"
 BOARDS_FILE = ROOT / "config" / "boards.json"
 SEARCHES_FILE = DATA_DIR / "searches.json"
 MANUAL_FILE = ROOT / "data" / "manual.json"
+# Written after every company, so that work already done survives the process
+# being killed. Three collections were lost whole because everything was held
+# in memory until the end and one company never returned.
+PARTIAL_FILE = ROOT / "data" / "partial.json"
 KEPT_DESCRIPTION = 4000
 BOARD_SECONDS = 300
 # No single employer may hold the run. A collection spent three hours on 107
@@ -562,6 +566,8 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", help="company id to collect; others are carried over")
+    parser.add_argument("--assemble", action="store_true",
+                        help="publish what a killed collection left behind")
     args = parser.parse_args(argv)
 
     started = time.monotonic()
@@ -571,6 +577,21 @@ def main(argv=None):
     companies = load_json(COMPANIES_FILE, {"companies": []})["companies"]
     kept_descriptions = load_json(DESCRIPTIONS_FILE, {})
     filters = load_json(FILTERS_FILE, {})
+
+    if args.assemble:
+        # A collection was killed part way. Publish what it had reached rather
+        # than throwing away hours of successful reading.
+        held = load_json(PARTIAL_FILE, {})
+        if not held.get("sources"):
+            print("nothing partial to assemble", flush=True)
+            return
+        print(f"assembling {len(held['sources'])} companies "
+              f"and {len(held['jobs'])} vacancies from a killed collection", flush=True)
+        publish(held["jobs"], held["sources"], held.get("discovery") or {},
+                held.get("descriptions") or {}, companies, filters,
+                held.get("generated_at") or now, today)
+        PARTIAL_FILE.unlink(missing_ok=True)
+        return
     previous_jobs = load_json(JOBS_FILE, {"jobs": []}).get("jobs", [])
     previous_sources = {s["id"]: s for s in load_json(SOURCES_FILE, {"sources": []}).get("sources", [])}
     discovery_cache = load_json(DISCOVERY_FILE, {})
@@ -647,11 +668,25 @@ def main(argv=None):
                 entry["retry_discovery"] = True
         sources.append(entry)
         print(f"{cid:<32} {entry['status']:<24} {entry.get('nl_jobs', 0):>4} jobs", flush=True)
+        # Cheap insurance: if the next company never returns and the step is
+        # killed, everything up to here can still be published.
+        save_json(PARTIAL_FILE, {"generated_at": now, "jobs": all_jobs,
+                                 "sources": sources, "discovery": discovery_cache,
+                                 "descriptions": kept_descriptions})
 
     # The companies are done with the browser, so close it before the board
     # opens one of its own: two browsers at once is how the board came back
     # empty while the same search worked perfectly on its own.
     renderer.close()
+    publish(all_jobs, sources, discovery_cache, kept_descriptions, companies,
+            filters, now, today)
+    PARTIAL_FILE.unlink(missing_ok=True)
+
+
+def publish(all_jobs, sources, discovery_cache, kept_descriptions, companies,
+            filters, now, today):
+    """Write every file the site reads. Called by a finished collection, or by
+    --assemble over what a killed one managed to collect."""
     all_jobs.sort(key=lambda j: (j.get("posted_at") or j["first_seen"], j["first_seen"]), reverse=True)
     # Vacancies she submitted by hand, kept unless the employer's own careers
     # page has since produced the same posting.

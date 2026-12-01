@@ -36,8 +36,18 @@ jobs:
         # copies of them; both were untested in this workflow until now.
         run: node --test tests/*.test.mjs
       - name: Collect
+        # Bounded here as well as inside the collector. Three collections hung
+        # inside a browser call that no in-process guard could interrupt, and
+        # each one was killed hours later with everything discarded. The step
+        # now gives up at 165 minutes and the next step publishes whatever was
+        # reached by then.
+        timeout-minutes: 165
         run: python -m collector.run
+      - name: Publish what was collected if the run was cut short
+        if: failure()
+        run: python -m collector.run --assemble
       - name: Save results
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

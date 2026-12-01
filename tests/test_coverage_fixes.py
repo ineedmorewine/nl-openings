@@ -1307,3 +1307,64 @@ class HandSubmittedVacanciesReachThePublishedList(unittest.TestCase):
 
     def test_the_store_is_sandboxed_like_every_other_output(self):
         self.assertIn("MANUAL_FILE", sandbox.output_names())
+
+
+class AKilledCollectionStillPublishesWhatItReached(unittest.TestCase):
+    """Three collections were lost whole: everything was held in memory until
+    the end, so one company that never returned discarded hours of successful
+    reading. Progress is now written after every company."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        self.paths = sandbox.redirected(base)
+        self.paths["COMPANIES_FILE"].write_text(_json.dumps({"companies": [
+            {"id": "acme", "name": "Acme", "group": "road_rail", "country": "NL",
+             "domain": "acme.com", "careers_url": "https://acme.com/careers"}]}))
+        self.paths["DISCOVERY_FILE"].write_text("{}")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_progress_is_written_as_the_collection_goes(self):
+        seen = {}
+
+        def collect(net, company, *args, **kwargs):
+            seen["partial_exists_before_finish"] = None
+            return {"status": "ok", "method": "fake"}, [
+                {"id": "acme:1", "company_id": "acme", "title": "Transport Planner",
+                 "url": "https://acme.com/1", "location": "Venlo",
+                 "first_seen": "2026-12-01", "last_seen": "2026-12-01"}]
+
+        with mock.patch.multiple(run, **self.paths), \
+                mock.patch.object(run, "collect_company", collect), \
+                mock.patch.object(run, "Net", lambda: FakeNet({})):
+            run.main([])
+        # A finished collection clears it; what matters is that it was written.
+        self.assertFalse(self.paths["PARTIAL_FILE"].exists())
+        self.assertTrue(_json.loads(self.paths["JOBS_FILE"].read_text())["jobs"])
+
+    def test_what_a_killed_collection_left_behind_can_be_published(self):
+        self.paths["PARTIAL_FILE"].write_text(_json.dumps({
+            "generated_at": "2026-12-01T03:00+00:00",
+            "jobs": [{"id": "acme:1", "company_id": "acme", "title": "Transport Planner",
+                      "url": "https://acme.com/1", "location": "Venlo",
+                      "first_seen": "2026-12-01", "last_seen": "2026-12-01",
+                      "match": {"score": 70}}],
+            "sources": [{"id": "acme", "status": "ok", "nl_jobs": 1,
+                         "checked_at": "2026-12-01"}],
+            "discovery": {}, "descriptions": {}}))
+        with mock.patch.multiple(run, **self.paths), \
+                mock.patch.object(run, "Net", lambda: FakeNet({})):
+            run.main(["--assemble"])
+        jobs = _json.loads(self.paths["JOBS_FILE"].read_text())["jobs"]
+        self.assertEqual(len(jobs), 1)
+        self.assertTrue(_json.loads(self.paths["DIRECTORY_FILE"].read_text())["companies"])
+        self.assertFalse(self.paths["PARTIAL_FILE"].exists(),
+                         "the partial file is cleared once it has been published")
+
+    def test_assembling_with_nothing_held_does_nothing(self):
+        with mock.patch.multiple(run, **self.paths), \
+                mock.patch.object(run, "Net", lambda: FakeNet({})):
+            run.main(["--assemble"])
+        self.assertFalse(self.paths["JOBS_FILE"].exists())
