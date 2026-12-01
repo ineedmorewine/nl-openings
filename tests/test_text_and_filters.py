@@ -1151,3 +1151,42 @@ class AGermanEmployersOwnSiteListsGermanVacancies(unittest.TestCase):
         from collector.run import is_strict
         self.assertTrue(is_strict({"id": "blg-de", "country": "DE",
                                    "domain": "blg-logistics.com"}))
+
+
+class HerCvProseIsNotInAPublicRepository(unittest.TestCase):
+    """The repository is public. Fourteen of her CV bullet points were
+    published verbatim, in 2,412 places across the data files, as the evidence
+    behind each match. The duty descriptor explains a match just as well."""
+
+    def test_no_evidence_line_is_a_cv_sentence(self):
+        from collector.profile import RESPONSIBILITIES
+        for item in RESPONSIBILITIES:
+            self.assertTrue(item["cv"], item["id"])
+            self.assertLess(len(item["cv"]), 70,
+                            f"{item['id']} reads like CV prose, not a descriptor")
+            self.assertNotIn("Coordinated roughly", item["cv"])
+
+    def test_a_fresh_assessment_carries_no_cv_prose(self):
+        from collector import assess
+        result = assess.assess(
+            "Transport Planner",
+            "You plan daily road transport orders, book capacity from carriers "
+            "and monitor shipments in transit across Europe.", {})
+        verdict = result.get("match", result)
+        for item in verdict["responsibilities"]:
+            self.assertLess(len(item["cv"]), 70, item["cv"][:80])
+
+    def test_the_published_file_carries_no_cv_prose(self):
+        path = REPO / "docs" / "data" / "jobs.json"
+        if not path.exists():
+            self.skipTest("nothing published yet")
+        quotes = {r.get("cv") for job in json.loads(path.read_text())["jobs"]
+                  for r in ((job.get("match") or {}).get("responsibilities") or [])
+                  if r.get("cv")}
+        for quote in quotes:
+            self.assertLess(len(quote), 70, quote[:80])
+
+    def test_the_public_repository_has_no_issue_based_import(self):
+        """Issue submissions on a public repository are public."""
+        self.assertFalse((REPO / ".github" / "ISSUE_TEMPLATE" / "vacancy.yml").exists())
+        self.assertFalse((REPO / ".github" / "workflows" / "vacancy.yml").exists())

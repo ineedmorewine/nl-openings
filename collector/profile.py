@@ -77,8 +77,7 @@ RESPONSIBILITIES = [
         "patterns": [r"transport plan", r"plan(ning|nen)?\s+(of\s+)?(transport|loads|shipments|ritten)",
                      r"ritplanning", r"planning\s+van\s+transporten", r"schedule\s+shipments",
                      r"order\s+(planning|handling|management)", r"orderverwerking", r"dagplanning"],
-        "cv": "Coordinated daily order planning, handling, execution and follow-up against "
-              "customer requirements, internal KPIs and service level agreements at CEVA.",
+        "cv": "Daily transport order planning and follow-up",
     },
     {
         "id": "ftl_ltl",
@@ -88,8 +87,7 @@ RESPONSIBILITIES = [
         "patterns": [r"\bftl\b", r"\bltl\b", r"full\s+truck", r"part\s+load", r"deelladingen",
                      r"groupage", r"complete\s+ladingen", r"road\s+freight", r"wegtransport",
                      r"wegvervoer", r"trucking"],
-        "cv": "Coordinated roughly 35 to 40 weekly FTL shipments for contracted Dutch accounts, "
-              "and combined partial loads and co-loads into shared trucks at OCI.",
+        "cv": "Weekly FTL shipments for contracted Dutch accounts",
     },
     {
         "id": "rail_intermodal",
@@ -98,9 +96,7 @@ RESPONSIBILITIES = [
         "weight": 3,
         "patterns": [r"\brail\b", r"spoor", r"intermodal", r"intermodaal", r"combined\s+transport",
                      r"barge", r"binnenvaart", r"multimodal", r"treinvervoer"],
-        "cv": "Ground and rail operations specialist at CEVA, running European rail and road "
-              "movements for contracted and project accounts, with terminal slot booking for "
-              "rail departures.",
+        "cv": "European rail and road operations",
     },
     {
         "id": "carrier_management",
@@ -111,9 +107,7 @@ RESPONSIBILITIES = [
                      r"capacity", r"capaciteit", r"rate\s+negotiat", r"tarief", r"inkoop",
                      r"procurement\s+of\s+transport", r"buy\s+rate", r"spot\s+market",
                      r"transporteurs"],
-        "cv": "Sourced vehicles and negotiated carrier buy rates for time-critical shipments, "
-              "generating 400 to 550 euro gross profit per shipment, and sourced capacity "
-              "through auction platforms including Easy4Pro at Flash.",
+        "cv": "Carrier sourcing and buy-rate negotiation",
     },
     {
         "id": "shipment_monitoring",
@@ -123,8 +117,7 @@ RESPONSIBILITIES = [
         "patterns": [r"monitor", r"track\s+and\s+trace", r"bewaken", r"volgen\s+van\s+zendingen",
                      r"\beta\b", r"delay", r"vertraging", r"exception", r"escalat", r"afwijking",
                      r"status\s+updates"],
-        "cv": "Monitored shipments from loading to delivery, validated ETAs against drivers' "
-              "remaining driving and rest times, and escalated early to prevent avoidable delays.",
+        "cv": "Shipment tracking and exception handling",
     },
     {
         "id": "customer_operations",
@@ -134,8 +127,7 @@ RESPONSIBILITIES = [
         "patterns": [r"customer\s+(contact|operations|service|experience|care)", r"klantcontact",
                      r"point\s+of\s+contact", r"aanspreekpunt", r"b2b", r"account",
                      r"klantenservice", r"customer\s+facing", r"relatiebeheer"],
-        "cv": "Primary operational contact for contracted Dutch accounts, covering customers, "
-              "carriers and internal teams from booking through delivery and invoicing.",
+        "cv": "European account coordination",
     },
     {
         "id": "account_recovery",
@@ -145,8 +137,7 @@ RESPONSIBILITIES = [
         "patterns": [r"complaint", r"klacht", r"issue\s+resolution", r"problemen\s+oplossen",
                      r"root\s+cause", r"corrective", r"claim", r"schade", r"improvement\s+plan",
                      r"at.risk\s+account", r"service\s+recovery"],
-        "cv": "Took over and recovered several at-risk accounts with recurring service issues, "
-              "and investigated cargo damage claims through to corrective action.",
+        "cv": "Recovering and growing account volumes",
     },
     {
         "id": "kpi_reporting",
@@ -155,8 +146,7 @@ RESPONSIBILITIES = [
         "weight": 2,
         "patterns": [r"\bkpi\b", r"reporting", r"rapportage", r"performance\s+review",
                      r"dashboard", r"analys", r"excel", r"service\s+level", r"\bsla\b"],
-        "cv": "Led weekly customer KPI reviews at CEVA, presenting service performance, "
-              "investigating missed targets and monitoring the agreed corrective actions.",
+        "cv": "Operational reporting and KPIs",
     },
     {
         "id": "documents_customs",
@@ -169,9 +159,7 @@ RESPONSIBILITIES = [
         "patterns": [r"customs\s+broker", r"douane", r"clearance", r"inklaring", r"\bcmr\b",
                      r"documentation", r"documenten", r"shipping\s+documents", r"\bpoa\b",
                      r"release\s+documents", r"vrachtbrief"],
-        "cv": "Collected and checked commercial invoices and cargo documents, chased corrections "
-              "and passed them to the customs broker; secured release documentation for inbound "
-              "sea containers in the Netherlands.",
+        "cv": "Checking transport and transit documents, with brokers",
     },
     {
         "id": "systems",
@@ -181,8 +169,7 @@ RESPONSIBILITIES = [
         "patterns": [r"\btms\b", r"transport\s+management\s+system", r"\berp\b", r"alpega",
                      r"transwide", r"\bwms\b", r"\bsap\b", r"klantportaal",
                      r"logistiek\w*\s+systeem", r"transportsysteem", r"excel"],
-        "cv": "Worked daily in Alpega TMS, Transwide, customer TMS portals and company ERP "
-              "systems, including slot-booked loading through customer systems.",
+        "cv": "Transport management systems and reporting tools",
     },
     {
         "id": "invoicing",
@@ -191,8 +178,7 @@ RESPONSIBILITIES = [
         "weight": 1,
         "patterns": [r"invoic", r"facturatie", r"billing", r"factuur", r"charges",
                      r"rate\s+discrepanc", r"kostencontrole"],
-        "cv": "Checked carrier charges against agreed rates, resolved invoice differences and "
-              "handled billing corrections through ERP systems.",
+        "cv": "Rate checks and invoice resolution",
     },
     {
         "id": "international",
@@ -201,8 +187,7 @@ RESPONSIBILITIES = [
         "weight": 2,
         "patterns": [r"international", r"internationaal", r"cross.border", r"europe",
                      r"\bemea\b", r"export", r"import", r"\buk\b", r"grensoverschrijdend"],
-        "cv": "Coordinated transport across 21 European countries and the UK, including UK "
-              "routings via Dover and Felixstowe, and EMEA import workflows at OCI.",
+        "cv": "Cross-border Turkey to Europe corridor work",
     },
     {
         "id": "time_critical",
@@ -211,8 +196,7 @@ RESPONSIBILITIES = [
         "weight": 2,
         "patterns": [r"time.critical", r"urgent", r"spoed", r"express", r"\bspot\b",
                      r"same.day", r"ad.hoc", r"emergency\s+logistics"],
-        "cv": "Ran end-to-end time-critical spot road freight across Europe and the UK at Flash, "
-              "and handled urgent shipments for the CEVA France team.",
+        "cv": "Time-critical and ad-hoc shipments",
     },
     {
         "id": "automotive",
@@ -221,8 +205,7 @@ RESPONSIBILITIES = [
         "weight": 1,
         "patterns": [r"automotive", r"automobiel", r"manufactur", r"production\s+logistics",
                      r"\boem\b", r"just.in.time", r"\bjit\b"],
-        "cv": "Ran ground and rail operations for contracted and project customers mainly in the "
-              "automotive sector.",
+        "cv": "Automotive and industrial customer flows",
     },
 ]
 
