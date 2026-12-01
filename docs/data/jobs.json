@@ -1,6 +1,78 @@
 {
- "generated_at": "2026-12-01T16:04+00:00",
+ "generated_at": "2026-12-01T16:16+00:00",
  "jobs": [
+  {
+   "id": "lit-de:https://www.jobs.lit.de/jobs/jobs.feed.json",
+   "company_id": "lit-de",
+   "title": "Machine-readable job feed (JSON)",
+   "location": "",
+   "url": "https://www.jobs.lit.de/jobs/jobs.feed.json",
+   "posted_at": null,
+   "labels": {
+    "rules": 3,
+    "dutch_required": false,
+    "written_in_dutch": true,
+    "sponsorship": false,
+    "no_sponsorship": false,
+    "relocation": false,
+    "english_workplace": false,
+    "other_language": false
+   },
+   "labels_checked": true,
+   "match": {
+    "rules": "r5d05322f05",
+    "score": 23,
+    "tier": null,
+    "parts": {
+     "responsibilities": 0.0,
+     "sector": 16.0,
+     "seniority": 2.2,
+     "customer_carrier": 0.0,
+     "systems": 0.0,
+     "location": 4.5
+    },
+    "responsibilities": [],
+    "seniority_note": "written for a student or trainee",
+    "location_note": "partly remote or hybrid",
+    "off_target": [],
+    "read": true,
+    "confidence": "full",
+    "core_duties": [],
+    "no_core_duty": true,
+    "confidence_text": "Full description read",
+    "provisional": false,
+    "employer_group": "road_rail",
+    "language": {
+     "read": true,
+     "level": "dutch_unclear",
+     "level_text": "Dutch not mentioned, requirement unclear",
+     "dutch": "dutch_unclear",
+     "text": "Dutch not mentioned, requirement unclear",
+     "evidence": "",
+     "german": null,
+     "german_text": null,
+     "english": null,
+     "other": null,
+     "other_text": null,
+     "other_evidence": "",
+     "gap": false,
+     "english_friendly": null
+    },
+    "sponsor": {
+     "vacancy": "silent",
+     "vacancy_text": "No sponsorship information in the advertisement",
+     "evidence": "",
+     "employer": "no_register",
+     "employer_text": "Germany has no sponsor register, so nothing is implied about this employer",
+     "entity": "L.I.T. Gruppe",
+     "entities": [],
+     "brand": "L.I.T. Gruppe",
+     "worth_applying": null
+    }
+   },
+   "first_seen": "2026-12-01",
+   "baseline": false
+  },
   {
    "id": "action:/job/Regulatory-Affairs-Project-Coordinator/1446355400/",
    "company_id": "action",

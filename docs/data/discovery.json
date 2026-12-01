@@ -5779,5 +5779,27 @@
    "https://www.noerpel.de/karriere/stellenboerse -> HTTPError: 404 Client Error: Not Found for url: https://noerpel.de/karriere/stellenboerse/"
   ],
   "checked_at": "2026-12-01"
+ },
+ "lit-de": {
+  "source": {
+   "type": "jsonld",
+   "url": "https://www.jobs.lit.de/jobs/39367646/Initiativbewerbung/"
+  },
+  "vendor": null,
+  "checked_pages": [
+   "https://www.lit.de/karriere",
+   "https://lit.de/",
+   "https://www.lit.de/",
+   "https://www.jobs.lit.de/jobs/39367646/Initiativbewerbung/"
+  ],
+  "reached_pages": [
+   "https://www.lit.de/karriere",
+   "https://lit.de/",
+   "https://www.lit.de/",
+   "https://www.jobs.lit.de/jobs/39367646/Initiativbewerbung/"
+  ],
+  "reason": "found",
+  "notes": [],
+  "checked_at": "2026-12-01"
  }
 }
