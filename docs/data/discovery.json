@@ -561,8 +561,7 @@
    "https://nnrglobal.com/nl/werken-bij",
    "https://nnrglobal.com/werken-bij",
    "https://nnrglobal.com/vacatures",
-   "https://nnrglobal.com/nl/vacatures",
-   "https://www.nnrglobal.com/faq/how-can-i-join-the-nnrs-team/"
+   "https://nnrglobal.com/nl/vacatures"
   ],
   "reached_pages": [
    "https://nnrglobal.com/",
@@ -584,12 +583,11 @@
    "https://nnrglobal.com/nl/werken-bij",
    "https://nnrglobal.com/werken-bij",
    "https://nnrglobal.com/vacatures",
-   "https://nnrglobal.com/nl/vacatures",
-   "https://www.nnrglobal.com/faq/how-can-i-join-the-nnrs-team/"
+   "https://nnrglobal.com/nl/vacatures"
   ],
   "reason": "no_careers_system_found",
   "notes": [],
-  "checked_at": "2026-11-30"
+  "checked_at": "2026-12-01"
  },
  "penske-logistics": {
   "source": {
@@ -761,7 +759,7 @@
    "https://www.newcold.com/nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.newcold.com/nl/vacatures",
    "https://www.newcold.com/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.newcold.com/jobs"
   ],
-  "checked_at": "2026-11-30"
+  "checked_at": "2026-12-01"
  },
  "dhl-group": {
   "source": {
@@ -860,7 +858,7 @@
    "https://www.msc.com/en/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.msc.com/en/careers",
    "https://www.msc.com/en/careers/working-at-msc -> HTTPError: 403 Client Error: Forbidden for url: https://www.msc.com/en/careers/working-at-msc"
   ],
-  "checked_at": "2026-11-30"
+  "checked_at": "2026-12-01"
  },
  "hmm": {
   "source": null,
@@ -1106,7 +1104,7 @@
    "https://www.nextlogic.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.nextlogic.nl/werken-bij",
    "https://www.nextlogic.nl/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.nextlogic.nl/jobs"
   ],
-  "checked_at": "2026-11-30"
+  "checked_at": "2026-12-01"
  },
  "mendrix": {
   "source": null,
@@ -1114,15 +1112,15 @@
   "checked_pages": [
    "https://mendrix.nl/",
    "https://www.mendrix.nl/",
-   "https://werkenbijmendrix.nl/",
-   "https://werkenbijmendrix.nl/alle-ervaringen/",
-   "https://werkenbijmendrix.nl/marketing-lead/",
    "https://www.mendrix.nl/careers",
    "https://www.mendrix.nl/en/careers",
    "https://www.mendrix.nl/careers/",
    "https://www.mendrix.nl/nl/werken-bij",
    "https://www.mendrix.nl/werken-bij",
    "https://www.mendrix.nl/vacatures",
+   "https://werkenbijmendrix.nl/alle-ervaringen/",
+   "https://werkenbijmendrix.nl/marketing-lead/",
+   "https://werkenbijmendrix.nl/",
    "https://www.mendrix.nl/nl/vacatures",
    "https://www.mendrix.nl/jobs",
    "https://www.mendrix.nl/en/jobs",
@@ -1136,10 +1134,10 @@
   "reached_pages": [
    "https://mendrix.nl/",
    "https://www.mendrix.nl/",
-   "https://werkenbijmendrix.nl/",
+   "https://www.mendrix.nl/vacatures",
    "https://werkenbijmendrix.nl/alle-ervaringen/",
    "https://werkenbijmendrix.nl/marketing-lead/",
-   "https://www.mendrix.nl/vacatures",
+   "https://werkenbijmendrix.nl/",
    "https://www.mendrix.nl/nl/vacatures"
   ],
   "reason": "no_careers_system_found",
@@ -2929,11 +2927,13 @@
    "https://www.fairways.nl/",
    "https://www.fairwayshipping.com/vacancies",
    "http://www.fairways-logistics.com/",
+   "https://www.fairwayshipping.com/vacancies",
    "https://www.fairwayshipping.com/vacancies/operator-waterklerk"
   ],
   "reached_pages": [
    "https://www.fairwayshipping.com/vacancies",
    "http://www.fairways-logistics.com/",
+   "https://www.fairwayshipping.com/vacancies",
    "https://www.fairwayshipping.com/vacancies/operator-waterklerk"
   ],
   "reason": "no_careers_system_found",
@@ -3300,7 +3300,7 @@
    "https://www.myon.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://myon.nl/werken-bij",
    "https://www.myon.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://myon.nl/vacatures"
   ],
-  "checked_at": "2026-11-30"
+  "checked_at": "2026-12-01"
  },
  "qbex-logistics": {
   "source": null,
@@ -5712,6 +5712,46 @@
   "reason": "found",
   "notes": [
    "https://hellmann.wd103.myworkdayjobs.com/en-US/hellmannexternaljobs -> HTTPError: 429 Client Error: Too Many Requests for url: https://hellmann.wd103.myworkdayjobs.com/en-U"
+  ],
+  "checked_at": "2026-12-01"
+ },
+ "dimerco-express": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://dimerco.com/",
+   "https://www.dimerco.com/",
+   "https://dimerco.com/careers/",
+   "https://www.dimerco.com/careers",
+   "https://www.dimerco.com/en/careers",
+   "https://www.dimerco.com/careers/",
+   "https://www.dimerco.com/nl/werken-bij",
+   "https://www.dimerco.com/werken-bij",
+   "https://www.dimerco.com/vacatures",
+   "https://www.dimerco.com/nl/vacatures",
+   "https://www.dimerco.com/jobs",
+   "https://www.dimerco.com/en/jobs",
+   "https://www.dimerco.com/career",
+   "https://www.dimerco.com/en/career",
+   "https://dimerco.com/careers",
+   "https://dimerco.com/en/careers",
+   "https://dimerco.com/nl/werken-bij",
+   "https://dimerco.com/werken-bij",
+   "https://dimerco.com/vacatures",
+   "https://dimerco.com/nl/vacatures"
+  ],
+  "reached_pages": [
+   "https://dimerco.com/",
+   "https://www.dimerco.com/"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://dimerco.com/careers/ -> HTTPError: 403 Client Error: Forbidden for url: https://dimerco.com/careers/",
+   "https://www.dimerco.com/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/careers",
+   "https://www.dimerco.com/en/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/en/careers",
+   "https://www.dimerco.com/careers/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/careers/",
+   "https://www.dimerco.com/nl/werken-bij -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/nl/werken-bij",
+   "https://www.dimerco.com/werken-bij -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/werken-bij"
   ],
   "checked_at": "2026-12-01"
  }
