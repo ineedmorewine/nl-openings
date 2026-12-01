@@ -19,6 +19,7 @@ from urllib.parse import urlparse
 
 from .adapters import ADAPTERS, careerpage
 from . import directory, expatboard, manual, searches
+from .sponsorship import EMPLOYER_STATES
 from .discovery import career_links, detect_source, discover, find_domain, homepages
 from .render import BrowserUnavailable, PageRenderer
 from .assess import ASSESSMENT_RULES, assess
@@ -104,8 +105,12 @@ def is_strict(company, careers_page=None):
     """
     if company.get("scope"):
         return company["scope"] != "nl"
+    # The employer's own national site, whichever country it is watched for.
+    # Noerpel advertises in Nersingen and Dettingen, which no city list will
+    # ever hold, and on noerpel.de those are plainly German vacancies.
+    home = ".de" if company.get("country") == "DE" else ".nl"
     for address in (careers_page, company.get("careers_url"), company.get("domain")):
-        if address and urlparse(address if "//" in address else f"//{address}").netloc.endswith(".nl"):
+        if address and urlparse(address if "//" in address else f"//{address}").netloc.endswith(home):
             return False
     return True
 
@@ -697,17 +702,30 @@ def one_record_per_vacancy(jobs):
     its identity, and the copy with a confirmed IND entity is the one kept,
     because that is the one whose sponsorship answer is worth having.
     """
-    def rank(job):
-        state = ((job.get("match") or {}).get("sponsor") or {}).get("employer")
-        order = {"confirmed": 0, "brand": 1, "group": 2}.get(state, 3)
-        return (order, -((job.get("match") or {}).get("score") or 0))
-
-    best = {}
+    groups = {}
     for job in jobs:
         key = (job.get("url") or "").split("?")[0].rstrip("/").lower() or job["id"]
-        if key not in best or rank(job) < rank(best[key]):
-            best[key] = job
-    return list(best.values())
+        groups.setdefault(key, []).append(job)
+
+    kept = []
+    for rows in groups.values():
+        rows.sort(key=lambda job: -((job.get("match") or {}).get("score") or 0))
+        winner = dict(rows[0])
+        brands = sorted({row["company_id"] for row in rows})
+        if len(brands) > 1:
+            # Which of them would actually employ her cannot be read off a
+            # shared portal, and picking the brand that happens to hold an IND
+            # entity would manufacture a sponsorship answer out of nothing.
+            match = dict(winner.get("match") or {})
+            sponsor = dict(match.get("sponsor") or {})
+            sponsor["employer"] = "ambiguous"
+            sponsor["employer_text"] = EMPLOYER_STATES["ambiguous"]
+            sponsor["brands"] = brands
+            match["sponsor"] = sponsor
+            winner["match"] = match
+            winner["also_listed_by"] = brands
+        kept.append(winner)
+    return kept
 
 
 def publish(all_jobs, sources, discovery_cache, kept_descriptions, companies,

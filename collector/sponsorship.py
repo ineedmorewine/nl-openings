@@ -23,6 +23,8 @@ REGISTER_URL = "https://ind.nl/en/public-register-recognised-sponsors/public-reg
 # applicant. A brand is not a legal entity, and a parent's recognition is not
 # a subsidiary's.
 EMPLOYER_STATES = {
+    "ambiguous": ("Several employers publish this vacancy on one careers portal, "
+                  "so which of them would employ her is unresolved"),
     "confirmed": "Legal entity confirmed on the IND register",
     "brand": "Brand mapped to one recognised legal entity",
     "group": "Brand mapped to several possible legal entities, employer unconfirmed",
@@ -35,6 +37,8 @@ EMPLOYER_STATES = {
 # so none of the states above can be asserted about a German employer. What can
 # be said is only what the employer or the advertisement actually states.
 GERMANY_EMPLOYER_STATES = {
+    "ambiguous": ("Several employers publish this vacancy on one careers portal, "
+                  "so which of them would employ her is unresolved"),
     "no_register": "Germany has no sponsor register, so nothing is implied about this employer",
 }
 

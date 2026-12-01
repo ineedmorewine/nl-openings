@@ -1081,3 +1081,73 @@ class GermanTitlesPassTheFilter(unittest.TestCase):
         from collector.filters import is_suitable
         filters = json.loads((REPO / "docs" / "data" / "filters.json").read_text())
         self.assertFalse(is_suitable("LKW-Fahrer", filters))
+
+
+class SharedPortalsDoNotManufactureSponsorship(unittest.TestCase):
+    """DP World and P&O Ferrymasters publish 30 vacancies on one portal, and
+    Maersk and APM Terminals 11. Keeping whichever brand holds an IND entity
+    would invent a sponsorship answer the vacancy does not support."""
+
+    def rows(self):
+        return [
+            {"id": "a:1", "company_id": "dp-world", "title": "Transport Planner",
+             "url": "https://portal/job/1",
+             "match": {"score": 80, "sponsor": {"employer": "confirmed"}}},
+            {"id": "b:1", "company_id": "p-o-ferrymasters", "title": "Transport Planner",
+             "url": "https://portal/job/1",
+             "match": {"score": 80, "sponsor": {"employer": "unverified"}}},
+        ]
+
+    def test_the_employer_becomes_ambiguous_not_confirmed(self):
+        from collector.run import one_record_per_vacancy
+        kept = one_record_per_vacancy(self.rows())
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(kept[0]["match"]["sponsor"]["employer"], "ambiguous")
+
+    def test_both_brands_are_preserved(self):
+        from collector.run import one_record_per_vacancy
+        kept = one_record_per_vacancy(self.rows())[0]
+        self.assertEqual(kept["also_listed_by"], ["dp-world", "p-o-ferrymasters"])
+        self.assertEqual(kept["match"]["sponsor"]["brands"],
+                         ["dp-world", "p-o-ferrymasters"])
+
+    def test_a_single_employer_keeps_its_own_verdict(self):
+        from collector.run import one_record_per_vacancy
+        kept = one_record_per_vacancy([self.rows()[0]])[0]
+        self.assertEqual(kept["match"]["sponsor"]["employer"], "confirmed")
+        self.assertNotIn("also_listed_by", kept)
+
+    def test_an_identical_record_listed_twice_collapses_to_one(self):
+        """18 vacancies appeared twice under the same employer and URL."""
+        from collector.run import one_record_per_vacancy
+        row = {"id": "abbott:1", "company_id": "abbott", "title": "Internship",
+               "url": "https://abbott/job/1", "match": {"score": 20}}
+        kept = one_record_per_vacancy([dict(row), dict(row)])
+        self.assertEqual(len(kept), 1)
+        self.assertNotIn("also_listed_by", kept[0])
+
+
+class AGermanEmployersOwnSiteListsGermanVacancies(unittest.TestCase):
+    """Noerpel advertises in Nersingen and Dettingen, which no city list will
+    hold. On noerpel.de those are plainly German jobs, but the rule only
+    recognised .nl as a national site, so they were dropped as unplaceable."""
+
+    def test_a_german_site_does_not_demand_a_named_city(self):
+        from collector.run import is_strict
+        self.assertFalse(is_strict({"id": "noerpel-de", "country": "DE",
+                                    "domain": "noerpel.de"}))
+
+    def test_a_dutch_site_still_does_not(self):
+        from collector.run import is_strict
+        self.assertFalse(is_strict({"id": "barsan", "country": "NL",
+                                    "domain": "barsan.nl"}))
+
+    def test_an_international_portal_still_demands_one(self):
+        from collector.run import is_strict
+        self.assertTrue(is_strict({"id": "gxo", "country": "NL", "domain": "gxo.com"}))
+
+    def test_a_german_employer_on_a_dot_com_still_demands_one(self):
+        """BLG is blg-logistics.com, so its page may carry vacancies anywhere."""
+        from collector.run import is_strict
+        self.assertTrue(is_strict({"id": "blg-de", "country": "DE",
+                                   "domain": "blg-logistics.com"}))
