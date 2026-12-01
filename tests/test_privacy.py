@@ -1,0 +1,130 @@
+"""Checks that her own words cannot reach a public place.
+
+The repository is public. Fourteen CV bullet points were published verbatim
+in 2,412 places before this was noticed, and a manual-import form briefly
+would have published every description she pasted. These tests exist so that
+neither can happen again by accident rather than by decision.
+"""
+import json
+import pathlib
+import re
+import unittest
+
+REPO = pathlib.Path(__file__).resolve().parents[1]
+
+# The opening words of each bullet as her CV actually words it. Fragments, not
+# whole sentences, so this file does not itself republish them.
+CV_OPENINGS = [
+    "coordinated roughly 35 to 40 weekly",
+    "coordinated daily order planning, handling",
+    "sourced vehicles and negotiated carrier buy",
+    "ground and rail operations specialist at ceva",
+]
+
+# What a published vacancy record is allowed to carry.
+PUBLIC_FIELDS = {
+    "id", "company_id", "company", "country", "title", "url", "location",
+    "first_seen", "last_seen", "posted_at", "match", "labels", "rules",
+    "submitted_by_hand", "issue", "also_listed_by", "source", "ext_id",
+    # Operational flags: when the posting was first seen and whether its
+    # reading is current. Neither says anything about her.
+    "baseline", "labels_checked",
+}
+
+PUBLIC_PLACES = ["docs", "collector", "config", "README.md", ".github"]
+
+
+def public_text():
+    """Every text file a visitor to the repository can read."""
+    for place in PUBLIC_PLACES:
+        root = REPO / place
+        paths = [root] if root.is_file() else sorted(root.rglob("*"))
+        for path in paths:
+            if not path.is_file() or path.suffix in (".png", ".jpg", ".ico", ".webp"):
+                continue
+            try:
+                yield path, path.read_text(encoding="utf-8", errors="ignore").lower()
+            except OSError:
+                continue
+
+
+class HerCvWordingIsNotPublic(unittest.TestCase):
+    def test_no_public_file_quotes_her_cv(self):
+        offenders = [str(path.relative_to(REPO)) for path, body in public_text()
+                     if any(opening in body for opening in CV_OPENINGS)]
+        self.assertEqual(offenders, [], f"CV wording found in {offenders}")
+
+    def test_the_evidence_descriptors_are_short_enough_not_to_be_quotations(self):
+        from collector.profile import RESPONSIBILITIES
+        for item in RESPONSIBILITIES:
+            self.assertLess(len(item["cv"]), 70, item["id"])
+
+    def test_the_matching_still_explains_itself(self):
+        """Removing the quotations must not remove the explanation."""
+        from collector import assess
+        result = assess.assess(
+            "Transport Planner",
+            "You plan daily road transport orders, book capacity from carriers, "
+            "negotiate rates per lane and monitor shipments in transit.", {})
+        verdict = result.get("match", result)
+        matched = verdict["responsibilities"]
+        self.assertTrue(matched)
+        for item in matched:
+            self.assertTrue(item["cv"], "every match still says what it matched")
+            self.assertTrue(item["ad"], "and what in the advertisement matched it")
+
+
+class OnlyApprovedFieldsArePublished(unittest.TestCase):
+    def test_published_vacancies_carry_no_unexpected_field(self):
+        path = REPO / "docs" / "data" / "jobs.json"
+        if not path.exists():
+            self.skipTest("nothing published yet")
+        seen = set()
+        for job in json.loads(path.read_text())["jobs"]:
+            seen |= set(job)
+        self.assertEqual(seen - PUBLIC_FIELDS, set(),
+                         f"unapproved fields published: {seen - PUBLIC_FIELDS}")
+
+    def test_no_raw_submission_text_is_published(self):
+        """A pasted description belongs in the private inbox, never here."""
+        path = REPO / "docs" / "data" / "jobs.json"
+        if not path.exists():
+            self.skipTest("nothing published yet")
+        for job in json.loads(path.read_text())["jobs"]:
+            self.assertNotIn("description", job)
+            self.assertNotIn("submitted_text", job)
+
+    def test_the_description_store_stays_out_of_the_published_folder(self):
+        from collector import run
+        self.assertNotIn("docs", str(pathlib.Path(run.DESCRIPTIONS_FILE).parent))
+
+
+class NoPublicIssueIntake(unittest.TestCase):
+    def test_there_is_no_issue_form_or_workflow_for_vacancies(self):
+        """On a public repository an issue submission is public."""
+        self.assertFalse((REPO / ".github/ISSUE_TEMPLATE/vacancy.yml").exists())
+        self.assertFalse((REPO / ".github/workflows/vacancy.yml").exists())
+
+    def test_no_workflow_prints_an_assessment_explanation(self):
+        """Workflow logs on a public repository are public too."""
+        for path in sorted((REPO / ".github" / "workflows").glob("*.yml")):
+            body = path.read_text()
+            self.assertNotIn('["cv"]', body, path.name)
+            self.assertNotIn("responsibilities", body, path.name)
+
+
+class NoCredentialIsCommitted(unittest.TestCase):
+    SECRET = re.compile(r"gh[pousr]_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{20,}")
+
+    def test_no_token_appears_in_any_public_file(self):
+        offenders = [str(path.relative_to(REPO)) for path, body in public_text()
+                     if self.SECRET.search(body)]
+        self.assertEqual(offenders, [], f"credential-shaped text in {offenders}")
+
+    def test_workflows_take_credentials_only_from_secrets(self):
+        for path in sorted((REPO / ".github" / "workflows").glob("*.yml")):
+            for line in path.read_text().splitlines():
+                if "token" in line.lower() and "secrets." not in line \
+                        and "github.token" not in line.lower():
+                    self.assertNotRegex(line, r":\s*[A-Za-z0-9_\-]{20,}\s*$",
+                                        f"{path.name}: {line.strip()}")
