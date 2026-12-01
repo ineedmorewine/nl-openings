@@ -842,3 +842,114 @@ class SearchLinksAreNotMonitoredSources(unittest.TestCase):
         dutch = self.by_id["indeed-nl-nl"]
         terms = {search["term"] for search in dutch["searches"]}
         self.assertTrue({"expediteur", "transportplanner"} <= terms)
+
+
+class VacanciesSubmittedByHand(unittest.TestCase):
+    """Most large boards refuse automated collection. When she finds a vacancy
+    on one herself, she submits the text she can see and it is assessed by the
+    same engine, without anything being fetched from the platform."""
+
+    BODY = """### Vacancy URL
+
+https://www.linkedin.com/jobs/view/4012345678/
+
+### Employer
+
+Rhenus Logistics
+
+### Job title
+
+Transport Planner
+
+### Location
+
+Tilburg
+
+### Country
+
+Netherlands
+
+### Job description
+
+You plan daily road transport orders across Europe, book capacity from
+carriers and negotiate rates per lane. You monitor shipments in transit,
+resolve delays with drivers and keep customers informed. Fluent English is
+required; Dutch is a plus.
+"""
+
+    def setUp(self):
+        from collector import manual
+        self.manual = manual
+        self.answers = manual.read_issue(self.BODY)
+
+    def test_the_form_answers_are_read(self):
+        self.assertEqual(self.answers["title"], "Transport Planner")
+        self.assertEqual(self.answers["company"], "Rhenus Logistics")
+        self.assertEqual(self.answers["location"], "Tilburg")
+        self.assertIn("book capacity from", self.answers["description"])
+
+    def test_it_is_assessed_by_the_same_engine(self):
+        job = self.manual.build(self.answers, 12, "2026-12-01")
+        self.assertGreater(job["match"]["score"], 55)
+        self.assertIn("transport_planning", job["match"]["core_duties"])
+        self.assertEqual(job["match"]["rules"], self.manual.ASSESSMENT_RULES)
+
+    def test_it_is_marked_as_submitted_by_hand(self):
+        job = self.manual.build(self.answers, 12, "2026-12-01")
+        self.assertTrue(job["submitted_by_hand"])
+        self.assertEqual(job["issue"], 12)
+        self.assertEqual(job["country"], "NL")
+
+    def test_a_german_submission_is_assessed_as_german(self):
+        answers = dict(self.answers, country="Germany")
+        job = self.manual.build(answers, 13, "2026-12-01")
+        self.assertEqual(job["country"], "DE")
+        self.assertEqual(job["match"]["sponsor"]["employer"], "no_register")
+
+    def test_a_submission_without_a_description_is_refused(self):
+        answers = dict(self.answers)
+        answers.pop("description")
+        self.assertIsNone(self.manual.build(answers, 14, "2026-12-01"))
+
+    def test_submitting_the_same_posting_twice_does_not_duplicate_it(self):
+        first = self.manual.build(self.answers, 12, "2026-12-01")
+        again = self.manual.build(
+            dict(self.answers, url=self.answers["url"] + "?refId=abc"), 15, "2026-12-02")
+        self.assertEqual(first["id"], again["id"])
+
+    def test_the_employers_own_posting_wins_over_a_submitted_copy(self):
+        submitted = self.manual.build(self.answers, 12, "2026-12-01")
+        collected = [{"id": "rhenus:1", "company": "Rhenus Logistics",
+                      "title": "Transport Planner",
+                      "url": "https://www.linkedin.com/jobs/view/4012345678/"}]
+        merged = self.manual.merge(collected, [submitted])
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged[0]["id"], "rhenus:1")
+
+    def test_an_unrelated_submission_is_kept(self):
+        submitted = self.manual.build(self.answers, 12, "2026-12-01")
+        merged = self.manual.merge([{"id": "x", "url": "https://example.com/other"}],
+                                   [submitted])
+        self.assertEqual(len(merged), 2)
+
+
+class EveryEmployerVerdictHasTheSameShape(unittest.TestCase):
+    """The country gating returned a verdict missing a field the assessment
+    reads, which would have failed on the first German employer collected."""
+
+    def test_both_countries_return_the_same_keys(self):
+        from collector import sponsorship
+        dutch = sponsorship.employer_status(
+            {"id": "a", "name": "A", "country": "NL", "entities": ["A B.V."]})
+        german = sponsorship.employer_status(
+            {"id": "b", "name": "B", "country": "DE", "entities": []})
+        self.assertEqual(set(dutch), set(german))
+
+    def test_a_german_employer_can_be_assessed_end_to_end(self):
+        from collector import assess
+        result = assess.assess(
+            "Transportplaner",
+            "Sie planen taglich Transportauftrage und buchen Kapazitat bei Frachtfuhrern.",
+            {"id": "dachser-de", "name": "Dachser SE", "country": "DE", "entities": []})
+        verdict = result.get("match", result)
+        self.assertEqual(verdict["sponsor"]["employer"], "no_register")

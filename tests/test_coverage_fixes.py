@@ -1275,3 +1275,35 @@ class NoEmployerMayHoldTheRun(unittest.TestCase):
                          "the company after the stuck one must still be read")
         self.assertTrue(_json.loads(self.paths["JOBS_FILE"].read_text())["jobs"],
                         "the day's results must survive one company failing")
+
+
+class HandSubmittedVacanciesReachThePublishedList(unittest.TestCase):
+    """A vacancy she submits is only useful if it appears beside the collected
+    ones, so the collection merges the store on every run."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        base = Path(self.tmp.name)
+        self.paths = sandbox.redirected(base)
+        self.paths["COMPANIES_FILE"].write_text(_json.dumps({"companies": []}))
+        self.paths["DISCOVERY_FILE"].write_text("{}")
+        self.paths["MANUAL_FILE"].write_text(_json.dumps({"vacancies": [{
+            "id": "manual:https://example.com/job", "company_id": "manual",
+            "company": "Rhenus", "country": "NL", "title": "Transport Planner",
+            "url": "https://example.com/job", "location": "Tilburg",
+            "first_seen": "2026-12-01", "last_seen": "2026-12-01",
+            "submitted_by_hand": True, "match": {"score": 72}}]}))
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_the_submitted_vacancy_is_published(self):
+        with mock.patch.multiple(run, **self.paths), \
+                mock.patch.object(run, "Net", lambda: FakeNet({})):
+            run.main([])
+        jobs = _json.loads(self.paths["JOBS_FILE"].read_text())["jobs"]
+        self.assertEqual(len(jobs), 1)
+        self.assertTrue(jobs[0]["submitted_by_hand"])
+
+    def test_the_store_is_sandboxed_like_every_other_output(self):
+        self.assertIn("MANUAL_FILE", sandbox.output_names())

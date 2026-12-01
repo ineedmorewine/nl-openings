@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from .adapters import ADAPTERS, careerpage
-from . import directory, expatboard, searches
+from . import directory, expatboard, manual, searches
 from .discovery import career_links, detect_source, discover, find_domain, homepages
 from .render import BrowserUnavailable, PageRenderer
 from .assess import ASSESSMENT_RULES, assess
@@ -44,6 +44,7 @@ DIRECTORY_FILE = DATA_DIR / "directory.json"
 DESCRIPTIONS_FILE = ROOT / "data" / "descriptions.json"
 BOARDS_FILE = ROOT / "config" / "boards.json"
 SEARCHES_FILE = DATA_DIR / "searches.json"
+MANUAL_FILE = ROOT / "data" / "manual.json"
 KEPT_DESCRIPTION = 4000
 BOARD_SECONDS = 300
 # No single employer may hold the run. A collection spent three hours on 107
@@ -652,6 +653,11 @@ def main(argv=None):
     # empty while the same search worked perfectly on its own.
     renderer.close()
     all_jobs.sort(key=lambda j: (j.get("posted_at") or j["first_seen"], j["first_seen"]), reverse=True)
+    # Vacancies she submitted by hand, kept unless the employer's own careers
+    # page has since produced the same posting.
+    all_jobs = manual.merge(
+        all_jobs, load_json(MANUAL_FILE, {"vacancies": []})["vacancies"])
+
     save_json(JOBS_FILE, {"generated_at": now, "jobs": all_jobs})
     save_json(SOURCES_FILE, {"generated_at": now, "sources": sources})
     save_json(DISCOVERY_FILE, discovery_cache)

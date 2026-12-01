@@ -48,9 +48,11 @@ def employer_status(company):
     never applied to an employer in another country.
     """
     if (company or {}).get("country", "NL") != "NL":
+        name = (company or {}).get("name", "")
         return {"state": "no_register",
                 "text": GERMANY_EMPLOYER_STATES["no_register"],
-                "entities": [], "brand": (company or {}).get("name", "")}
+                "entities": [], "brand": name, "entity": name,
+                "source": ""}
     state = (company.get("register") or "").strip()
     entities = company.get("entities") or []
     if state not in EMPLOYER_STATES:

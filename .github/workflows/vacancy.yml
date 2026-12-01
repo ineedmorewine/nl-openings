@@ -1,0 +1,71 @@
+# Assess a vacancy submitted by hand.
+#
+# Platforms that will not let us read their postings are still useful: she
+# reads one herself and pastes what it says. The assessment runs here, with
+# the same engine the collection uses, on text she supplied. Nothing is
+# fetched from the platform.
+name: Assess a submitted vacancy
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  assess:
+    if: contains(github.event.issue.labels.*.name, 'vacancy')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Read the issue and score it
+        env:
+          BODY: ${{ github.event.issue.body }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python - <<'PY'
+          import json, os, pathlib, datetime
+          from collector import manual
+
+          today = datetime.date.today().isoformat()
+          answers = manual.read_issue(os.environ["BODY"])
+          job = manual.build(answers, int(os.environ["NUMBER"]), today)
+          if not job:
+              pathlib.Path("reply.md").write_text(
+                  "This needs at least a job title and a description to assess.\n")
+              raise SystemExit(0)
+
+          store = pathlib.Path("data/manual.json")
+          held = json.loads(store.read_text()) if store.exists() else {"vacancies": []}
+          kept = [v for v in held["vacancies"] if v["id"] != job["id"]]
+          kept.append(job)
+          store.parent.mkdir(parents=True, exist_ok=True)
+          store.write_text(json.dumps({"vacancies": kept}, ensure_ascii=False, indent=1) + "\n")
+
+          match = job["match"]
+          duties = ", ".join(match.get("core_duties") or []) or "none found"
+          language = (match.get("language") or {}).get("level_text", "not stated")
+          pathlib.Path("reply.md").write_text(
+              f"**{job['title']}** scores **{match['score']}** out of 100, "
+              f"tier {match['tier']}.\n\n"
+              f"- Core duties matched: {duties}\n"
+              f"- Language: {language}\n"
+              f"- Assessment confidence: {match['confidence']}\n\n"
+              "It will appear on the site after the next collection.\n")
+          PY
+      - name: Keep it and reply
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/manual.json || true
+          git commit -m "Vacancy submitted by hand (#${{ github.event.issue.number }})" || exit 0
+          git push
+          gh issue comment ${{ github.event.issue.number }} --body-file reply.md

@@ -1,0 +1,51 @@
+name: Add a vacancy by hand
+description: A vacancy found on a platform whose postings cannot be read automatically
+title: "Vacancy: "
+labels: ["vacancy"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste what you can see on the page. Nothing is fetched from the
+        platform, so the description has to come from you.
+  - type: input
+    id: url
+    attributes:
+      label: Vacancy URL
+      description: The address of the posting, so it can be opened again later
+    validations:
+      required: false
+  - type: input
+    id: employer
+    attributes:
+      label: Employer
+    validations:
+      required: false
+  - type: input
+    id: title
+    attributes:
+      label: Job title
+    validations:
+      required: true
+  - type: input
+    id: location
+    attributes:
+      label: Location
+    validations:
+      required: false
+  - type: dropdown
+    id: country
+    attributes:
+      label: Country
+      options:
+        - Netherlands
+        - Germany
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Job description
+      description: The responsibilities and requirements, copied from the posting
+    validations:
+      required: true
