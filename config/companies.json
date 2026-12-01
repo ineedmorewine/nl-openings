@@ -3182,6 +3182,65 @@
         "groupage",
         "contract_logistics"
       ]
+    },
+    {
+      "id": "fiege-de",
+      "name": "FIEGE Logistik",
+      "country": "DE",
+      "group": "contract",
+      "domain": "fiege.com",
+      "careers_url": "https://www.fiege.com/de/karriere/stellenangebote",
+      "careers_verified": "2026-12-01",
+      "entities": [],
+      "segments": [
+        "contract_logistics",
+        "industrial_logistics"
+      ]
+    },
+    {
+      "id": "dsv-de",
+      "name": "DSV Germany",
+      "country": "DE",
+      "group": "forwarders",
+      "domain": "dsv.com",
+      "careers_url": "https://www.dsv.com/de-de/ueber-dsv/karriere",
+      "careers_verified": "2026-12-01",
+      "entities": [],
+      "segments": [
+        "forwarding",
+        "road_freight",
+        "contract_logistics"
+      ]
+    },
+    {
+      "id": "rhenus-de",
+      "name": "Rhenus Group",
+      "country": "DE",
+      "group": "forwarders",
+      "domain": "rhenus.group",
+      "careers_url": "https://www.rhenus.group/de/de/karriere/stellenangebote",
+      "careers_verified": "2026-12-01",
+      "entities": [],
+      "segments": [
+        "forwarding",
+        "road_freight",
+        "contract_logistics",
+        "intermodal"
+      ]
+    },
+    {
+      "id": "gxo-de",
+      "name": "GXO Logistics",
+      "country": "DE",
+      "group": "contract",
+      "domain": "gxo.com",
+      "careers_url": "https://jobs.gxo.com/?locale=de_DE",
+      "careers_verified": "2026-12-01",
+      "entities": [],
+      "segments": [
+        "contract_logistics",
+        "automotive_logistics"
+      ]
     }
   ]
 }
