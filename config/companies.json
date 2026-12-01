@@ -3100,14 +3100,15 @@
       "country": "DE",
       "group": "road_rail",
       "domain": "noerpel.de",
-      "careers_url": "https://www.noerpel.de/karriere/stellenboerse",
+      "careers_url": "https://noerpel.de/karriere/",
       "careers_verified": "2026-12-01",
       "entities": [],
       "segments": [
         "road_freight",
         "groupage",
         "contract_logistics"
-      ]
+      ],
+      "careers_note": "The address pinned earlier, /karriere/stellenboerse, was the site's 404 page: it returned 5,854 characters of navigation, which I mistook for a working page. work.noerpel.de is Noerpel L&S, a staffing subsidiary, not the group's own recruitment."
     },
     {
       "id": "fiege-de",

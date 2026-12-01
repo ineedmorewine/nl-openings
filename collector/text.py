@@ -385,3 +385,33 @@ def vacancy_text(text):
     # If the furniture was the whole page, there is no advertisement to read:
     # say so with an empty string rather than handing back the cookie notice.
     return cleaned[:MAX_DESCRIPTION]
+
+
+# ---------------------------------------------------------------- not found
+
+_NOT_FOUND = [
+    r"^\s*404\b", r"\b404\s*[-–|:]", r"page not found", r"pagina niet gevonden",
+    r"seite nicht gefunden", r"nicht gefunden", r"niet gevonden",
+    r"this page (does not|doesn't) exist", r"error\s*404",
+]
+
+
+def looks_like_not_found(markup):
+    """Whether a page is a not-found page dressed in the site's own layout.
+
+    Noerpel's pinned careers address returned 5,854 characters of text and I
+    took the size as proof it worked. It was the site's 404 page, so the
+    collector read its navigation and published "Jetzt bewerben!" as a
+    vacancy. A 404 must never count as a source successfully read.
+    """
+    import re as _re
+    text = _re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", markup or "")
+    title = ""
+    found = _re.search(r"(?is)<title[^>]*>(.*?)</title>", text)
+    if found:
+        title = " ".join(_re.sub(r"<[^>]+>", " ", found.group(1)).split())
+    opening = " ".join(_re.sub(r"<[^>]+>", " ", text).split())[:400]
+    for pattern in _NOT_FOUND:
+        if _re.search(pattern, title, _re.I) or _re.search(pattern, opening, _re.I):
+            return True
+    return False

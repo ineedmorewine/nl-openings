@@ -1225,3 +1225,40 @@ class ButtonsAreNotVacancies(unittest.TestCase):
         # job instead, which also carries the town.
         self.assertIn("Speditionskaufmann Ulm", found)
         self.assertIn("Transportplaner Nersingen", found)
+
+
+class ANotFoundPageIsNotASource(unittest.TestCase):
+    """Noerpel's pinned address returned 5,854 characters of text and I took
+    the size as proof it worked. It was the site's 404 page, so the collector
+    read its navigation and published "Jetzt bewerben!" as a vacancy."""
+
+    def test_a_404_in_the_sites_own_layout_is_recognised(self):
+        from collector.text import looks_like_not_found
+        self.assertTrue(looks_like_not_found(
+            "<html><title>404 | Noerpel</title><body>Transportlogistik</body></html>"))
+
+    def test_other_languages_are_recognised(self):
+        from collector.text import looks_like_not_found
+        for markup in ("<title>Pagina niet gevonden</title>",
+                       "<title>Karriere</title><body>Seite nicht gefunden</body>",
+                       "<title>Page not found</title>"):
+            self.assertTrue(looks_like_not_found(markup), markup)
+
+    def test_a_real_careers_page_is_not_mistaken_for_one(self):
+        from collector.text import looks_like_not_found
+        self.assertFalse(looks_like_not_found(
+            "<html><title>Logistik Jobs | Noerpel</title>"
+            "<body>Stellenangebote Disponent</body></html>"))
+
+    def test_a_404_makes_the_read_fail_rather_than_succeed(self):
+        from collector.adapters import careerpage
+
+        class Page:
+            text = "<html><title>404 | Noerpel</title><body>Navigation</body></html>"
+
+        class FakeNet:
+            def get(self, url):
+                return Page()
+
+        with self.assertRaises(careerpage.CareersPageNotFound):
+            careerpage.fetch(FakeNet(), {"url": "https://noerpel.de/karriere/stellenboerse"}, True)

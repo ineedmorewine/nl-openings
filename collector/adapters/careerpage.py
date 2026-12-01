@@ -11,7 +11,7 @@ better data. Its job is to stop a company from being invisible.
 import re
 from urllib.parse import urljoin, urlparse
 
-from ..text import fold, keep_location, location_status, normalize_date, strip_html
+from ..text import fold, looks_like_not_found, keep_location, location_status, normalize_date, strip_html
 from .jsonld import extract_job_postings, to_job
 
 MAX_POSTINGS = 60
@@ -222,12 +222,21 @@ def _list_pages(params):
     return [base + path for path in LIST_PATHS]
 
 
+class CareersPageNotFound(Exception):
+    """The configured address serves the site's own not-found page."""
+
+
 def fetch(net, params, strict):
-    links, titles = [], set()
+    links, titles, missing = [], set(), []
     for page_url in _list_pages(params)[:MAX_LIST_PAGES]:
         try:
             markup = net.get(page_url).text
         except Exception:
+            continue
+        if looks_like_not_found(markup):
+            # A 404 in the site's own layout still carries its navigation, and
+            # reading that published "Jetzt bewerben!" as a vacancy.
+            missing.append(page_url)
             continue
         found = find_posting_links(markup, page_url)
         if not found:
@@ -245,6 +254,11 @@ def fetch(net, params, strict):
         if len(links) >= MAX_POSTINGS:
             break
     if not links:
+        if missing:
+            # Saying "no vacancies" about a 404 is the error this guards: a
+            # wrong address would look like an employer that is not hiring.
+            raise CareersPageNotFound(
+                f"the configured address serves a not-found page: {missing[0]}")
         raise RuntimeError("no job links found on the careers page")
 
     jobs = []
