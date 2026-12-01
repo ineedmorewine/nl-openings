@@ -327,7 +327,6 @@ function renderJob(job) {
     el("ul", { className: "reasons" }, (match.responsibilities || []).map((item) => el("li", {}, [
       el("strong", { text: item.label }),
       el("p", { className: "ad-says", text: t("ad_says", { text: item.ad }) }),
-      el("p", { className: "cv-says", text: t("cv_says", { text: item.cv }) }),
     ]))),
     el("p", { className: "note", text: t("confidence_note", { text: match.confidence_text }) }),
     el("p", { className: "note", text: t("seniority_note", { note: match.seniority_note }) }),
@@ -555,7 +554,7 @@ function renderSourceRow(source, matching) {
       el("p", { className: "status", text: sourceStatusText(source) }),
     ]),
     el("div", { className: "meta" }, [
-      el("div", { text: t("sources_jobs", { n: source.nl_jobs || 0 }) }),
+      el("div", { text: t("sources_jobs", { n: source.vacancies ?? source.nl_jobs ?? 0 }) }),
       source.status === "ok"
         ? el("div", { text: matching > 0 ? t("sources_matching", { n: matching }) : t("sources_none_matching") })
         : null,

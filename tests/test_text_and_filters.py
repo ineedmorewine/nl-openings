@@ -197,11 +197,10 @@ class ScoringAVacancyAgainstHerExperience(unittest.TestCase):
                        "is a plus.", {"name": "X", "from_register": True})
         self.assertLess(found["score"], 30)
 
-    def test_every_match_carries_the_advertisement_and_the_cv_behind_it(self):
+    def test_every_match_carries_the_advertisement_sentence_behind_it(self):
         found = assess(*self.PLANNER, {"name": "Acme", "from_register": True})
         for item in found["responsibilities"]:
             self.assertTrue(item["ad"], item["id"])
-            self.assertTrue(item["cv"], item["id"])
 
     def test_a_vacancy_is_not_sunk_by_one_missing_requirement(self):
         found = assess("Transport Planner",
@@ -1161,7 +1160,6 @@ class HerCvProseIsNotInAPublicRepository(unittest.TestCase):
     def test_no_evidence_line_is_a_cv_sentence(self):
         from collector.profile import RESPONSIBILITIES
         for item in RESPONSIBILITIES:
-            self.assertTrue(item["cv"], item["id"])
             self.assertLess(len(item["cv"]), 70,
                             f"{item['id']} reads like CV prose, not a descriptor")
             self.assertNotIn("Coordinated roughly", item["cv"])
@@ -1174,7 +1172,7 @@ class HerCvProseIsNotInAPublicRepository(unittest.TestCase):
             "and monitor shipments in transit across Europe.", {})
         verdict = result.get("match", result)
         for item in verdict["responsibilities"]:
-            self.assertLess(len(item["cv"]), 70, item["cv"][:80])
+            self.assertNotIn("cv", item, "no profile evidence in a public record")
 
     def test_the_published_file_carries_no_cv_prose(self):
         path = REPO / "docs" / "data" / "jobs.json"

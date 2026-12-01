@@ -70,8 +70,10 @@ class HerCvWordingIsNotPublic(unittest.TestCase):
         matched = verdict["responsibilities"]
         self.assertTrue(matched)
         for item in matched:
-            self.assertTrue(item["cv"], "every match still says what it matched")
-            self.assertTrue(item["ad"], "and what in the advertisement matched it")
+            self.assertNotIn("cv", item, "profile evidence must stay private")
+            self.assertTrue(item["id"], "the capability is named by a stable identifier")
+            self.assertTrue(item["label"], "with a generic label")
+            self.assertTrue(item["ad"], "and the advertisement's own sentence")
 
 
 class OnlyApprovedFieldsArePublished(unittest.TestCase):
@@ -128,3 +130,32 @@ class NoCredentialIsCommitted(unittest.TestCase):
                         and "github.token" not in line.lower():
                     self.assertNotRegex(line, r":\s*[A-Za-z0-9_\-]{20,}\s*$",
                                         f"{path.name}: {line.strip()}")
+
+
+class EveryVacancyKnowsItsOwnCountry(unittest.TestCase):
+    """91 German vacancies were published with the note "elsewhere in the
+    Netherlands", because every record was read as Dutch."""
+
+    def verdict(self, country, description):
+        from collector import assess
+        result = assess.assess("Disponent", description,
+                               {"id": "x", "country": "DE", "entities": []}, country)
+        return result.get("match", result)
+
+    def test_a_german_vacancy_is_de_with_a_german_note(self):
+        verdict = self.verdict("de", "Standort Bremen, Disposition von Transporten.")
+        self.assertEqual(verdict["country"], "DE")
+        self.assertNotIn("Netherlands", verdict["location_note"])
+
+    def test_a_dutch_vacancy_is_nl_with_a_dutch_note(self):
+        verdict = self.verdict("nl", "Standplaats Venlo, transportplanning.")
+        self.assertEqual(verdict["country"], "NL")
+
+    def test_no_location_leaves_the_country_unknown(self):
+        verdict = self.verdict("unknown", "Planning of transport orders.")
+        self.assertEqual(verdict["country"], "UNKNOWN")
+        self.assertNotIn("Netherlands", verdict["location_note"])
+        self.assertNotIn("Germany", verdict["location_note"])
+
+    def test_the_country_says_where_it_came_from(self):
+        self.assertIn("location", self.verdict("de", "Bremen")["country_from"])

@@ -49,7 +49,7 @@
   "empty_filtered": "No postings match these filters. Clear the search or turn on more options above.",
   "load_error": "The job data could not be loaded. Reload the page; if this repeats, check the latest run in the GitHub Actions tab.",
   "sources_intro": "Every company on the list, with what happened on the last run. Problems are listed first.",
-  "sources_jobs": "{n} Dutch jobs",
+  "sources_jobs": "{n} vacancies",
   "sources_last_success": "Last read {date}",
   "sources_never": "Never read",
   "status_ok": "Read on the last run",
@@ -114,7 +114,6 @@
   "out_of_100": "/100",
   "why_matched": "Why this matched ({n} parts of your experience)",
   "ad_says": "The advertisement: {text}",
-  "cv_says": "Your experience: {text}",
   "seniority_note": "Level: {note}",
   "language_note": "Language evidence: {text}",
   "sponsor_note": "Sponsorship evidence: {text}",
@@ -140,5 +139,8 @@
   "country_DE": "Germany",
   "permission_AUTOMATED_COLLECTION_RESTRICTED": "This platform does not permit automated collection, so its vacancies are not read.",
   "permission_WRITTEN_PERMISSION_REQUIRED": "Permission to collect from this platform has not been established, so its vacancies are not read.",
-  "permission_NOT_YET_VERIFIED": "Whether this platform permits collection is not yet known, so its vacancies are not read."
+  "permission_NOT_YET_VERIFIED": "Whether this platform permits collection is not yet known, so its vacancies are not read.",
+  "country_all": "All countries",
+  "country_nl": "Netherlands",
+  "country_de": "Germany"
 }

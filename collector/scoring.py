@@ -174,8 +174,33 @@ def _seniority(title, description):
     return 0.75, "no stated number of years"
 
 
-def _location(description):
+# The strongest places are Dutch corridor towns, so they only mean anything
+# about a Dutch vacancy. German logistics regions are their own list.
+_GERMAN_CORRIDORS = [
+    r"\bbremen", r"\bhamburg", r"duisburg", r"\bk[oö]ln", r"d[uü]sseldorf",
+    r"\bbocholt", r"\bemmerich", r"\bkleve", r"venlo", r"nordrhein",
+    r"niederrhein", r"\bwesel", r"\bmoers", r"\bkrefeld", r"ruhrgebiet",
+]
+
+
+def _location(description, country="nl"):
+    """How the place suits her, judged in the country the job is in.
+
+    91 German vacancies were published with the note "elsewhere in the
+    Netherlands", because this read every vacancy as Dutch. A note that names
+    the wrong country is worse than no note: it reads like a verdict.
+    """
     haystack = fold(description or "")
+    where = (country or "nl").lower()
+    if where == "de":
+        for place in _GERMAN_CORRIDORS:
+            if re.search(place, haystack):
+                return 1.0, "in a German region on her Turkey to Europe corridor"
+        if re.search(r"remote|homeoffice|home.office|hybrid", haystack):
+            return 0.9, "partly remote or hybrid"
+        return 0.8, "elsewhere in Germany"
+    if where not in ("nl", ""):
+        return 0.8, "location not established"
     for place in profile.STRONGEST_PLACES:
         if re.search(place, haystack):
             return 1.0, "in a region where her corridor work is the local trade"
@@ -184,7 +209,7 @@ def _location(description):
     return 0.8, "elsewhere in the Netherlands"
 
 
-def score_vacancy(title, description, company=None):
+def score_vacancy(title, description, company=None, country="nl"):
     """The full judgement on one vacancy, with its reasons.
 
     'company' gives the employer's trade, which decides how much the sector is
@@ -207,7 +232,7 @@ def score_vacancy(title, description, company=None):
 
     sector, off_target = _sector_score(title, description, sector_weight)
     seniority, seniority_note = _seniority(title, description)
-    location, location_note = _location(description)
+    location, location_note = _location(description, country)
 
     matched_ids = {item["id"] for item in found}
     customer = min(1.0, len(matched_ids & CUSTOMER_CARRIER) / 2.0)
@@ -254,7 +279,10 @@ def score_vacancy(title, description, company=None):
         "sector_weight": sector_weight,
         "employer_group": group,
         "parts": {key: round(value, 1) for key, value in parts.items()},
-        "responsibilities": [{k: item[k] for k in ("id", "label", "ad", "cv")} for item in found],
+        # No "cv" here: the public record carries the capability identifier and
+        # the advertisement's own sentence, never her profile evidence. The
+        # descriptors were short but still profile-derived.
+        "responsibilities": [{k: item[k] for k in ("id", "label", "ad")} for item in found],
         "seniority_note": seniority_note,
         "location_note": location_note,
         "off_target": off_target,

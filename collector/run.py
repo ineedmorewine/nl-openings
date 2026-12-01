@@ -214,6 +214,15 @@ def second_opinion(net, company, discovery_cache, source=None):
     return {"jobs": jobs, "params": params} if jobs else None
 
 
+def _by_country(jobs):
+    """How many of these vacancies are in each country, from the vacancies."""
+    counts = {}
+    for job in jobs:
+        where = ((job.get("match") or {}).get("country")) or "UNKNOWN"
+        counts[where] = counts.get(where, 0) + 1
+    return counts
+
+
 def descriptions_work(entry, before, adapter=None):
     """Whether reading this employer's advertisements actually yields text.
 
@@ -659,7 +668,9 @@ def main(argv=None):
         if jobs is None:
             kept = previous_by_company.get(cid, [])
             all_jobs.extend(kept)
-            entry["nl_jobs"] = len(kept)
+            entry["vacancies_total"] = len(kept)
+            entry["vacancies_by_country"] = _by_country(kept)
+            entry["nl_jobs"] = len(kept)  # retained for one release
             entry["showing_old_data"] = bool(kept)
         else:
             first_success = not before.get("last_success")
@@ -668,7 +679,9 @@ def main(argv=None):
                 job["first_seen"] = previous["first_seen"] if previous else today
                 job["baseline"] = previous["baseline"] if previous else first_success
             all_jobs.extend(jobs)
-            entry["nl_jobs"] = len(jobs)
+            entry["vacancies_total"] = len(jobs)
+            entry["vacancies_by_country"] = _by_country(jobs)
+            entry["nl_jobs"] = len(jobs)  # retained for one release
             entry["last_success"] = today
             if not jobs and not company.get("source"):
                 # A guessed careers system that finds nothing may simply be the
@@ -677,7 +690,8 @@ def main(argv=None):
                 discovery_cache.pop(cid, None)
                 entry["retry_discovery"] = True
         sources.append(entry)
-        print(f"{cid:<32} {entry['status']:<24} {entry.get('nl_jobs', 0):>4} jobs", flush=True)
+        print(f"{cid:<32} {entry['status']:<24} "
+              f"{entry.get('vacancies_total', 0):>4} vacancies", flush=True)
         # Cheap insurance: if the next company never returns and the step is
         # killed, everything up to here can still be published.
         save_json(PARTIAL_FILE, {"generated_at": now, "jobs": all_jobs,

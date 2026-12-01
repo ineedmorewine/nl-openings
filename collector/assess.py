@@ -53,13 +53,25 @@ def assess(title, description, company, country=None):
     # The page is not the job: strip the cookie notices and legal furniture
     # before anything is read, or they end up quoted back as evidence.
     description = vacancy_text(description)
-    match = scoring.score_vacancy(title, description, company)
+    # Where the job is, as a country code the whole record can rely on.
+    where = (country or "").lower()
+    if where not in ("nl", "de"):
+        where = "unknown" if where in ("", "unknown", "foreign") else where
+    match = scoring.score_vacancy(title, description, company,
+                                  where if where in ("nl", "de") else "unknown")
     speech = language.classify(description, written_in_dutch=False)
     permit = sponsorship.vacancy_status(description)
     employer = sponsorship.employer_status(company or {}, country)
 
     return {
         "rules": ASSESSMENT_RULES,
+        # The country the job is in, settled once, so nothing downstream has to
+        # guess. 91 German vacancies were published with a Dutch location note
+        # because every record was read as Dutch.
+        "country": {"nl": "NL", "de": "DE"}.get(where, "UNKNOWN"),
+        "country_from": ("the location stated on the vacancy"
+                         if where in ("nl", "de")
+                         else "no usable location, so the country is not established"),
         "score": match["score"],
         "tier": match["tier"],
         "parts": match["parts"],

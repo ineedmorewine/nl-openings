@@ -57,7 +57,7 @@ def state_for(entry, vacancies, company=None):
 def record(company, entry, last_ok, last_try, renders_in_browser, reads_descriptions):
     """Everything known about watching one employer, in one flat record."""
     entry = entry or {}
-    vacancies = entry.get("nl_jobs") or 0
+    vacancies = entry.get("vacancies_total") or entry.get("nl_jobs") or 0
     state = state_for(entry, vacancies, company)
     identity = employer_status(company)
     return {
@@ -73,6 +73,9 @@ def record(company, entry, last_ok, last_try, renders_in_browser, reads_descript
         "needs_browser": bool(renders_in_browser),
         "reads_descriptions": bool(reads_descriptions),
         "vacancies": vacancies,
+        "vacancies_by_country": entry.get("vacancies_by_country") or {},
+        "relevant_matches": entry.get("relevant_matches") or 0,
+        "descriptions_read": entry.get("descriptions_read") or 0,
         "last_attempt": last_try or entry.get("checked_at") or "",
         "last_success": last_ok or "",
         "state": state,
