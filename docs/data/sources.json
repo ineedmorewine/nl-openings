@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T15:27+00:00",
+ "generated_at": "2026-12-01T15:32+00:00",
  "sources": [
   {
    "id": "hoyer",
@@ -384,21 +384,6 @@
    "careers_link": "https://www.rotterdamtransport.com/careers",
    "nl_jobs": 0,
    "showing_old_data": false
-  },
-  {
-   "id": "noerpel-de",
-   "name": "Spedition Noerpel",
-   "entities": [],
-   "group": "road_rail",
-   "extra_keywords": [],
-   "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T15:27+00:00",
-   "status": "ok",
-   "method": "careerpage",
-   "descriptions_attempted": 22,
-   "descriptions_read": 22,
-   "careers_link": "https://www.noerpel.de/karriere/stellenboerse",
-   "nl_jobs": 22
   },
   {
    "id": "ns-transport",
@@ -4611,6 +4596,21 @@
    "descriptions_read": 0,
    "careers_link": "https://careers.zimmerbiomet.com/us/en?utm_source=CorporateSite&utm_medium=Nav",
    "nl_jobs": 3
+  },
+  {
+   "id": "noerpel-de",
+   "name": "Spedition Noerpel",
+   "entities": [],
+   "group": "road_rail",
+   "extra_keywords": [],
+   "last_success": "2026-12-01",
+   "checked_at": "2026-12-01T15:32+00:00",
+   "status": "ok",
+   "method": "careerpage",
+   "descriptions_attempted": 19,
+   "descriptions_read": 19,
+   "careers_link": "https://www.noerpel.de/karriere/stellenboerse",
+   "nl_jobs": 20
   }
  ]
 }

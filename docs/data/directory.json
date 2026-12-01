@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T15:27+00:00",
+ "generated_at": "2026-12-01T15:32+00:00",
  "summary": {
   "configured": 232,
   "by_state": {
@@ -17,7 +17,7 @@
   "monitored": 124,
   "needs_attention": 94,
   "settled": 14,
-  "vacancies": 1592
+  "vacancies": 1590
  },
  "companies": [
   {
@@ -436,26 +436,6 @@
    "state_text": "Website verified, no careers page found",
    "why": "rendered ['https://rotterdamtransport.com/'], found 0 link(s); saw ['/company/uitgeverij-logistiek/', '/register/', '[other host] info@rotterdamtransport.com', '/de/', '/nl/', '/shipping-destinations/",
    "next_action": "Find the careers page by hand and pin it in the configuration"
-  },
-  {
-   "id": "noerpel-de",
-   "brand": "Spedition Noerpel",
-   "legal_entities": [],
-   "identity": "no_register",
-   "identity_text": "Germany has no sponsor register, so nothing is implied about this employer",
-   "website": "noerpel.de",
-   "careers_url": "https://www.noerpel.de/karriere/stellenboerse",
-   "ats": "careerpage",
-   "method": "careerpage",
-   "needs_browser": false,
-   "reads_descriptions": true,
-   "vacancies": 22,
-   "last_attempt": "2026-12-01T15:27+00:00",
-   "last_success": "2026-12-01T15:27+00:00",
-   "state": "monitored",
-   "state_text": "Fully configured and monitored",
-   "why": "",
-   "next_action": ""
   },
   {
    "id": "ns-transport",
@@ -5156,6 +5136,26 @@
    "vacancies": 3,
    "last_attempt": "2026-12-01T12:22+00:00",
    "last_success": "2026-12-01T12:22+00:00",
+   "state": "monitored",
+   "state_text": "Fully configured and monitored",
+   "why": "",
+   "next_action": ""
+  },
+  {
+   "id": "noerpel-de",
+   "brand": "Spedition Noerpel",
+   "legal_entities": [],
+   "identity": "no_register",
+   "identity_text": "Germany has no sponsor register, so nothing is implied about this employer",
+   "website": "noerpel.de",
+   "careers_url": "https://www.noerpel.de/karriere/stellenboerse",
+   "ats": "careerpage",
+   "method": "careerpage",
+   "needs_browser": false,
+   "reads_descriptions": true,
+   "vacancies": 20,
+   "last_attempt": "2026-12-01T15:32+00:00",
+   "last_success": "2026-12-01T15:32+00:00",
    "state": "monitored",
    "state_text": "Fully configured and monitored",
    "why": "",
