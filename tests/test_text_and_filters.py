@@ -1190,3 +1190,38 @@ class HerCvProseIsNotInAPublicRepository(unittest.TestCase):
         """Issue submissions on a public repository are public."""
         self.assertFalse((REPO / ".github" / "ISSUE_TEMPLATE" / "vacancy.yml").exists())
         self.assertFalse((REPO / ".github" / "workflows" / "vacancy.yml").exists())
+
+
+class ButtonsAreNotVacancies(unittest.TestCase):
+    """The first German vacancies to reach the site were "Jetzt bewerben!" and
+    "Zur Merkliste": the text of Noerpel's own apply and shortlist controls."""
+
+    def test_german_controls_are_rejected(self):
+        from collector.adapters.careerpage import _A_CONTROL_NOT_A_JOB as control
+        for label in ("Jetzt bewerben!", "Zur Merkliste", "Mehr erfahren",
+                      "Alle Stellenangebote", "Zum Jobportal", "Zurück"):
+            self.assertTrue(control.search(label), label)
+
+    def test_dutch_and_english_controls_are_rejected(self):
+        from collector.adapters.careerpage import _A_CONTROL_NOT_A_JOB as control
+        for label in ("Solliciteer", "Bekijk vacature", "Apply now", "Read more"):
+            self.assertTrue(control.search(label), label)
+
+    def test_real_german_job_titles_survive(self):
+        from collector.adapters.careerpage import _A_CONTROL_NOT_A_JOB as control
+        for title in ("Speditionskaufmann (m/w/d)", "Transportplaner",
+                      "Sachbearbeiter Logistik", "Disponent Nahverkehr (m/w/d)",
+                      "Logistikkoordinator"):
+            self.assertFalse(control.search(title), title)
+
+    def test_a_control_label_does_not_become_a_published_vacancy(self):
+        from collector.adapters.careerpage import find_posting_links
+        markup = ('<a href="/stellen/speditionskaufmann-ulm">Jetzt bewerben!</a>'
+                  '<a href="/stellen/transportplaner-nersingen">Transportplaner</a>')
+        found = dict((title, url) for url, title in
+                     find_posting_links(markup, "https://www.noerpel.de/karriere/stellenboerse"))
+        self.assertNotIn("Jetzt bewerben!", found)
+        # The control label is discarded and the link's own address names the
+        # job instead, which also carries the town.
+        self.assertIn("Speditionskaufmann Ulm", found)
+        self.assertIn("Transportplaner Nersingen", found)
