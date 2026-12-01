@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T15:32+00:00",
+ "generated_at": "2026-12-01T15:55+00:00",
  "summary": {
   "configured": 232,
   "by_state": {
@@ -5148,14 +5148,14 @@
    "identity": "no_register",
    "identity_text": "Germany has no sponsor register, so nothing is implied about this employer",
    "website": "noerpel.de",
-   "careers_url": "https://www.noerpel.de/karriere/stellenboerse",
+   "careers_url": "https://noerpel.de/karriere/",
    "ats": "careerpage",
    "method": "careerpage",
    "needs_browser": false,
    "reads_descriptions": true,
    "vacancies": 20,
-   "last_attempt": "2026-12-01T15:32+00:00",
-   "last_success": "2026-12-01T15:32+00:00",
+   "last_attempt": "2026-12-01T15:55+00:00",
+   "last_success": "2026-12-01T15:55+00:00",
    "state": "monitored",
    "state_text": "Fully configured and monitored",
    "why": "",
