@@ -483,7 +483,7 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
             raw_jobs, adapter, params = fallback["jobs"], careerpage, fallback["params"]
             method = f"{method}+careerpage"
 
-    jobs, described, described_ok = {}, 0, 0
+    jobs, described, described_ok, inline = {}, 0, 0, 0
     extra = company.get("extra_keywords") or []
     for raw in describe_the_likely_ones_first(raw_jobs, filters, extra):
         url = (raw.get("url") or "").strip()
@@ -505,7 +505,11 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
                 and (assessment or {}).get("rules") == ASSESSMENT_RULES):
             labels, checked = previous.get("labels"), True
         else:
-            text = raw.get("description") or kept_descriptions.get(job_id) or ""
+            text = raw.get("description") or ""
+            if not text:
+                text = kept_descriptions.get(job_id) or ""
+                if text:
+                    raw["_from_store"] = True
             describe = getattr(adapter, "describe", None)
             # Opening a posting is the only way to learn where it is, so a
             # link-read source is given more of them: without a location its
@@ -522,6 +526,11 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
                 # worse than a full reading and far better than being killed
                 # mid-collection with the whole run discarded.
                 describe = None
+            if text and not raw.get("_from_store"):
+                # A feed carries the description with the vacancy. L.I.T.'s
+                # hundred postings all arrive described, and reporting zero
+                # descriptions read for them was simply wrong.
+                inline += 1
             if not text and describe and described < budget:
                 described += 1
                 try:
@@ -577,8 +586,14 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
     # are read, while every one of its 28 vacancies was judged on its title:
     # Oracle rejects every form of its own requisition finder.
     return ({"status": "ok", "method": method,
+             # Attempted means a page was opened for it. Read means text was
+             # obtained, whether from that page or inline from a feed.
              "descriptions_attempted": described,
-             "descriptions_read": described_ok},
+             "descriptions_inline": inline,
+             "descriptions_read": described_ok + inline,
+             "relevant_matches": sum(
+                 1 for job in jobs.values()
+                 if ((job.get("match") or {}).get("score") or 0) >= 55)},
             list(jobs.values()))
 
 
@@ -690,6 +705,8 @@ def main(argv=None):
                 discovery_cache.pop(cid, None)
                 entry["retry_discovery"] = True
         sources.append(entry)
+        for job in (jobs or []):
+            job.pop("_from_store", None)
         print(f"{cid:<32} {entry['status']:<24} "
               f"{entry.get('vacancies_total', 0):>4} vacancies", flush=True)
         # Cheap insurance: if the next company never returns and the step is
