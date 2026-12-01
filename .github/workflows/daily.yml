@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: "0 4,10,16,21 * * *"   # 07:00, 13:00, 19:00 and 00:00 in Istanbul
   workflow_dispatch:      # adds a "Run workflow" button in the Actions tab
+    inputs:
+      only:
+        description: >
+          One company id to collect, carrying every other company's last
+          result forward. Proving one employer works should not need a
+          two-and-a-half-hour sweep of all 232.
+        required: false
 
 permissions:
   contents: write
@@ -42,7 +49,7 @@ jobs:
         # now gives up at 165 minutes and the next step publishes whatever was
         # reached by then.
         timeout-minutes: 165
-        run: python -m collector.run
+        run: python -m collector.run ${{ inputs.only && format('--only {0}', inputs.only) || '' }}
       - name: Publish what was collected if the run was cut short
         if: failure()
         run: python -m collector.run --assemble
