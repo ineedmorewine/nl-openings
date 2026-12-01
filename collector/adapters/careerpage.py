@@ -13,6 +13,7 @@ import re
 from urllib.parse import urljoin, urlparse
 
 from ..text import fold, looks_like_not_found, keep_location, location_status, normalize_date, strip_html
+from .jobfeed import looks_like_a_feed
 from .jsonld import extract_job_postings, to_job
 
 MAX_POSTINGS = 60
@@ -98,6 +99,10 @@ _A_CONTROL_NOT_A_JOB = re.compile(
 
 
 def _looks_like_a_posting(url, title):
+    if looks_like_a_feed(url, title):
+        # A feed of vacancies, not a vacancy. L.I.T.'s was published as a job
+        # called "Machine-readable job feed (JSON)".
+        return False
     if not _JOB_PATH.search(url) or _NOT_A_POSTING.search(url):
         return False
     if fold(title) in _NAVIGATION:

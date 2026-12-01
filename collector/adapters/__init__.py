@@ -9,7 +9,8 @@ Only Dutch jobs are returned; 'strict' means unknown locations are dropped.
 """
 from types import SimpleNamespace
 
-from . import (amazon, bamboohr, careerpage, greenhouse, jsonld, lever, personio, recruitee, rmk,
+from . import (amazon, bamboohr, careerpage, greenhouse, jobfeed, jsonld, lever,
+               personio, recruitee, rmk,
                sitemap, smartrecruiters, teamtailor, vendors, workable, workday)
 
 ADAPTERS = {
@@ -22,6 +23,9 @@ ADAPTERS = {
     "lever": lever,
     # No describe step: see the note in vendors.py on Oracle postings.
     "oracle": SimpleNamespace(fetch=vendors.oracle_fetch),
+    # A feed the employer publishes on purpose: complete, and it
+    # carries each description without opening a page per vacancy.
+    "jobfeed": SimpleNamespace(fetch=jobfeed.fetch),
     "personio": personio,
     "phenom": SimpleNamespace(fetch=vendors.phenom_fetch),
     "recruitee": recruitee,

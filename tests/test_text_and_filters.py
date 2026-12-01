@@ -1296,3 +1296,71 @@ class AnAddressKeepsWhateverIdentifiesTheVacancy(unittest.TestCase):
         from collector.text import canonical_url
         self.assertEqual(canonical_url("https://p/j?b=2&a=1"),
                          canonical_url("https://p/j?a=1&b=2"))
+
+
+class AFeedOfVacanciesIsASourceNotAVacancy(unittest.TestCase):
+    """L.I.T. links a schema.org DataFeed of a hundred postings from its
+    careers page. The collector published that link as a job titled
+    "Machine-readable job feed (JSON)"."""
+
+    def test_a_feed_link_is_recognised(self):
+        from collector.adapters.jobfeed import looks_like_a_feed
+        self.assertTrue(looks_like_a_feed("https://www.jobs.lit.de/jobs/jobs.feed.json",
+                                          "Machine-readable job feed (JSON)"))
+        self.assertTrue(looks_like_a_feed("https://x/feed.json", ""))
+
+    def test_a_real_posting_is_not_mistaken_for_a_feed(self):
+        from collector.adapters.jobfeed import looks_like_a_feed
+        self.assertFalse(looks_like_a_feed(
+            "https://www.jobs.lit.de/jobs/39199359/disponent/", "Disponent (m/w/d)"))
+
+    def test_a_feed_link_is_never_published_as_a_vacancy(self):
+        from collector.adapters.careerpage import find_posting_links
+        markup = ('<a href="/jobs/jobs.feed.json">Machine-readable job feed (JSON)</a>'
+                  '<a href="/jobs/39199359/disponent-nahverkehr/">Disponent Nahverkehr</a>')
+        titles = [title for _, title in
+                  find_posting_links(markup, "https://www.jobs.lit.de/")]
+        self.assertNotIn("Machine-readable job feed (JSON)", titles)
+        self.assertIn("Disponent Nahverkehr", titles)
+
+    def test_the_feed_is_read_into_vacancies(self):
+        from collector.adapters import jobfeed
+
+        feed = {
+            "@type": "DataFeed",
+            "dataFeedElement": [
+                {"@type": "DataFeedItem", "item": {
+                    "@type": "JobPosting", "title": "Disponent Nahverkehr (m/w/d)",
+                    "url": "https://www.jobs.lit.de/jobs/1/disponent/",
+                    "identifier": {"@type": "PropertyValue", "value": 1},
+                    "datePosted": "2026-11-10",
+                    "description": "Sie disponieren Transporte im Nahverkehr.",
+                    "jobLocation": {"@type": "Place", "address": {
+                        "@type": "PostalAddress", "addressLocality": "Bremen",
+                        "addressCountry": "DE"}}}},
+            ],
+        }
+
+        class FakeNet:
+            def get(self, url):
+                class Response:
+                    text = json.dumps(feed)
+                return Response()
+
+        jobs = jobfeed.read(FakeNet(), "https://www.jobs.lit.de/jobs/jobs.feed.json")
+        self.assertEqual(len(jobs), 1)
+        self.assertEqual(jobs[0]["title"], "Disponent Nahverkehr (m/w/d)")
+        self.assertIn("Bremen", jobs[0]["location"])
+        self.assertIn("disponieren", jobs[0]["description"])
+
+    def test_an_empty_feed_is_a_failure_not_an_employer_without_vacancies(self):
+        from collector.adapters import jobfeed
+
+        class FakeNet:
+            def get(self, url):
+                class Response:
+                    text = '{"@type": "DataFeed", "dataFeedElement": []}'
+                return Response()
+
+        with self.assertRaises(RuntimeError):
+            jobfeed.fetch(FakeNet(), {"url": "https://x/feed.json"}, True)

@@ -3086,13 +3086,18 @@
       "country": "DE",
       "group": "road_rail",
       "domain": "lit.de",
-      "careers_url": "https://www.lit.de/karriere",
+      "careers_url": "https://www.jobs.lit.de/",
       "careers_verified": "2026-12-01",
       "entities": [],
       "segments": [
         "road_freight",
         "contract_logistics"
-      ]
+      ],
+      "source": {
+        "type": "jobfeed",
+        "url": "https://www.jobs.lit.de/jobs/jobs.feed.json"
+      },
+      "careers_note": "Publishes a schema.org DataFeed of its vacancies with each description included, which is read directly."
     },
     {
       "id": "noerpel-de",
