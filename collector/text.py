@@ -77,8 +77,30 @@ NL_CITIES = [
     "badhoevedorp", "diemen", "amstelveen", "velsen", "ijmuiden", "beverwijk", "den helder",
     "hoorn", "purmerend", "geleen",
 ]
+# German places, kept apart from the foreign list now that German employers
+# are watched. Named cities matter because a Duvenbeck advertisement says
+# "Bocholt", never "Germany".
+DE_TERMS = ["germany", "deutschland", "duitsland", ", de", "(de)"]
+
+DE_CITIES = [
+    "berlin", "hamburg", "munchen", "munich", "koln", "cologne", "frankfurt",
+    "stuttgart", "dusseldorf", "dortmund", "essen", "leipzig", "bremen",
+    "dresden", "hannover", "nurnberg", "nuremberg", "duisburg", "bochum",
+    "wuppertal", "bielefeld", "bonn", "munster", "karlsruhe", "mannheim",
+    "augsburg", "wiesbaden", "monchengladbach", "braunschweig", "kiel",
+    "chemnitz", "aachen", "halle", "magdeburg", "freiburg", "krefeld",
+    "lubeck", "mainz", "erfurt", "rostock", "kassel", "hagen", "saarbrucken",
+    "osnabruck", "ludwigshafen", "oldenburg", "leverkusen", "neuss",
+    "heidelberg", "darmstadt", "paderborn", "regensburg", "wurzburg",
+    "wolfsburg", "ingolstadt", "ulm", "heilbronn", "pforzheim", "gottingen",
+    "bottrop", "trier", "recklinghausen", "reutlingen", "koblenz", "siegen",
+    "bergisch gladbach", "jena", "hildesheim", "salzgitter", "cottbus",
+    "bocholt", "emmerich", "kleve", "gronau", "nordhorn", "lingen", "rheine",
+    "versmold", "greven", "dorsten", "wesel", "moers", "viersen", "kempen",
+]
+
 FOREIGN_TERMS = [
-    "germany", "deutschland", "belgium", "belgie", "belgique", "france", "united kingdom",
+    "belgium", "belgie", "belgique", "belgium", "belgie", "belgique", "france", "united kingdom",
     "england", "scotland", "ireland", "poland", "polska", "spain", "espana", "italy", "italia",
     "czech", "slovakia", "hungary", "romania", "bulgaria", "greece", "sweden", "denmark",
     "norway", "finland", "austria", "switzerland", "portugal", "luxembourg", "lithuania",
@@ -100,12 +122,21 @@ def _contains_term(folded, term):
 
 
 def location_status(text):
-    """Return 'nl', 'foreign' or 'unknown' for a free-text location."""
+    """Return 'nl', 'de', 'foreign' or 'unknown' for a free-text location.
+
+    This is the vacancy's own country, read from where the job is. The
+    employer's country is not a substitute: a GXO vacancy in Lelystad is a
+    Dutch vacancy whichever of its careers portals carried it, and 165
+    vacancies were briefly told Germany has no sponsor register because the
+    employer's entry said DE.
+    """
     folded = fold(text).strip()
     if not folded:
         return "unknown"
     if any(_contains_term(folded, t) for t in NL_TERMS + NL_CITIES) or _NL_CODE.search(folded):
         return "nl"
+    if any(_contains_term(folded, t) for t in DE_TERMS + DE_CITIES):
+        return "de"
     if any(_contains_term(folded, t) for t in FOREIGN_TERMS):
         return "foreign"
     code = _TRAILING_CODE.search(folded)
@@ -114,10 +145,14 @@ def location_status(text):
     return "unknown"
 
 
-def keep_location(text, strict):
-    """Strict sources keep only clear Dutch locations; Dutch-only sites also keep unknowns."""
+def keep_location(text, strict, countries=("nl",)):
+    """Keep a vacancy in one of the countries being watched.
+
+    Strict sources keep only clear matches; a site that only advertises in one
+    country may leave the location off, so unknowns are kept there.
+    """
     status = location_status(text)
-    return status == "nl" or (status == "unknown" and not strict)
+    return status in countries or (status == "unknown" and not strict)
 
 
 # ---------------------------------------------------------------- language

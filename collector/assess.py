@@ -42,15 +42,21 @@ def _rules_fingerprint():
 ASSESSMENT_RULES = _rules_fingerprint()
 
 
-def assess(title, description, company):
-    """Score and classify one vacancy. Safe to call with no text at all."""
+def assess(title, description, company, country=None):
+    """Score and classify one vacancy. Safe to call with no text at all.
+
+    `country` is where the job is, read from the vacancy's own location. The
+    immigration reading follows it rather than the employer's entry, because a
+    Dutch vacancy carried on an employer's German careers portal is still a
+    Dutch vacancy and still answerable by the IND register.
+    """
     # The page is not the job: strip the cookie notices and legal furniture
     # before anything is read, or they end up quoted back as evidence.
     description = vacancy_text(description)
     match = scoring.score_vacancy(title, description, company)
     speech = language.classify(description, written_in_dutch=False)
     permit = sponsorship.vacancy_status(description)
-    employer = sponsorship.employer_status(company or {})
+    employer = sponsorship.employer_status(company or {}, country)
 
     return {
         "rules": ASSESSMENT_RULES,

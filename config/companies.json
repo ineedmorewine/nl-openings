@@ -3035,21 +3035,6 @@
       "country": "NL"
     },
     {
-      "id": "dachser-de",
-      "name": "Dachser SE",
-      "country": "DE",
-      "group": "forwarders",
-      "domain": "dachser.com",
-      "careers_url": "https://careers.dachser.com/Home?locale=de_DE",
-      "careers_verified": "2026-12-01",
-      "entities": [],
-      "segments": [
-        "road_freight",
-        "groupage",
-        "contract_logistics"
-      ]
-    },
-    {
       "id": "duvenbeck-de",
       "name": "Duvenbeck Gruppe",
       "country": "DE",
@@ -3092,52 +3077,6 @@
         "road_freight",
         "forwarding",
         "intermodal"
-      ]
-    },
-    {
-      "id": "hellmann-de",
-      "name": "Hellmann Worldwide Logistics",
-      "country": "DE",
-      "group": "forwarders",
-      "domain": "hellmann.com",
-      "careers_url": "https://hellmann.wd103.myworkdayjobs.com/en-US/hellmannexternaljobs",
-      "careers_verified": "2026-12-01",
-      "entities": [],
-      "segments": [
-        "forwarding",
-        "road_freight",
-        "contract_logistics"
-      ]
-    },
-    {
-      "id": "db-schenker-de",
-      "name": "DB Schenker",
-      "country": "DE",
-      "group": "forwarders",
-      "domain": "dbschenker.com",
-      "careers_url": "https://www.dbschenker.com/de-de/karriere/stellenangebote",
-      "careers_verified": "2026-12-01",
-      "entities": [],
-      "segments": [
-        "forwarding",
-        "road_freight",
-        "rail_freight",
-        "intermodal"
-      ]
-    },
-    {
-      "id": "kuehne-nagel-de",
-      "name": "Kuehne+Nagel",
-      "country": "DE",
-      "group": "forwarders",
-      "domain": "kuehne-nagel.com",
-      "careers_url": "https://jobs.kuehne-nagel.com/global/en",
-      "careers_verified": "2026-12-01",
-      "entities": [],
-      "segments": [
-        "forwarding",
-        "road_freight",
-        "contract_logistics"
       ]
     },
     {
@@ -3195,51 +3134,6 @@
       "segments": [
         "contract_logistics",
         "industrial_logistics"
-      ]
-    },
-    {
-      "id": "dsv-de",
-      "name": "DSV Germany",
-      "country": "DE",
-      "group": "forwarders",
-      "domain": "dsv.com",
-      "careers_url": "https://www.dsv.com/de-de/ueber-dsv/karriere",
-      "careers_verified": "2026-12-01",
-      "entities": [],
-      "segments": [
-        "forwarding",
-        "road_freight",
-        "contract_logistics"
-      ]
-    },
-    {
-      "id": "rhenus-de",
-      "name": "Rhenus Group",
-      "country": "DE",
-      "group": "forwarders",
-      "domain": "rhenus.group",
-      "careers_url": "https://www.rhenus.group/de/de/karriere/stellenangebote",
-      "careers_verified": "2026-12-01",
-      "entities": [],
-      "segments": [
-        "forwarding",
-        "road_freight",
-        "contract_logistics",
-        "intermodal"
-      ]
-    },
-    {
-      "id": "gxo-de",
-      "name": "GXO Logistics",
-      "country": "DE",
-      "group": "contract",
-      "domain": "gxo.com",
-      "careers_url": "https://jobs.gxo.com/?locale=de_DE",
-      "careers_verified": "2026-12-01",
-      "entities": [],
-      "segments": [
-        "contract_logistics",
-        "automotive_logistics"
       ]
     }
   ]

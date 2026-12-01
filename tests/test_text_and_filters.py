@@ -55,7 +55,8 @@ class Locations(unittest.TestCase):
         self.assertEqual(location_status("Moerdijk, NL"), "nl")
 
     def test_foreign_locations_are_recognised(self):
-        self.assertEqual(location_status("Hamburg, Germany"), "foreign")
+        # Germany is watched now, so it is its own country, not "foreign".
+        self.assertEqual(location_status("Hamburg, Germany"), "de")
         self.assertEqual(location_status("Antwerp"), "foreign")
         self.assertEqual(location_status("Lyon, FR"), "foreign")
 
@@ -980,3 +981,45 @@ class NoBrowserCallIsUnbounded(unittest.TestCase):
     def test_the_search_path_sets_its_limit_too(self):
         from collector import render
         self.assertIn("set_default_timeout", inspect.getsource(render.search_board))
+
+
+class AVacancysCountryIsWhereTheJobIs(unittest.TestCase):
+    """165 vacancies were briefly told Germany has no sponsor register because
+    the employer's entry said DE, while every one of them was in the
+    Netherlands. The country must come from the vacancy, not the employer."""
+
+    def test_a_dutch_vacancy_at_a_german_employer_keeps_its_ind_verdict(self):
+        from collector import sponsorship
+        company = {"id": "gxo", "name": "GXO", "country": "DE",
+                   "entities": ["GXO Logistics Netherlands B.V."]}
+        verdict = sponsorship.employer_status(company, "nl")
+        self.assertIn(verdict["state"], ("confirmed", "brand"))
+
+    def test_a_german_vacancy_gets_no_ind_verdict(self):
+        from collector import sponsorship
+        company = {"id": "duvenbeck", "name": "Duvenbeck", "country": "DE", "entities": []}
+        self.assertEqual(sponsorship.employer_status(company, "de")["state"], "no_register")
+
+    def test_without_a_location_the_employers_country_decides(self):
+        from collector import sponsorship
+        company = {"id": "duvenbeck", "name": "Duvenbeck", "country": "DE", "entities": []}
+        self.assertEqual(sponsorship.employer_status(company, "unknown")["state"],
+                         "no_register")
+
+    def test_german_employers_keep_their_german_vacancies(self):
+        from collector.text import keep_location
+        self.assertTrue(keep_location("Bocholt", True, ("nl", "de")))
+        self.assertTrue(keep_location("Waddinxveen, NL", True, ("nl", "de")))
+
+    def test_dutch_employers_do_not_collect_german_vacancies(self):
+        from collector.text import keep_location
+        self.assertFalse(keep_location("Hamburg", True))
+
+    def test_no_german_entry_duplicates_an_employer_watched_for_the_netherlands(self):
+        """Seven did, and each of their vacancies was collected twice."""
+        raw = json.loads((REPO / "config" / "companies.json").read_text())
+        companies = raw["companies"] if isinstance(raw, dict) else raw
+        dutch = {c.get("domain") for c in companies if c.get("country") == "NL"}
+        for company in companies:
+            if company.get("country") == "DE":
+                self.assertNotIn(company.get("domain"), dutch, company["id"])

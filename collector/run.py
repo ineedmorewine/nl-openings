@@ -25,7 +25,8 @@ from .assess import ASSESSMENT_RULES, assess
 from .filters import is_suitable
 from .scoring import title_tier
 from .net import Net
-from .text import dutch_required, international_labels, keep_location, written_in_dutch
+from .text import (dutch_required, international_labels, keep_location,
+                   location_status, written_in_dutch)
 
 ROOT = Path(__file__).resolve().parent.parent
 COMPANIES_FILE = ROOT / "config" / "companies.json"
@@ -525,7 +526,8 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
             # Judged while the advertisement is in hand: its text is far too
             # large to keep for a thousand postings, but the reasons drawn from
             # it are small, and they are what she needs to see.
-            assessment = assess(title, text, company)
+            assessment = assess(title, text, company,
+                                location_status(raw.get("location") or ""))
             if text:
                 kept_descriptions[job_id] = text[:KEPT_DESCRIPTION]
 
@@ -533,7 +535,10 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
         # itself is opened. Once the location is known, a foreign one must be
         # dropped, or a Bangkok vacancy sits in a list of Dutch openings.
         place = raw.get("location") or ""
-        if place and not keep_location(place, is_strict(company)):
+        # The countries this employer is watched for. A Dutch employer's
+        # German vacancy is not wanted and the reverse is equally true.
+        wanted = ("nl", "de") if company.get("country") == "DE" else ("nl",)
+        if place and not keep_location(place, is_strict(company), wanted):
             continue
         # A company that hires across the world lists its foreign vacancies on
         # the same page as its Dutch ones. Reading that page as links tells us

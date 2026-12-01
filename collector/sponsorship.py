@@ -39,7 +39,7 @@ GERMANY_EMPLOYER_STATES = {
 }
 
 
-def employer_status(company):
+def employer_status(company, country=None):
     """What the configuration records about this employer's recognition.
 
     The company list was built from the IND register, so an entry naming its
@@ -47,7 +47,9 @@ def employer_status(company):
     than implying a recognition nobody checked. The register is Dutch, so it is
     never applied to an employer in another country.
     """
-    if (company or {}).get("country", "NL") != "NL":
+    # Where the job is, when the vacancy says; otherwise where the employer is.
+    where = (country or (company or {}).get("country") or "NL").upper()
+    if where != "NL":
         name = (company or {}).get("name", "")
         return {"state": "no_register",
                 "text": GERMANY_EMPLOYER_STATES["no_register"],
