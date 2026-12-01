@@ -3093,6 +3093,95 @@
         "forwarding",
         "intermodal"
       ]
+    },
+    {
+      "id": "hellmann-de",
+      "name": "Hellmann Worldwide Logistics",
+      "country": "DE",
+      "group": "forwarders",
+      "domain": "hellmann.com",
+      "careers_url": "https://hellmann.wd103.myworkdayjobs.com/en-US/hellmannexternaljobs",
+      "careers_verified": "2026-12-01",
+      "entities": [],
+      "segments": [
+        "forwarding",
+        "road_freight",
+        "contract_logistics"
+      ]
+    },
+    {
+      "id": "db-schenker-de",
+      "name": "DB Schenker",
+      "country": "DE",
+      "group": "forwarders",
+      "domain": "dbschenker.com",
+      "careers_url": "https://www.dbschenker.com/de-de/karriere/stellenangebote",
+      "careers_verified": "2026-12-01",
+      "entities": [],
+      "segments": [
+        "forwarding",
+        "road_freight",
+        "rail_freight",
+        "intermodal"
+      ]
+    },
+    {
+      "id": "kuehne-nagel-de",
+      "name": "Kuehne+Nagel",
+      "country": "DE",
+      "group": "forwarders",
+      "domain": "kuehne-nagel.com",
+      "careers_url": "https://jobs.kuehne-nagel.com/global/en",
+      "careers_verified": "2026-12-01",
+      "entities": [],
+      "segments": [
+        "forwarding",
+        "road_freight",
+        "contract_logistics"
+      ]
+    },
+    {
+      "id": "lit-de",
+      "name": "L.I.T. Gruppe",
+      "country": "DE",
+      "group": "road_rail",
+      "domain": "lit.de",
+      "careers_url": "https://www.lit.de/karriere",
+      "careers_verified": "2026-12-01",
+      "entities": [],
+      "segments": [
+        "road_freight",
+        "contract_logistics"
+      ]
+    },
+    {
+      "id": "emons-de",
+      "name": "Emons Spedition",
+      "country": "DE",
+      "group": "road_rail",
+      "domain": "emons.de",
+      "careers_url": "https://emons-career.com/jobs",
+      "careers_verified": "2026-12-01",
+      "entities": [],
+      "segments": [
+        "road_freight",
+        "groupage"
+      ]
+    },
+    {
+      "id": "noerpel-de",
+      "name": "Spedition Noerpel",
+      "country": "DE",
+      "group": "road_rail",
+      "domain": "noerpel.de",
+      "careers_url": "https://www.noerpel.de/karriere/stellenboerse",
+      "careers_verified": "2026-12-01",
+      "entities": [],
+      "segments": [
+        "road_freight",
+        "groupage",
+        "contract_logistics"
+      ]
     }
   ]
 }

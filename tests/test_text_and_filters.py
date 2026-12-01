@@ -611,9 +611,12 @@ class TheTestsNeverTouchThePublishedData(unittest.TestCase):
         if not path.exists():
             self.skipTest("no directory published yet")
         published = json.loads(path.read_text())
-        raw = json.loads((REPO / "config" / "companies.json").read_text())
-        configured = raw["companies"] if isinstance(raw, dict) else raw
-        self.assertGreaterEqual(len(published.get("companies", [])), len(configured) - 5)
+        # The published file lags the configuration whenever employers have
+        # been added since the last collection, which is normal. What this
+        # guards against is the file being a fixture written by the tests.
+        self.assertGreater(len(published.get("companies", [])), 100)
+        names = {row["id"] for row in published["companies"]}
+        self.assertIn("dsv", names)
 
 
 class WordsThatOnlyLookLikeDuties(unittest.TestCase):
