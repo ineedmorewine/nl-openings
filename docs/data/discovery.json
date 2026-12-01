@@ -5740,5 +5740,44 @@
    "https://www.dimerco.com/werken-bij -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/werken-bij"
   ],
   "checked_at": "2026-12-01"
+ },
+ "noerpel-de": {
+  "source": {
+   "type": "careerpage",
+   "url": "https://work.noerpel.de/fuer-bewerberinnen/jobs/"
+  },
+  "vendor": null,
+  "checked_pages": [
+   "https://www.noerpel.de/karriere/stellenboerse",
+   "https://noerpel.de/",
+   "https://www.noerpel.de/",
+   "https://noerpel.de/karriere/",
+   "https://work.noerpel.de/",
+   "https://noerpel.de/karriere/stellenangebote/",
+   "https://noerpel.de/karriere/ausbildung-/-praktikum/",
+   "https://noerpel.de/karriere/duales-studium/",
+   "https://noerpel.de/en/career/",
+   "https://karriere.noerpel.de/de/jobposting/3d3f40e25aaff4c0e1be7e9ad0cc06543679c77a3/apply",
+   "https://facelift2026.noerpel.webhome.at/karriere/stellenangebote/",
+   "https://work.noerpel.de/fuer-bewerberinnen/jobs/"
+  ],
+  "reached_pages": [
+   "https://noerpel.de/",
+   "https://www.noerpel.de/",
+   "https://noerpel.de/karriere/",
+   "https://work.noerpel.de/",
+   "https://noerpel.de/karriere/stellenangebote/",
+   "https://noerpel.de/karriere/ausbildung-/-praktikum/",
+   "https://noerpel.de/karriere/duales-studium/",
+   "https://noerpel.de/en/career/",
+   "https://karriere.noerpel.de/de/jobposting/3d3f40e25aaff4c0e1be7e9ad0cc06543679c77a3/apply",
+   "https://facelift2026.noerpel.webhome.at/karriere/stellenangebote/",
+   "https://work.noerpel.de/fuer-bewerberinnen/jobs/"
+  ],
+  "reason": "found",
+  "notes": [
+   "https://www.noerpel.de/karriere/stellenboerse -> HTTPError: 404 Client Error: Not Found for url: https://noerpel.de/karriere/stellenboerse/"
+  ],
+  "checked_at": "2026-12-01"
  }
 }
