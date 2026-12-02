@@ -153,7 +153,16 @@ CLASSES = {
     "dutch_b1": "Dutch B1 required, borderline and worth asking about",
     "dutch_mandatory": "Dutch required, level unstated, a risk rather than a proved gap",
     "dutch_high": "Dutch B2 or higher required, a confirmed gap",
+    "dutch_a2": "Dutch A2 required",
     "dutch_unclear": "Dutch not mentioned, requirement unclear",
+    "german_a2": "German A2 required",
+    "german_b1": "German B1 required",
+    "german_b2": "German B2 required",
+    "german_c1": "German C1 or higher required",
+    "german_preferred": "German preferred, not required",
+    "german_mandatory": "German required, level unstated",
+    "german_not_required": "German not required",
+    "german_unclear": "German not mentioned, requirement unclear",
     "unreadable": "No description available, cannot assess",
 }
 
@@ -285,49 +294,51 @@ def classify(description, written_in_dutch=False, country="nl"):
 
 
 def classify_level(found):
-    """Which of the eight states this vacancy is in. Exactly one, always.
-
-    The level is not the same question as whether she can apply. Dutch
-    required without a level is a risk: it may mean B1, it may mean native.
-    It is recorded as a risk rather than counted as a proved gap.
-    """
+    """One display class for the country-specific local-language verdict."""
     if not found or not found.get("read"):
         return "unreadable"
-    # German and other languages are not part of this axis: they are recorded
-    # in their own fields and shown as their own labels, so folding them in
-    # here would report a Chinese requirement as a Dutch one.
-    dutch = found["dutch"]
-    if dutch in ("dutch_b2", "dutch_c1"):
+
+    local = found.get("local_language", "nl")
+    key = found.get("german") if local == "german" else found.get("dutch")
+
+    if local == "german":
+        if key in ("german_b2", "german_c1", "german_c2"):
+            return "german_high"
+        if key == "german_mandatory":
+            return "german_mandatory"
+        if key in ("german_a1", "german_a2"):
+            return "german_a2"
+        if key == "german_b1":
+            return "german_b1"
+        if key == "german_preferred":
+            return "german_preferred"
+        if key == "german_not_required":
+            return "german_not_required"
+        if found.get("english") == "english_workplace":
+            return "english_workplace"
+        return "german_unclear"
+
+    if key in ("dutch_b2", "dutch_c1"):
         return "dutch_high"
-    if dutch == "dutch_mandatory":
+    if key == "dutch_mandatory":
         return "dutch_mandatory"
-    if dutch == "dutch_b1":
+    if key == "dutch_b1":
         return "dutch_b1"
-    if dutch == "dutch_preferred":
+    if key == "dutch_a2":
+        return "dutch_a2"
+    if key == "dutch_preferred":
         return "dutch_preferred"
-    if dutch == "dutch_not_required":
+    if key == "dutch_not_required":
         return "english_enough"
     if found.get("english") == "english_workplace":
         return "english_workplace"
     return "dutch_unclear"
 
-
 def english_friendly(found):
-    """Whether she can work here on English, by what the advertisement says.
-
-    Yes when the workplace runs in English, or Dutch is explicitly unnecessary,
-    preferred only, or asked at B1. No when Dutch or German is demanded above
-    her level. Silence counts as unknown, not as yes.
-    """
+    """Whether the canonical language verdict supports working in English."""
     if not found or not found.get("read"):
         return None
-    if found.get("gap"):
-        return False
-    if found.get("english") == "english_workplace":
-        return True
-    if found["dutch"] in ("dutch_not_required", "dutch_preferred", "dutch_b1"):
-        return True
-    return None
+    return found.get("english_friendly")
 
 
 # ------------------------------------------------- what the advert is written in
