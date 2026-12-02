@@ -5,6 +5,15 @@ on:
     branches: [main]
   push:
     branches: [main]
+    # A daily job-data commit does not change the assessment code; avoid
+    # reinstalling dependencies and rerunning tests for data-only publications.
+    paths:
+      - "collector/**"
+      - "config/**"
+      - "tests/**"
+      - "docs/app.js"
+      - "docs/strings.json"
+      - ".github/workflows/**"
 
 permissions:
   contents: read
