@@ -157,8 +157,7 @@ def assess(title, description, company, country=None):
     # Where the job is, as a country code the whole record can rely on.
     where = (country or "").lower()
     if where not in ("nl", "de"):
-        employer_country = str((company or {}).get("country") or "").lower()
-        where = employer_country if employer_country in ("nl", "de") else "unknown"
+        where = "unknown" if where in ("", "unknown", "foreign") else where
     match = scoring.score_vacancy(title, description, company,
                                   where if where in ("nl", "de") else "unknown")
     language_country = where if where in ("nl", "de") else "nl"
