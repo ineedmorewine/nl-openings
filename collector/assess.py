@@ -47,7 +47,8 @@ def _rules_fingerprint():
                      "PROVISIONAL_FLOOR", "PROVISIONAL_CEILING",
                      "NO_CORE_CEILING", "TRAINEE_CEILING",
                      "OFF_TARGET_CEILING", "MANAGEMENT_CEILING",
-                     "FULL_DESCRIPTION", "PARTIAL_DESCRIPTION", "EXCERPT")
+                     "FULL_DESCRIPTION", "PARTIAL_DESCRIPTION", "EXCERPT",
+                     "_GERMAN_CORRIDORS")
     }
     profile_rules = {
         name: getattr(profile, name)
