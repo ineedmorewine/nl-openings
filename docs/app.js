@@ -333,7 +333,7 @@ function renderJob(job) {
   const speech = (job.match || {}).language || {};
   if (speech.level && speech.level !== "dutch_unclear" && speech.level !== "unreadable") {
     labels.push(el("span", {
-      className: `label ${["dutch_high", "dutch_mandatory"].includes(speech.level) ? "dutch" : "abroad"}`,
+      className: `label ${["dutch_high", "dutch_mandatory", "german_high", "german_mandatory"].includes(speech.level) ? "dutch" : "abroad"}`,
       text: speech.level_text || speech.text,
     }));
   }
