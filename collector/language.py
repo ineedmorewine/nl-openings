@@ -254,6 +254,7 @@ def classify(description, written_in_dutch=False, country="nl"):
         not asked.get("mandatory")
         and not asked.get("conflicting")
         and not asked.get("another_language_required")
+        and not (asked.get("additional_language") or {}).get("mandatory")
         and (asked.get("explicitly_not_required")
              or asked.get("preferred")
              or asked.get("english_is_the_workplace_language"))
@@ -283,6 +284,15 @@ def classify(description, written_in_dutch=False, country="nl"):
     german_evidence = evidence_map.get(german, "") if german else ""
     english_evidence = evidence_map.get("english_workplace", "")
     other_evidence = evidence_map.get("other_language", "")
+    additional_signal = asked.get("additional_language") or {}
+    additional_key = next(
+        (key for key in evidence_map if key.startswith(additional_signal.get("language", "") + "_")),
+        None,
+    )
+    additional_text = (
+        MEANING[additional_key][0] if additional_key in MEANING
+        else CLASSES.get(additional_key, "") if additional_key else ""
+    )
 
     return {
         "dutch": dutch,
@@ -304,6 +314,9 @@ def classify(description, written_in_dutch=False, country="nl"):
         "compatibility": fit.get("verdict"),
         "compatibility_text": fit.get("why"),
         "requirements": asked,
+        "additional_language": additional_signal,
+        "additional_language_text": additional_text,
+        "additional_language_verdict": fit.get("additional_language_verdict"),
         "ad_language": fit.get("ad_language"),
         "her_levels": fit.get("her_levels", {}),
     }
