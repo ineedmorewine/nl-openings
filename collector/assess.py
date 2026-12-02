@@ -197,6 +197,8 @@ def assess(title, description, company, country=None):
                          if where in ("nl", "de")
                          else "no usable location, so the country is not established"),
         "score": match["score"],
+        "base_score": match["base_score"],
+        "score_adjustments": match["score_adjustments"],
         "tier": match["tier"],
         "parts": match["parts"],
         "responsibilities": match["responsibilities"],
