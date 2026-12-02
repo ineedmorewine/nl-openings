@@ -560,7 +560,8 @@
    "https://nnrglobal.com/nl/werken-bij",
    "https://nnrglobal.com/werken-bij",
    "https://nnrglobal.com/vacatures",
-   "https://nnrglobal.com/nl/vacatures"
+   "https://nnrglobal.com/nl/vacatures",
+   "https://www.nnrglobal.com/faq/how-can-i-join-the-nnrs-team/"
   ],
   "reached_pages": [
    "https://nnrglobal.com/",
@@ -582,7 +583,8 @@
    "https://nnrglobal.com/nl/werken-bij",
    "https://nnrglobal.com/werken-bij",
    "https://nnrglobal.com/vacatures",
-   "https://nnrglobal.com/nl/vacatures"
+   "https://nnrglobal.com/nl/vacatures",
+   "https://www.nnrglobal.com/faq/how-can-i-join-the-nnrs-team/"
   ],
   "reason": "no_careers_system_found",
   "notes": [],
@@ -826,38 +828,13 @@
   "vendor": null,
   "checked_pages": [
    "https://hmm21.com/",
-   "https://www.hmm21.com/",
-   "https://www.hmm21.com/careers",
-   "https://www.hmm21.com/en/careers",
-   "https://www.hmm21.com/careers/",
-   "https://www.hmm21.com/nl/werken-bij",
-   "https://www.hmm21.com/werken-bij",
-   "https://www.hmm21.com/vacatures",
-   "https://www.hmm21.com/nl/vacatures",
-   "https://www.hmm21.com/jobs",
-   "https://www.hmm21.com/en/jobs",
-   "https://www.hmm21.com/career",
-   "https://www.hmm21.com/en/career",
-   "https://hmm21.com/careers",
-   "https://hmm21.com/en/careers",
-   "https://hmm21.com/careers/",
-   "https://hmm21.com/nl/werken-bij",
-   "https://hmm21.com/werken-bij",
-   "https://hmm21.com/vacatures",
-   "https://hmm21.com/nl/vacatures"
-  ],
-  "reached_pages": [
-   "https://hmm21.com/",
    "https://www.hmm21.com/"
   ],
-  "reason": "no_careers_system_found",
+  "reached_pages": [],
+  "reason": "site_unreachable",
   "notes": [
-   "https://www.hmm21.com/careers -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)",
-   "https://www.hmm21.com/en/careers -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)",
-   "https://www.hmm21.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://www.hmm21.com/careers/",
-   "https://www.hmm21.com/nl/werken-bij -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)",
-   "https://www.hmm21.com/werken-bij -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)",
-   "https://www.hmm21.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.hmm21.com/vacatures"
+   "https://hmm21.com/ -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)",
+   "https://www.hmm21.com/ -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)"
   ],
   "checked_at": "2026-12-02"
  },
@@ -2169,8 +2146,7 @@
    "https://www.tollgroup.com/jobs",
    "https://www.tollgroup.com/en/jobs",
    "https://www.tollgroup.com/career",
-   "https://www.careers.tollgroup.com/careers/discover-careers-location/Netherlands",
-   "https://www.careers.tollgroup.com/careers/areas-work/global-forwarding"
+   "https://www.careers.tollgroup.com/careers/discover-careers-location/Netherlands"
   ],
   "reached_pages": [
    "https://tollgroup.com/",
@@ -2196,10 +2172,9 @@
    "https://www.tollgroup.com/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.careers.tollgroup.com/",
    "https://www.tollgroup.com/en/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.careers.tollgroup.com/",
    "https://www.tollgroup.com/careers/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.careers.tollgroup.com/",
-   "https://www.careers.tollgroup.com/careers/discover-careers-location/Netherlands -> HTTPError: 403 Client Error: Forbidden for url: https://www.careers.tollgroup.com/careers/discover-ca",
-   "https://www.careers.tollgroup.com/careers/areas-work/global-forwarding -> HTTPError: 403 Client Error: Forbidden for url: https://www.careers.tollgroup.com/careers/areas-work/"
+   "https://www.careers.tollgroup.com/careers/discover-careers-location/Netherlands -> HTTPError: 403 Client Error: Forbidden for url: https://www.careers.tollgroup.com/careers/discover-ca"
   ],
-  "checked_at": "2026-12-01"
+  "checked_at": "2026-12-02"
  },
  "yamato-transport-europe": {
   "source": null,
@@ -3150,39 +3125,44 @@
   "source": null,
   "vendor": null,
   "checked_pages": [
-   "https://lbp.co.za/",
-   "https://www.lbp.co.za/",
-   "https://www.lbp.co.za/careers",
-   "https://www.lbp.co.za/en/careers",
-   "https://www.lbp.co.za/careers/",
-   "https://www.lbp.co.za/nl/werken-bij",
-   "https://www.lbp.co.za/werken-bij",
-   "https://www.lbp.co.za/vacatures",
-   "https://www.lbp.co.za/nl/vacatures",
-   "https://www.lbp.co.za/jobs",
-   "https://www.lbp.co.za/en/jobs",
-   "https://www.lbp.co.za/career",
-   "https://www.lbp.co.za/en/career",
-   "https://lbp.co.za/careers",
-   "https://lbp.co.za/en/careers",
-   "https://lbp.co.za/careers/",
-   "https://lbp.co.za/nl/werken-bij",
-   "https://lbp.co.za/werken-bij",
-   "https://lbp.co.za/vacatures",
-   "https://lbp.co.za/nl/vacatures"
+   "https://bbvlogistics.nl/",
+   "https://www.bbvlogistics.nl/",
+   "https://www.bbvlogistics.nl/over-bbv/werken-bij-bbv/",
+   "https://www.bbvlogistics.nl/careers",
+   "https://www.bbvlogistics.nl/en/careers",
+   "https://www.bbvlogistics.nl/careers/",
+   "https://www.bbvlogistics.nl/nl/werken-bij",
+   "https://www.bbvlogistics.nl/werken-bij",
+   "https://www.bbvlogistics.nl/vacatures",
+   "https://www.bbvlogistics.nl/nl/vacatures",
+   "https://www.bbvlogistics.nl/jobs",
+   "https://www.bbvlogistics.nl/en/jobs",
+   "https://www.bbvlogistics.nl/career",
+   "https://www.bbvlogistics.nl/en/career",
+   "https://bbvlogistics.nl/careers",
+   "https://bbvlogistics.nl/en/careers",
+   "https://bbvlogistics.nl/careers/",
+   "https://bbvlogistics.nl/nl/werken-bij",
+   "https://bbvlogistics.nl/werken-bij",
+   "https://bbvlogistics.nl/vacatures"
   ],
   "reached_pages": [
-   "https://lbp.co.za/",
-   "https://www.lbp.co.za/"
+   "https://bbvlogistics.nl/",
+   "https://www.bbvlogistics.nl/",
+   "https://www.bbvlogistics.nl/over-bbv/werken-bij-bbv/",
+   "https://www.bbvlogistics.nl/nl/werken-bij",
+   "https://www.bbvlogistics.nl/werken-bij",
+   "https://bbvlogistics.nl/nl/werken-bij",
+   "https://bbvlogistics.nl/werken-bij"
   ],
   "reason": "no_careers_system_found",
   "notes": [
-   "https://www.lbp.co.za/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.lbp.co.za/careers",
-   "https://www.lbp.co.za/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.lbp.co.za/en/careers",
-   "https://www.lbp.co.za/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://www.lbp.co.za/careers/",
-   "https://www.lbp.co.za/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.lbp.co.za/nl/werken-bij",
-   "https://www.lbp.co.za/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.lbp.co.za/werken-bij",
-   "https://www.lbp.co.za/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.lbp.co.za/vacatures"
+   "https://www.bbvlogistics.nl/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.bbvlogistics.nl/careers",
+   "https://www.bbvlogistics.nl/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.bbvlogistics.nl/en/careers",
+   "https://www.bbvlogistics.nl/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://www.bbvlogistics.nl/careers/",
+   "https://www.bbvlogistics.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.bbvlogistics.nl/vacatures",
+   "https://www.bbvlogistics.nl/nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.bbvlogistics.nl/nl/vacatures",
+   "https://www.bbvlogistics.nl/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.bbvlogistics.nl/jobs"
   ],
   "checked_at": "2026-12-02"
  },
@@ -3569,7 +3549,7 @@
    "https://tws.nl/ -> SSLError: HTTPSConnectionPool(host='tws.nl', port=443): Max retries exceeded with url: / (Caused by ",
    "https://www.tws.nl/ -> SSLError: HTTPSConnectionPool(host='www.tws.nl', port=443): Max retries exceeded with url: / (Caused"
   ],
-  "checked_at": "2026-12-01"
+  "checked_at": "2026-12-02"
  },
  "tlogistics": {
   "source": null,
@@ -3587,7 +3567,7 @@
    "https://tlogistics.nl/ -> SSLError: HTTPSConnectionPool(host='tlogistics.nl', port=443): Max retries exceeded with url: / (Cau",
    "https://www.tlogistics.nl/ -> SSLError: HTTPSConnectionPool(host='www.tlogistics.nl', port=443): Max retries exceeded with url: / "
   ],
-  "checked_at": "2026-12-01"
+  "checked_at": "2026-12-02"
  },
  "world-asia-logistics": {
   "source": null,
@@ -3985,7 +3965,7 @@
    "https://www.topcargo.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.topcargo.nl/werken-bij",
    "https://www.topcargo.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.topcargo.nl/vacatures"
   ],
-  "checked_at": "2026-12-01"
+  "checked_at": "2026-12-02"
  },
  "transporting-wheels": {
   "source": null,
@@ -4000,7 +3980,7 @@
    "https://transportingwheels.nl/ -> ConnectionError: HTTPSConnectionPool(host='transportingwheels.nl', port=443): Max retries exceeded with url",
    "https://www.transportingwheels.nl/ -> ConnectionError: HTTPSConnectionPool(host='www.transportingwheels.nl', port=443): Max retries exceeded with"
   ],
-  "checked_at": "2026-12-01"
+  "checked_at": "2026-12-02"
  },
  "klg-europe": {
   "source": {
@@ -4642,7 +4622,7 @@
    "https://www.titologistics.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.titologistics.com/werken-bij",
    "https://www.titologistics.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.titologistics.com/vacatures"
   ],
-  "checked_at": "2026-12-01"
+  "checked_at": "2026-12-02"
  },
  "dutch-qargo": {
   "source": null,
@@ -5511,22 +5491,6 @@
   "notes": [],
   "checked_at": "2026-12-01"
  },
- "duvenbeck-de": {
-  "source": {
-   "type": "careerpage",
-   "url": "https://www.duvenbeck.de/de/karriere/alle-jobs-nach-standorten"
-  },
-  "vendor": null,
-  "checked_pages": [
-   "https://www.duvenbeck.de/de/karriere/alle-jobs-nach-standorten"
-  ],
-  "reached_pages": [
-   "https://www.duvenbeck.de/de/karriere/alle-jobs-nach-standorten"
-  ],
-  "reason": "found",
-  "notes": [],
-  "checked_at": "2026-12-02"
- },
  "emons-de": {
   "source": {
    "type": "careerpage",
@@ -5786,6 +5750,46 @@
   ],
   "reason": "found",
   "notes": [],
+  "checked_at": "2026-12-02"
+ },
+ "wwl-als": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://rotterdamtransport.com/",
+   "https://www.rotterdamtransport.com/",
+   "https://www.rotterdamtransport.com/careers",
+   "https://www.rotterdamtransport.com/en/careers",
+   "https://www.rotterdamtransport.com/careers/",
+   "https://www.rotterdamtransport.com/nl/werken-bij",
+   "https://www.rotterdamtransport.com/werken-bij",
+   "https://www.rotterdamtransport.com/vacatures",
+   "https://www.rotterdamtransport.com/nl/vacatures",
+   "https://www.rotterdamtransport.com/jobs",
+   "https://www.rotterdamtransport.com/en/jobs",
+   "https://www.rotterdamtransport.com/career",
+   "https://www.rotterdamtransport.com/en/career",
+   "https://rotterdamtransport.com/careers",
+   "https://rotterdamtransport.com/en/careers",
+   "https://rotterdamtransport.com/careers/",
+   "https://rotterdamtransport.com/nl/werken-bij",
+   "https://rotterdamtransport.com/werken-bij",
+   "https://rotterdamtransport.com/vacatures",
+   "https://rotterdamtransport.com/nl/vacatures"
+  ],
+  "reached_pages": [
+   "https://rotterdamtransport.com/",
+   "https://www.rotterdamtransport.com/"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://www.rotterdamtransport.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/careers",
+   "https://www.rotterdamtransport.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/en/careers",
+   "https://www.rotterdamtransport.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/careers/",
+   "https://www.rotterdamtransport.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/nl/werken-bij",
+   "https://www.rotterdamtransport.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/werken-bij",
+   "https://www.rotterdamtransport.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/vacatures"
+  ],
   "checked_at": "2026-12-02"
  }
 }
