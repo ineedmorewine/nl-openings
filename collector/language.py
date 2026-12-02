@@ -261,7 +261,7 @@ def classify(description, written_in_dutch=False, country="nl"):
     )
     english_friendly_value = (
         True if explicitly_open_to_english
-        else False if asked.get("mandatory") or fit.get("verdict") in ("gap", "borderline")
+        else False if (asked.get("mandatory") or (asked.get("additional_language") or {}).get("mandatory") or fit.get("verdict") in ("gap", "borderline"))
         else None
     )
 
