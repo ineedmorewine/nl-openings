@@ -358,7 +358,7 @@ TOO_SENIOR = [r"\bhead\s+of\b", r"\bdirector\b", r"\bvp\b", r"vice\s+president",
               r"branch\s+manager", r"general\s+manager", r"site\s+manager", r"afdelingshoofd",
               r"(8|9|10|12|15)\+?\s*(\+|or\s+more\s+)?years", r"minimaal\s+(8|10|12)\s+jaar"]
 # What an advertisement asks for in years; anything up to five is comfortably hers.
-YEARS_WANTED = r"\\b(\\d{1,2})(?!\\d)\\s*(?:\\+|or\\s+more)?\\s*(?:years|jaar|jr)"
+YEARS_WANTED = r"\b(\d{1,2})(?!\d)\s*(?:\+|or\s+more)?\s*(?:years|jaar|jr)"
 
 # ------------------------------------------------------------------- languages
 #
