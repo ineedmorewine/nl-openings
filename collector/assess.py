@@ -35,7 +35,7 @@ def _rules_fingerprint():
     candidate_profile = {
         name: getattr(candidate, name)
         for name in ("MONTHS_OF_EXPERIENCE", "YEARS_OF_EXPERIENCE",
-                     "SYSTEMS_HELD", "SYSTEMS_ABSENT", "RELATED_TO",
+                     "SYSTEMS_HELD", "SYSTEMS_ABSENT", "RELATED_TO", "SCALE",
                      "LANGUAGES", "LANGUAGE_FLOOR", "EDUCATION",
                      "VOCATIONAL_ABOVE", "LIVES_IN", "OPEN_TO_RELOCATION",
                      "AVAILABLE_IMMEDIATELY", "FULL_TIME")
@@ -46,13 +46,14 @@ def _rules_fingerprint():
                      "EMPLOYER_SHARE", "SECTOR_WORD_SHARE", "TIER_FLOOR",
                      "PROVISIONAL_FLOOR", "PROVISIONAL_CEILING",
                      "NO_CORE_CEILING", "TRAINEE_CEILING",
-                     "OFF_TARGET_CEILING", "MANAGEMENT_CEILING")
+                     "OFF_TARGET_CEILING", "MANAGEMENT_CEILING",
+                     "FULL_DESCRIPTION", "PARTIAL_DESCRIPTION", "EXCERPT")
     }
     profile_rules = {
         name: getattr(profile, name)
         for name in ("RESPONSIBILITIES", "TIERS", "SECTOR_BY_GROUP",
                      "SECTOR_WORDS", "OFF_TARGET_WORDS", "OFF_TARGET_TITLES",
-                     "EMPLOYER_BLURB", "MANAGEMENT_TITLE", "YEARS_WANTED",
+                     "EMPLOYER_BLURB", "MANAGEMENT_TITLE", "DEFAULT_SECTOR", "YEARS_WANTED",
                      "TOO_JUNIOR", "TOO_SENIOR", "STRONGEST_PLACES")
     }
     language_rules = {
@@ -60,7 +61,12 @@ def _rules_fingerprint():
         "german": language.GERMAN_RULES,
         "english": language.ENGLISH_RULES,
         "other": language.OTHER_LANGUAGE_RULES,
-        "levels": language.VERDICTS,
+        "levels": {f"{name}:{level}": verdict
+                   for (name, level), verdict in language.VERDICTS.items()},
+        "demanded": language.DEMANDED,
+        "classes": language.CLASSES,
+        "meanings": language.MEANING,
+        "compatibility_text": language.COMPATIBILITY,
         "candidate_levels": language.HER_LEVELS,
     }
     # Data constants are not enough: a parser bug fix can change the verdict
@@ -69,16 +75,23 @@ def _rules_fingerprint():
     decision_functions = [
         scoring.score_vacancy, scoring.matched_responsibilities,
         scoring._seniority, scoring._systems, scoring._education,
+        scoring._sector_score, scoring._location, scoring.duties_only,
+        scoring.title_tier,
         language.classify, language.classify_level, language.requirements,
-        language.compatibility, candidate.language, candidate.system,
+        language.compatibility, language._find, language._find_every,
+        language._sentence_around, candidate.language, candidate.system,
         candidate.degree, candidate.experience, requirements.read,
-        requirements._judge, requirements.blockers, requirements.gaps,
-        sponsorship.vacancy_status, sponsorship.employer_status,
+        requirements._sections, requirements._judge, requirements.blockers,
+        requirements.gaps, sponsorship.vacancy_status,
+        sponsorship.employer_status, sponsorship.worth_applying,
+        vacancy_text,
     ]
     implementations = [inspect.getsource(function) for function in decision_functions]
     parts = [profile_rules, scoring_rules, candidate_profile,
              requirement_patterns, language_rules, implementations,
-             sorted(sponsorship.EMPLOYER_STATES.items())]
+             sponsorship.VACANCY_RULES,
+             sorted(sponsorship.EMPLOYER_STATES.items()),
+             sorted(sponsorship.VACANCY_STATES.items())]
     blob = json.dumps(parts, sort_keys=True, default=str).encode("utf-8")
     return "r" + hashlib.sha256(blob).hexdigest()[:10]
 
