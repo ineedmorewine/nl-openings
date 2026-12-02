@@ -211,7 +211,8 @@ def classify(description, written_in_dutch=False, country="nl"):
         return {
             "dutch": "dutch_unclear", "dutch_text": MEANING["dutch_unclear"][0],
             "evidence": "", "german": None, "english": None, "gap": False,
-            "english_friendly": None, "read": False, "local_language": country,
+            "english_friendly": None, "read": False,
+            "local_language": "dutch" if country == "nl" else "german",
             "compatibility": "unreadable", "compatibility_text": COMPATIBILITY["unreadable"],
         }
 
