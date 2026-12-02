@@ -430,6 +430,14 @@ function renderJob(job) {
     el("p", { className: "note", text: t("score_parts", {
       a: match.parts.direct, b: match.parts.transferable, c: match.parts.experience,
       d: match.parts.systems, e: match.parts.industry, f: match.parts.education }) }),
+    el("p", { className: "note", text: t("score_adjustments", {
+      base: match.base_score,
+      adjustments: (match.score_adjustments || []).length
+        ? match.score_adjustments.map((item) =>
+            `${item.reason} (${item.delta > 0 ? "+" : ""}${item.delta})`).join("; ")
+        : "none",
+      final: match.score,
+    }) }),
   ]) : null;
 
   return el("article", { className: `job${mark.hidden ? " is-hidden" : ""}` }, [
