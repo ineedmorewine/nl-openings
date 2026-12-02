@@ -672,6 +672,12 @@ function renderSources() {
           jobs: record.vacancies,
           why: record.why ? ` ${record.why}` : "",
         }) }));
+        // The state names the outcome, this says what produced it. Four of the
+        // German sources were indistinguishable without it.
+        if (record.state_reason) {
+          children.push(el("p", { className: "source-reason",
+                                  text: t("source_reason", { reason: record.state_reason }) }));
+        }
       }
     }
   }

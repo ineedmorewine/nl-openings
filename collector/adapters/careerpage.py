@@ -110,6 +110,35 @@ _A_CONTROL_NOT_A_JOB = re.compile(
     r"\s*[!.:]?$", re.I)
 
 
+# A careers page that sorts its vacancies into families links the families
+# first. Duvenbeck published five of those links as five vacancies: "alle Jobs
+# nach Standorten", "kaufmaennische Stellen", "gewerbliche Stellen",
+# "Ausbildung / duales Studium / Praktikum". None of them is a position, none
+# carries a location, and all five arrived with no country.
+_A_CATEGORY_NOT_A_POSTING = re.compile(
+    r"^("
+    r"(alle\s+)?(jobs?|stellen|stellenangebote|vacatures?)\s+nach\s+\w+|"
+    r"(kaufm[aä]nnische|gewerbliche|technische|akademische)\s+(stellen|jobs?|berufe)|"
+    r"(ausbildung|duales\s+studium|praktikum|sch[uü]ler|studierende|"
+    r"berufserfahrene|quereinsteiger)"
+    r"(\s*[/&,+]\s*(ausbildung|duales\s+studium|praktikum|werkstudent|"
+    r"trainee|studium|sch[uü]lerpraktikum))*"
+    r")\s*$", re.I)
+
+# "Berufskraftfahrer / Berufskraftfahrerin": a profession written in both
+# genders and nothing else. A real German posting carries (m/w/d) or a
+# location; this spelling is how a careers menu names the profession itself.
+_A_PROFESSION_NOT_A_POSTING = re.compile(
+    r"^\s*(\w{4,})\s*/\s*\1in\s*$", re.I)
+
+
+def _names_a_family_of_jobs(title):
+    """Whether this link leads to a group of vacancies rather than to one."""
+    text = " ".join((title or "").split())
+    return bool(_A_CATEGORY_NOT_A_POSTING.match(text)
+                or _A_PROFESSION_NOT_A_POSTING.match(text))
+
+
 def _looks_like_a_posting(url, title):
     if looks_like_a_feed(url, title):
         # A feed of vacancies, not a vacancy. L.I.T.'s was published as a job
@@ -118,6 +147,8 @@ def _looks_like_a_posting(url, title):
     if not _JOB_PATH.search(url) or _NOT_A_POSTING.search(url):
         return False
     if fold(title) in _NAVIGATION:
+        return False
+    if _names_a_family_of_jobs(title):
         return False
     if not _VACANCY_SEGMENT.search(url) and not _ROLE_WORDS.search(f"{title} {url}"):
         return False

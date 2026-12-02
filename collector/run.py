@@ -588,6 +588,12 @@ def collect_company(net, company, discovery_cache, filters, previous_by_id, toda
     # are read, while every one of its 28 vacancies was judged on its title:
     # Oracle rejects every form of its own requisition finder.
     return ({"status": "ok", "method": method,
+             # How many listings the careers page offered, before any filter.
+             # Without this a company whose every listing was rejected looks
+             # identical to one advertising nothing at all, and BLG and
+             # Gebrueder Weiss were both reported as having no open vacancies
+             # while their pages carried listings we had read and discarded.
+             "listings_found": len(raw_jobs or []),
              # Attempted means a page was opened for it. Read means text was
              # obtained, whether from that page or inline from a feed.
              "descriptions_attempted": described,

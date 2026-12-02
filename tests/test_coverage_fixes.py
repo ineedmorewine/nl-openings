@@ -229,6 +229,35 @@ class DutchVacancyLinkShapes(unittest.TestCase):
         self.assertEqual(careerpage.find_posting_links(page, "https://transporteur.nl/"), [])
 
 
+class GermanCareersMenus(unittest.TestCase):
+    """A link to a family of vacancies is not a vacancy.
+
+    Duvenbeck's five published records were its careers menu: jobs by
+    location, commercial positions, blue collar positions, apprenticeships
+    and the driving profession. None had a location, so all five were
+    published with no country at all.
+    """
+
+    MENU = ('<a href="/de/karriere/alle-jobs-nach-standorten">Alle Jobs Nach Standorten</a>'
+            '<a href="/de/karriere/kaufmaennische-stellen">kaufm&auml;nnische Stellen</a>'
+            '<a href="/de/karriere/gewerbliche-stellen">gewerbliche Stellen</a>'
+            '<a href="/de/karriere/ausbildung-duales-studium-praktikum">'
+            'Ausbildung / duales Studium / Praktikum</a>'
+            '<a href="/de/karriere/berufskraftfahrer-berufskraftfahrerin">'
+            'Berufskraftfahrer / Berufskraftfahrerin</a>')
+
+    def test_the_menu_yields_no_vacancies(self):
+        found = careerpage.find_posting_links(self.MENU, "https://www.duvenbeck.de/de/karriere")
+        self.assertEqual(found, [])
+
+    def test_real_german_postings_are_still_found(self):
+        page = ('<a href="/de/karriere/disponent-m-w-d-duisburg">Disponent (m/w/d)</a>'
+                '<a href="/de/karriere/ausbildung-kaufmann-spedition">'
+                'Ausbildung zum Kaufmann f&uuml;r Spedition (m/w/d)</a>')
+        found = careerpage.find_posting_links(page, "https://www.duvenbeck.de/de/karriere")
+        self.assertEqual(len(found), 2)
+
+
 class SecondOpinionOnZero(unittest.TestCase):
     """A recruitment system that lists nothing may just have an unreadable layout.
 

@@ -512,11 +512,26 @@ class TheSourceDirectoryTellsTheTruthAboutMonitoring(unittest.TestCase):
         return directory.record(self.COMPANY, entry, kwargs.get("last_ok", ""),
                                 kwargs.get("last_try", ""), False, True)
 
-    def test_read_with_vacancies_is_monitored(self):
-        self.assertEqual(self.row({"status": "ok", "nl_jobs": 4})["state"], "monitored")
+    def test_read_with_relevant_vacancies_is_monitored(self):
+        found = self.row({"status": "ok", "vacancies_total": 4,
+                          "descriptions_read": 4, "relevant_matches": 2})
+        self.assertEqual(found["state"], "monitored")
+
+    def test_read_with_nothing_relevant_is_its_own_state(self):
+        found = self.row({"status": "ok", "vacancies_total": 4,
+                          "descriptions_read": 4, "relevant_matches": 0})
+        self.assertEqual(found["state"], "read_nothing_relevant")
+        self.assertEqual(found["next_action"], "")
+
+    def test_vacancies_found_but_unread_is_only_partial(self):
+        """"ok" on its own only ever meant the request succeeded."""
+        found = self.row({"status": "ok", "vacancies_total": 4,
+                          "descriptions_read": 0, "relevant_matches": 0})
+        self.assertEqual(found["state"], "partial")
+        self.assertTrue(found["next_action"])
 
     def test_read_with_nothing_open_is_its_own_state_not_a_failure(self):
-        found = self.row({"status": "ok", "nl_jobs": 0})
+        found = self.row({"status": "ok", "vacancies_total": 0})
         self.assertEqual(found["state"], "zero_open")
         self.assertNotEqual(found["state"], "unreachable")
 
@@ -533,7 +548,9 @@ class TheSourceDirectoryTellsTheTruthAboutMonitoring(unittest.TestCase):
         self.assertEqual(found["last_attempt"], "2026-11-30T02:00+00:00")
 
     def test_the_summary_separates_monitored_from_needing_attention(self):
-        rows = [self.row({"status": "ok", "nl_jobs": 2}), self.row({"status": "ok", "nl_jobs": 0}),
+        rows = [self.row({"status": "ok", "vacancies_total": 2, "descriptions_read": 2,
+                          "relevant_matches": 1}),
+                self.row({"status": "ok", "vacancies_total": 0}),
                 self.row({"status": "site_unreachable"}), self.row({"status": "no_address"})]
         found = directory.summary(rows)
         self.assertEqual(found["monitored"], 2)
@@ -699,6 +716,29 @@ class TheRulesVersionCannotBeForgotten(unittest.TestCase):
         from collector import assess
         result = assess.assess("Transport Planner", "planning road transport orders", {})
         self.assertEqual(result["rules"], assess.ASSESSMENT_RULES)
+
+
+class PublishingNothingIsTwoDifferentFindings(unittest.TestCase):
+    """BLG and Gebrueder Weiss were both reported as having no open vacancies
+    while their careers pages had offered listings that every filter then
+    discarded. A page that advertises nothing and a page whose every listing
+    was rejected cannot share one sentence."""
+
+    def test_listings_offered_and_all_discarded_is_not_zero_open(self):
+        from collector import directory
+        entry = {"status": "ok", "listings_found": 14, "descriptions_read": 10}
+        state = directory.state_for(entry, 0, {})
+        self.assertEqual(state, "read_nothing_relevant")
+        self.assertIn("14 listings offered", directory.state_reason(state, entry, 0))
+
+    def test_a_page_that_offered_nothing_is_zero_open(self):
+        from collector import directory
+        entry = {"status": "ok", "listings_found": 0}
+        self.assertEqual(directory.state_for(entry, 0, {}), "zero_open")
+
+    def test_an_entry_from_an_older_run_keeps_its_reading(self):
+        from collector import directory
+        self.assertEqual(directory.state_for({"status": "ok"}, 0, {}), "zero_open")
 
 
 class RecruitingSomewhereWeCannotWatchIsNotAGap(unittest.TestCase):
