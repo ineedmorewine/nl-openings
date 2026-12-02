@@ -414,77 +414,65 @@ def _sentence_around(text, at):
 
 
 def requirements(description, country):
-    """What this advertisement actually asks for, language by language.
-
-    Mandatory, preferred and explicitly-not-required statements are separate.
-    A preferred CEFR level is not a mandatory level, and contradictory
-    statements are reported as a conflict rather than silently treating the
-    vacancy as English-friendly.
-    """
+    """Extract requirements for both local and additional European languages."""
     found = _find_every(fold(description or ""), DUTCH_RULES + GERMAN_RULES
                         + ENGLISH_RULES + OTHER_LANGUAGE_RULES)
     local = "dutch" if country == "nl" else "german"
-    local_keys = {name: evidence for name, evidence in found.items()
-                  if name.startswith(local + "_")}
-    mandatory_evidence = local_keys.get(local + "_mandatory", "")
-    preferred_evidence = local_keys.get(local + "_preferred", "")
-    not_required_evidence = local_keys.get(local + "_not_required", "")
+    additional = "german" if local == "dutch" else "dutch"
 
-    level_names = [f"{local}_{level.lower()}" for level in ("A2", "B1", "B2", "C1")]
-    level_keys = [name for name in level_names if name in local_keys]
-    preferred = bool(preferred_evidence)
-    explicitly_not_required = bool(not_required_evidence)
-    # If the mandatory-looking phrase and the explicit "not required" phrase
-    # are the same sentence, the negative statement governs. A genuinely
-    # conflicting statement in a separate sentence remains borderline.
-    same_statement = bool(mandatory_evidence and not_required_evidence
-                          and mandatory_evidence == not_required_evidence)
-    declared_mandatory = bool(mandatory_evidence) and not same_statement
+    def language_signal(name):
+        keys = {key: evidence for key, evidence in found.items()
+                if key.startswith(name + "_")}
+        mandatory_evidence = keys.get(name + "_mandatory", "")
+        preferred_evidence = keys.get(name + "_preferred", "")
+        not_required_evidence = keys.get(name + "_not_required", "")
+        level_names = [f"{name}_{level.lower()}" for level in ("A2", "B1", "B2", "C1")]
+        level_keys = [key for key in level_names if key in keys]
+        preferred = bool(preferred_evidence)
+        explicitly_not_required = bool(not_required_evidence)
+        same_statement = bool(mandatory_evidence and not_required_evidence
+                              and mandatory_evidence == not_required_evidence)
+        mandatory = (bool(mandatory_evidence) and not same_statement) or (
+            bool(level_keys) and not preferred and not explicitly_not_required
+        )
+        if mandatory:
+            order = ["A2", "B1", "B2", "C1"]
+            levels = [DEMANDED[key] for key in level_keys if key in DEMANDED]
+            demanded = max(levels, key=order.index) if levels else ""
+            if not demanded and re.search(
+                    r"fluen|vloeiend|verhandlungssicher|native|moedertaal",
+                    mandatory_evidence, re.I):
+                demanded = "C1"
+        else:
+            demanded = ""
+        return {
+            "language": name,
+            "mandatory": mandatory,
+            "preferred": preferred,
+            "explicitly_not_required": explicitly_not_required,
+            "conflicting": bool(mandatory and explicitly_not_required),
+            "level_demanded": demanded,
+            "mandatory_evidence": mandatory_evidence,
+            "preferred_evidence": preferred_evidence,
+            "not_required_evidence": not_required_evidence,
+            "found": sorted(keys),
+        }
 
-    # A level mentioned without "preferred" or "not required" is normally a
-    # requirement. A level in a preferred statement remains preferred.
-    mandatory = declared_mandatory or (
-        bool(level_keys) and not preferred and not explicitly_not_required
-    )
-
-    # "Fluent/fluency" is a qualitative proficiency requirement, not an
-    # unspecified one. Match requirements.py, which treats fluency as C1.
-    if mandatory:
-        order = ["A2", "B1", "B2", "C1"]
-        levels = [DEMANDED[name] for name in level_keys if name in DEMANDED]
-        level_demanded = max(levels, key=order.index) if levels else ""
-        if not level_demanded and re.search(
-                r"fluen|vloeiend|verhandlungssicher|native|moedertaal",
-                mandatory_evidence, re.I):
-            level_demanded = "C1"
-    else:
-        level_demanded = ""
-
-    conflicting = mandatory and explicitly_not_required
+    local_signal = language_signal(local)
+    additional_signal = language_signal(additional)
     return {
+        **local_signal,
         "local_language": local,
-        "mandatory": mandatory,
-        "preferred": preferred,
-        "explicitly_not_required": explicitly_not_required,
-        "conflicting": conflicting,
-        "level_demanded": level_demanded,
+        "additional_language": additional_signal,
         "english_is_the_workplace_language": "english_workplace" in found,
         "another_language_required": "other_language" in found,
         "found": sorted(found),
         "evidence": found,
-        "mandatory_evidence": mandatory_evidence,
-        "preferred_evidence": preferred_evidence,
-        "not_required_evidence": not_required_evidence,
     }
 
 
 def compatibility(description, country):
-    """Whether she could do this job, on language alone, in this country.
-
-    A Dutch requirement is compared with Dutch A2-B1 and a German requirement
-    with German A2. Mandatory language demands take precedence over an English
-    workplace statement or a preferred-language phrase. Silence is unknown.
-    """
+    """Compare every stated local and additional Dutch/German requirement."""
     where = country if country in HER_LEVELS else "nl"
     if not (description or "").strip():
         return {"verdict": "unreadable", "why": COMPATIBILITY["unreadable"],
@@ -492,24 +480,39 @@ def compatibility(description, country):
 
     asked = requirements(description, where)
     ad_language = written_in(description)
-    if asked["another_language_required"]:
+
+    def verdict_for(signal, country_code):
+        if signal.get("conflicting"):
+            return "borderline"
+        if signal.get("mandatory"):
+            level = signal.get("level_demanded")
+            return VERDICTS.get((country_code, level), "gap") if level else "borderline"
+        if signal.get("explicitly_not_required") or signal.get("preferred"):
+            return "compatible"
+        return "not_stated"
+
+    local_verdict = verdict_for(asked, where)
+    additional = asked.get("additional_language") or {}
+    additional_country = "de" if where == "nl" else "nl"
+    additional_verdict = verdict_for(additional, additional_country)
+
+    checks = [local_verdict, additional_verdict]
+    if asked.get("another_language_required"):
+        checks.append("gap")
+    if asked.get("english_is_the_workplace_language") and local_verdict == "not_stated":
+        checks[0] = "compatible"
+
+    if "gap" in checks:
         verdict = "gap"
         why = COMPATIBILITY[verdict]
-    elif asked["conflicting"]:
+    elif "borderline" in checks:
         verdict = "borderline"
-        why = "the advertisement contains conflicting statements about the local language"
-    elif asked["mandatory"]:
-        if asked["level_demanded"]:
-            verdict = VERDICTS.get((where, asked["level_demanded"]), "gap")
-            why = COMPATIBILITY[verdict]
-        else:
-            verdict = "borderline"
-            why = "the local language is required but the level is not stated"
-    elif asked["explicitly_not_required"] or asked["english_is_the_workplace_language"] or asked["preferred"]:
-        verdict = "compatible"
+        why = "one or more required language levels are borderline"
+    elif "not_stated" in checks:
+        verdict = "not_stated"
         why = COMPATIBILITY[verdict]
     else:
-        verdict = "not_stated"
+        verdict = "compatible"
         why = COMPATIBILITY[verdict]
 
     return {
@@ -518,4 +521,5 @@ def compatibility(description, country):
         "ad_language": ad_language,
         "requirements": asked,
         "her_levels": HER_LEVELS[where],
+        "additional_language_verdict": additional_verdict,
     }
