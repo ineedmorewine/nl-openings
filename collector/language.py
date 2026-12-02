@@ -32,6 +32,7 @@ DUTCH_RULES = [
                   r"(near.)?native\s+(level\s+)?dutch", r"moedertaal\s+niveau\s+nederlands"]),
     ("dutch_b2", [r"(dutch|nederlands)[^.]{0,30}\bb2\b", r"\bb2\b[^.]{0,30}(dutch|nederlands)"]),
     ("dutch_b1", [r"(dutch|nederlands)[^.]{0,30}\bb1\b", r"\bb1\b[^.]{0,30}(dutch|nederlands)"]),
+    ("dutch_a2", [r"(dutch|nederlands)[^.]{0,30}\ba2\b", r"\ba2\b[^.]{0,30}(dutch|nederlands)"]),
     ("dutch_preferred", [
         r"(dutch|nederlands)[^.]{0,40}(is\s+)?(a\s+)?(plus|\bpre\b|\bpré\b|preferred|advantage|nice\s+to\s+have|bonus)",
         r"(\bpre\b|plus|voordeel)[^.]{0,30}(dutch|nederlands)",
@@ -39,12 +40,13 @@ DUTCH_RULES = [
     ]),
     ("dutch_mandatory", [
         r"(fluent|fluency|vloeiend|excellent|goede?\s+beheersing)[^.]{0,40}(dutch|nederlands)",
-        r"(dutch|nederlands)[^.]{0,40}(is\s+)?(required|mandatory|a\s+must|essential|vereist|noodzakelijk)",
+        r"(?<!no )(dutch|nederlands)(?![^.]{0,40}\bnot\b[^.]{0,20}\b(required|mandatory|needed|necessary)\b)(?![^.]{0,40}\bniet\b[^.]{0,20}\b(vereist|nodig|verplicht)\b)[^.]{0,40}(is\s+)?(required|mandatory|a\s+must|essential|vereist|noodzakelijk)",
         r"(you|je|jij)\s+(speak|spreekt|beheerst)[^.]{0,25}(dutch|nederlands)",
         r"(dutch|nederlands)\s+and\s+english|nederlands\s+en\s+engels",
         r"communicat\w*[^.]{0,50}\bin\s+(the\s+)?dutch",
         r"(dutch|nederlands)[^.]{0,30}(in\s+)?(woord\s+en\s+geschrift|spoken\s+and\s+written)",
         r"(beheersing\s+van\s+de\s+)?nederlandse\s+taal",
+        r"requires?\s+to\s+(speak|write)[^.]{0,25}(dutch|nederlands)",
     ]),
 ]
 
@@ -86,11 +88,12 @@ GERMAN_RULES = [
     ]),
     ("german_mandatory", [
         r"(fluent|fluency|vloeiend|excellent)[^.]{0,30}(german|duits)",
-        r"(german|duits)[^.]{0,40}(is\s+)?(required|mandatory|a\s+must|essential|vereist)",
+        r"(?<!no )(german|duits)(?![^.]{0,40}\bnot\b[^.]{0,20}\b(required|mandatory|needed|necessary)\b)[^.]{0,40}(is\s+)?(required|mandatory|a\s+must|essential|vereist)",
         r"deutschkenntnisse[^.]{0,30}(erforderlich|vorausgesetzt|zwingend|notwendig)",
         r"(sehr\s+)?gute?\s+deutsch\w*\s+in\s+wort\s+und\s+schrift",
         r"deutsch\s+in\s+wort\s+und\s+schrift",
         r"setzen\s+\w*\s*deutschkenntnisse\s+voraus",
+        r"requires?\s+to\s+(speak|write)[^.]{0,25}(german|deutsch)",
     ]),
 ]
 
@@ -148,12 +151,20 @@ ENGLISH_RULES = [
 # posting we could not read is not a posting that asked for nothing.
 CLASSES = {
     "english_workplace": "English is the working language",
-    "english_enough": "English confirmed, Dutch not mandatory",
+    "english_enough": "English confirmed, local language not required",
     "dutch_preferred": "Dutch preferred, not required",
     "dutch_b1": "Dutch B1 required, borderline and worth asking about",
     "dutch_mandatory": "Dutch required, level unstated, a risk rather than a proved gap",
     "dutch_high": "Dutch B2 or higher required, a confirmed gap",
+    "dutch_a2": "Dutch A2 required",
     "dutch_unclear": "Dutch not mentioned, requirement unclear",
+    "german_high": "German B2 or higher required, a confirmed gap",
+    "german_a2": "German A2 required",
+    "german_b1": "German B1 required, borderline and worth asking about",
+    "german_preferred": "German preferred, not required",
+    "german_mandatory": "German required, level unstated, a risk rather than a proved gap",
+    "german_not_required": "German not required",
+    "german_unclear": "German not mentioned, requirement unclear",
     "unreadable": "No description available, cannot assess",
 }
 
@@ -169,6 +180,7 @@ MEANING = {
     "german_preferred": ("German preferred", False),
     "german_mandatory": ("German required, level unstated", True),
     "german_not_required": ("German not required", False),
+    "german_unclear": ("German not mentioned, requirement unclear", False),
     "german_a2": ("German A2 required", False),
     "german_b1": ("German B1 required", False),
     "german_b2": ("German B2 required", True),
@@ -189,92 +201,173 @@ def _find(text, rules):
     return None, ""
 
 
-def classify(description, written_in_dutch=False):
-    """What this advertisement asks for, the sentence proving it, and whether it blocks her.
+def classify(description, written_in_dutch=False, country="nl"):
+    """One canonical language reading for the vacancy's own country.
 
-    'gap' is true only where the demand is above her level: Dutch B2 or higher,
-    Dutch required without a level, or German required. Dutch B1 is within reach
-    of A2 to B1 and is not counted as a gap.
+    This compatibility assessment is the source for both the visible labels
+    and the Open to you filter. The advert's language, what it requires, what
+    it prefers, and whether the candidate meets it are not interchangeable.
     """
-    if not description:
-        return {"dutch": "dutch_unclear", "dutch_text": MEANING["dutch_unclear"][0],
-                "evidence": "", "german": None, "english": None, "gap": False, "read": False}
+    if not (description or "").strip():
+        return {
+            "dutch": "dutch_unclear", "dutch_text": MEANING["dutch_unclear"][0],
+            "evidence": "", "german": None, "english": None, "gap": False,
+            "english_friendly": None, "read": False,
+            "local_language": "dutch" if country == "nl" else "german",
+            "compatibility": "unreadable", "compatibility_text": COMPATIBILITY["unreadable"],
+        }
 
-    text = fold(description)
-    dutch, evidence = _find(text, DUTCH_RULES)
-    german, german_evidence = _find(text, GERMAN_RULES)
-    other, other_evidence = _find(text, OTHER_LANGUAGE_RULES)
-    english, english_evidence = _find(text, ENGLISH_RULES)
+    fit = compatibility(description, country)
+    asked = fit.get("requirements") or {}
+    local = asked.get("local_language", "dutch")
+    evidence_map = asked.get("evidence") or {}
 
-    if dutch is None:
-        # Written in Dutch and silent about language: the office very probably
-        # runs in Dutch, but the advertisement does not say so, so neither do we.
-        dutch = "dutch_unclear"
-        evidence = ""
+    def local_state(language_name):
+        if asked.get("conflicting"):
+            return f"{language_name}_mandatory"
+        if asked.get("mandatory"):
+            level = asked.get("level_demanded")
+            return f"{language_name}_{level.lower()}" if level else f"{language_name}_mandatory"
+        if asked.get("explicitly_not_required"):
+            return f"{language_name}_not_required"
+        if asked.get("preferred"):
+            return f"{language_name}_preferred"
+        return f"{language_name}_unclear"
 
-    gap = MEANING[dutch][1] or (german == "german_mandatory") or bool(other)
+    local_state_name = local_state(local)
+    local_evidence = (asked.get("mandatory_evidence")
+                      or asked.get("preferred_evidence")
+                      or asked.get("not_required_evidence") or "")
+
+    # Keep any explicit requirement for the other local language visible too.
+    dutch = local_state_name if local == "dutch" else "dutch_unclear"
+    german = local_state_name if local == "german" else None
+    if local == "dutch" and any(k.startswith("german_") for k in evidence_map):
+        german = next(k for k in evidence_map if k.startswith("german_"))
+    if local == "german" and any(k.startswith("dutch_") for k in evidence_map):
+        dutch = next(k for k in evidence_map if k.startswith("dutch_"))
+
+    english = "english_workplace" if asked.get("english_is_the_workplace_language") else None
+    other = "other_language" if asked.get("another_language_required") else None
+    gap = fit.get("verdict") == "gap"
+    explicitly_open_to_english = (
+        not asked.get("mandatory")
+        and not asked.get("conflicting")
+        and not asked.get("another_language_required")
+        and not (asked.get("additional_language") or {}).get("mandatory")
+        and (asked.get("explicitly_not_required")
+             or asked.get("preferred")
+             or asked.get("english_is_the_workplace_language"))
+    )
+    english_friendly_value = (
+        True if explicitly_open_to_english
+        else False if (asked.get("mandatory") or (asked.get("additional_language") or {}).get("mandatory") or fit.get("verdict") in ("gap", "borderline"))
+        else None
+    )
+
+    if local == "dutch":
+        dutch_text = {
+            "dutch_not_required": MEANING["dutch_not_required"][0],
+            "dutch_preferred": MEANING["dutch_preferred"][0],
+            "dutch_a2": MEANING["dutch_a2"][0],
+            "dutch_b1": MEANING["dutch_b1"][0],
+            "dutch_b2": MEANING["dutch_b2"][0],
+            "dutch_c1": MEANING["dutch_c1"][0],
+            "dutch_mandatory": MEANING["dutch_mandatory"][0],
+            "dutch_unclear": MEANING["dutch_unclear"][0],
+        }.get(dutch, MEANING["dutch_unclear"][0])
+        language_evidence = local_evidence
+    else:
+        dutch_text = MEANING.get(dutch, (MEANING["dutch_unclear"][0], False))[0]
+        language_evidence = local_evidence
+
+    german_evidence = evidence_map.get(german, "") if german else ""
+    english_evidence = evidence_map.get("english_workplace", "")
+    other_evidence = evidence_map.get("other_language", "")
+    additional_signal = asked.get("additional_language") or {}
+    additional_key = next(
+        (key for key in evidence_map if key.startswith(additional_signal.get("language", "") + "_")),
+        None,
+    )
+    additional_text = (
+        MEANING[additional_key][0] if additional_key in MEANING
+        else CLASSES.get(additional_key, "") if additional_key else ""
+    )
+
     return {
         "dutch": dutch,
-        "dutch_text": MEANING[dutch][0],
-        "evidence": evidence,
+        "dutch_text": dutch_text,
+        "evidence": language_evidence,
         "german": german,
-        "german_text": MEANING[german][0] if german else None,
+        "german_text": MEANING[german][0] if german in MEANING else None,
         "german_evidence": german_evidence,
         "english": english,
         "english_evidence": english_evidence,
         "other": other,
-        "other_text": MEANING[other][0] if other else None,
+        "other_text": MEANING[other][0] if other in MEANING else None,
         "other_evidence": other_evidence,
         "written_in_dutch": bool(written_in_dutch),
         "gap": gap,
+        "english_friendly": english_friendly_value,
         "read": True,
+        "local_language": local,
+        "compatibility": fit.get("verdict"),
+        "compatibility_text": fit.get("why"),
+        "requirements": asked,
+        "additional_language": additional_signal,
+        "additional_language_text": additional_text,
+        "additional_language_verdict": fit.get("additional_language_verdict"),
+        "ad_language": fit.get("ad_language"),
+        "her_levels": fit.get("her_levels", {}),
     }
 
 
 def classify_level(found):
-    """Which of the eight states this vacancy is in. Exactly one, always.
-
-    The level is not the same question as whether she can apply. Dutch
-    required without a level is a risk: it may mean B1, it may mean native.
-    It is recorded as a risk rather than counted as a proved gap.
-    """
+    """One display class for the country-specific local-language verdict."""
     if not found or not found.get("read"):
         return "unreadable"
-    # German and other languages are not part of this axis: they are recorded
-    # in their own fields and shown as their own labels, so folding them in
-    # here would report a Chinese requirement as a Dutch one.
-    dutch = found["dutch"]
-    if dutch in ("dutch_b2", "dutch_c1"):
+
+    local = found.get("local_language", "nl")
+    key = found.get("german") if local == "german" else found.get("dutch")
+
+    if local == "german":
+        if key in ("german_b2", "german_c1", "german_c2"):
+            return "german_high"
+        if key == "german_mandatory":
+            return "german_mandatory"
+        if key in ("german_a1", "german_a2"):
+            return "german_a2"
+        if key == "german_b1":
+            return "german_b1"
+        if key == "german_preferred":
+            return "german_preferred"
+        if key == "german_not_required":
+            return "german_not_required"
+        if found.get("english") == "english_workplace":
+            return "english_workplace"
+        return "german_unclear"
+
+    if key in ("dutch_b2", "dutch_c1"):
         return "dutch_high"
-    if dutch == "dutch_mandatory":
+    if key == "dutch_mandatory":
         return "dutch_mandatory"
-    if dutch == "dutch_b1":
+    if key == "dutch_b1":
         return "dutch_b1"
-    if dutch == "dutch_preferred":
+    if key == "dutch_a2":
+        return "dutch_a2"
+    if key == "dutch_preferred":
         return "dutch_preferred"
-    if dutch == "dutch_not_required":
+    if key == "dutch_not_required":
         return "english_enough"
     if found.get("english") == "english_workplace":
         return "english_workplace"
     return "dutch_unclear"
 
-
 def english_friendly(found):
-    """Whether she can work here on English, by what the advertisement says.
-
-    Yes when the workplace runs in English, or Dutch is explicitly unnecessary,
-    preferred only, or asked at B1. No when Dutch or German is demanded above
-    her level. Silence counts as unknown, not as yes.
-    """
+    """Whether the canonical language verdict supports working in English."""
     if not found or not found.get("read"):
         return None
-    if found.get("gap"):
-        return False
-    if found.get("english") == "english_workplace":
-        return True
-    if found["dutch"] in ("dutch_not_required", "dutch_preferred", "dutch_b1"):
-        return True
-    return None
+    return found.get("english_friendly")
 
 
 # ------------------------------------------------- what the advert is written in
@@ -334,23 +427,56 @@ def _sentence_around(text, at):
 
 
 def requirements(description, country):
-    """What this advertisement actually asks for, language by language.
-
-    Mandatory, preferred and the stated level are separate, and so is whether
-    anything was said at all. "Not mentioned" is not "English is enough".
-    """
+    """Extract requirements for both local and additional European languages."""
     found = _find_every(fold(description or ""), DUTCH_RULES + GERMAN_RULES
                         + ENGLISH_RULES + OTHER_LANGUAGE_RULES)
     local = "dutch" if country == "nl" else "german"
-    levels = [DEMANDED[name] for name in found if name in DEMANDED
-              and name.startswith(local)]
-    order = ["A2", "B1", "B2", "C1"]
+    additional = "german" if local == "dutch" else "dutch"
+
+    def language_signal(name):
+        keys = {key: evidence for key, evidence in found.items()
+                if key.startswith(name + "_")}
+        mandatory_evidence = keys.get(name + "_mandatory", "")
+        preferred_evidence = keys.get(name + "_preferred", "")
+        not_required_evidence = keys.get(name + "_not_required", "")
+        level_names = [f"{name}_{level.lower()}" for level in ("A2", "B1", "B2", "C1")]
+        level_keys = [key for key in level_names if key in keys]
+        preferred = bool(preferred_evidence)
+        explicitly_not_required = bool(not_required_evidence)
+        same_statement = bool(mandatory_evidence and not_required_evidence
+                              and mandatory_evidence == not_required_evidence)
+        mandatory = (bool(mandatory_evidence) and not same_statement) or (
+            bool(level_keys) and not preferred and not explicitly_not_required
+        )
+        if mandatory:
+            order = ["A2", "B1", "B2", "C1"]
+            levels = [DEMANDED[key] for key in level_keys if key in DEMANDED]
+            demanded = max(levels, key=order.index) if levels else ""
+            if not demanded and re.search(
+                    r"fluen|vloeiend|verhandlungssicher|native|moedertaal",
+                    mandatory_evidence, re.I):
+                demanded = "C1"
+        else:
+            demanded = ""
+        return {
+            "language": name,
+            "mandatory": mandatory,
+            "preferred": preferred,
+            "explicitly_not_required": explicitly_not_required,
+            "conflicting": bool(mandatory and explicitly_not_required),
+            "level_demanded": demanded,
+            "mandatory_evidence": mandatory_evidence,
+            "preferred_evidence": preferred_evidence,
+            "not_required_evidence": not_required_evidence,
+            "found": sorted(keys),
+        }
+
+    local_signal = language_signal(local)
+    additional_signal = language_signal(additional)
     return {
+        **local_signal,
         "local_language": local,
-        "mandatory": f"{local}_mandatory" in found or bool(levels),
-        "preferred": f"{local}_preferred" in found,
-        "explicitly_not_required": f"{local}_not_required" in found,
-        "level_demanded": max(levels, key=order.index) if levels else "",
+        "additional_language": additional_signal,
         "english_is_the_workplace_language": "english_workplace" in found,
         "another_language_required": "other_language" in found,
         "found": sorted(found),
@@ -359,34 +485,57 @@ def requirements(description, country):
 
 
 def compatibility(description, country):
-    """Whether she could do this job, on language alone, in this country.
-
-    Judged against what she has in that country: Dutch A2 to B1 and English C2
-    in the Netherlands, German A2 and English C2 in Germany. Nothing about the
-    Dutch comparison is reused for a German vacancy.
-    """
+    """Compare every stated local and additional Dutch/German requirement."""
     where = country if country in HER_LEVELS else "nl"
     if not (description or "").strip():
         return {"verdict": "unreadable", "why": COMPATIBILITY["unreadable"],
                 "requirements": {}, "ad_language": "unknown"}
+
     asked = requirements(description, where)
     ad_language = written_in(description)
-    verdict = "not_stated"
-    if asked["another_language_required"]:
+
+    def verdict_for(signal, country_code):
+        if signal.get("conflicting"):
+            return "borderline"
+        if signal.get("mandatory"):
+            level = signal.get("level_demanded")
+            return VERDICTS.get((country_code, level), "gap") if level else "borderline"
+        if signal.get("explicitly_not_required") or signal.get("preferred"):
+            return "compatible"
+        return "not_stated"
+
+    local_verdict = verdict_for(asked, where)
+    additional = asked.get("additional_language") or {}
+    additional_country = "de" if where == "nl" else "nl"
+    additional_verdict = verdict_for(additional, additional_country)
+
+    checks = [local_verdict, additional_verdict]
+    if asked.get("another_language_required"):
+        checks.append("gap")
+    if asked.get("english_is_the_workplace_language") and local_verdict == "not_stated":
+        local_verdict = "compatible"
+        checks[0] = "compatible"
+
+    if "gap" in checks:
         verdict = "gap"
-    elif asked["explicitly_not_required"] or asked["english_is_the_workplace_language"]:
-        verdict = "compatible"
-    elif asked["level_demanded"]:
-        verdict = VERDICTS.get((where, asked["level_demanded"]), "gap")
-    elif asked["mandatory"]:
-        # Required, with no level given. A risk rather than a proved gap.
+        why = COMPATIBILITY[verdict]
+    elif "borderline" in checks:
         verdict = "borderline"
-    elif asked["preferred"]:
+        why = "one or more required language levels are borderline"
+    elif local_verdict == "not_stated":
+        # A separate language being optional or met does not prove that the
+        # country's own working language is unnecessary.
+        verdict = "not_stated"
+        why = COMPATIBILITY[verdict]
+    else:
         verdict = "compatible"
+        why = COMPATIBILITY[verdict]
+
     return {
         "verdict": verdict,
-        "why": COMPATIBILITY[verdict],
+        "why": why,
         "ad_language": ad_language,
         "requirements": asked,
         "her_levels": HER_LEVELS[where],
+        "additional_language_verdict": additional_verdict,
     }

@@ -1,0 +1,27 @@
+name: Regression tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Python dependencies
+        run: pip install -r collector/requirements.txt
+      - name: Run collector and assessment tests
+        env:
+          NL_OPENINGS_NO_BROWSER: "1"
+        run: python -m unittest discover -s tests -t .
+      - name: Run browser-side logic tests
+        run: node --test tests/*.test.mjs

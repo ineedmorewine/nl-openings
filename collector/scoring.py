@@ -1,18 +1,18 @@
 """Score a vacancy against her experience, and show the working.
 
-Out of 100, from six parts:
+Out of 100, from six non-overlapping parts:
 
-    responsibility overlap        35
-    logistics sector relevance    20
+    direct transport duties       45
+    transferable duties           15
     experience and seniority      15
-    customer, carrier, accounts   15
-    systems, documents, reporting 10
-    location and arrangement       5
+    systems she has used           10
+    industry relevance              10
+    education                        5
 
-Every point is traceable: each matched responsibility carries the sentence from
-the advertisement that matched and the line of her CV that backs it. A vacancy
-is never rejected for one missing requirement, and the score says nothing about
-language or visas, which are judged separately and on their own terms.
+Each responsibility is assigned to one duty component only. Systems and
+education are judged against the candidate's recorded profile, not inferred
+from words that happen to appear in an advertisement. Language, work
+authorisation and application feasibility are assessed separately.
 """
 import re
 
@@ -327,7 +327,23 @@ def score_vacancy(title, description, company=None, country="nl"):
         "industry": sector * WEIGHTS["industry"],
         "education": education * WEIGHTS["education"],
     }
-    score = round(sum(parts.values()))
+    base_score = round(sum(parts.values()))
+    score = base_score
+    adjustments = []
+
+    def apply_floor(value, reason):
+        nonlocal score
+        if score < value:
+            delta = value - score
+            score = value
+            adjustments.append({"kind": "floor", "delta": delta, "reason": reason})
+
+    def apply_cap(value, reason):
+        nonlocal score
+        if score > value:
+            delta = value - score
+            score = value
+            adjustments.append({"kind": "cap", "delta": delta, "reason": reason})
 
     confidence = evidence_confidence(description)
     no_core = not core_found and bool(description)
@@ -338,19 +354,20 @@ def score_vacancy(title, description, company=None, country="nl"):
         # a description the floor is lower, and the score is capped, because a
         # title is a reason to look and not a reason to be confident.
         floor = TIER_FLOOR[tier] if confidence != "title_only" else PROVISIONAL_FLOOR[tier]
-        score = max(score, floor)
+        apply_floor(floor, "relevant-title floor" if confidence != "title_only"
+                    else "provisional title-only floor")
     if confidence == "title_only":
-        score = min(score, PROVISIONAL_CEILING)
+        apply_cap(PROVISIONAL_CEILING, "title-only evidence ceiling")
     if re.search("|".join(profile.MANAGEMENT_TITLE), fold(title)):
-        score = min(score, MANAGEMENT_CEILING)
+        apply_cap(MANAGEMENT_CEILING, "management-role ceiling")
     if no_core:
         # It may still be worth her time, so it stays on the list; it cannot
         # present itself as a close match to work it never mentions.
-        score = min(score, NO_CORE_CEILING)
+        apply_cap(NO_CORE_CEILING, "no core transport duty")
     if off_target:
-        score = min(score, OFF_TARGET_CEILING)
+        apply_cap(OFF_TARGET_CEILING, "off-target job title")
     if "student or trainee" in seniority_note:
-        score = min(score, TRAINEE_CEILING)
+        apply_cap(TRAINEE_CEILING, "student or trainee role")
     # A title names the kind of role; the evidence says how close it is. The
     # two are combined so that a relevant job with an unfamiliar title is still
     # recognised: "Logistics Specialist II" is tier 3 vocabulary and scored 77
@@ -371,6 +388,8 @@ def score_vacancy(title, description, company=None, country="nl"):
 
     return {
         "score": min(100, score),
+        "base_score": base_score,
+        "score_adjustments": adjustments,
         "tier": tier,
         "confidence": confidence,
         "no_core_duty": no_core,

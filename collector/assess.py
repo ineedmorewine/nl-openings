@@ -11,28 +11,88 @@ the matched responsibilities with the sentence that matched, and the language
 and sponsorship evidence.
 """
 import hashlib
+import inspect
 import json
 
-from . import language, profile, requirements, scoring, sponsorship
+from . import candidate, language, profile, requirements, scoring, sponsorship
 from .text import vacancy_text
 
 
 def _rules_fingerprint():
-    """A short digest of everything a verdict depends on.
+    """Digest every input that can change a stored assessment.
 
-    This used to be a number raised by hand, and the hand forgot. The staffing
-    correction shipped with the number unchanged, so every stored verdict
-    counted as current and nothing was recalculated: DSV's Personeelsplanner
-    stayed at 80 through a full collection. A digest cannot be forgotten.
+    A fingerprint that omits candidate capabilities, requirement parsing or
+    language precedence lets old assessments masquerade as current. Include
+    the actual rule data rather than relying on a manually bumped version.
     """
-    parts = [
-        [[item["id"], item["core"], item["weight"], item["patterns"]]
-         for item in profile.RESPONSIBILITIES],
-        profile.OFF_TARGET_WORDS, profile.EMPLOYER_BLURB, profile.MANAGEMENT_TITLE,
-        sorted(profile.SECTOR_BY_GROUP.items()), profile.MONTHS_OF_EXPERIENCE,
-        sorted(scoring.WEIGHTS.items()), sorted(scoring.TIER_FLOOR.items()),
-        [language.DUTCH_RULES, language.OTHER_LANGUAGE_RULES, language.ENGLISH_RULES],
+    requirement_patterns = {
+        name: getattr(requirements, name).pattern
+        for name in ("MANDATORY_HEADINGS", "PREFERRED_HEADINGS", "YEARS",
+                     "LEVEL", "LANGUAGE_NAMED", "FLUENT", "DEGREE_SUBJECT",
+                     "DEGREE_WORD", "VOCATIONAL", "RESIDENCE", "COMMUTE",
+                     "FULL_TIME")
+    }
+    candidate_profile = {
+        name: getattr(candidate, name)
+        for name in ("MONTHS_OF_EXPERIENCE", "YEARS_OF_EXPERIENCE",
+                     "SYSTEMS_HELD", "SYSTEMS_ABSENT", "RELATED_TO", "SCALE",
+                     "LANGUAGES", "LANGUAGE_FLOOR", "EDUCATION",
+                     "VOCATIONAL_ABOVE", "LIVES_IN", "OPEN_TO_RELOCATION",
+                     "AVAILABLE_IMMEDIATELY", "FULL_TIME")
+    }
+    scoring_rules = {
+        name: getattr(scoring, name)
+        for name in ("WEIGHTS", "DIRECT_TARGET", "TRANSFERABLE_TARGET",
+                     "EMPLOYER_SHARE", "SECTOR_WORD_SHARE", "TIER_FLOOR",
+                     "PROVISIONAL_FLOOR", "PROVISIONAL_CEILING",
+                     "NO_CORE_CEILING", "TRAINEE_CEILING",
+                     "OFF_TARGET_CEILING", "MANAGEMENT_CEILING",
+                     "FULL_DESCRIPTION", "PARTIAL_DESCRIPTION", "EXCERPT",
+                     "_GERMAN_CORRIDORS")
+    }
+    profile_rules = {
+        name: getattr(profile, name)
+        for name in ("RESPONSIBILITIES", "TIERS", "SECTOR_BY_GROUP",
+                     "SECTOR_WORDS", "OFF_TARGET_WORDS", "OFF_TARGET_TITLES",
+                     "EMPLOYER_BLURB", "MANAGEMENT_TITLE", "DEFAULT_SECTOR", "YEARS_WANTED",
+                     "TOO_JUNIOR", "TOO_SENIOR", "STRONGEST_PLACES")
+    }
+    language_rules = {
+        "dutch": language.DUTCH_RULES,
+        "german": language.GERMAN_RULES,
+        "english": language.ENGLISH_RULES,
+        "other": language.OTHER_LANGUAGE_RULES,
+        "levels": {f"{name}:{level}": verdict
+                   for (name, level), verdict in language.VERDICTS.items()},
+        "demanded": language.DEMANDED,
+        "classes": language.CLASSES,
+        "meanings": language.MEANING,
+        "compatibility_text": language.COMPATIBILITY,
+        "candidate_levels": language.HER_LEVELS,
+    }
+    # Data constants are not enough: a parser bug fix can change the verdict
+    # without changing its regex list. Include the implementation of every
+    # decision function so algorithm changes necessarily invalidate old rows.
+    decision_functions = [
+        scoring.score_vacancy, scoring.matched_responsibilities,
+        scoring._seniority, scoring._systems, scoring._education,
+        scoring._sector_score, scoring._location, scoring.duties_only,
+        scoring.title_tier,
+        language.classify, language.classify_level, language.requirements,
+        language.compatibility, language._find, language._find_every,
+        language._sentence_around, candidate.language, candidate.system,
+        candidate.degree, candidate.experience, requirements.read,
+        requirements._sections, requirements._judge, requirements.blockers,
+        requirements.gaps, sponsorship.vacancy_status,
+        sponsorship.employer_status, sponsorship.worth_applying,
+        vacancy_text,
     ]
+    implementations = [inspect.getsource(function) for function in decision_functions]
+    parts = [profile_rules, scoring_rules, candidate_profile,
+             requirement_patterns, language_rules, implementations,
+             sponsorship.VACANCY_RULES,
+             sorted(sponsorship.EMPLOYER_STATES.items()),
+             sorted(sponsorship.VACANCY_STATES.items())]
     blob = json.dumps(parts, sort_keys=True, default=str).encode("utf-8")
     return "r" + hashlib.sha256(blob).hexdigest()[:10]
 
@@ -100,10 +160,11 @@ def assess(title, description, company, country=None):
         where = "unknown" if where in ("", "unknown", "foreign") else where
     match = scoring.score_vacancy(title, description, company,
                                   where if where in ("nl", "de") else "unknown")
-    speech = language.classify(description, written_in_dutch=False)
-    fit = language.compatibility(description, where if where in ("nl", "de") else "nl")
+    language_country = where if where in ("nl", "de") else "nl"
+    speech = language.classify(description, written_in_dutch=False, country=language_country)
+    fit = language.compatibility(description, language_country)
     permit = sponsorship.vacancy_status(description)
-    employer = sponsorship.employer_status(company or {}, country)
+    employer = sponsorship.employer_status(company or {}, where)
 
     # What the vacancy demands, judged against what she has. Separate from the
     # score on purpose: a person can be able to do a job and still fail a
@@ -135,6 +196,8 @@ def assess(title, description, company, country=None):
                          if where in ("nl", "de")
                          else "no usable location, so the country is not established"),
         "score": match["score"],
+        "base_score": match["base_score"],
+        "score_adjustments": match["score_adjustments"],
         "tier": match["tier"],
         "parts": match["parts"],
         "responsibilities": match["responsibilities"],
@@ -165,22 +228,29 @@ def assess(title, description, company, country=None):
             "other_text": speech.get("other_text"),
             "other_evidence": speech.get("other_evidence"),
             "gap": speech["gap"],
-            "english_friendly": language.english_friendly(speech),
+            "english_friendly": speech["english_friendly"],
+            "local_language": speech["local_language"],
+            "requirements_evidence": speech.get("requirements", {}),
+            "additional_language": speech.get("additional_language", {}),
+            "additional_language_text": speech.get("additional_language_text", ""),
+            "additional_language_verdict": speech.get("additional_language_verdict"),
+            "ad_language": speech.get("ad_language"),
+            "compatibility": speech["compatibility"],
+            "compatibility_text": speech["compatibility_text"],
             # The country's own comparison. A German vacancy is judged against
             # German A2 and English C2, never against her Dutch, and the four
             # things this engine keeps apart are reported separately: what the
             # advertisement is written in, what it demands, what it prefers,
             # and whether she could do it.
-            "ad_language": fit["ad_language"],
-            "compatibility": fit["verdict"],
-            "compatibility_text": fit["why"],
             "requires": {
-                "language": fit.get("requirements", {}).get("local_language", ""),
-                "mandatory": fit.get("requirements", {}).get("mandatory", False),
-                "preferred": fit.get("requirements", {}).get("preferred", False),
-                "level": fit.get("requirements", {}).get("level_demanded", ""),
-                "english_workplace": fit.get("requirements", {}).get(
+                "language": speech.get("requirements", {}).get("local_language", ""),
+                "mandatory": speech.get("requirements", {}).get("mandatory", False),
+                "preferred": speech.get("requirements", {}).get("preferred", False),
+                "level": speech.get("requirements", {}).get("level_demanded", ""),
+                "english_workplace": speech.get("requirements", {}).get(
                     "english_is_the_workplace_language", False),
+                "conflicting": speech.get("requirements", {}).get("conflicting", False),
+                "additional_language": speech.get("requirements", {}).get("additional_language", {}),
             },
             "her_levels": fit.get("her_levels", {}),
         },
