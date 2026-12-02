@@ -513,6 +513,7 @@ def compatibility(description, country):
     if asked.get("another_language_required"):
         checks.append("gap")
     if asked.get("english_is_the_workplace_language") and local_verdict == "not_stated":
+        local_verdict = "compatible"
         checks[0] = "compatible"
 
     if "gap" in checks:
