@@ -316,7 +316,8 @@ EMPLOYER_BLURB = WHAT_THEY_OFFER + ABOUT_THE_GERMAN_EMPLOYER + [
 
 # A job that runs other people is a step up from hers. It stays visible, but it
 # cannot present itself as a close match.
-MANAGEMENT_TITLE = [r"\bmanager\b", r"\bdirector\b", r"head of", r"teamleider", r"supervisor",
+MANAGEMENT_TITLE = [r"\bmanager\b", r"\bdirector\b", r"head of", r"teamleider",
+                    r"\bteamlead\b", r"\bteam\s+lead\b", r"\bteamleiter\b", r"supervisor",
                     r"\blead\b", r"afdelingshoofd", r"chef\b"]
 
 # ------------------------------------------------------------------- seniority
