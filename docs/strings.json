@@ -119,6 +119,7 @@
  "sponsor_note": "Sponsorship evidence: {text}",
  "employer_note": "Employer: {text}",
  "score_parts": "Score: direct duties {a}, transferable duties {b}, experience {c}, systems {d}, industry {e}, education {f}",
+  "score_adjustments": "Score reconciliation: component total {base}; adjustments {adjustments}; final score {final}",
  "label_provisional": "Provisional, description not read",
   "label_reassessment_pending": "Assessment refresh pending; this score is hidden until it is recalculated",
  "confidence_note": "Evidence: {text}",
