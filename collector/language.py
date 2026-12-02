@@ -434,7 +434,12 @@ def requirements(description, country):
     level_keys = [name for name in level_names if name in local_keys]
     preferred = bool(preferred_evidence)
     explicitly_not_required = bool(not_required_evidence)
-    declared_mandatory = bool(mandatory_evidence)
+    # If the mandatory-looking phrase and the explicit "not required" phrase
+    # are the same sentence, the negative statement governs. A genuinely
+    # conflicting statement in a separate sentence remains borderline.
+    same_statement = bool(mandatory_evidence and not_required_evidence
+                          and mandatory_evidence == not_required_evidence)
+    declared_mandatory = bool(mandatory_evidence) and not same_statement
 
     # A level mentioned without "preferred" or "not required" is normally a
     # requirement. A level in a preferred statement remains preferred.
