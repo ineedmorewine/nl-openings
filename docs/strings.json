@@ -120,6 +120,7 @@
  "employer_note": "Employer: {text}",
  "score_parts": "Score: direct duties {a}, transferable duties {b}, experience {c}, systems {d}, industry {e}, education {f}",
  "label_provisional": "Provisional, description not read",
+  "label_reassessment_pending": "Assessment refresh pending; this score is hidden until it is recalculated",
  "confidence_note": "Evidence: {text}",
  "label_german_required": "German required",
  "cover_configured": "Companies configured",
