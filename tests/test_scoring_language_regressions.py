@@ -98,6 +98,11 @@ class MaerskLanguageRegression(unittest.TestCase):
         self.assertTrue(found["additional_language"]["mandatory"])
         self.assertEqual(found["additional_language"]["level_demanded"], "B2")
 
+    def test_explicit_english_workplace_is_compatible_when_local_language_is_unstated(self):
+        found = classify("Our working language is English. You coordinate international transport.", country="nl")
+        self.assertEqual(found["compatibility"], "compatible")
+        self.assertTrue(found["english_friendly"])
+
 
 class ExperienceNumberRegression(unittest.TestCase):
     def test_employer_100_year_history_is_not_zero_years_of_candidate_experience(self):
