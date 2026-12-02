@@ -356,7 +356,7 @@ TOO_JUNIOR = [r"\bintern(ship)?\b", r"stagiair", r"\bstage\b", r"werkstudent", r
               r"vakantiewerk", r"starter\s+zonder\s+ervaring"]
 TOO_SENIOR = [r"\bhead\s+of\b", r"\bdirector\b", r"\bvp\b", r"vice\s+president", r"\bchief\b",
               r"branch\s+manager", r"general\s+manager", r"site\s+manager", r"afdelingshoofd",
-              r"(8|9|10|12|15)\+?\s*(\+|or\s+more\s+)?years", r"minimaal\s+(8|10|12)\s+jaar"]
+              r"\b(8|9|10|12|15)(?!\d)\+?\s*(\+|or\s+more\s+)?years", r"minimaal\s+(8|10|12)(?!\d)\s+jaar"]
 # What an advertisement asks for in years; anything up to five is comfortably hers.
 YEARS_WANTED = r"\b(\d{1,2})(?!\d)\s*(?:\+|or\s+more)?\s*(?:years|jaar|jr)"
 
