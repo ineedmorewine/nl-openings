@@ -293,14 +293,17 @@ class ReadingTheJobAndNotThePage(unittest.TestCase):
         driving = assess("Chauffeur CE Distributie",
                          "Je rijdt dagelijks ritten voor onze klanten in de regio.",
                          {"name": "A", "group": "road_rail", "from_register": True})
-        self.assertGreaterEqual(found["parts"]["sector"], 14)
-        self.assertGreater(found["parts"]["sector"], driving["parts"]["sector"])
+        # The industry component is capped at 10 now and the employer carries at
+        # most 0.4 of it, so a one-sentence advertisement cannot reach the top of
+        # it. What this test is about is the distance from the driving job.
+        self.assertGreaterEqual(found["parts"]["industry"], 5)
+        self.assertGreater(found["parts"]["industry"], driving["parts"]["industry"])
 
     def test_a_driving_job_is_still_recognised_by_its_title(self):
         found = assess("Chauffeur CE Distributie",
                        "Je rijdt dagelijks ritten voor onze klanten in de regio.",
                        {"name": "A", "from_register": True})
-        self.assertEqual(found["parts"]["sector"], 0.0)
+        self.assertEqual(found["parts"]["industry"], 0.0)
         self.assertLess(found["score"], 40)
 
 
@@ -335,14 +338,14 @@ class TheThingsThatWereWrongStayFixed(unittest.TestCase):
                        "rates and monitor shipments. We ask for 4 years of experience in road "
                        "freight operations and good system skills.", self.FORWARDER)
         self.assertIn("4 years", found["seniority_note"])
-        self.assertGreaterEqual(found["parts"]["seniority"], 15)
+        self.assertGreaterEqual(found["parts"]["experience"], 15)
 
     def test_a_software_vendor_does_not_start_level_with_a_forwarder(self):
         text = ("You coordinate shipments for our customers, monitor deliveries and work "
                 "with carriers daily in our platform, resolving delays as they arise.")
         vendor = assess("Operations Specialist", text, {"name": "V", "group": "software"})
         forwarder = assess("Operations Specialist", text, self.FORWARDER)
-        self.assertLess(vendor["parts"]["sector"], forwarder["parts"]["sector"])
+        self.assertLess(vendor["parts"]["industry"], forwarder["parts"]["industry"])
 
     def test_a_retailers_own_transport_desk_is_still_a_strong_match(self):
         found = assess("Transport Planner",
@@ -446,7 +449,10 @@ class TheEmployersBlurbIsNotTheJob(unittest.TestCase):
     def test_the_planner_at_the_same_employer_still_scores_well(self):
         planner = assess("Transportplanner", self.PLANNER, self.DSV)
         teamleider = assess("Warehouse Teamleider", self.TEAMLEIDER, self.DSV)
-        self.assertGreaterEqual(planner["score"], 65)
+        # Duties now carry 60 of the 100 rather than 35, and the employer no
+        # longer carries 14 of them, so a good planner scores lower in absolute
+        # terms. What matters is the distance from the warehouse role beside it.
+        self.assertGreaterEqual(planner["score"], 55)
         self.assertGreater(planner["score"], teamleider["score"] + 15)
 
     def test_a_job_that_runs_a_department_is_capped(self):

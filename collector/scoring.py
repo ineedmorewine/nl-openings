@@ -16,23 +16,41 @@ language or visas, which are judged separately and on their own terms.
 """
 import re
 
-from . import profile
+from . import candidate, profile
 from .text import fold
 
+# Six components, none of which may score the same evidence as another. The
+# old six could: a matched carrier_management scored under responsibilities,
+# again under customer_carrier and, with kpi_reporting, a third time under
+# systems. Twenty-five of the hundred points were the first thirty-five
+# counted twice over, which is most of how a vacancy reached 99.5.
 WEIGHTS = {
-    "responsibilities": 35,
-    "sector": 20,
-    "seniority": 15,
-    "customer_carrier": 15,
+    "direct": 45,
+    "transferable": 15,
+    "experience": 15,
     "systems": 10,
-    "location": 5,
+    "industry": 10,
+    "education": 5,
 }
 
-# Responsibilities that are customer, carrier or account work, scored again
-# under their own heading because she was the account's operational owner.
-CUSTOMER_CARRIER = {"customer_operations", "carrier_management", "account_recovery", "invoicing"}
-# Responsibilities that are systems, documents and reporting work.
-SYSTEMS_GROUP = {"systems", "documents_customs", "kpi_reporting"}
+# Every responsibility has exactly one destination. The core duties are the
+# work she has actually done; the rest is adjacent work that transfers.
+# "systems" belongs to neither: it is scored under systems, against what her
+# CV names rather than against what an advertisement asks for.
+SCORED_ELSEWHERE = {"systems"}
+
+# How much matched duty weight counts as full marks. Not every vacancy names
+# every part of her job, so this is below the total; measuring against 45% of
+# it let three duties out of seven overshoot the ceiling by 11%, which the cap
+# then hid. A full direct score now needs evidence across most of the core.
+DIRECT_TARGET = 10.0     # of 19 core weight
+TRANSFERABLE_TARGET = 7.0  # of 11 adjacent weight, systems excluded
+
+# An employer's own trade can never carry the industry component on its own. A
+# logistics company advertises finance, HR and warehouse roles too, and the
+# employer used to deliver 14 of 20 sector points before a word was read.
+EMPLOYER_SHARE = 0.4
+SECTOR_WORD_SHARE = 0.15
 
 # A title that names her own job is worth something even when the page gave us
 # nothing, but only enough to put the vacancy in front of her. A floor can
@@ -42,8 +60,17 @@ SYSTEMS_GROUP = {"systems", "documents_customs", "kpi_reporting"}
 TIER_FLOOR = {1: 55, 2: 40, 3: 25}
 PROVISIONAL_FLOOR = {1: 35, 2: 28, 3: 20}
 PROVISIONAL_CEILING = 45
-# An office job in a logistics company that names no transport duty.
-NO_CORE_CEILING = 55
+# An office job in a logistics company that names no transport duty. It stays
+# on the list, because an adjacent opportunity is worth seeing, but the
+# experience, industry and systems components alone used to carry such a
+# vacancy into the fifties on the strength of its employer.
+NO_CORE_CEILING = 42
+# A vacancy written for a student or a trainee. Its duties can match hers
+# exactly and still be the wrong job: an MBO placement scored 67 against four
+# years of experience.
+TRAINEE_CEILING = 35
+# A role whose own title says it is another profession.
+OFF_TARGET_CEILING = 32
 # A job whose title says it manages a team or a department.
 MANAGEMENT_CEILING = 62
 EXCERPT = 170
@@ -137,15 +164,20 @@ def _sector_score(title, description, sector_weight=1.0):
     folded_title = fold(title)
     haystack = fold(f"{title}\n{description or ''}")
     hits = sum(1 for word in profile.SECTOR_WORDS if re.search(word, haystack))
-    # The employer's own trade carries most of this, and the words in the
-    # advertisement add the rest.
-    score = min(1.0, sector_weight * 0.7 + hits * 0.1)
+    # The employer's trade is a floor, not the answer. It is capped so that a
+    # vacancy has to show its own industry evidence to score well here: a
+    # logistics employer advertising an accounting internship should not
+    # collect full marks for the company it belongs to.
+    score = min(1.0, sector_weight * EMPLOYER_SHARE + hits * SECTOR_WORD_SHARE)
 
     # A planner's advertisement naturally mentions drivers and warehouses: she
     # speaks to them all day. One passing mention proves nothing. The job is
     # off-target when its own title says so, or when the work is described in
     # those terms again and again.
-    in_title = [word for word in profile.OFF_TARGET_WORDS if re.search(word, folded_title)]
+    # A job function is named in the title. A customer's industry is named in
+    # the text, which is why the office-function words are title-only.
+    in_title = [word for word in profile.OFF_TARGET_WORDS + profile.OFF_TARGET_TITLES
+                if re.search(word, folded_title)]
     insistent = [word for word in profile.OFF_TARGET_WORDS
                  if len(re.findall(word, haystack)) >= 3]
     if in_title:
@@ -209,6 +241,53 @@ def _location(description, country="nl"):
     return 0.8, "elsewhere in the Netherlands"
 
 
+def _systems(description):
+    """How her own systems experience answers the ones this vacancy names.
+
+    Scored against her CV and nothing else. The advertisement's wish list is a
+    fact about the employer: Uber Freight asks for SAP, the word SAP was in the
+    collector's vocabulary, and the vacancy collected all ten points while her
+    CV does not mention SAP anywhere.
+
+    A vacancy that names no system cannot be scored either way, so it takes the
+    middle of the component and says so rather than being rewarded or punished
+    for the silence.
+    """
+    from . import requirements
+    named = [item for item in requirements._judge(description or "")
+             if item["kind"] == "system"]
+    if not named:
+        return 0.5, "no system named in the advertisement", []
+    worth = {candidate.HELD: 1.0, candidate.RELATED: 0.5,
+             candidate.ABSENT: 0.0, candidate.UNKNOWN: 0.5}
+    got = sum(worth.get(item["level"], 0.0) for item in named) / len(named)
+    held = [item["what"] for item in named if item["level"] == candidate.HELD]
+    missing = [item["what"] for item in named if item["level"] == candidate.ABSENT]
+    if missing and held:
+        note = f"has {', '.join(held)}; no evidence of {', '.join(missing)}"
+    elif missing:
+        note = f"no evidence of {', '.join(missing)}"
+    else:
+        note = f"has {', '.join(held)}" if held else "named systems could not be judged"
+    return got, note, [{"what": item["what"], "level": item["level"]} for item in named]
+
+
+def _education(description):
+    """Her degree against the qualification this vacancy asks for."""
+    from . import requirements
+    named = [item for item in requirements._judge(description or "")
+             if item["kind"] == "education"]
+    if not named:
+        return 0.6, "no qualification named in the advertisement"
+    # The strictest requirement decides, since the others are satisfied by it.
+    worst = min(named, key=lambda item: {candidate.ABSENT: 0, candidate.UNKNOWN: 1,
+                                         candidate.RELATED: 2, candidate.HELD: 3}
+                .get(item["level"], 1))
+    worth = {candidate.HELD: 1.0, candidate.RELATED: 0.7,
+             candidate.UNKNOWN: 0.5, candidate.ABSENT: 0.2}
+    return worth.get(worst["level"], 0.5), worst["why"]
+
+
 def score_vacancy(title, description, company=None, country="nl"):
     """The full judgement on one vacancy, with its reasons.
 
@@ -218,33 +297,35 @@ def score_vacancy(title, description, company=None, country="nl"):
     group = (company or {}).get("group")
     sector_weight = profile.SECTOR_BY_GROUP.get(group, profile.DEFAULT_SECTOR)
     found = matched_responsibilities(title, description)
-    total_weight = sum(item["weight"] for item in profile.RESPONSIBILITIES)
-    got = sum(item["weight"] for item in found)
-    # A vacancy cannot be expected to name every part of her job, so the overlap
-    # is measured against a realistic share of it rather than all of it.
-    overlap = min(1.0, got / (total_weight * 0.45))
+    # One destination each. Nothing below counts a matched duty twice.
+    scored = [item for item in found if item["id"] not in SCORED_ELSEWHERE]
+    core_found = [item for item in scored if item["core"]]
+    adjacent = [item for item in scored if not item["core"]]
 
+    direct = min(1.0, sum(item["weight"] for item in core_found) / DIRECT_TARGET)
+    transferable = min(1.0, sum(item["weight"] for item in adjacent) / TRANSFERABLE_TARGET)
     # Without one transport duty there is no transport job, however much
-    # customer contact, reporting and systems work the advertisement mentions.
-    core_found = [item for item in found if item["core"]]
+    # customer contact and reporting the advertisement mentions.
     if not core_found:
-        overlap = min(overlap, 0.4)
+        direct = 0.0
+        transferable = min(transferable, 0.4)
 
     sector, off_target = _sector_score(title, description, sector_weight)
     seniority, seniority_note = _seniority(title, description)
     location, location_note = _location(description, country)
 
-    matched_ids = {item["id"] for item in found}
-    customer = min(1.0, len(matched_ids & CUSTOMER_CARRIER) / 2.0)
-    systems = min(1.0, len(matched_ids & SYSTEMS_GROUP) / 2.0)
+    # Systems are judged against her CV, never against the advertisement's own
+    # wish list. A vacancy asking for SAP used to collect the full ten points.
+    systems, systems_note, systems_detail = _systems(description)
+    education, education_note = _education(description)
 
     parts = {
-        "responsibilities": overlap * WEIGHTS["responsibilities"],
-        "sector": sector * WEIGHTS["sector"],
-        "seniority": seniority * WEIGHTS["seniority"],
-        "customer_carrier": customer * WEIGHTS["customer_carrier"],
+        "direct": direct * WEIGHTS["direct"],
+        "transferable": transferable * WEIGHTS["transferable"],
+        "experience": seniority * WEIGHTS["experience"],
         "systems": systems * WEIGHTS["systems"],
-        "location": location * WEIGHTS["location"],
+        "industry": sector * WEIGHTS["industry"],
+        "education": education * WEIGHTS["education"],
     }
     score = round(sum(parts.values()))
 
@@ -266,8 +347,21 @@ def score_vacancy(title, description, company=None, country="nl"):
         # It may still be worth her time, so it stays on the list; it cannot
         # present itself as a close match to work it never mentions.
         score = min(score, NO_CORE_CEILING)
+    if off_target:
+        score = min(score, OFF_TARGET_CEILING)
+    if "student or trainee" in seniority_note:
+        score = min(score, TRAINEE_CEILING)
+    # A title names the kind of role; the evidence says how close it is. The
+    # two are combined so that a relevant job with an unfamiliar title is still
+    # recognised: "Logistics Specialist II" is tier 3 vocabulary and scored 77
+    # on its duties, and reporting it as a tier 3 lead contradicted its own
+    # score. The duties can only raise a tier, never lower one, and the
+    # no-core rule below still overrides both.
+    from_score = 1 if score >= 70 else 2 if score >= 50 else 3 if score >= 30 else None
     if tier is None:
-        tier = 1 if score >= 70 else 2 if score >= 50 else 3 if score >= 30 else None
+        tier = from_score
+    elif from_score is not None:
+        tier = min(tier, from_score)
     if no_core and tier is not None and tier < 3:
         # A warehouse control room post, a WMS key user and a trainee programme
         # were all sitting in tier 2 on the strength of belonging to a
@@ -284,6 +378,9 @@ def score_vacancy(title, description, company=None, country="nl"):
         "provisional": confidence == "title_only",
         "sector_weight": sector_weight,
         "employer_group": group,
+        "systems_note": systems_note,
+        "systems_detail": systems_detail,
+        "education_note": education_note,
         "parts": {key: round(value, 1) for key, value in parts.items()},
         # No "cv" here: the public record carries the capability identifier and
         # the advertisement's own sentence, never her profile evidence. The

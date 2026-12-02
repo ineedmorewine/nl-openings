@@ -265,6 +265,7 @@ OFF_TARGET_WORDS = [
     r"personeel\w*planner", r"personeelsplanning", r"workforce\s+plann",
     r"\bintercedent\b", r"blue\s+collars?", r"uitzendkracht",
     r"recruitment\s+consultant", r"\bplanner\s+uitzend",
+
 ]
 
 # Sentences that describe the employer rather than the job. DSV's blurb, "we
@@ -372,3 +373,20 @@ LANGUAGES = {"english": "C2", "dutch": "A2-B1", "german": "A2", "turkish": "nati
 STRONGEST_PLACES = [r"rotterdam", r"venlo", r"tilburg", r"oosterhout", r"breda", r"eindhoven",
                     r"moerdijk", r"bergen\s+op\s+zoom", r"roosendaal", r"maasvlakte", r"waalwijk",
                     r"'s-hertogenbosch", r"den\s+bosch", r"nijmegen", r"born", r"maastricht"]
+
+# Office and engineering functions a logistics company also recruits for.
+# These are judged on the TITLE alone, never counted from the body: a Finance
+# Business Reporter at a logistics employer scored 96 of 100, while a customer
+# service vacancy at an e-commerce logistics provider says "e-commerce" in
+# every other sentence and is exactly the work she has done. A job function is
+# named in the title; a customer's industry is named in the text.
+OFF_TARGET_TITLES = [
+    r"\bfinance\b", r"financial\s+(analyst|controller|report)", r"\bcontroller\b",
+    r"\bpayroll\b", r"accounts\s+(payable|receivable)", r"\bbookkeep",
+    r"\bhr\b", r"human\s+resources", r"talent\s+acquisition", r"\brecruiter\b",
+    r"\bmarketing\b", r"\be-?commerce\s+(manager|specialist)\b",
+    r"\blegal\s+counsel\b", r"\btax\b", r"\baudit\b", r"recruitment\s+partner",
+    r"communicatie\s?medewerker",
+    r"(system|design|mechanical|automation|hardware|test|quality)\s+engineer",
+    r"\bengineer\s*[-\u2013]", r"\bscientist\b", r"\blab\b",
+]
