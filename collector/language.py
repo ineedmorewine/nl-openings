@@ -39,7 +39,7 @@ DUTCH_RULES = [
     ]),
     ("dutch_mandatory", [
         r"(fluent|fluency|vloeiend|excellent|goede?\s+beheersing)[^.]{0,40}(dutch|nederlands)",
-        r"(dutch|nederlands)(?![^.]{0,40}\bnot\b[^.]{0,20}\b(required|mandatory|needed|necessary)\b)(?![^.]{0,40}\bniet\b[^.]{0,20}\b(vereist|nodig|verplicht)\b)[^.]{0,40}(is\s+)?(required|mandatory|a\s+must|essential|vereist|noodzakelijk)",
+        r"(?<!no )(dutch|nederlands)(?![^.]{0,40}\bnot\b[^.]{0,20}\b(required|mandatory|needed|necessary)\b)(?![^.]{0,40}\bniet\b[^.]{0,20}\b(vereist|nodig|verplicht)\b)[^.]{0,40}(is\s+)?(required|mandatory|a\s+must|essential|vereist|noodzakelijk)",
         r"(you|je|jij)\s+(speak|spreekt|beheerst)[^.]{0,25}(dutch|nederlands)",
         r"(dutch|nederlands)\s+and\s+english|nederlands\s+en\s+engels",
         r"communicat\w*[^.]{0,50}\bin\s+(the\s+)?dutch",
@@ -87,7 +87,7 @@ GERMAN_RULES = [
     ]),
     ("german_mandatory", [
         r"(fluent|fluency|vloeiend|excellent)[^.]{0,30}(german|duits)",
-        r"(german|duits)(?![^.]{0,40}\bnot\b[^.]{0,20}\b(required|mandatory|needed|necessary)\b)[^.]{0,40}(is\s+)?(required|mandatory|a\s+must|essential|vereist)",
+        r"(?<!no )(german|duits)(?![^.]{0,40}\bnot\b[^.]{0,20}\b(required|mandatory|needed|necessary)\b)[^.]{0,40}(is\s+)?(required|mandatory|a\s+must|essential|vereist)",
         r"deutschkenntnisse[^.]{0,30}(erforderlich|vorausgesetzt|zwingend|notwendig)",
         r"(sehr\s+)?gute?\s+deutsch\w*\s+in\s+wort\s+und\s+schrift",
         r"deutsch\s+in\s+wort\s+und\s+schrift",
