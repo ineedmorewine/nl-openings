@@ -66,6 +66,13 @@ class MaerskLanguageRegression(unittest.TestCase):
         self.assertEqual(found["compatibility"], "compatible")
         self.assertTrue(found["english_friendly"])
 
+    def test_fluent_dutch_is_not_required_overrides_the_word_fluent(self):
+        found = classify("Fluent Dutch is not required for this position.", country="nl")
+        self.assertFalse(found["requirements"]["mandatory"])
+        self.assertTrue(found["requirements"]["explicitly_not_required"])
+        self.assertEqual(found["compatibility"], "compatible")
+        self.assertTrue(found["english_friendly"])
+
     def test_dutch_a2_requirement_does_not_claim_english_is_enough(self):
         found = classify("Dutch A2 is required for this position.", country="nl")
         self.assertEqual(found["compatibility"], "compatible")
