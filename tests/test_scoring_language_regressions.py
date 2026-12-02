@@ -43,7 +43,8 @@ class MaerskLanguageRegression(unittest.TestCase):
         )
         mandatory_languages = {
             item["what"]: item["verdict"]
-            for item in result["requirements"]["mandatory"]
+            for section in ("mandatory", "preferred", "unlabelled")
+            for item in result["requirements"][section]
             if item["kind"] == "language"
         }
         self.assertEqual(mandatory_languages.get("English C1"), "meets")
@@ -57,6 +58,18 @@ class MaerskLanguageRegression(unittest.TestCase):
         self.assertEqual(found["local_language"], "german")
         self.assertEqual(classify_level(found), "german_b1")
         self.assertEqual(found["compatibility"], "borderline")
+
+    def test_dutch_plus_but_not_required_is_not_counted_as_mandatory(self):
+        found = classify("Dutch is a plus but not required.", country="nl")
+        self.assertFalse(found["requirements"]["mandatory"])
+        self.assertTrue(found["requirements"]["preferred"])
+        self.assertEqual(found["compatibility"], "compatible")
+        self.assertTrue(found["english_friendly"])
+
+    def test_dutch_a2_requirement_does_not_claim_english_is_enough(self):
+        found = classify("Dutch A2 is required for this position.", country="nl")
+        self.assertEqual(found["compatibility"], "compatible")
+        self.assertFalse(found["english_friendly"])
 
 
 class ExperienceNumberRegression(unittest.TestCase):
