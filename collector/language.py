@@ -150,23 +150,19 @@ ENGLISH_RULES = [
 # posting we could not read is not a posting that asked for nothing.
 CLASSES = {
     "english_workplace": "English is the working language",
-    "english_enough": "English confirmed, Dutch not mandatory",
+    "english_enough": "English confirmed, local language not required",
     "dutch_preferred": "Dutch preferred, not required",
     "dutch_b1": "Dutch B1 required, borderline and worth asking about",
     "dutch_mandatory": "Dutch required, level unstated, a risk rather than a proved gap",
     "dutch_high": "Dutch B2 or higher required, a confirmed gap",
     "dutch_a2": "Dutch A2 required",
     "dutch_unclear": "Dutch not mentioned, requirement unclear",
-    "german_high": "German B2 or higher required",
+    "german_high": "German B2 or higher required, a confirmed gap",
     "german_a2": "German A2 required",
-    "german_b1": "German B1 required",
-    "german_b2": "German B2 required",
-    "german_c1": "German C1 or higher required",
+    "german_b1": "German B1 required, borderline and worth asking about",
     "german_preferred": "German preferred, not required",
-    "german_mandatory": "German required, level unstated",
+    "german_mandatory": "German required, level unstated, a risk rather than a proved gap",
     "german_not_required": "German not required",
-    "german_unclear": ("German not mentioned, requirement unclear", False),
-    "german_unclear": "German not mentioned, requirement unclear",
     "german_unclear": "German not mentioned, requirement unclear",
     "unreadable": "No description available, cannot assess",
 }
@@ -183,6 +179,7 @@ MEANING = {
     "german_preferred": ("German preferred", False),
     "german_mandatory": ("German required, level unstated", True),
     "german_not_required": ("German not required", False),
+    "german_unclear": ("German not mentioned, requirement unclear", False),
     "german_a2": ("German A2 required", False),
     "german_b1": ("German B1 required", False),
     "german_b2": ("German B2 required", True),
@@ -251,7 +248,19 @@ def classify(description, written_in_dutch=False, country="nl"):
     english = "english_workplace" if asked.get("english_is_the_workplace_language") else None
     other = "other_language" if asked.get("another_language_required") else None
     gap = fit.get("verdict") == "gap"
-    compatible = fit.get("verdict") == "compatible"
+    explicitly_open_to_english = (
+        not asked.get("mandatory")
+        and not asked.get("conflicting")
+        and not asked.get("another_language_required")
+        and (asked.get("explicitly_not_required")
+             or asked.get("preferred")
+             or asked.get("english_is_the_workplace_language"))
+    )
+    english_friendly_value = (
+        True if explicitly_open_to_english
+        else False if asked.get("mandatory") or fit.get("verdict") in ("gap", "borderline")
+        else None
+    )
 
     if local == "dutch":
         dutch_text = {
@@ -287,7 +296,7 @@ def classify(description, written_in_dutch=False, country="nl"):
         "other_evidence": other_evidence,
         "written_in_dutch": bool(written_in_dutch),
         "gap": gap,
-        "english_friendly": True if compatible else False if gap or fit.get("verdict") == "borderline" else None,
+        "english_friendly": english_friendly_value,
         "read": True,
         "local_language": local,
         "compatibility": fit.get("verdict"),
