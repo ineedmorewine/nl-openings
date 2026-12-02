@@ -164,9 +164,9 @@ class ScoringAuditRegression(unittest.TestCase):
         from collector.scoring import score_vacancy
 
         found = score_vacancy(
-            "Transport Planner",
+            "Transport Coordinator",
             "",
-            {"id": "forwarder", "name": "Forwarder", "group": "forwarders"},
+            {"id": "software", "name": "Software Vendor", "group": "software"},
             "nl",
         )
         self.assertEqual(found["confidence"], "title_only")
