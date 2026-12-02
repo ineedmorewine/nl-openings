@@ -71,6 +71,26 @@ class MaerskLanguageRegression(unittest.TestCase):
         self.assertEqual(found["compatibility"], "compatible")
         self.assertFalse(found["english_friendly"])
 
+    def test_a_dutch_vacancy_with_mandatory_german_b2_is_not_open_to_english_only(self):
+        found = classify(
+            "Transport planning for international customers. German B2 is required.",
+            country="nl",
+        )
+        self.assertEqual(found["compatibility"], "gap")
+        self.assertFalse(found["english_friendly"])
+        self.assertTrue(found["additional_language"]["mandatory"])
+        self.assertEqual(found["additional_language"]["level_demanded"], "B2")
+        self.assertIn("German B2", found["additional_language_text"])
+
+    def test_a_german_vacancy_with_mandatory_dutch_b2_is_a_language_gap(self):
+        found = classify(
+            "Sie koordinieren Transporte. Dutch B2 is required for communication with customers.",
+            country="de",
+        )
+        self.assertEqual(found["compatibility"], "gap")
+        self.assertTrue(found["additional_language"]["mandatory"])
+        self.assertEqual(found["additional_language"]["level_demanded"], "B2")
+
 
 class ExperienceNumberRegression(unittest.TestCase):
     def test_employer_100_year_history_is_not_zero_years_of_candidate_experience(self):
