@@ -45,6 +45,7 @@ DUTCH_RULES = [
         r"communicat\w*[^.]{0,50}\bin\s+(the\s+)?dutch",
         r"(dutch|nederlands)[^.]{0,30}(in\s+)?(woord\s+en\s+geschrift|spoken\s+and\s+written)",
         r"(beheersing\s+van\s+de\s+)?nederlandse\s+taal",
+        r"requires?\s+to\s+(speak|write)[^.]{0,25}(dutch|nederlands)",
     ]),
 ]
 
@@ -91,6 +92,7 @@ GERMAN_RULES = [
         r"(sehr\s+)?gute?\s+deutsch\w*\s+in\s+wort\s+und\s+schrift",
         r"deutsch\s+in\s+wort\s+und\s+schrift",
         r"setzen\s+\w*\s*deutschkenntnisse\s+voraus",
+        r"requires?\s+to\s+(speak|write)[^.]{0,25}(german|deutsch)",
     ]),
 ]
 
@@ -163,6 +165,7 @@ CLASSES = {
     "german_preferred": "German preferred, not required",
     "german_mandatory": "German required, level unstated",
     "german_not_required": "German not required",
+    "german_unclear": ("German not mentioned, requirement unclear", False),
     "german_unclear": "German not mentioned, requirement unclear",
     "german_unclear": "German not mentioned, requirement unclear",
     "unreadable": "No description available, cannot assess",
