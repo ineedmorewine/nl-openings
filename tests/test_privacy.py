@@ -335,3 +335,46 @@ class PublicationIsRefusedIfItWouldExposeHer(unittest.TestCase):
         from collector import audit
         report = audit.manifest([self.job(private_note="x")], [], "1", "a", "now")
         self.assertIn("private_note", report["privacy"]["unexpected_fields"])
+
+
+class TheManualInboxIsNotPublic(unittest.TestCase):
+    """A submission says which vacancy she is pursuing and when. On a public
+    repository the issue tracker publishes that, so the inbox has to be a
+    separate private repository and must never fall back to this one."""
+
+    def test_no_inbox_configured_means_no_manual_import(self):
+        from collector import manual
+        self.assertIsNone(manual.inbox({}))
+        self.assertEqual(manual.submissions({}), [])
+
+    def test_the_public_repository_is_refused_as_an_inbox(self):
+        from collector import manual
+        with self.assertRaises(manual.InboxRefused):
+            manual.inbox({"INBOX_REPO": "Ineedmorewine/NL-Openings",
+                          "GITHUB_REPOSITORY": "ineedmorewine/nl-openings"})
+
+    def test_a_private_inbox_is_accepted(self):
+        from collector import manual
+        self.assertEqual(
+            manual.inbox({"INBOX_REPO": "ineedmorewine/vacancy-inbox",
+                          "GITHUB_REPOSITORY": "ineedmorewine/nl-openings"}),
+            "ineedmorewine/vacancy-inbox")
+
+    def test_an_inbox_without_a_token_reads_nothing(self):
+        from collector import manual
+        self.assertEqual(manual.submissions({"INBOX_REPO": "x/private"}), [])
+
+
+class AHandSubmittedGermanVacancyIsReadAsGerman(unittest.TestCase):
+    """Every hand-submitted vacancy was assessed with Dutch rules, so a
+    German one was told what the Dutch register says about its employer."""
+
+    def test_the_stated_country_reaches_the_assessment(self):
+        from collector import manual
+        record = manual.build({"title": "Disponent (m/w/d)", "company": "Beispiel",
+                               "country": "Germany", "location": "Duisburg",
+                               "description": "Disposition von Transporten, "
+                                              "gute Deutschkenntnisse erwuenscht."},
+                              7, "2026-12-02")
+        self.assertEqual(record["country"], "DE")
+        self.assertEqual(record["match"]["country"], "DE")
