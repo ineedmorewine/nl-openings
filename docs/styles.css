@@ -541,3 +541,37 @@ button.linklike {
 .search-source h3 a:focus-visible {
   text-decoration-color: var(--moss);
 }
+
+/* Country scope: which country's vacancies are in view. Placed by the title
+   because it is the scope of everything below, not another filter. */
+.country-scope {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--sheet);
+}
+
+.country-choice {
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.country-choice:hover { color: var(--ink); }
+
+.country-choice.chosen {
+  background: var(--moss);
+  color: var(--sheet);
+}
+
+@media (max-width: 640px) {
+  .country-scope { width: 100%; justify-content: space-between; }
+  .country-choice { flex: 1; padding: 7px 8px; }
+}

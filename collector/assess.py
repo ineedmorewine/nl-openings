@@ -60,6 +60,7 @@ def assess(title, description, company, country=None):
     match = scoring.score_vacancy(title, description, company,
                                   where if where in ("nl", "de") else "unknown")
     speech = language.classify(description, written_in_dutch=False)
+    fit = language.compatibility(description, where if where in ("nl", "de") else "nl")
     permit = sponsorship.vacancy_status(description)
     employer = sponsorship.employer_status(company or {}, country)
 
@@ -104,6 +105,23 @@ def assess(title, description, company, country=None):
             "other_evidence": speech.get("other_evidence"),
             "gap": speech["gap"],
             "english_friendly": language.english_friendly(speech),
+            # The country's own comparison. A German vacancy is judged against
+            # German A2 and English C2, never against her Dutch, and the four
+            # things this engine keeps apart are reported separately: what the
+            # advertisement is written in, what it demands, what it prefers,
+            # and whether she could do it.
+            "ad_language": fit["ad_language"],
+            "compatibility": fit["verdict"],
+            "compatibility_text": fit["why"],
+            "requires": {
+                "language": fit.get("requirements", {}).get("local_language", ""),
+                "mandatory": fit.get("requirements", {}).get("mandatory", False),
+                "preferred": fit.get("requirements", {}).get("preferred", False),
+                "level": fit.get("requirements", {}).get("level_demanded", ""),
+                "english_workplace": fit.get("requirements", {}).get(
+                    "english_is_the_workplace_language", False),
+            },
+            "her_levels": fit.get("her_levels", {}),
         },
         "sponsor": {
             "vacancy": permit["state"],

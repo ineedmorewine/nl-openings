@@ -1,6 +1,6 @@
 {
   "page_title": "Openings in the Netherlands",
-  "heading": "Openings in the Netherlands",
+  "heading": "Logistics Job Radar",
   "updated": "Updated {date}",
   "never_updated": "Not collected yet",
   "track_caption": "{ok} of {total} careers sites read on the last run",
@@ -18,7 +18,7 @@
   "group_all": "All company types",
   "toggle_air_ocean": "Air and ocean roles",
   "toggle_abroad": "Only ads that mention permit, relocation or English",
-  "toggle_everything": "Every Dutch job at these companies",
+  "toggle_everything": "All vacancies at monitored employers",
   "toggle_hidden": "Hidden jobs",
   "sort_label": "Sort",
   "sort_newest": "Newest first",
@@ -112,7 +112,7 @@
   "tier_3": "Selective match",
   "label_english_ok": "English is enough",
   "out_of_100": "/100",
-  "why_matched": "Why this matched ({n} parts of your experience)",
+  "why_matched": "Why this matched ({n} duties found in the advert)",
   "ad_says": "The advertisement: {text}",
   "seniority_note": "Level: {note}",
   "language_note": "Language evidence: {text}",
@@ -144,5 +144,12 @@
   "country_nl": "Netherlands",
   "country_de": "Germany",
   "sources_relevant": "{n} worth a look",
-  "sources_read": "{n} read in full"
+  "sources_read": "{n} read in full",
+  "subheading": "Netherlands and Germany",
+  "language_compatible": "Within her languages",
+  "language_borderline": "Borderline",
+  "language_gap": "Language gap",
+  "language_unknown": "Requirement not stated",
+  "language_english_workplace": "English is the working language",
+  "language_any": "Any language fit"
 }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Openings</title>
+  <title>Logistics Job Radar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
@@ -13,6 +13,11 @@
 <body>
   <header class="masthead">
     <h1 data-text="heading"></h1>
+    <div class="country-scope" role="group" aria-label="Country">
+      <button type="button" class="country-choice" data-country="" aria-pressed="true"></button>
+      <button type="button" class="country-choice" data-country="NL" aria-pressed="false"></button>
+      <button type="button" class="country-choice" data-country="DE" aria-pressed="false"></button>
+    </div>
     <p class="updated" id="updated"></p>
     <p class="refresh-row">
       <a class="quiet" id="refresh" target="_blank" rel="noopener noreferrer"></a>
@@ -51,6 +56,12 @@
       <option value="3">Selective matches</option>
     </select>
     <select id="language" aria-label="Language requirement">
+      <option value="" data-text="language_any"></option>
+      <option value="compatible" data-text="language_compatible"></option>
+      <option value="borderline" data-text="language_borderline"></option>
+      <option value="gap" data-text="language_gap"></option>
+      <option value="unknown" data-text="language_unknown"></option>
+      <option value="english" data-text="language_english_workplace"></option>
       <option value="">Any language requirement</option>
       <option value="english">English is enough</option>
       <option value="no-dutch-gap">No language gap</option>

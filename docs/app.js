@@ -19,7 +19,9 @@ const state = {
   directory: [],
   directoryById: new Map(),
   ui: { tab: "new", search: "", group: "", sort: "newest", airOcean: false, abroad: false, everything: false,
-    minScore: "", tier: "", language: "", sponsor: "", sortBy: "date", showHidden: false },
+    minScore: "", tier: "", language: "", sponsor: "", sortBy: "date", showHidden: false,
+    // "" is all countries, which is the default: she is looking in both.
+    country: "" },
 };
 
 const $ = (id) => document.getElementById(id);
@@ -118,16 +120,26 @@ function passesFilters(job) {
   const mark = state.marks[job.id] || {};
   if (mark.hidden && !ui.showHidden) return false;
   if (ui.group && company.group !== ui.group) return false;
+  // The vacancy's own country. An international employer's careers page
+  // carries vacancies in several countries, so the employer's country would
+  // be the wrong answer.
+  if (ui.country && countryOf(job) !== ui.country) return false;
   if (!ui.everything && !isSuitable(job.title, filters, company.extra_keywords || [])) return false;
   if (!ui.everything && !ui.airOcean && isAirOrOceanOnly(job.title, filters)) return false;
   if (ui.abroad && !mentionsAbroad(job)) return false;
   const assessment = job.match || null;
   if (ui.minScore && (!assessment || assessment.score < Number(ui.minScore))) return false;
   if (ui.tier && (!assessment || String(assessment.tier) !== ui.tier)) return false;
-  if (ui.language === "english" && !(assessment && assessment.language.english_friendly === true)) return false;
-  if (ui.language === "no-dutch-gap" && (!assessment || assessment.language.gap)) return false;
-  if (ui.language === "dutch-required" && !(assessment && assessment.language.gap)) return false;
-  if (ui.language === "german" && !(assessment && assessment.language.german)) return false;
+  if (ui.language) {
+    const fit = assessment && assessment.language ? assessment.language.compatibility : null;
+    if (ui.language === "compatible" && fit !== "compatible") return false;
+    if (ui.language === "borderline" && fit !== "borderline") return false;
+    if (ui.language === "gap" && fit !== "gap") return false;
+    if (ui.language === "unknown" && fit !== "not_stated") return false;
+    if (ui.language === "english"
+        && !(assessment && assessment.language.requires
+             && assessment.language.requires.english_workplace)) return false;
+  }
   if (ui.sponsor === "mentioned" && !(assessment && ["visa", "relocation"].includes(assessment.sponsor.vacancy))) return false;
   if (ui.sponsor === "recognised" && !(assessment && assessment.sponsor.employer === "confirmed")) return false;
   if (ui.search) {
@@ -142,17 +154,24 @@ function passesFilters(job) {
 // Dutch, and it is written in English, which is what an employer does when it
 // expects to read applications from outside the country. An ad that names a
 // permit, relocation or an English workplace counts whatever language it is in.
+function countryOf(job) {
+  // Written on the record by the collector, from the vacancy's own location.
+  return (job.match && job.match.country) || job.country || "UNKNOWN";
+}
+
 function openToHer(job) {
   // The language verdict decides it now: it reads what the advertisement asks
   // for rather than guessing from which language it happens to be written in.
   const assessment = job.match;
-  if (assessment && assessment.read) {
-    if (assessment.sponsor.vacancy === "refused") return false;
-    if (assessment.language.gap) return false;
-    if (assessment.language.english_friendly === true) return true;
-    return ["visa", "relocation"].includes(assessment.sponsor.vacancy);
-  }
-  return false;
+  if (!assessment || !assessment.read) return false;
+  if (assessment.sponsor.vacancy === "refused") return false;
+  const fit = assessment.language ? assessment.language.compatibility : null;
+  // A confirmed gap in the country's own language rules her out. An unstated
+  // requirement does not rule her in: it is unknown, so it needs some other
+  // reason to believe the door is open.
+  if (fit === "gap") return false;
+  if (fit === "compatible") return true;
+  return ["visa", "relocation"].includes(assessment.sponsor.vacancy);
 }
 
 function byScore(a, b) {
@@ -208,13 +227,14 @@ function renderMasthead() {
     : t("never_updated");
 
   const rail = $("track-rail");
-  rail.replaceChildren(...state.sources.map((source) => {
+  rail.replaceChildren(...state.sources.filter(sourceIsInScope).map((source) => {
     const kind = source.status === "ok" ? "ok" : (source.status === "read_failed" ? "failed" : "");
     return el("i", { className: kind, title: source.name });
   }));
-  const ok = state.sources.filter((s) => s.status === "ok").length;
+  const inScope = state.sources.filter(sourceIsInScope);
+  const ok = inScope.filter((s) => s.status === "ok").length;
   $("track-caption").replaceChildren(
-    document.createTextNode(`${t("track_caption", { ok, total: state.sources.length })}. `),
+    document.createTextNode(`${t("track_caption", { ok, total: inScope.length })}. `),
     el("strong", { text: t("track_link") }),
   );
 }
@@ -481,7 +501,19 @@ function renderSearchLinks() {
     : [el("p", { className: "empty", text: t("empty_searches") })]));
 }
 
+function showCountryChoice() {
+  for (const button of document.querySelectorAll(".country-choice")) {
+    const which = button.dataset.country;
+    button.textContent = t(which === "NL" ? "country_nl"
+                           : which === "DE" ? "country_de" : "country_all");
+    const chosen = state.ui.country === which;
+    button.setAttribute("aria-pressed", chosen ? "true" : "false");
+    button.classList.toggle("chosen", chosen);
+  }
+}
+
 function renderJobs() {
+  showCountryChoice();
   if (state.ui.tab === "board") return renderBoard();
   if (state.ui.tab === "searches") return renderSearchLinks();
   const list = $("list");
@@ -593,11 +625,22 @@ function coverageSummary() {
   ]));
 }
 
+function sourceIsInScope(source) {
+  // A source belongs to the chosen country when it has published a vacancy
+  // there. An international careers page can belong to both.
+  if (!state.ui.country) return true;
+  const spread = source.vacancies_by_country || {};
+  if (Object.keys(spread).length) return Boolean(spread[state.ui.country]);
+  const company = state.companyById[source.id] || {};
+  return (company.country || "NL") === state.ui.country;
+}
+
 function renderSources() {
+  showCountryChoice();
   $("count").textContent = "";
   const matches = matchesPerCompany();
   const buckets = { not_read: [], read_no_matches: [], read_with_matches: [] };
-  for (const source of state.sources) {
+  for (const source of state.sources.filter(sourceIsInScope)) {
     buckets[sourceBucket(source, matches.get(source.id) || 0)].push(source);
   }
 
@@ -732,6 +775,12 @@ function bindEvents() {
   $("abroad").addEventListener("change", (event) => { state.ui.abroad = event.target.checked; render(); });
   $("everything").addEventListener("change", (event) => { state.ui.everything = event.target.checked; render(); });
   $("show-hidden").addEventListener("change", (event) => { state.ui.showHidden = event.target.checked; render(); });
+  for (const button of document.querySelectorAll(".country-choice")) {
+    button.addEventListener("click", () => {
+      state.ui.country = button.dataset.country;
+      render();
+    });
+  }
   $("edit-keywords").addEventListener("click", openKeywords);
   $("kw-save").addEventListener("click", saveKeywords);
   $("kw-reset").addEventListener("click", resetKeywords);

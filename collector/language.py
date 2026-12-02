@@ -22,6 +22,10 @@ DUTCH_RULES = [
         r"dutch\s+is\s+not\s+(required|needed|necessary|mandatory)",
         r"you\s+do\s+not\s+need\s+to\s+speak\s+dutch",
         r"geen\s+nederlands\s+(vereist|nodig)",
+        # "Dutch is a plus but not required" contains the word required, which
+        # read as a demand for it.
+        r"(dutch|nederlands)[^.]{0,40}\bnot\s+(required|mandatory|needed|necessary)",
+        r"(dutch|nederlands)[^.]{0,40}\bniet\s+(vereist|nodig|verplicht)",
     ]),
     ("dutch_c1", [r"(dutch|nederlands)[^.]{0,30}\b(c1|c2)\b",
                   r"\b(c1|c2)\b[^.]{0,30}(dutch|nederlands)",
@@ -29,8 +33,8 @@ DUTCH_RULES = [
     ("dutch_b2", [r"(dutch|nederlands)[^.]{0,30}\bb2\b", r"\bb2\b[^.]{0,30}(dutch|nederlands)"]),
     ("dutch_b1", [r"(dutch|nederlands)[^.]{0,30}\bb1\b", r"\bb1\b[^.]{0,30}(dutch|nederlands)"]),
     ("dutch_preferred", [
-        r"(dutch|nederlands)[^.]{0,40}(is\s+)?(a\s+)?(plus|pre|pré|preferred|advantage|nice\s+to\s+have|bonus)",
-        r"(pre|plus|voordeel)[^.]{0,30}(dutch|nederlands)",
+        r"(dutch|nederlands)[^.]{0,40}(is\s+)?(a\s+)?(plus|\bpre\b|\bpré\b|preferred|advantage|nice\s+to\s+have|bonus)",
+        r"(\bpre\b|plus|voordeel)[^.]{0,30}(dutch|nederlands)",
         r"(preferably|bij\s+voorkeur)[^.]{0,30}(dutch|nederlands)",
     ]),
     ("dutch_mandatory", [
@@ -44,17 +48,79 @@ DUTCH_RULES = [
     ]),
 ]
 
+# German, read in German as well as in English, because a German vacancy says
+# "sehr gute Deutschkenntnisse", never "fluent German". The levels are kept
+# apart from the bare requirement: an advertisement that demands German without
+# saying how much is a risk, not a proved gap.
 GERMAN_RULES = [
+    ("german_not_required", [
+        r"no\s+german\s+(is\s+)?(required|needed|necessary)",
+        r"german\s+is\s+not\s+(required|needed|necessary|mandatory)",
+        r"ohne\s+deutschkenntnisse", r"keine\s+deutschkenntnisse\s+(erforderlich|n[oö]tig)",
+    ]),
+    ("german_c1", [
+        r"(german|deutsch\w*)[^.]{0,30}\b(c1|c2)\b", r"\b(c1|c2)\b[^.]{0,30}(german|deutsch\w*)",
+        r"(verhandlungssicher\w*|muttersprach\w*)[^.]{0,25}deutsch",
+        r"deutsch[^.]{0,25}(verhandlungssicher|muttersprache)",
+        r"(near.)?native\s+(level\s+)?german",
+    ]),
+    ("german_b2", [
+        r"(german|deutsch\w*)[^.]{0,30}\bb2\b", r"\bb2\b[^.]{0,30}(german|deutsch\w*)",
+        r"sehr\s+gute?\s+deutschkenntnisse", r"fliessend\w*\s+deutsch", r"flie[sß]end\w*\s+deutsch",
+        r"(fluent|fluency)[^.]{0,25}german",
+    ]),
+    ("german_b1", [
+        r"(german|deutsch\w*)[^.]{0,30}\bb1\b", r"\bb1\b[^.]{0,30}(german|deutsch\w*)",
+        r"gute?\s+deutschkenntnisse",
+    ]),
+    ("german_a2", [
+        r"(german|deutsch\w*)[^.]{0,30}\b(a1|a2)\b", r"\b(a1|a2)\b[^.]{0,30}(german|deutsch\w*)",
+        r"grundkenntnisse\w*\s+(in\s+)?deutsch", r"deutsch\w*\s+grundkenntnisse",
+        r"basic\s+german",
+    ]),
     ("german_preferred", [
-        r"(german|duits)[^.]{0,40}(is\s+)?(a\s+)?(plus|pre|pré|preferred|advantage|nice\s+to\s+have)",
+        r"(german|duits)[^.]{0,40}(is\s+)?(a\s+)?(plus|\bpre\b|\bpré\b|preferred|advantage|nice\s+to\s+have)",
         r"(preferably|bij\s+voorkeur)[^.]{0,25}(german|duits)",
+        r"deutschkenntnisse[^.]{0,30}(von\s+vorteil|w[uü]nschenswert|vorteilhaft)",
+        r"(von\s+vorteil|w[uü]nschenswert)[^.]{0,30}deutsch",
     ]),
     ("german_mandatory", [
         r"(fluent|fluency|vloeiend|excellent)[^.]{0,30}(german|duits)",
         r"(german|duits)[^.]{0,40}(is\s+)?(required|mandatory|a\s+must|essential|vereist)",
-        r"(german|duits)[^.]{0,30}\b(b2|c1|c2)\b",
+        r"deutschkenntnisse[^.]{0,30}(erforderlich|vorausgesetzt|zwingend|notwendig)",
+        r"(sehr\s+)?gute?\s+deutsch\w*\s+in\s+wort\s+und\s+schrift",
+        r"deutsch\s+in\s+wort\s+und\s+schrift",
+        r"setzen\s+\w*\s*deutschkenntnisse\s+voraus",
     ]),
 ]
+
+# What she has, per country, kept here so the comparison is in one place.
+HER_LEVELS = {"nl": {"local": "A2-B1", "english": "C2"},
+              "de": {"local": "A2", "english": "C2"}}
+
+# The level each finding proves the employer wants.
+DEMANDED = {
+    "dutch_a2": "A2", "dutch_b1": "B1", "dutch_b2": "B2", "dutch_c1": "C1",
+    "german_a2": "A2", "german_b1": "B1", "german_b2": "B2", "german_c1": "C1",
+}
+
+# How her level compares with the level demanded. A2 is what she has in
+# German, so an A2 demand is met; B1 is the edge of her Dutch and above her
+# German, so it is borderline in both rather than a gap.
+VERDICTS = {
+    ("nl", "A2"): "compatible", ("nl", "B1"): "borderline",
+    ("nl", "B2"): "gap", ("nl", "C1"): "gap",
+    ("de", "A2"): "compatible", ("de", "B1"): "borderline",
+    ("de", "B2"): "gap", ("de", "C1"): "gap",
+}
+
+COMPATIBILITY = {
+    "compatible": "Within her languages",
+    "borderline": "At the edge of her level, worth asking about",
+    "gap": "Beyond her level, a confirmed gap",
+    "not_stated": "The requirement is not stated, so it is unknown",
+    "unreadable": "No description to assess",
+}
 
 # A vacancy can be wide open to people from abroad and still shut to her,
 # because it wants a language she does not speak.
@@ -101,7 +167,13 @@ MEANING = {
     "dutch_mandatory": ("Dutch required, level unstated", True),
     "dutch_unclear": ("Dutch not mentioned, requirement unclear", False),
     "german_preferred": ("German preferred", False),
-    "german_mandatory": ("German required", True),
+    "german_mandatory": ("German required, level unstated", True),
+    "german_not_required": ("German not required", False),
+    "german_a2": ("German A2 required", False),
+    "german_b1": ("German B1 required", False),
+    "german_b2": ("German B2 required", True),
+    "german_c1": ("German C1 or higher required", True),
+    "dutch_a2": ("Dutch A2 required", False),
     "english_workplace": ("English is the working language", False),
     "other_language": ("Another language required that she does not speak", True),
 }
@@ -203,3 +275,118 @@ def english_friendly(found):
     if found["dutch"] in ("dutch_not_required", "dutch_preferred", "dutch_b1"):
         return True
     return None
+
+
+# ------------------------------------------------- what the advert is written in
+
+_GERMAN_WORDS = [r"\bund\b", r"\bmit\b", r"\bf[uü]r\b", r"\bsie\b", r"\bwir\b",
+                 r"\baufgaben\b", r"\bihre\b", r"\bunser\w*\b", r"\bnicht\b",
+                 r"\bbei\b", r"\bdurch\b", r"\bkenntnisse\b"]
+_DUTCH_WORDS = [r"\ben\b", r"\bvan\b", r"\bvoor\b", r"\bje\b", r"\bwij\b",
+                r"\bwerkzaamheden\b", r"\bonze\b", r"\bniet\b", r"\bmet\b"]
+_ENGLISH_WORDS = [r"\band\b", r"\bthe\b", r"\byou\b", r"\bwith\b", r"\bfor\b",
+                  r"\bour\b", r"\bwill\b", r"\bexperience\b"]
+
+
+def written_in(description):
+    """Which language the advertisement itself is written in.
+
+    This is not the same question as which language the job requires, and
+    conflating the two is how a German advertisement came to be recorded as
+    written in Dutch. An advertisement in German may well be open to English
+    speakers, and one in English may demand fluent German.
+    """
+    text = fold(description or "")
+    if len(text) < 60:
+        return "unknown"
+    counts = {
+        "de": sum(len(re.findall(word, text)) for word in _GERMAN_WORDS),
+        "nl": sum(len(re.findall(word, text)) for word in _DUTCH_WORDS),
+        "en": sum(len(re.findall(word, text)) for word in _ENGLISH_WORDS),
+    }
+    ranked = sorted(counts.items(), key=lambda pair: -pair[1])
+    best, second = ranked[0], ranked[1]
+    if best[1] < 3:
+        return "unknown"
+    if second[1] and best[1] < second[1] * 1.6:
+        return "mixed"
+    return best[0]
+
+
+def _find_every(text, rules):
+    """Each rule that matches, with its evidence."""
+    out = {}
+    for name, patterns in rules:
+        for pattern in patterns:
+            hit = re.search(pattern, text)
+            if hit:
+                out[name] = _sentence_around(text, hit.start())
+                break
+    return out
+
+
+def _sentence_around(text, at):
+    """The sentence a match sits in, as the evidence for it."""
+    start = max(text.rfind(".", 0, at), text.rfind(";", 0, at)) + 1
+    end = min([x for x in (text.find(".", at), text.find(";", at)) if x != -1]
+              or [len(text)])
+    return text[start:end].strip()[:240]
+
+
+def requirements(description, country):
+    """What this advertisement actually asks for, language by language.
+
+    Mandatory, preferred and the stated level are separate, and so is whether
+    anything was said at all. "Not mentioned" is not "English is enough".
+    """
+    found = _find_every(fold(description or ""), DUTCH_RULES + GERMAN_RULES
+                        + ENGLISH_RULES + OTHER_LANGUAGE_RULES)
+    local = "dutch" if country == "nl" else "german"
+    levels = [DEMANDED[name] for name in found if name in DEMANDED
+              and name.startswith(local)]
+    order = ["A2", "B1", "B2", "C1"]
+    return {
+        "local_language": local,
+        "mandatory": f"{local}_mandatory" in found or bool(levels),
+        "preferred": f"{local}_preferred" in found,
+        "explicitly_not_required": f"{local}_not_required" in found,
+        "level_demanded": max(levels, key=order.index) if levels else "",
+        "english_is_the_workplace_language": "english_workplace" in found,
+        "another_language_required": "other_language" in found,
+        "found": sorted(found),
+        "evidence": found,
+    }
+
+
+def compatibility(description, country):
+    """Whether she could do this job, on language alone, in this country.
+
+    Judged against what she has in that country: Dutch A2 to B1 and English C2
+    in the Netherlands, German A2 and English C2 in Germany. Nothing about the
+    Dutch comparison is reused for a German vacancy.
+    """
+    where = country if country in HER_LEVELS else "nl"
+    if not (description or "").strip():
+        return {"verdict": "unreadable", "why": COMPATIBILITY["unreadable"],
+                "requirements": {}, "ad_language": "unknown"}
+    asked = requirements(description, where)
+    ad_language = written_in(description)
+    verdict = "not_stated"
+    if asked["another_language_required"]:
+        verdict = "gap"
+    elif asked["explicitly_not_required"] or asked["english_is_the_workplace_language"]:
+        verdict = "compatible"
+    elif asked["level_demanded"]:
+        verdict = VERDICTS.get((where, asked["level_demanded"]), "gap")
+    elif asked["mandatory"]:
+        # Required, with no level given. A risk rather than a proved gap.
+        verdict = "borderline"
+    elif asked["preferred"]:
+        verdict = "compatible"
+    return {
+        "verdict": verdict,
+        "why": COMPATIBILITY[verdict],
+        "ad_language": ad_language,
+        "requirements": asked,
+        "her_levels": HER_LEVELS[where],
+    }
