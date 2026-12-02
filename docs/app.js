@@ -131,6 +131,8 @@ function passesFilters(job) {
   if (!ui.everything && !ui.airOcean && isAirOrOceanOnly(job.title, filters)) return false;
   if (ui.abroad && !mentionsAbroad(job)) return false;
   const assessment = job.match || null;
+  const currentAssessment = assessmentIsCurrent(assessment);
+  if ((ui.minScore || ui.tier || ui.language || ui.sponsor) && !currentAssessment) return false;
   if (ui.minScore && (!assessment || assessment.score < Number(ui.minScore))) return false;
   if (ui.tier && (!assessment || String(assessment.tier) !== ui.tier)) return false;
   if (ui.language) {
@@ -157,6 +159,15 @@ function passesFilters(job) {
 // Dutch, and it is written in English, which is what an employer does when it
 // expects to read applications from outside the country. An ad that names a
 // permit, relocation or an English workplace counts whatever language it is in.
+function assessmentIsCurrent(match) {
+  // Old published records can remain visible until the next collection run.
+  // The new schema must be present before the site trusts a score or verdict.
+  return Boolean(match && match.rules && match.parts
+    && Object.prototype.hasOwnProperty.call(match.parts, "direct")
+    && match.language && typeof match.language.compatibility === "string"
+    && typeof match.recommendation === "string");
+}
+
 function countryOf(job) {
   // Written on the record by the collector, from the vacancy's own location.
   return (job.match && job.match.country) || job.country || "UNKNOWN";
@@ -228,7 +239,7 @@ function openToHer(job) {
   // The language verdict decides it now: it reads what the advertisement asks
   // for rather than guessing from which language it happens to be written in.
   const assessment = job.match;
-  if (!assessment || !assessment.read) return false;
+  if (!assessmentIsCurrent(assessment) || !assessment.read) return false;
   if (assessment.sponsor.vacancy === "refused") return false;
   const fit = assessment.language ? assessment.language.compatibility : null;
   // A confirmed gap in the country's own language rules her out. An unstated
@@ -240,7 +251,7 @@ function openToHer(job) {
 }
 
 function byScore(a, b) {
-  const weight = (job) => !job.match ? -1 : job.match.score - (job.match.provisional ? 1000 : 0);
+  const weight = (job) => !assessmentIsCurrent(job.match) ? -1 : job.match.score - (job.match.provisional ? 1000 : 0);
   return weight(b) - weight(a)
     || recencyDay(b).localeCompare(recencyDay(a));
 }
@@ -326,18 +337,20 @@ function renderJob(job) {
   const url = safeUrl(job.url);
   const day = recencyDay(job);
   const [dayNumber, month] = formatDay(day).split(" ");
+  const match = job.match || null;
+  const currentAssessment = assessmentIsCurrent(match);
 
   const labels = [];
   if (arrivedOnLastRun(job)) labels.push(el("span", { className: "label arrived", text: t("arrived_last_run") }));
   if (mark.applied) labels.push(el("span", { className: "label applied", text: t("applied") }));
-  const speech = (job.match || {}).language || {};
-  if (speech.level && speech.level !== "dutch_unclear" && speech.level !== "unreadable") {
+  const speech = currentAssessment ? match.language || {} : {};
+  if (currentAssessment && speech.level && speech.level !== "dutch_unclear" && speech.level !== "german_unclear" && speech.level !== "unreadable") {
     labels.push(el("span", {
       className: `label ${["dutch_high", "dutch_mandatory", "german_high", "german_mandatory"].includes(speech.level) ? "dutch" : "abroad"}`,
       text: speech.level_text || speech.text,
     }));
   }
-  if (job.labels && job.labels.written_in_dutch && !speech.level) {
+  if (currentAssessment && job.labels && job.labels.written_in_dutch && !speech.level) {
     labels.push(el("span", { className: "label", text: t("label_written_in_dutch") }));
   }
   // What the ad itself says about hiring someone who is not already in the
@@ -345,23 +358,22 @@ function renderJob(job) {
   // not raise the subject, which is the usual case.
   // Everything below comes from the same assessment as the score, so a
   // posting can no longer show a current score beside a stale verdict.
-  const sponsor = (job.match || {}).sponsor || {};
+  const sponsor = currentAssessment ? match.sponsor || {} : {};
   if (sponsor.vacancy === "visa") labels.push(el("span", { className: "label abroad", text: t("label_sponsorship") }));
   if (sponsor.vacancy === "relocation") labels.push(el("span", { className: "label abroad", text: t("label_relocation") }));
   if (sponsor.vacancy === "refused") labels.push(el("span", { className: "label dutch", text: t("label_no_sponsorship") }));
   if (speech.english === "english_workplace") labels.push(el("span", { className: "label abroad", text: t("label_english_workplace") }));
   if (speech.other) labels.push(el("span", { className: "label dutch", text: t("label_other_language") }));
-  if (speech.german === "german_mandatory") labels.push(el("span", { className: "label dutch", text: t("label_german_required") }));
+  if (speech.german === "german_mandatory" || speech.level === "german_mandatory") labels.push(el("span", { className: "label dutch", text: t("label_german_required") }));
   if (!job.location) labels.push(el("span", { className: "label", text: t("label_location_missing") }));
 
-  const match = job.match || null;
-  if (match && match.tier) {
+  if (currentAssessment && match.tier) {
     labels.unshift(el("span", { className: `label tier tier-${match.tier}`, text: t(`tier_${match.tier}`) }));
   }
-  if (match && match.provisional) {
+  if (currentAssessment && match.provisional) {
     labels.push(el("span", { className: "label", text: t("label_provisional") }));
   }
-  if (match && match.language && match.language.english_friendly === true
+  if (currentAssessment && match.language && match.language.english_friendly === true
       && !["english_workplace", "english_enough"].includes(speech.level)) {
     labels.push(el("span", { className: "label abroad", text: t("label_english_ok") }));
   }
@@ -396,7 +408,7 @@ function renderJob(job) {
     }),
   ]);
 
-  const why = match && match.read ? el("details", { className: "why" }, [
+  const why = currentAssessment && match.read ? el("details", { className: "why" }, [
     el("summary", { text: t("why_matched", { n: (match.responsibilities || []).length }) }),
     el("ul", { className: "reasons" }, (match.responsibilities || []).map((item) => el("li", {}, [
       el("strong", { text: item.label }),
@@ -422,12 +434,13 @@ function renderJob(job) {
     ]),
     el("div", {}, [
       el("h3", {}, [title]), where, datesNote,
-      labels.length ? el("div", { className: "labels" }, labels) : null,
+      !currentAssessment && match ? el("div", { className: "labels" }, [el("span", { className: "label", text: t("label_reassessment_pending") })])
+        : labels.length ? el("div", { className: "labels" }, labels) : null,
       why,
-      feasibility(match),
+      currentAssessment ? feasibility(match) : null,
     ]),
     el("div", {}, [
-      match ? el("div", { className: `score score-${match.score >= 70 ? "high" : match.score >= 50 ? "mid" : "low"}` }, [
+      currentAssessment ? el("div", { className: `score score-${match.score >= 70 ? "high" : match.score >= 50 ? "mid" : "low"}` }, [
         el("span", { className: "score-number", text: String(match.score) }),
         el("span", { className: "score-of", text: t("out_of_100") }),
         // The number is how closely the work matches her experience, and
