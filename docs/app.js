@@ -123,7 +123,7 @@ function passesFilters(job) {
   // The vacancy's own country. An international employer's careers page
   // carries vacancies in several countries, so the employer's country would
   // be the wrong answer.
-  if (ui.country && countryOf(job) !== ui.country) return false;
+  if (ui.country && countryForView(job, company) !== ui.country) return false;
   if (!ui.everything && !isSuitable(job.title, filters, company.extra_keywords || [])) return false;
   if (!ui.everything && !ui.airOcean && isAirOrOceanOnly(job.title, filters)) return false;
   if (ui.abroad && !mentionsAbroad(job)) return false;
@@ -157,6 +157,17 @@ function passesFilters(job) {
 function countryOf(job) {
   // Written on the record by the collector, from the vacancy's own location.
   return (job.match && job.match.country) || job.country || "UNKNOWN";
+}
+
+function countryForView(job, company) {
+  // The record's own country is the truth and is never rewritten here. But 66
+  // vacancies at Dutch employers state no location at all, so their country
+  // is not established, and choosing the Netherlands hid every one of them.
+  // Where the vacancy says nothing, the employer's own country decides which
+  // view it appears in. The card still says the location was not stated.
+  const stated = countryOf(job);
+  if (stated !== "UNKNOWN") return stated;
+  return ((company && company.country) || "UNKNOWN").toUpperCase();
 }
 
 function openToHer(job) {

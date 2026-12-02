@@ -35,3 +35,32 @@ test("the vacancy's country wins over the employer's", () => {
 test("a record with no country at all is unplaceable, not Dutch", () => {
   assert.equal(countryOf({ match: {} }), "UNKNOWN");
 });
+
+// A vacancy whose own location is missing is a different case from one whose
+// location is stated. The record stays UNKNOWN; only the view falls back.
+const countryForView = (job, company) => {
+  const stated = countryOf(job);
+  if (stated !== "UNKNOWN") return stated;
+  return ((company && company.country) || "UNKNOWN").toUpperCase();
+};
+
+const inView = (job, company, chosen) =>
+  !chosen || countryForView(job, company) === chosen;
+
+test("a vacancy with no stated location appears under its employer's country", () => {
+  const job = { match: { country: "UNKNOWN" } };
+  assert.equal(inView(job, { country: "NL" }, "NL"), true);
+  assert.equal(inView(job, { country: "NL" }, "DE"), false);
+});
+
+test("the fallback never overrides a country the vacancy stated", () => {
+  const dutchJobAtGermanEmployer = { match: { country: "NL" } };
+  assert.equal(inView(dutchJobAtGermanEmployer, { country: "DE" }, "NL"), true);
+  assert.equal(inView(dutchJobAtGermanEmployer, { country: "DE" }, "DE"), false);
+});
+
+test("an unplaceable vacancy at an employer with no country stays unplaced", () => {
+  const job = { match: { country: "UNKNOWN" } };
+  assert.equal(inView(job, {}, "NL"), false);
+  assert.equal(inView(job, {}, ""), true);
+});
