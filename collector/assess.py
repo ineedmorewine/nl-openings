@@ -14,7 +14,7 @@ import hashlib
 import inspect
 import json
 
-from . import language, profile, requirements, scoring, sponsorship
+from . import candidate, language, profile, requirements, scoring, sponsorship
 from .text import vacancy_text
 
 
