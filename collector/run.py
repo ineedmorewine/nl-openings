@@ -11,6 +11,7 @@ never wipes the list or makes old jobs look new tomorrow.
 import argparse
 import re
 import json
+import os
 import signal
 import time
 from datetime import date, datetime, timezone
@@ -18,7 +19,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from .adapters import ADAPTERS, careerpage
-from . import directory, expatboard, manual, searches
+from . import audit, directory, expatboard, manual, searches
 from .sponsorship import EMPLOYER_STATES
 from .discovery import career_links, detect_source, discover, find_domain, homepages
 from .render import BrowserUnavailable, PageRenderer
@@ -46,6 +47,7 @@ DIRECTORY_FILE = DATA_DIR / "directory.json"
 DESCRIPTIONS_FILE = ROOT / "data" / "descriptions.json"
 BOARDS_FILE = ROOT / "config" / "boards.json"
 SEARCHES_FILE = DATA_DIR / "searches.json"
+AUDIT_FILE = DATA_DIR / "privacy_audit.json"
 MANUAL_FILE = ROOT / "data" / "manual.json"
 # Written after every company, so that work already done survives the process
 # being killed. Three collections were lost whole because everything was held
@@ -803,6 +805,14 @@ def publish(all_jobs, sources, discovery_cache, kept_descriptions, companies,
     all_jobs = manual.merge(
         all_jobs, load_json(MANUAL_FILE, {"vacancies": []})["vacancies"])
 
+    # Checked before anything is written. A publication that would expose her
+    # is refused rather than reported afterwards.
+    report = audit.manifest(all_jobs, sources,
+                            os.environ.get("GITHUB_RUN_ID", "local"),
+                            os.environ.get("GITHUB_SHA", "")[:12], now)
+    audit.must_be_publishable(report)
+    save_json(AUDIT_FILE, report)
+
     save_json(JOBS_FILE, {"generated_at": now, "jobs": all_jobs})
     # Counted from the vacancies actually published, before sources.json is
     # written. Setting these afterwards is why L.I.T. published 100 vacancies
@@ -811,11 +821,37 @@ def publish(all_jobs, sources, discovery_cache, kept_descriptions, companies,
     for job in all_jobs:
         cid = job.get("company_id")
         published_per_company[cid] = published_per_company.get(cid, 0) + 1
+    # Every statistic about a source is counted from the records it published,
+    # so the numbers reconcile whether or not the company was read today.
+    # Counting only freshly read descriptions reported nought for L.I.T. while
+    # all 100 of its records carried a full description, because they were
+    # already current and so skipped the reading step entirely.
+    counted = {}
+    for job in all_jobs:
+        where = counted.setdefault(job.get("company_id"),
+                                   {"total": 0, "by_country": {}, "read": 0,
+                                    "relevant": 0})
+        where["total"] += 1
+        country = (job.get("match") or {}).get("country") or job.get("country") or "UNKNOWN"
+        where["by_country"][country] = where["by_country"].get(country, 0) + 1
+        match = job.get("match") or {}
+        if match.get("confidence") in ("full", "partial"):
+            where["read"] += 1
+        # A relevant match needs a duty of hers in it. Five of L.I.T.'s eight
+        # sat exactly on the tier floor with no core duty at all, among them a
+        # WMS key user and a trainee programme.
+        if (match.get("score") or 0) >= 55 and (match.get("core_duties") or []):
+            where["relevant"] += 1
     for entry in sources:
         # A carried-forward entry keeps whatever it was written with, so the
         # obsolete field has to be removed here as well as stopped at source.
         entry.pop("nl_jobs", None)
-        entry["vacancies_total"] = published_per_company.get(entry["id"], 0)
+        figures = counted.get(entry["id"], {"total": 0, "by_country": {},
+                                            "read": 0, "relevant": 0})
+        entry["vacancies_total"] = figures["total"]
+        entry["vacancies_by_country"] = figures["by_country"]
+        entry["descriptions_read"] = figures["read"]
+        entry["relevant_matches"] = figures["relevant"]
     save_json(SOURCES_FILE, {"generated_at": now, "sources": sources})
     save_json(DISCOVERY_FILE, discovery_cache)
     # Only the advertisements still open are worth keeping text for.

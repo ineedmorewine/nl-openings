@@ -268,6 +268,12 @@ def score_vacancy(title, description, company=None, country="nl"):
         score = min(score, NO_CORE_CEILING)
     if tier is None:
         tier = 1 if score >= 70 else 2 if score >= 50 else 3 if score >= 30 else None
+    if no_core and tier is not None and tier < 3:
+        # A warehouse control room post, a WMS key user and a trainee programme
+        # were all sitting in tier 2 on the strength of belonging to a
+        # logistics company. Without a duty of hers in the advertisement, an
+        # adjacent opportunity is as much as it can claim to be.
+        tier = 3
 
     return {
         "score": min(100, score),

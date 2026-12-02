@@ -14,12 +14,8 @@ REPO = pathlib.Path(__file__).resolve().parents[1]
 
 # The opening words of each bullet as her CV actually words it. Fragments, not
 # whole sentences, so this file does not itself republish them.
-CV_OPENINGS = [
-    "coordinated roughly 35 to 40 weekly",
-    "coordinated daily order planning, handling",
-    "sourced vehicles and negotiated carrier buy",
-    "ground and rail operations specialist at ceva",
-]
+# Recognised by shape, not by quoting her: this file is public too.
+from collector.audit import PROSE_LIMIT, LONG_IS_FINE  # noqa: E402
 
 # What a published vacancy record is allowed to carry.
 PUBLIC_FIELDS = {
@@ -50,9 +46,20 @@ def public_text():
 
 class HerCvWordingIsNotPublic(unittest.TestCase):
     def test_no_public_file_quotes_her_cv(self):
-        offenders = [str(path.relative_to(REPO)) for path, body in public_text()
-                     if any(opening in body for opening in CV_OPENINGS)]
-        self.assertEqual(offenders, [], f"CV wording found in {offenders}")
+        from collector import audit
+        offenders = []
+        for job in self.published():
+            for name, item in audit._walk(job):
+                if (isinstance(item, str) and len(item) > audit.PROSE_LIMIT
+                        and name not in audit.LONG_IS_FINE):
+                    offenders.append(f"{job.get('id')}:{name}")
+        self.assertEqual(offenders, [], f"long prose published in {offenders[:3]}")
+
+    def published(self):
+        path = REPO / "docs" / "data" / "jobs.json"
+        if not path.exists():
+            self.skipTest("nothing published yet")
+        return json.loads(path.read_text())["jobs"]
 
     def test_the_evidence_descriptors_are_short_enough_not_to_be_quotations(self):
         from collector.profile import RESPONSIBILITIES
@@ -267,3 +274,64 @@ class EveryRecordSaysWhichCountryEvenUnassessed(unittest.TestCase):
         counted = source.index("published_per_company = {}")
         saved = source.index("save_json(SOURCES_FILE")
         self.assertLess(counted, saved, "the counts must exist before the save")
+
+
+class PublicationIsRefusedIfItWouldExposeHer(unittest.TestCase):
+    """Several reports in this project described the published data wrongly,
+    mine included. The collection now audits what it is about to publish and
+    refuses rather than reporting the problem afterwards."""
+
+    def job(self, **extra):
+        base = {"id": "a", "company_id": "x", "title": "T", "url": "https://x/1",
+                "country": "NL", "match": {"score": 70, "country": "NL",
+                                           "core_duties": ["transport_planning"],
+                                           "responsibilities": []}}
+        base.update(extra)
+        return base
+
+    def test_a_clean_dataset_is_publishable(self):
+        from collector import audit
+        report = audit.manifest([self.job()], [{"id": "x", "status": "ok"}],
+                                "1", "abc", "now")
+        audit.must_be_publishable(report)
+        self.assertEqual(report["privacy"]["cv_fields"], 0)
+
+    def test_a_cv_field_refuses_publication(self):
+        from collector import audit
+        job = self.job()
+        job["match"]["responsibilities"] = [
+            {"id": "ftl_ltl", "label": "FTL", "ad": "loads", "cv": "anything"}]
+        report = audit.manifest([job], [], "1", "abc", "now")
+        with self.assertRaises(audit.PublicationRefused):
+            audit.must_be_publishable(report)
+
+    def test_a_verbatim_cv_quotation_refuses_publication(self):
+        from collector import audit
+        job = self.job()
+        job["match"]["note"] = "x" * 400  # prose far too long for a record
+        report = audit.manifest([job], [], "1", "abc", "now")
+        self.assertEqual(report["privacy"]["verbatim_cv_quotations"], 1)
+        with self.assertRaises(audit.PublicationRefused):
+            audit.must_be_publishable(report)
+
+    def test_raw_submission_text_refuses_publication(self):
+        from collector import audit
+        report = audit.manifest([self.job(description="the whole advert")],
+                                [], "1", "abc", "now")
+        with self.assertRaises(audit.PublicationRefused):
+            audit.must_be_publishable(report)
+
+    def test_the_manifest_reconciles_what_it_counts(self):
+        from collector import audit
+        report = audit.manifest([self.job()], [{"id": "x", "status": "ok"}],
+                                "99", "sha", "now")
+        self.assertEqual(report["vacancy_records"], 1)
+        self.assertEqual(report["by_country"], {"NL": 1})
+        self.assertEqual(report["records_missing_country"], 0)
+        self.assertEqual(report["obsolete_nl_jobs_fields"], 0)
+        self.assertEqual(report["collection_run"], "99")
+
+    def test_an_unexpected_field_is_reported(self):
+        from collector import audit
+        report = audit.manifest([self.job(private_note="x")], [], "1", "a", "now")
+        self.assertIn("private_note", report["privacy"]["unexpected_fields"])

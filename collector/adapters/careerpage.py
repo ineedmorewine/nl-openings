@@ -77,10 +77,22 @@ def _is_generic(title):
     return bool(_GENERIC_LABEL.search(title)) or len(title.split()) < 2
 
 
+# Listing pages append their own metadata to a title: "CNC-Abkanter (m/w/d)
+# 89073 Ulm (Donau) Vollzeit ab sofort". None of that is the job's name.
+_TITLE_TAIL = re.compile(
+    r"\s+\d{4,5}\s+\S.*$"                      # a postcode and all that follows
+    r"|\s+(vollzeit|teilzeit|full.?time|part.?time|minijob)\b.*$"
+    r"|\s+ab\s+sofort\b.*$"
+    r"|\s+(unbefristet|befristet|schicht|wechselschicht)\b.*$"
+    r"|\s+\d{1,2}\.\d{1,2}\.\d{2,4}\b.*$",   # an employment date
+    re.I)
+
+
 def _clean_title(label):
     title = strip_html(label)
     title = re.sub(r"\s+", " ", title).strip(" -–|·•\t\n")
-    return title
+    trimmed = _TITLE_TAIL.sub("", title).strip(" -–,;|")
+    return trimmed if len(trimmed) >= 6 else title
 
 
 # Buttons and links, not jobs. Noerpel's page gave "Jetzt bewerben!" and

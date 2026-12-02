@@ -76,7 +76,7 @@ RESPONSIBILITIES = [
         "weight": 3,
         "patterns": [r"transport plan", r"plan(ning|nen)?\s+(of\s+)?(transport|loads|shipments|ritten)",
                      r"ritplanning", r"planning\s+van\s+transporten", r"schedule\s+shipments",
-                     r"order\s+(planning|handling|management)", r"orderverwerking", r"dagplanning"],
+                     r"order\s+(planning|handling|management)", r"orderverwerking", r"dagplanning", r"disponier", r"\bdisposition\b", r"tourenplanung", r"transportplanung", r"einsatzplanung", r"verkehrsplanung", r"planung\s+(von\s+)?transport", r"fahrzeugeinsatz"],
         "cv": "Daily transport order planning and follow-up",
     },
     {
@@ -86,7 +86,7 @@ RESPONSIBILITIES = [
         "weight": 3,
         "patterns": [r"\bftl\b", r"\bltl\b", r"full\s+truck", r"part\s+load", r"deelladingen",
                      r"groupage", r"complete\s+ladingen", r"road\s+freight", r"wegtransport",
-                     r"wegvervoer", r"trucking"],
+                     r"wegvervoer", r"trucking", r"komplettladung", r"teilladung", r"st[uü]ckgut", r"ladungsverkehr", r"sammelgut", r"\blkw.ladung"],
         "cv": "Weekly FTL shipments for contracted Dutch accounts",
     },
     {
@@ -95,7 +95,7 @@ RESPONSIBILITIES = [
         "label": "Rail and intermodal transport",
         "weight": 3,
         "patterns": [r"\brail\b", r"spoor", r"intermodal", r"intermodaal", r"combined\s+transport",
-                     r"barge", r"binnenvaart", r"multimodal", r"treinvervoer"],
+                     r"barge", r"binnenvaart", r"multimodal", r"treinvervoer", r"schienenverkehr", r"kombinierter\s+verkehr", r"bahnverkehr", r"schienengebundene"],
         "cv": "European rail and road operations",
     },
     {
@@ -106,7 +106,7 @@ RESPONSIBILITIES = [
         "patterns": [r"\bcarriers?\b", r"vervoerder", r"charter", r"subcontractor", r"onderaannemer",
                      r"capacity", r"capaciteit", r"rate\s+negotiat", r"tarief", r"inkoop",
                      r"procurement\s+of\s+transport", r"buy\s+rate", r"spot\s+market",
-                     r"transporteurs"],
+                     r"transporteurs", r"frachtf[uü]hrer", r"subunternehmer", r"transportunternehmer", r"frachteinkauf", r"frachtraten", r"nachunternehmer", r"spediteur\w*\s+(auswahl|steuerung)"],
         "cv": "Carrier sourcing and buy-rate negotiation",
     },
     {
@@ -116,7 +116,7 @@ RESPONSIBILITIES = [
         "weight": 3,
         "patterns": [r"monitor", r"track\s+and\s+trace", r"bewaken", r"volgen\s+van\s+zendingen",
                      r"\beta\b", r"delay", r"vertraging", r"exception", r"escalat", r"afwijking",
-                     r"status\s+updates"],
+                     r"status\s+updates", r"sendungsverfolgung", r"laufzeit[uü]berwachung", r"[uü]berwachung\s+der\s+(transporte|sendungen)", r"transport[uü]berwachung", r"st[oö]rungsmanagement"],
         "cv": "Shipment tracking and exception handling",
     },
     {
@@ -126,7 +126,7 @@ RESPONSIBILITIES = [
         "weight": 3,
         "patterns": [r"customer\s+(contact|operations|service|experience|care)", r"klantcontact",
                      r"point\s+of\s+contact", r"aanspreekpunt", r"b2b", r"account",
-                     r"klantenservice", r"customer\s+facing", r"relatiebeheer"],
+                     r"klantenservice", r"customer\s+facing", r"relatiebeheer", r"kundenbetreuung", r"kundenkommunikation", r"ansprechpartner\w*\s+f[uü]r\s+kunden", r"kundenauftr[aä]ge"],
         "cv": "European account coordination",
     },
     {
@@ -145,7 +145,7 @@ RESPONSIBILITIES = [
         "label": "KPI reviews and operational reporting",
         "weight": 2,
         "patterns": [r"\bkpi\b", r"reporting", r"rapportage", r"performance\s+review",
-                     r"dashboard", r"analys", r"excel", r"service\s+level", r"\bsla\b"],
+                     r"dashboard", r"analys", r"excel", r"service\s+level", r"\bsla\b", r"kennzahlen", r"auswertungen"],
         "cv": "Operational reporting and KPIs",
     },
     {
@@ -158,7 +158,7 @@ RESPONSIBILITIES = [
         # must never be scored or described as if she did.
         "patterns": [r"customs\s+broker", r"douane", r"clearance", r"inklaring", r"\bcmr\b",
                      r"documentation", r"documenten", r"shipping\s+documents", r"\bpoa\b",
-                     r"release\s+documents", r"vrachtbrief"],
+                     r"release\s+documents", r"vrachtbrief", r"frachtpapiere", r"versandpapiere", r"transportdokumente", r"zolldokumente\s+(pr[uü]f|kontroll)"],
         "cv": "Checking transport and transit documents, with brokers",
     },
     {
@@ -168,7 +168,7 @@ RESPONSIBILITIES = [
         "weight": 2,
         "patterns": [r"\btms\b", r"transport\s+management\s+system", r"\berp\b", r"alpega",
                      r"transwide", r"\bwms\b", r"\bsap\b", r"klantportaal",
-                     r"logistiek\w*\s+systeem", r"transportsysteem", r"excel"],
+                     r"logistiek\w*\s+systeem", r"transportsysteem", r"excel", r"transportmanagementsystem", r"speditionssoftware", r"\btms\b.{0,20}system"],
         "cv": "Transport management systems and reporting tools",
     },
     {
@@ -186,7 +186,7 @@ RESPONSIBILITIES = [
         "label": "Cross-border and international operations",
         "weight": 2,
         "patterns": [r"international", r"internationaal", r"cross.border", r"europe",
-                     r"\bemea\b", r"export", r"import", r"\buk\b", r"grensoverschrijdend"],
+                     r"\bemea\b", r"export", r"import", r"\buk\b", r"grensoverschrijdend", r"internationale\s+verkehre", r"grenz[uü]berschreitend", r"europaweite?\s+transporte"],
         "cv": "Cross-border Turkey to Europe corridor work",
     },
     {
@@ -195,7 +195,7 @@ RESPONSIBILITIES = [
         "label": "Time-critical and spot freight",
         "weight": 2,
         "patterns": [r"time.critical", r"urgent", r"spoed", r"express", r"\bspot\b",
-                     r"same.day", r"ad.hoc", r"emergency\s+logistics"],
+                     r"same.day", r"ad.hoc", r"emergency\s+logistics", r"terminverkehre", r"sonderfahrten", r"expresssendungen", r"zeitkritisch"],
         "cv": "Time-critical and ad-hoc shipments",
     },
     {

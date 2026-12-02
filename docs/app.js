@@ -554,7 +554,7 @@ function renderSourceRow(source, matching) {
       el("p", { className: "status", text: sourceStatusText(source) }),
     ]),
     el("div", { className: "meta" }, [
-      el("div", { text: t("sources_jobs", { n: source.vacancies ?? source.nl_jobs ?? 0 }) }),
+      el("div", { text: t("sources_jobs", { n: source.vacancies ?? 0 }) }),
       source.status === "ok"
         ? el("div", { text: matching > 0 ? t("sources_matching", { n: matching }) : t("sources_none_matching") })
         : null,
