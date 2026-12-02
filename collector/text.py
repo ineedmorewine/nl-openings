@@ -133,12 +133,30 @@ def location_status(text):
     folded = fold(text).strip()
     if not folded:
         return "unknown"
-    if any(_contains_term(folded, t) for t in NL_TERMS + NL_CITIES) or _NL_CODE.search(folded):
+    # A named country outranks a two-letter code, because the codes are not
+    # unique. "Monterrey, NL 64640, Mexico" was read as the Netherlands: NL is
+    # also Nuevo Leon. Six Mexican vacancies were published in her Dutch list,
+    # one of them scoring 62, and the note under them read "elsewhere in the
+    # Netherlands". The same trap waits in "Bremen, IN, USA" and ", DE" for
+    # Delaware, so the country word is settled before any code is consulted.
+    foreign = any(_contains_term(folded, t) for t in FOREIGN_TERMS)
+    dutch = any(_contains_term(folded, t) for t in NL_TERMS + NL_CITIES)
+    german = any(_contains_term(folded, t) for t in DE_TERMS + DE_CITIES)
+    if dutch and not foreign:
         return "nl"
-    if any(_contains_term(folded, t) for t in DE_TERMS + DE_CITIES):
+    if german and not foreign:
         return "de"
-    if any(_contains_term(folded, t) for t in FOREIGN_TERMS):
+    if foreign:
+        # Both a foreign country and a Dutch or German place name: the country
+        # is the stronger evidence unless the Dutch or German one is itself a
+        # country name, as in "Rotterdam, Netherlands, with travel to Turkey".
+        if any(_contains_term(folded, t) for t in NL_TERMS):
+            return "nl"
+        if any(_contains_term(folded, t) for t in ("germany", "deutschland", "duitsland")):
+            return "de"
         return "foreign"
+    if _NL_CODE.search(folded):
+        return "nl"
     code = _TRAILING_CODE.search(folded)
     if code and code.group(1) != "nl":
         return "foreign"

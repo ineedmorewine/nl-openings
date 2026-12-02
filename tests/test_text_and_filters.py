@@ -1402,3 +1402,30 @@ class AFeedOfVacanciesIsASourceNotAVacancy(unittest.TestCase):
 
         with self.assertRaises(RuntimeError):
             jobfeed.fetch(FakeNet(), {"url": "https://x/feed.json"}, True)
+
+
+class ATwoLetterCodeIsNotACountry(unittest.TestCase):
+    """Six Monterrey vacancies were published in her Dutch list, one scoring
+    62, with the note "elsewhere in the Netherlands" under them: NL is also
+    the code for Nuevo Leon. A named country outranks a code."""
+
+    def test_a_mexican_address_is_not_dutch(self):
+        from collector.text import location_status, keep_location
+        self.assertEqual(location_status("Monterrey, NL 64640, Mexico"), "foreign")
+        self.assertFalse(keep_location("Monterrey, NL 64640, Mexico", True))
+
+    def test_the_same_trap_on_the_german_side(self):
+        from collector.text import location_status
+        self.assertEqual(location_status("Bremen, IN, USA"), "foreign")
+        self.assertEqual(location_status("Wilmington, DE, USA"), "foreign")
+
+    def test_a_real_dutch_code_still_reads_as_dutch(self):
+        from collector.text import location_status
+        self.assertEqual(location_status("Rotterdam, NL"), "nl")
+        self.assertEqual(location_status("Venlo, Limburg, NL"), "nl")
+        self.assertEqual(location_status("Leusden, UT 3833LB, Netherlands"), "nl")
+
+    def test_a_dutch_country_name_beats_a_mentioned_foreign_one(self):
+        from collector.text import location_status
+        self.assertEqual(
+            location_status("Rotterdam, Netherlands, with travel to Turkey"), "nl")
