@@ -53,7 +53,7 @@ PREFERRED_HEADINGS = re.compile(
 # One bullet or line of a list.
 _LINE = re.compile(r"(?:^|\n)\s*(?:[-*•●·]|\d+[.)])?\s*(.{8,300}?)\s*(?=\n|$)")
 
-YEARS = re.compile(r"\\b(\\d{1,2})(?!\\d)\\s*\\+?\\s*(?:year|jaar|jahre)", re.I)
+YEARS = re.compile(r"\b(\d{1,2})(?!\d)\s*\+?\s*(?:year|jaar|jahre)", re.I)
 LEVEL = re.compile(r"\b([ABC][12])\b")
 LANGUAGE_NAMED = re.compile(
     r"\b(english|engels|englisch|dutch|nederlands|niederl[aä]ndisch"
