@@ -362,7 +362,7 @@ function renderJob(job) {
     labels.push(el("span", { className: "label", text: t("label_provisional") }));
   }
   if (match && match.language && match.language.english_friendly === true
-      && speech.english !== "english_workplace") {
+      && !["english_workplace", "english_enough"].includes(speech.level)) {
     labels.push(el("span", { className: "label abroad", text: t("label_english_ok") }));
   }
 
