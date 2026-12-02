@@ -26,6 +26,9 @@ const state = {
 
 const $ = (id) => document.getElementById(id);
 
+// Where the chosen country is remembered in this browser.
+const COUNTRY_KEY = "radar.country";
+
 // ---------------------------------------------------------------- helpers
 
 function t(key, vars = {}) {
@@ -441,7 +444,10 @@ function repairSavedFilters(saved, defaults) {
 function boardJobs() {
   // Newest first. The toolbar's keyword and company controls belong to the
   // sponsor-list jobs, so they are not offered here and not applied.
-  return state.board.slice()
+  // The country selector applies here too. A hand-submitted vacancy carries
+  // the country she stated when she submitted it.
+  return state.board
+    .filter((job) => !state.ui.country || countryOf(job) === state.ui.country)
     .sort((a, b) => (b.first_seen || "").localeCompare(a.first_seen || ""));
 }
 
@@ -484,7 +490,11 @@ function renderSearchLinks() {
   lede.textContent = t("lede_searches");
   lede.hidden = false;
   const byCountry = new Map();
-  for (const source of state.searches) {
+  // Each search link belongs to one country's board, so the selector narrows
+  // this list as it narrows the others.
+  const chosen = state.searches.filter(
+    (source) => !state.ui.country || source.country === state.ui.country);
+  for (const source of chosen) {
     if (!byCountry.has(source.country)) byCountry.set(source.country, []);
     byCountry.get(source.country).push(source);
   }
@@ -507,7 +517,7 @@ function renderSearchLinks() {
     }
   }
   $("count").replaceChildren(document.createTextNode(
-    t("count_search_sources", { n: state.searches.length })));
+    t("count_search_sources", { n: chosen.length })));
   $("list").replaceChildren(...(sections.length ? sections
     : [el("p", { className: "empty", text: t("empty_searches") })]));
 }
@@ -597,7 +607,11 @@ function renderSourceRow(source, matching) {
       el("p", { className: "status", text: sourceStatusText(source) }),
     ]),
     el("div", { className: "meta" }, [
-      el("div", { text: t("sources_jobs", { n: source.vacancies ?? 0 }) }),
+      // The published field is vacancies_total. Reading the old name showed
+      // zero for every source, L.I.T.'s hundred among them, while the data
+      // beside it said otherwise. The old name is kept as a fallback only so
+      // that an older published file still renders.
+      el("div", { text: t("sources_jobs", { n: sourceVacancies(source) }) }),
       source.status === "ok"
         ? el("div", { text: matching > 0 ? t("sources_matching", { n: matching }) : t("sources_none_matching") })
         : null,
@@ -636,13 +650,25 @@ function coverageSummary() {
   ]));
 }
 
+function sourceVacancies(source) {
+  return source.vacancies_total ?? source.vacancies ?? 0;
+}
+
 function sourceIsInScope(source) {
   // A source belongs to the chosen country when it has published a vacancy
   // there. An international careers page can belong to both.
   if (!state.ui.country) return true;
   const spread = source.vacancies_by_country || {};
-  if (Object.keys(spread).length) return Boolean(spread[state.ui.country]);
-  const company = state.companyById[source.id] || {};
+  // UNKNOWN is a key in that spread, and it is not a country. A source whose
+  // only vacancies state no location would otherwise belong to neither view
+  // and disappear from both.
+  const countries = Object.keys(spread).filter((key) => key !== "UNKNOWN");
+  if (countries.length) return Boolean(spread[state.ui.country]);
+  // No vacancies placed in any country: the employer's own country decides,
+  // which is how a source with nothing open still appears under its country.
+  // state.companies is the map the application builds; state.companyById has
+  // never existed, so choosing a country threw here.
+  const company = state.companies.get(source.id) || {};
   return (company.country || "NL") === state.ui.country;
 }
 
@@ -795,6 +821,10 @@ function bindEvents() {
   for (const button of document.querySelectorAll(".country-choice")) {
     button.addEventListener("click", () => {
       state.ui.country = button.dataset.country;
+      // Kept in this browser, so the choice survives a reload. Choosing a
+      // country and finding the page back on both after a refresh made the
+      // selector feel like it had not worked.
+      writeStorage(COUNTRY_KEY, state.ui.country);
       render();
     });
   }
@@ -831,6 +861,10 @@ async function start() {
     state.defaultFilters = filters;
     state.filters = repairSavedFilters(readStorage(STORAGE_FILTERS, null), filters);
     state.marks = readStorage(STORAGE_MARKS, {});
+    // Only a country the page offers. Anything else in storage is ignored
+    // rather than filtering every vacancy away.
+    const remembered = readStorage(COUNTRY_KEY, "");
+    state.ui.country = ["", "NL", "DE"].includes(remembered) ? remembered : "";
   } catch (error) {
     console.error(error);
     $("list").replaceChildren(el("p", { className: "empty", text: t("load_error") }));
