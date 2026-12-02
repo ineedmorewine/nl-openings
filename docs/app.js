@@ -162,6 +162,57 @@ function countryOf(job) {
   return (job.match && job.match.country) || job.country || "UNKNOWN";
 }
 
+function feasibility(match) {
+  // Professional fit and application feasibility are different questions, and
+  // the card has to answer both without becoming a page. One line of verdicts,
+  // then the evidence behind a disclosure for when she wants to check it.
+  if (!match || !match.recommendation) return null;
+  const feasible = match.feasibility || {};
+  const chips = [];
+  const add = (kind, text) => chips.push(el("span", { className: `chip chip-${kind}`, text }));
+
+  add(match.recommendation === "strong" ? "good"
+      : match.recommendation === "unsuitable" ? "bad"
+      : match.recommendation === "clarify_first" ? "warn" : "plain",
+      t(`advice_${match.recommendation}`));
+  if (feasible.mandatory_total) {
+    add((feasible.blockers || []).length ? "bad" : "good",
+        t("mandatory_met", { met: feasible.met, total: feasible.mandatory_total }));
+  }
+  for (const blocker of feasible.blockers || []) add("bad", blocker.what);
+  for (const gap of (feasible.gaps || []).slice(0, 3)) add("warn", gap.what);
+
+  const rows = [];
+  const requirements = match.requirements || {};
+  for (const [where, label] of [["mandatory", "req_mandatory"],
+                                ["preferred", "req_preferred"]]) {
+    const items = requirements[where] || [];
+    if (!items.length) continue;
+    rows.push(el("h4", { className: "req-heading", text: t(label) }));
+    for (const item of items) {
+      rows.push(el("p", { className: `req req-${item.verdict}` }, [
+        el("strong", { text: t(`verdict_${item.verdict}`) }),
+        document.createTextNode(` ${item.what}. ${item.why}`),
+      ]));
+    }
+  }
+  if (match.systems_note) {
+    rows.push(el("p", { className: "req req-note", text: t("systems_evidence",
+                                                           { note: match.systems_note }) }));
+  }
+  if (match.recommendation_text) {
+    rows.push(el("p", { className: "req req-note", text: match.recommendation_text }));
+  }
+
+  const line = el("div", { className: "feasibility" }, chips);
+  if (!rows.length) return line;
+  const details = el("details", { className: "evidence" }, [
+    el("summary", { text: t("show_evidence") }),
+    el("div", { className: "evidence-body" }, rows),
+  ]);
+  return el("div", {}, [line, details]);
+}
+
 function countryForView(job, company) {
   // The record's own country is the truth and is never rewritten here. But 66
   // vacancies at Dutch employers state no location at all, so their country
@@ -384,11 +435,15 @@ function renderJob(job) {
       el("h3", {}, [title]), where, datesNote,
       labels.length ? el("div", { className: "labels" }, labels) : null,
       why,
+      feasibility(match),
     ]),
     el("div", {}, [
       match ? el("div", { className: `score score-${match.score >= 70 ? "high" : match.score >= 50 ? "mid" : "low"}` }, [
         el("span", { className: "score-number", text: String(match.score) }),
         el("span", { className: "score-of", text: t("out_of_100") }),
+        // The number is how closely the work matches her experience, and
+        // nothing else. A lone 100 read like a verdict on her candidacy.
+        el("span", { className: "score-label", text: t("professional_match") }),
       ]) : null,
       actions,
     ]),

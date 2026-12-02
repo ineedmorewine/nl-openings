@@ -593,3 +593,76 @@ button.linklike {
   .country-scope { width: 100%; justify-content: space-between; }
   .country-choice { flex: 1; padding: 7px 8px; }
 }
+
+/* Professional fit and application feasibility, side by side on the card.
+   The verdicts are one line; the evidence behind them is a disclosure, so a
+   card stays short until she asks it not to be. */
+.score-label {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.feasibility {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+
+.chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.5;
+  border: 1px solid var(--rule);
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+.chip-good { border-color: #2f7d4f; color: #1d5e39; background: #eef7f1; }
+.chip-warn { border-color: #9a6a12; color: #7a520c; background: #fdf4e3; }
+.chip-bad { border-color: #a23b3b; color: #8a2f2f; background: #fbeded; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .chip-good { color: #8fd5a8; background: #16261c; }
+  :root:not([data-theme="light"]) .chip-warn { color: #e8c279; background: #2a2114; }
+  :root:not([data-theme="light"]) .chip-bad { color: #efa5a5; background: #2a1717; }
+}
+
+:root[data-theme="dark"] .chip-good { color: #8fd5a8; background: #16261c; }
+:root[data-theme="dark"] .chip-warn { color: #e8c279; background: #2a2114; }
+:root[data-theme="dark"] .chip-bad { color: #efa5a5; background: #2a1717; }
+
+.evidence { margin-top: 8px; }
+
+.evidence summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.evidence-body { padding: 6px 0 2px; }
+
+.req-heading {
+  margin: 10px 0 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.req {
+  margin: 0 0 4px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.req strong { font-weight: 600; }
+.req-does_not_meet strong { color: #8a2f2f; }
+.req-not_evidenced strong { color: #7a520c; }
+.req-meets strong { color: #1d5e39; }
+.req-note { color: var(--muted); }

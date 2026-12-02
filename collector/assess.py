@@ -13,7 +13,7 @@ and sponsorship evidence.
 import hashlib
 import json
 
-from . import language, profile, scoring, sponsorship
+from . import language, profile, requirements, scoring, sponsorship
 from .text import vacancy_text
 
 
@@ -42,6 +42,47 @@ def _rules_fingerprint():
 ASSESSMENT_RULES = _rules_fingerprint()
 
 
+RECOMMENDATIONS = {
+    "strong": "Strong opportunity",
+    "worth_applying": "Worth applying",
+    "clarify_first": "Apply after clarification",
+    "low_priority": "Low priority",
+    "unsuitable": "Currently unsuitable due to an explicit requirement",
+}
+
+
+def _recommend(score, blockers, gaps, language_fit, permit):
+    """What to do about this vacancy, as a step rather than a probability.
+
+    The score says how closely the work matches her experience. It is not the
+    chance of being hired, and it must never absorb a residence condition or a
+    missing qualification: a vacancy she could do well with a condition she
+    cannot meet today is a different thing from a vacancy that does not suit
+    her, and one number cannot say which.
+    """
+    relocation_only = bool(blockers) and all(
+        item["kind"] in ("residence", "commute") for item in blockers)
+    if blockers and not relocation_only:
+        return "unsuitable", ("an explicit requirement is not met: "
+                              + "; ".join(item["what"] for item in blockers))
+    if language_fit.get("verdict") == "gap":
+        return "unsuitable", "the advertisement demands a level of the local language she does not have"
+    if permit.get("state") == "refused":
+        return "unsuitable", "the advertisement rules out applicants who need sponsorship"
+    if relocation_only or gaps:
+        reasons = [item["what"] for item in blockers + gaps]
+        if score >= 55:
+            return "clarify_first", ("a strong professional fit, worth applying once these "
+                                     "are clarified: " + "; ".join(reasons))
+        return "low_priority", ("the work is only a partial fit and these are unresolved: "
+                                + "; ".join(reasons))
+    if score >= 70:
+        return "strong", "the duties match her experience and nothing stated stands in the way"
+    if score >= 55:
+        return "worth_applying", "a good professional fit with no stated obstacle"
+    return "low_priority", "the duties are only a partial fit"
+
+
 def assess(title, description, company, country=None):
     """Score and classify one vacancy. Safe to call with no text at all.
 
@@ -64,8 +105,28 @@ def assess(title, description, company, country=None):
     permit = sponsorship.vacancy_status(description)
     employer = sponsorship.employer_status(company or {}, country)
 
+    # What the vacancy demands, judged against what she has. Separate from the
+    # score on purpose: a person can be able to do a job and still fail a
+    # residence condition, and one number cannot say both.
+    demands = requirements.read(description)
+    stopped = requirements.blockers(demands)
+    missing = requirements.gaps(demands)
+    advice, advice_text = _recommend(match["score"], stopped, missing, fit, permit)
+
     return {
         "rules": ASSESSMENT_RULES,
+        "requirements": demands,
+        "feasibility": {
+            "blockers": [{"what": item["what"], "why": item["why"]} for item in stopped],
+            "gaps": [{"what": item["what"], "why": item["why"]} for item in missing],
+            "met": sum(1 for item in demands["mandatory"]
+                       if item["verdict"] == requirements.MEETS),
+            "mandatory_total": len(demands["mandatory"]),
+            "relocation_only": bool(stopped) and all(
+                item["kind"] in ("residence", "commute") for item in stopped),
+        },
+        "recommendation": advice,
+        "recommendation_text": advice_text,
         # The country the job is in, settled once, so nothing downstream has to
         # guess. 91 German vacancies were published with a Dutch location note
         # because every record was read as Dutch.

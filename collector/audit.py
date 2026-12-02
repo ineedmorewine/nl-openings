@@ -31,6 +31,12 @@ PROSE_LIMIT = 200
 # Fields whose value is allowed to be long, because it belongs to the employer
 # rather than to her.
 LONG_IS_FINE = {"ad", "why", "evidence", "detail", "notes", "careers_note",
+                # The employer's own wording of a requirement, and the advice
+                # about what to do next. Neither is drawn from her CV: a
+                # requirement verdict names a capability ("no evidence of
+                # SAP"), never a line of her document.
+                "stated", "recommendation_text", "systems_note", "education_note",
+                "state_reason", "compatibility_text",
                 # Addresses and the identifiers built from them are long by
                 # nature and say nothing about her.
                 "url", "id", "careers_url", "careers_link", "rendering"}

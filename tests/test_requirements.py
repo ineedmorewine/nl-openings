@@ -148,3 +148,45 @@ class UnlabelledRequirementsAreNotAssumedMandatory(unittest.TestCase):
                         "Pluspunt: ervaring met SAP.")
         self.assertTrue(found["mandatory"])
         self.assertIn("SAP", [item["what"] for item in found["preferred"]])
+
+
+class ProfessionalFitIsNotApplicationFeasibility(unittest.TestCase):
+    """A person can be able to do a job and still fail a residence condition.
+    One number cannot say both, and the score used to absorb everything."""
+
+    def judge(self, title, text, group="road_rail"):
+        from collector.assess import assess
+        return assess(title, text, {"group": group, "name": "X", "country": "NL"}, "nl")
+
+    def test_uber_freight_is_a_strong_fit_to_clarify_rather_than_a_perfect_match(self):
+        got = self.judge("Logistics Specialist II, Netherlands", UBER_FREIGHT)
+        self.assertEqual(got["recommendation"], "clarify_first")
+        self.assertGreaterEqual(got["score"], 70)
+        self.assertLess(got["score"], 90)
+        what = [item["what"] for item in got["feasibility"]["blockers"]]
+        self.assertIn("Must already be resident in the country", what)
+        self.assertIn("SAP", [item["what"] for item in got["feasibility"]["gaps"]])
+
+    def test_a_relocation_condition_is_not_an_outright_refusal(self):
+        got = self.judge("Logistics Specialist II, Netherlands", UBER_FREIGHT)
+        self.assertTrue(got["feasibility"]["relocation_only"])
+        self.assertNotEqual(got["recommendation"], "unsuitable")
+
+    def test_a_clean_strong_match_is_a_strong_opportunity(self):
+        text = ("Wij vragen: 3 jaar ervaring in de logistiek. Je plant FTL en LTL ritten, "
+                "koopt vervoer in bij charters, onderhandelt tarieven, bewaakt zendingen "
+                "van laden tot lossen, bent het operationele aanspreekpunt voor klanten, "
+                "voert KPI reviews en werkt in ons TMS. Standplaats Rotterdam. "
+                "Je hebt ervaring met internationaal wegtransport en spoedzendingen.")
+        got = self.judge("Transportplanner", text)
+        self.assertEqual(got["feasibility"]["blockers"], [])
+        self.assertIn(got["recommendation"], ("strong", "worth_applying"))
+
+    def test_the_score_is_never_the_chance_of_being_hired(self):
+        # The fit and the feasibility are separate fields, and the blockers
+        # are named rather than subtracted from the number.
+        got = self.judge("Logistics Specialist II, Netherlands", UBER_FREIGHT)
+        self.assertIn("recommendation", got)
+        self.assertIn("feasibility", got)
+        self.assertEqual(got["feasibility"]["mandatory_total"], 7)
+        self.assertEqual(got["feasibility"]["met"], 3)
