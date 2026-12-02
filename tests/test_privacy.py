@@ -378,3 +378,19 @@ class AHandSubmittedGermanVacancyIsReadAsGerman(unittest.TestCase):
                               7, "2026-12-02")
         self.assertEqual(record["country"], "DE")
         self.assertEqual(record["match"]["country"], "DE")
+
+
+class ANavigationLinkCannotSurviveAPublication(unittest.TestCase):
+    """An employer whose page cannot be read keeps its last good records, so
+    the five Duvenbeck menu entries could outlive the adapter correction that
+    stopped collecting them. No publication may carry one."""
+
+    def test_the_menu_entries_are_dropped_at_publication(self):
+        from collector.run import bring_up_to_date
+        kept = bring_up_to_date([
+            {"id": "a", "title": "Alle Jobs Nach Standorten", "location": ""},
+            {"id": "b", "title": "kaufmännische Stellen", "location": ""},
+            {"id": "c", "title": "Berufskraftfahrer / Berufskraftfahrerin", "location": ""},
+            {"id": "d", "title": "Disponent (m/w/d)", "location": "Duisburg"},
+        ])
+        self.assertEqual([job["id"] for job in kept], ["d"])

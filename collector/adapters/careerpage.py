@@ -132,7 +132,7 @@ _A_PROFESSION_NOT_A_POSTING = re.compile(
     r"^\s*(\w{4,})\s*/\s*\1in\s*$", re.I)
 
 
-def _names_a_family_of_jobs(title):
+def names_a_family_of_jobs(title):
     """Whether this link leads to a group of vacancies rather than to one."""
     text = " ".join((title or "").split())
     return bool(_A_CATEGORY_NOT_A_POSTING.match(text)
@@ -148,7 +148,7 @@ def _looks_like_a_posting(url, title):
         return False
     if fold(title) in _NAVIGATION:
         return False
-    if _names_a_family_of_jobs(title):
+    if names_a_family_of_jobs(title):
         return False
     if not _VACANCY_SEGMENT.search(url) and not _ROLE_WORDS.search(f"{title} {url}"):
         return False

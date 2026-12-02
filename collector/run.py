@@ -739,6 +739,14 @@ def bring_up_to_date(jobs):
     among them. A correction that only reaches the employers read today is not
     a correction to the published data.
     """
+    # A link to a family of vacancies is not a vacancy. The adapter stopped
+    # collecting them, but an employer whose careers page cannot be read on a
+    # given day keeps the records of its last good read, so five of
+    # Duvenbeck's menu entries could outlive the correction that removed them.
+    # Dropping them here means no publication can carry one, whether it was
+    # collected today or carried over.
+    jobs = [job for job in jobs
+            if not careerpage.names_a_family_of_jobs(job.get("title") or "")]
     for job in jobs:
         match = job.get("match")
         if not isinstance(match, dict):
