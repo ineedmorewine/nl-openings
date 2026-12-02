@@ -365,6 +365,12 @@ function renderJob(job) {
   if (speech.english === "english_workplace") labels.push(el("span", { className: "label abroad", text: t("label_english_workplace") }));
   if (speech.other) labels.push(el("span", { className: "label dutch", text: t("label_other_language") }));
   if (speech.german === "german_mandatory" || speech.level === "german_mandatory") labels.push(el("span", { className: "label dutch", text: t("label_german_required") }));
+  if (currentAssessment && speech.additional_language && speech.additional_language.mandatory) {
+    labels.push(el("span", {
+      className: `label ${speech.additional_language_verdict === "gap" ? "dutch" : "abroad"}`,
+      text: speech.additional_language_text || t("label_other_language"),
+    }));
+  }
   if (!job.location) labels.push(el("span", { className: "label", text: t("label_location_missing") }));
 
   if (currentAssessment && match.tier) {
