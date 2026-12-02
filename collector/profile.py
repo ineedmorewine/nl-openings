@@ -284,7 +284,26 @@ WHAT_THEY_OFFER = [
     r"network of partners", r"no place in the world",
 ]
 
-EMPLOYER_BLURB = WHAT_THEY_OFFER + [
+# German company and group prose. The evidence trail showed a Lagerhelfer
+# credited with international operations on the strength of "die
+# Noerpel-Gruppe bietet starke Netzwerke in den nationalen...", and an
+# intermodal planner's rail duty evidenced by "die L.I.T. Gruppe ist ein
+# weltweit...". Both are the employer describing itself.
+ABOUT_THE_GERMAN_EMPLOYER = [
+    r"\b(die|wir sind ein|als)\s+[\w.\- ]{2,40}(gruppe|group)\s+(ist|sind|bietet|biete)",
+    r"\bgruppe\s+(ist|bietet|verf[uü]gt|besch[aä]ftigt)",
+    r"weltweit\s+(agierend|f[uü]hrend|t[aä]tig)", r"international\s+agierend",
+    r"\bunsere\s+kunden\s+aus\s+den\b", r"starke\s+netzwerke",
+    r"mit\s+(rund|[uü]ber|ca\.?)\s+[\d.]+\s*(mitarbeiter|besch[aä]ftigte|standorte)",
+    r"\d{2,3}[.,]?\d{3}\s*(mitarbeiter|besch[aä]ftigte)",
+    r"an\s+[\d]+\s+standorten", r"seit\s+[\u00fc]?ber\s+\d+\s+jahren",
+    r"familienunternehmen", r"traditionsunternehmen",
+    r"\bwir\s+(bieten|sind|suchen|verstehen|bewegen|transportieren)\b",
+    r"logistikdienstleister", r"full.service.dienstleister",
+    r"zu\s+unserem\s+portfolio", r"unser\s+leistungsspektrum",
+]
+
+EMPLOYER_BLURB = WHAT_THEY_OFFER + ABOUT_THE_GERMAN_EMPLOYER + [
     r"\bwe are\b", r"\bwij zijn\b", r"\bwe zijn\b", r"our (company|organi|network|people)",
     r"onze (organisatie|mensen|collega)", r"wereldwijd", r"world ?wide", r"over de hele wereld",
     r"every corner of the world", r"plek ter wereld", r"\bfounded\b", r"opgericht",
