@@ -361,20 +361,9 @@ function renderJob(job) {
   if (match && match.provisional) {
     labels.push(el("span", { className: "label", text: t("label_provisional") }));
   }
-  if (match && match.language && match.language.gap) {
-    labels.push(el("span", { className: "label dutch", text: match.language.text }));
-  }
-  if (match && match.language && match.language.english_friendly === true) {
+  if (match && match.language && match.language.english_friendly === true
+      && speech.english !== "english_workplace") {
     labels.push(el("span", { className: "label abroad", text: t("label_english_ok") }));
-  }
-  if (match && match.sponsor && match.sponsor.vacancy === "visa") {
-    labels.push(el("span", { className: "label abroad", text: t("label_sponsorship") }));
-  }
-  if (match && match.sponsor && match.sponsor.vacancy === "relocation") {
-    labels.push(el("span", { className: "label abroad", text: t("label_relocation") }));
-  }
-  if (match && match.sponsor && match.sponsor.vacancy === "refused") {
-    labels.push(el("span", { className: "label dutch", text: t("label_no_sponsorship") }));
   }
 
   const where = el("p", { className: "where" }, [
@@ -421,8 +410,8 @@ function renderJob(job) {
       ? el("p", { className: "note", text: t("sponsor_note", { text: match.sponsor.evidence }) }) : null,
     el("p", { className: "note", text: t("employer_note", { text: match.sponsor ? match.sponsor.employer_text : "" }) }),
     el("p", { className: "note", text: t("score_parts", {
-      a: match.parts.responsibilities, b: match.parts.sector, c: match.parts.seniority,
-      d: match.parts.customer_carrier, e: match.parts.systems, f: match.parts.location }) }),
+      a: match.parts.direct, b: match.parts.transferable, c: match.parts.experience,
+      d: match.parts.systems, e: match.parts.industry, f: match.parts.education }) }),
   ]) : null;
 
   return el("article", { className: `job${mark.hidden ? " is-hidden" : ""}` }, [
