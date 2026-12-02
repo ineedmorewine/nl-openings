@@ -32,6 +32,7 @@ DUTCH_RULES = [
                   r"(near.)?native\s+(level\s+)?dutch", r"moedertaal\s+niveau\s+nederlands"]),
     ("dutch_b2", [r"(dutch|nederlands)[^.]{0,30}\bb2\b", r"\bb2\b[^.]{0,30}(dutch|nederlands)"]),
     ("dutch_b1", [r"(dutch|nederlands)[^.]{0,30}\bb1\b", r"\bb1\b[^.]{0,30}(dutch|nederlands)"]),
+    ("dutch_a2", [r"(dutch|nederlands)[^.]{0,30}\ba2\b", r"\ba2\b[^.]{0,30}(dutch|nederlands)"]),
     ("dutch_preferred", [
         r"(dutch|nederlands)[^.]{0,40}(is\s+)?(a\s+)?(plus|\bpre\b|\bpré\b|preferred|advantage|nice\s+to\s+have|bonus)",
         r"(\bpre\b|plus|voordeel)[^.]{0,30}(dutch|nederlands)",
