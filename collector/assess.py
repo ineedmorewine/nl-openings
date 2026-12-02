@@ -216,6 +216,9 @@ def assess(title, description, company, country=None):
             "english_friendly": speech["english_friendly"],
             "local_language": speech["local_language"],
             "requirements_evidence": speech.get("requirements", {}),
+            "additional_language": speech.get("additional_language", {}),
+            "additional_language_text": speech.get("additional_language_text", ""),
+            "additional_language_verdict": speech.get("additional_language_verdict"),
             "ad_language": speech.get("ad_language"),
             "compatibility": speech["compatibility"],
             "compatibility_text": speech["compatibility_text"],
@@ -232,6 +235,7 @@ def assess(title, description, company, country=None):
                 "english_workplace": speech.get("requirements", {}).get(
                     "english_is_the_workplace_language", False),
                 "conflicting": speech.get("requirements", {}).get("conflicting", False),
+                "additional_language": speech.get("requirements", {}).get("additional_language", {}),
             },
             "her_levels": fit.get("her_levels", {}),
         },
