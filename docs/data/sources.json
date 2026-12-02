@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T16:20+00:00",
+ "generated_at": "2026-12-01T21:34+00:00",
  "sources": [
   {
    "id": "hoyer",
@@ -10,12 +10,16 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 2,
+   "descriptions_inline": 0,
    "descriptions_read": 2,
+   "relevant_matches": 0,
    "careers_link": "https://karriere.hoyer-group.com/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -28,7 +32,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -41,6 +45,8 @@
    ],
    "rendering": "rendered ['https://htns.com/', 'https://www.htns.com/careers', 'https://www.htns.com/en/careers'], found 0 link(s); saw ['/business/air_freight.php', '/business/sea_freight.php', '/business/inland_transportation.php', '/business/rail_transportation.php', '/business/warehouse_storage.php', '/business/e_commerce.php']",
    "careers_link": "https://www.htns.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -53,12 +59,18 @@
    "group": "contract",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "oracle",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://americold.com/",
+   "vacancies_total": 2,
+   "vacancies_by_country": {
+    "NL": 2
+   },
    "nl_jobs": 2
   },
   {
@@ -70,12 +82,16 @@
    "group": "contract",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 2,
+   "descriptions_inline": 0,
    "descriptions_read": 2,
+   "relevant_matches": 0,
    "careers_link": "https://www.id-logistics.com/us/career/working-at-id-logistics/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -91,7 +107,7 @@
     "onboarding"
    ],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -104,6 +120,8 @@
    ],
    "rendering": "rendered ['https://intermodaltelematics.com/'], found 0 link(s); saw ['/de/', '/zh-hans/', '/wp-content/uploads/IMT-film.mp4', '[other host] /454683861', '[other host] /454683991', '/wp-content/uploads/Introduction_video_IMT_webapplication_telematics_f']",
    "careers_link": "https://www.intermodaltelematics.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -116,7 +134,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -129,6 +147,8 @@
    ],
    "rendering": "rendered ['https://iaa-airfreight.com/'], found 0 link(s); saw ['/services/', '/service/export/', '/service/import/', '/service/time-critical/', '/service/warehousing/', '/about-us/']",
    "careers_link": "https://www.iaa-airfreight.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -141,9 +161,11 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_address",
    "careers_link": "https://janssen-air.nl/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -156,12 +178,16 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "workday",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://www.jas.com/careers/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -174,7 +200,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "site_unreachable",
    "vendor": null,
    "notes": [
@@ -184,6 +210,8 @@
    ],
    "rendering": "rendered [], found 0 link(s); Error: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://jdlogistics.com/\nCall log:\n  - navigat",
    "careers_link": "https://jdlogistics.com/careers/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -196,7 +224,7 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "site_unreachable",
    "vendor": null,
    "notes": [
@@ -205,6 +233,8 @@
    ],
    "rendering": "rendered [], found 0 link(s); Error: Page.goto: net::ERR_SSL_PROTOCOL_ERROR at https://jona.nl/\nCall log:\n  - navigating to \"ht",
    "careers_link": "https://jona.nl/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -217,7 +247,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -230,6 +260,8 @@
    ],
    "rendering": "rendered ['https://just-ride.nl/'], found 0 link(s); saw ['/boekingen', '/services', '/about', '/contact', '[other host] info@just-ride.nl', '[other host] 06%20266%2072%20362']",
    "careers_link": "https://www.just-ride.nl/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -243,7 +275,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-10-26",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -251,6 +283,8 @@
    ],
    "rendering": "rendered ['https://www.kwe.com/career/', 'https://www.kwe.com/local/cambodia/en/careers/index.html', 'https://www.kwe.com/local/china_hongkong/en/careers/index.html', 'https://www.kwe.com/local/india/en/careers/index.html', 'https://www.kwe.com/local/japan/en/careers/index.html'], found 0 link(s); Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://kwe.com/\nCall log:\n  - navigating to \"htt; saw ['/about/', '/about/whoweare/profile/', '/about/whoweare/policy/', '/about/whoweare/leadership/', '/about/whoweare/history/', '/about/whoweare/innovation/']",
    "careers_link": "https://www.kwe.com/career/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -263,12 +297,19 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
-   "descriptions_attempted": 0,
-   "descriptions_read": 0,
+   "descriptions_attempted": 2,
+   "descriptions_inline": 0,
+   "descriptions_read": 2,
+   "relevant_matches": 7,
    "careers_link": "https://www.werkenbijklg.nl/",
+   "vacancies_total": 8,
+   "vacancies_by_country": {
+    "UNKNOWN": 6,
+    "NL": 2
+   },
    "nl_jobs": 8
   },
   {
@@ -280,12 +321,16 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 3,
+   "descriptions_inline": 0,
    "descriptions_read": 3,
+   "relevant_matches": 0,
    "careers_link": "https://www.kln.com:443/en/careers/working-at-kln/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -298,9 +343,11 @@
    "group": "contract",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_address",
    "careers_link": null,
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -313,9 +360,11 @@
    "group": "contract",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_address",
    "careers_link": null,
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -328,7 +377,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -341,6 +390,8 @@
    ],
    "rendering": "rendered ['https://aog.com/'], found 0 link(s); saw ['/home/', '[other host] /contact-us/', '[other host] 1-888-233-7247', '[other host] /contact/', '[other host] void(0)', '[other host] +1-385-337-1769']",
    "careers_link": "https://www.aog.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -353,7 +404,7 @@
    "group": "shipping",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -366,6 +417,8 @@
    ],
    "rendering": "rendered ['https://rotterdamtransport.com/'], found 0 link(s); saw ['/company/uitgeverij-logistiek/', '/register/', '[other host] info@rotterdamtransport.com', '/de/', '/nl/', '/shipping-destinations/']",
    "careers_link": "https://www.rotterdamtransport.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -378,14 +431,23 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
-   "status": "ok",
-   "method": "careerpage",
-   "descriptions_attempted": 0,
-   "descriptions_read": 0,
-   "careers_link": "https://gvb.nl/",
+   "checked_at": "2026-12-01T21:34+00:00",
+   "status": "no_careers_system_found",
+   "vendor": null,
+   "notes": [
+    "https://www.nstransportation.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/careers",
+    "https://www.nstransportation.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/en/careers",
+    "https://www.nstransportation.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/careers/",
+    "https://www.nstransportation.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/nl/werken-bij",
+    "https://www.nstransportation.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/werken-bij",
+    "https://www.nstransportation.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/vacatures"
+   ],
+   "rendering": "rendered ['https://nstransportation.com/'], found 0 link(s); saw ['[other host] sales@nstransportation.com', '[other host] /privacy', '[other host] /terms', '[other host] /websites/website-builder']",
+   "careers_link": "https://www.nstransportation.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
-   "retry_discovery": true
+   "showing_old_data": false
   },
   {
    "id": "nx-logistics",
@@ -396,12 +458,16 @@
    "group": "contract",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 2,
+   "descriptions_inline": 0,
    "descriptions_read": 2,
+   "relevant_matches": 0,
    "careers_link": "https://thenxgroup.com/about-nx/current-vacancies/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -414,12 +480,16 @@
    "group": "shipping",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage (rendered)",
    "descriptions_attempted": 3,
+   "descriptions_inline": 0,
    "descriptions_read": 3,
+   "relevant_matches": 0,
    "careers_link": "https://www.orient.nl/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -432,7 +502,7 @@
    "group": "parcel",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -445,6 +515,8 @@
    ],
    "rendering": "rendered ['https://htm.sf-express.com/tw/en/talent_recruitment/'], found 0 link(s); Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://sf-express.com/\nCall log:\n  - navigating ; saw ['/tw/en/index.html', '[other host] void(0)', '/tw/en/products_services/express_service/chain_and_hong_kong/standard_', '/tw/en/products_services/express_service/chain_and_hong_kong/heavy_fre', '/tw/en/products_services/express_service/chain_and_hong_kong/personal_', '/tw/en/products_services/express_service/chain_and_hong_kong/EC_Ship/i']",
    "careers_link": "https://www.sf-express.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -457,12 +529,18 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 4,
+   "descriptions_inline": 0,
    "descriptions_read": 4,
+   "relevant_matches": 2,
    "careers_link": "https://shaoke.com/careers/",
+   "vacancies_total": 3,
+   "vacancies_by_country": {
+    "UNKNOWN": 3
+   },
    "nl_jobs": 3
   },
   {
@@ -474,7 +552,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-11-21",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -487,6 +565,10 @@
    ],
    "rendering": "rendered ['https://jusda.nl/'], found 0 link(s); saw ['/index.html', '/about.html', '/services.html', '/storage-tank-leasing.html', '/railway-transportation.html', '/pipeline-transportation.html']",
    "careers_link": "https://www.jusda.nl/careers",
+   "vacancies_total": 3,
+   "vacancies_by_country": {
+    "UNKNOWN": 3
+   },
    "nl_jobs": 3,
    "showing_old_data": true
   },
@@ -502,12 +584,16 @@
     "onboarding"
    ],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "jsonld+careerpage",
    "descriptions_attempted": 5,
+   "descriptions_inline": 0,
    "descriptions_read": 5,
+   "relevant_matches": 0,
    "careers_link": "https://www.shipsy.ai/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -520,13 +606,20 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "recruitee",
    "descriptions_attempted": 0,
-   "descriptions_read": 0,
+   "descriptions_inline": 1,
+   "descriptions_read": 1,
+   "relevant_matches": 2,
    "careers_link": "https://www.shypple.com/careers/working-at-shypple",
-   "nl_jobs": 4
+   "vacancies_total": 5,
+   "vacancies_by_country": {
+    "UNKNOWN": 4,
+    "NL": 1
+   },
+   "nl_jobs": 5
   },
   {
    "id": "simacan",
@@ -540,12 +633,16 @@
     "onboarding"
    ],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 2,
+   "descriptions_inline": 0,
    "descriptions_read": 2,
+   "relevant_matches": 0,
    "careers_link": "https://www.simacan.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -558,12 +655,18 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://www.simex-transport.com/",
+   "vacancies_total": 4,
+   "vacancies_by_country": {
+    "UNKNOWN": 4
+   },
    "nl_jobs": 4
   },
   {
@@ -575,12 +678,16 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 3,
+   "descriptions_inline": 0,
    "descriptions_read": 3,
+   "relevant_matches": 0,
    "careers_link": "https://www.sinotrans.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -593,12 +700,18 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "jsonld",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://www.smsglobal-forwarding.com/vacancies/",
+   "vacancies_total": 1,
+   "vacancies_by_country": {
+    "UNKNOWN": 1
+   },
    "nl_jobs": 1
   },
   {
@@ -610,7 +723,7 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -623,6 +736,8 @@
    ],
    "rendering": "rendered ['https://soderbergtransport.se/'], found 0 link(s); saw ['/om-oss/', '/vara-tjanster/', '/kontakta-oss/', '/wp-content/uploads/2026/01/482024373_1154726256067142_60624.png', '/wp-content/uploads/2026/01/480812372_1146750840198017_60486.png', '/wp-content/uploads/2026/01/500296461_4154162251499286_61486.png']",
    "careers_link": "https://www.soderbergtransport.se/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -635,12 +750,16 @@
    "group": "contract",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 1,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://www.steinweg.com/careers/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -653,12 +772,18 @@
    "group": "shipping",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
-   "descriptions_attempted": 35,
-   "descriptions_read": 35,
+   "descriptions_attempted": 36,
+   "descriptions_inline": 0,
+   "descriptions_read": 36,
+   "relevant_matches": 2,
    "careers_link": "https://stenaline.com/job-openings/",
+   "vacancies_total": 2,
+   "vacancies_by_country": {
+    "UNKNOWN": 2
+   },
    "nl_jobs": 2
   },
   {
@@ -670,12 +795,18 @@
    "group": "in_house",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "workday",
    "descriptions_attempted": 8,
+   "descriptions_inline": 0,
    "descriptions_read": 8,
+   "relevant_matches": 4,
    "careers_link": "https://stryker.com/careers",
+   "vacancies_total": 4,
+   "vacancies_by_country": {
+    "UNKNOWN": 4
+   },
    "nl_jobs": 4
   },
   {
@@ -687,11 +818,13 @@
    "group": "contract",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "read_failed",
    "method": "icims",
    "detail": "RuntimeError: iCIMS portal refused every search URL we know",
    "careers_link": "https://swissport.com/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -704,7 +837,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "site_unreachable",
    "vendor": null,
    "notes": [
@@ -713,6 +846,8 @@
    ],
    "rendering": "rendered [], found 0 link(s); Error: Page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://tws.nl/\nCall log:\n  - navigating t",
    "careers_link": "https://tws.nl/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -725,12 +860,16 @@
    "group": "in_house",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage (rendered)",
    "descriptions_attempted": 1,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://lifeattiktok.com",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -743,7 +882,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-11-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -756,6 +895,8 @@
    ],
    "rendering": "rendered ['https://titologistics.com/'], found 0 link(s)",
    "careers_link": "https://www.titologistics.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -768,12 +909,18 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://tlogistics.eu/category/vacancies/",
+   "vacancies_total": 3,
+   "vacancies_by_country": {
+    "UNKNOWN": 3
+   },
    "nl_jobs": 3
   },
   {
@@ -785,7 +932,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -798,6 +945,8 @@
    ],
    "rendering": "rendered ['https://tollgroup.com/', 'https://www.tollgroup.com/solutions/supply-chain-logistics/recruitment-labour-hire', 'https://www.tollgroup.com/solutions/supply-chain-logistics/recruitment-labour-hire/toll-people', 'https://tollgroup.com/solutions/supply-chain-logistics/recruitment-labour-hire', 'https://www.careers.tollgroup.com/', 'https://www.tollgroup.com/solutions/supply-chain-logistics/recruitment-labour-hire/locations-contact'], found 0 link(s); saw ['/about/news-and-media/scam-alert-websites-and-platforms-impersonating-', '/solutions', '/solutions/transportation', '/solutions/transportation/ocean', '/solutions/transportation/air', '/solutions/transportation/road']",
    "careers_link": "https://www.tollgroup.com/solutions/supply-chain-logistics/recruitment-labour-hire",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -810,7 +959,7 @@
    "group": "check",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -823,6 +972,8 @@
    ],
    "rendering": "rendered ['https://topcargo.nl/', 'https://topcargo.nl/Career.cshtml', 'https://www.topcargo.nl/career', 'https://www.topcargo.nl/Career.cshtml'], found 0 link(s); saw ['/Default.cshtml', '/Quotation.cshtml', '/About.cshtml', '/Career.cshtml', '/Resources.cshtml', '/Contact.cshtml']",
    "careers_link": "https://topcargo.nl/Career.cshtml",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -835,7 +986,7 @@
    "group": "check",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "site_unreachable",
    "vendor": null,
    "notes": [
@@ -844,6 +995,8 @@
    ],
    "rendering": "rendered [], found 0 link(s); TimeoutError: Page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://transportingwhee",
    "careers_link": "https://transportingwheels.nl/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -855,22 +1008,19 @@
    ],
    "group": "road_rail",
    "extra_keywords": [],
-   "last_success": null,
-   "checked_at": "2026-12-01T03:26+00:00",
-   "status": "no_careers_system_found",
-   "vendor": null,
-   "notes": [
-    "https://www.rotterdamtransport.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/careers",
-    "https://www.rotterdamtransport.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/en/careers",
-    "https://www.rotterdamtransport.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/careers/",
-    "https://www.rotterdamtransport.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/nl/werken-bij",
-    "https://www.rotterdamtransport.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/werken-bij",
-    "https://www.rotterdamtransport.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/vacatures"
-   ],
-   "rendering": "rendered ['https://rotterdamtransport.com/'], found 0 link(s); saw ['/company/uitgeverij-logistiek/', '/register/', '[other host] info@rotterdamtransport.com', '/de/', '/nl/', '/shipping-destinations/']",
-   "careers_link": "https://www.rotterdamtransport.com/careers",
+   "last_success": "2026-12-01",
+   "checked_at": "2026-12-01T21:34+00:00",
+   "status": "ok",
+   "method": "careerpage",
+   "descriptions_attempted": 7,
+   "descriptions_inline": 0,
+   "descriptions_read": 7,
+   "relevant_matches": 0,
+   "careers_link": "https://worldwidelogisticsltd.com/careers/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
-   "showing_old_data": false
+   "retry_discovery": true
   },
   {
    "id": "a2b-online",
@@ -881,12 +1031,18 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 2,
+   "descriptions_inline": 0,
    "descriptions_read": 2,
+   "relevant_matches": 2,
    "careers_link": "https://a2b-online.com/careers/",
+   "vacancies_total": 4,
+   "vacancies_by_country": {
+    "UNKNOWN": 4
+   },
    "nl_jobs": 4
   },
   {
@@ -898,13 +1054,20 @@
    "group": "in_house",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "workday",
-   "descriptions_attempted": 7,
-   "descriptions_read": 7,
+   "descriptions_attempted": 9,
+   "descriptions_inline": 0,
+   "descriptions_read": 9,
+   "relevant_matches": 17,
    "careers_link": "https://www.abbott.com/careers",
-   "nl_jobs": 55
+   "vacancies_total": 52,
+   "vacancies_by_country": {
+    "UNKNOWN": 51,
+    "NL": 1
+   },
+   "nl_jobs": 52
   },
   {
    "id": "abbvie",
@@ -915,12 +1078,16 @@
    "group": "in_house",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
-   "descriptions_attempted": 10,
-   "descriptions_read": 10,
+   "descriptions_attempted": 5,
+   "descriptions_inline": 0,
+   "descriptions_read": 5,
+   "relevant_matches": 0,
    "careers_link": "https://careers.abbvie.com/en/jobs",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -933,13 +1100,20 @@
    "group": "in_house",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "rmk",
    "descriptions_attempted": 150,
+   "descriptions_inline": 0,
    "descriptions_read": 150,
+   "relevant_matches": 39,
    "careers_link": "https://www.action.com/careers",
-   "nl_jobs": 598
+   "vacancies_total": 600,
+   "vacancies_by_country": {
+    "UNKNOWN": 190,
+    "NL": 410
+   },
+   "nl_jobs": 600
   },
   {
    "id": "aero-express",
@@ -950,12 +1124,18 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage (rendered)",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 1,
    "careers_link": "https://aeroexpressgroup.com/vacancies",
+   "vacancies_total": 1,
+   "vacancies_by_country": {
+    "UNKNOWN": 1
+   },
    "nl_jobs": 1
   },
   {
@@ -967,12 +1147,18 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 1,
    "careers_link": "https://aircargo.nl/over-ons/vacatures",
+   "vacancies_total": 1,
+   "vacancies_by_country": {
+    "UNKNOWN": 1
+   },
    "nl_jobs": 1
   },
   {
@@ -984,7 +1170,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -997,6 +1183,8 @@
    ],
    "rendering": "rendered ['https://travelservices.airtrade.com/'], found 0 link(s); saw ['/nl/support/home', '/nl/support/solutions', '/nl/support/tickets/new', '/nl/support/login', '/nl/support/signup', '/en/support/home']",
    "careers_link": "https://www.travelservices.airtrade.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1009,12 +1197,18 @@
    "group": "shipping",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://anthonyveder.com/",
+   "vacancies_total": 8,
+   "vacancies_by_country": {
+    "UNKNOWN": 8
+   },
    "nl_jobs": 8
   },
   {
@@ -1026,7 +1220,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -1039,6 +1233,8 @@
    ],
    "rendering": "rendered ['https://atforwarding.eu/'], found 0 link(s); saw ['/general-conditions.html', '[other host] info@atforwarding.eu', '[other host] /company/at-forwarding/', '/privacy.html']",
    "careers_link": "https://www.atforwarding.eu/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1051,12 +1247,14 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [],
    "rendering": "rendered ['https://boekestijntransport.com/vacancies', 'https://www.boekestijntransport.com/', 'https://www.boekestijntransport.com/vacancies'], found 0 link(s); saw ['[other host] /boekestijntransport/', '[other host] /company/boekestijn-transport-service', '/contact', '/services', '/our-approach', '/about-us']",
    "careers_link": "https://boekestijntransport.com/vacancies",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1069,12 +1267,16 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage (rendered)",
    "descriptions_attempted": 1,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://www.boreasmaritime.com/vacancies-review",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -1087,12 +1289,14 @@
    "group": "shipping",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [],
    "rendering": "rendered ['https://breadbox-shipping.com/career/'], found 0 link(s); saw ['/cookie-policy-eu/', '[other host] /tcf/purposes/', '/privacy-statement-eu/', '/career/', '/sustainability/', '/news-updates/']",
    "careers_link": "https://breadbox-shipping.com/career/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1105,12 +1309,16 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 8,
+   "descriptions_inline": 0,
    "descriptions_read": 2,
+   "relevant_matches": 0,
    "careers_link": "https://www.bring.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -1123,12 +1331,16 @@
    "group": "contract",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 2,
+   "descriptions_inline": 0,
    "descriptions_read": 2,
+   "relevant_matches": 0,
    "careers_link": "https://www.broekmancareers.com/en",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -1141,12 +1353,18 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "workday",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 1,
    "careers_link": "https://www.chrobinson.com/en-us/about-us/careers/",
+   "vacancies_total": 1,
+   "vacancies_by_country": {
+    "UNKNOWN": 1
+   },
    "nl_jobs": 1
   },
   {
@@ -1158,12 +1376,18 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 14,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://www.cabootergroup.com/career/",
+   "vacancies_total": 14,
+   "vacancies_by_country": {
+    "UNKNOWN": 14
+   },
    "nl_jobs": 14
   },
   {
@@ -1176,12 +1400,18 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "teamtailor",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 1,
    "careers_link": "https://www.cainiao.com/careers",
+   "vacancies_total": 3,
+   "vacancies_by_country": {
+    "UNKNOWN": 3
+   },
    "nl_jobs": 3
   },
   {
@@ -1193,7 +1423,7 @@
    "group": "check",
    "extra_keywords": [],
    "last_success": "2026-11-20",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -1202,6 +1432,10 @@
    ],
    "rendering": "rendered ['http://www.cargoking.eu/page/recruit01_en', 'https://cargoking.pl/en/careers/', 'https://cargoking.pl/de/karriere/', 'https://www.olx.pl/oferta/praca/spedytor-miedzynarodowy-ostrow-wielkopolski-CID4-IDLDDj8.html', 'https://www.olxgroup.com/careers'], found 0 link(s); Error: Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://cargoking.nl/\nCall log:\n  - navigati; saw ['/page/recruit01_en', '/page/about01', '/page/about02', '/page/about03', '/page/business01', '/page/business02']",
    "careers_link": "http://www.cargoking.eu/page/recruit01_en",
+   "vacancies_total": 3,
+   "vacancies_by_country": {
+    "UNKNOWN": 3
+   },
    "nl_jobs": 3,
    "showing_old_data": true
   },
@@ -1214,7 +1448,7 @@
    "group": "contract",
    "extra_keywords": [],
    "last_success": "2026-10-29",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -1227,6 +1461,8 @@
    ],
    "rendering": "rendered ['https://centuryvms.com/'], found 0 link(s)",
    "careers_link": "https://www.centuryvms.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1239,7 +1475,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -1250,8 +1486,10 @@
     "https://www.cet-logistics.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.cet-logistics.com/werken-bij",
     "https://www.cet-logistics.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.cet-logistics.com/vacatures"
    ],
-   "rendering": "rendered ['https://cet-logistics.com/'], found 0 link(s); saw ['[other host] /company/cet-logistics/', '[other host] /cet_logistics/', '/quem-somos', '/o-que-fazemos', '/nossos-hubs', '/nossos-segmentos']",
+   "rendering": "rendered ['https://cet-logistics.com/', 'https://www.cet-logistics.com/en/carreiras', 'https://jobs.quickin.io/cetlogistics/jobs'], found 0 link(s); saw ['[other host] /company/cet-logistics/', '[other host] /cet_logistics/', '/quem-somos', '/o-que-fazemos', '/nossos-hubs', '/nossos-segmentos']",
    "careers_link": "https://www.cet-logistics.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1266,12 +1504,16 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "rmk",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://jobs.cmacgm-group.com/CEVALogistics/?locale=en_GB",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0
   },
   {
@@ -1283,7 +1525,7 @@
    "group": "shipping",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -1296,6 +1538,8 @@
    ],
    "rendering": "rendered ['https://ckair.com/', 'https://www.ckair.com/careers', 'https://www.ckair.com/en/careers'], found 0 link(s); saw ['/cargo-tracking.html', '/flight-information.html', '/information-disclosure.html', '/query-airlines-info.html', '/news.html', '/news-detail.html']",
    "careers_link": "https://www.ckair.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1308,7 +1552,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -1321,6 +1565,8 @@
    ],
    "rendering": "rendered ['https://cjlogistics.com/', 'https://www.cjlogistics.com/careers', 'https://www.cjlogistics.com/werken-bij', 'https://cjlogistics.com/en/page/about/cj-way', 'https://www.cjlogistics.com/en/page/about/cj-way', 'https://cjlrecruit.com/'], found 0 link(s); saw ['/en/network/en-nl', '/en/main', '/en/newsroom', '/en/newsroom/latest', '/en/newsroom/news', '/en/newsroom/notice']",
    "careers_link": "https://www.cjlogistics.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1333,12 +1579,16 @@
    "group": "shipping",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "rmk",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://jobs.cmacgm-group.com/CMACGM/?locale=en_GB",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0
   },
   {
@@ -1353,12 +1603,18 @@
     "onboarding"
    ],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://www.cofano.nl/nl/join-the-team/",
+   "vacancies_total": 7,
+   "vacancies_by_country": {
+    "UNKNOWN": 7
+   },
    "nl_jobs": 7
   },
   {
@@ -1370,7 +1626,7 @@
    "group": "shipping",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -1383,6 +1639,8 @@
    ],
    "rendering": "rendered ['https://cbobv.be/'], found 0 link(s); saw ['/cookiebeleid/', '[other host] /tcf/purposes/', '/privacybeleid/', '/diensten/', '/schippers/', '/verladers/']",
    "careers_link": "https://www.cbobv.be/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1395,15 +1653,17 @@
    "group": "contract",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "site_unreachable",
    "vendor": null,
    "notes": [
     "https://clg.nl/ -> SSLError: HTTPSConnectionPool(host='clg.nl', port=443): Max retries exceeded with url: / (Caused by ",
     "https://www.clg.nl/ -> SSLError: HTTPSConnectionPool(host='www.clg.nl', port=443): Max retries exceeded with url: / (Caused"
    ],
-   "rendering": "rendered [], found 0 link(s); TimeoutError: Page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://clg.nl/\", waitin",
+   "rendering": "rendered [], found 0 link(s); Error: Page.goto: net::ERR_CONNECTION_CLOSED at https://clg.nl/\nCall log:\n  - navigating to \"http",
    "careers_link": "https://clg.nl/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1416,9 +1676,11 @@
    "group": "shipping",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_address",
    "careers_link": null,
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1431,7 +1693,7 @@
    "group": "shipping",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -1444,6 +1706,8 @@
    ],
    "rendering": "rendered ['https://lines.coscoshipping.com/', 'https://lines.coscoshipping.com/careers', 'https://lines.coscoshipping.com/en/careers'], found 0 link(s); saw ['[other host] /ebusiness/', '[other host] /expo/home', '/home/list', '/home/Services/route/11', '/home/Services/route/12', '/home/Services/route/13']",
    "careers_link": "https://www.lines.coscoshipping.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1456,12 +1720,16 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "workday",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://rxo.com/join-our-team/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -1475,12 +1743,16 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 2,
+   "descriptions_inline": 0,
    "descriptions_read": 2,
+   "relevant_matches": 0,
    "careers_link": "https://www.craneww.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -1493,12 +1765,16 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 2,
+   "descriptions_inline": 0,
    "descriptions_read": 2,
+   "relevant_matches": 0,
    "careers_link": "http://cts-jobs.co.uk",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -1511,12 +1787,18 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 4,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://cyberfreight.nl/vacatures/",
+   "vacancies_total": 4,
+   "vacancies_by_country": {
+    "UNKNOWN": 4
+   },
    "nl_jobs": 4
   },
   {
@@ -1528,12 +1810,16 @@
    "group": "contract",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "teamtailor",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://www.reboundreturns.com/about-us/career-culture/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -1546,12 +1832,18 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "rmk",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 14,
    "careers_link": "https://www.dachser.com/en/career-management-58.php",
+   "vacancies_total": 32,
+   "vacancies_by_country": {
+    "UNKNOWN": 32
+   },
    "nl_jobs": 32
   },
   {
@@ -1564,12 +1856,16 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
-   "descriptions_attempted": 9,
-   "descriptions_read": 9,
-   "careers_link": "https://dbschenker.com/",
+   "descriptions_attempted": 2,
+   "descriptions_inline": 0,
+   "descriptions_read": 2,
+   "relevant_matches": 0,
+   "careers_link": "https://www.dsv.com/en/careers/job-openings",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -1582,7 +1878,7 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -1595,6 +1891,8 @@
    ],
    "rendering": "rendered ['https://zwaluwlogistiek.nl/'], found 0 link(s); saw ['[other host] +31614857312', '[other host] /maps/search/', '[other host] info@zwaluwlogistiek.nl']",
    "careers_link": "https://www.zwaluwlogistiek.nl/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1607,12 +1905,16 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage (rendered)",
    "descriptions_attempted": 10,
+   "descriptions_inline": 0,
    "descriptions_read": 10,
+   "relevant_matches": 0,
    "careers_link": "https://www.delmarcargo.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -1625,12 +1927,18 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "recruitee",
    "descriptions_attempted": 0,
-   "descriptions_read": 0,
+   "descriptions_inline": 11,
+   "descriptions_read": 11,
+   "relevant_matches": 6,
    "careers_link": "https://careers.denhartogh.com",
+   "vacancies_total": 24,
+   "vacancies_by_country": {
+    "UNKNOWN": 24
+   },
    "nl_jobs": 24
   },
   {
@@ -1644,13 +1952,20 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "teamtailor",
    "descriptions_attempted": 0,
-   "descriptions_read": 0,
+   "descriptions_inline": 2,
+   "descriptions_read": 2,
+   "relevant_matches": 13,
    "careers_link": "https://www.dfds.com/en/about/careers",
-   "nl_jobs": 26
+   "vacancies_total": 28,
+   "vacancies_by_country": {
+    "UNKNOWN": 26,
+    "NL": 2
+   },
+   "nl_jobs": 28
   },
   {
    "id": "dhl-group",
@@ -1667,13 +1982,20 @@
    "group": "parcel",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "phenom",
    "descriptions_attempted": 0,
-   "descriptions_read": 0,
+   "descriptions_inline": 166,
+   "descriptions_read": 166,
+   "relevant_matches": 7,
    "careers_link": "https://careers.dhl.com",
-   "nl_jobs": 164
+   "vacancies_total": 167,
+   "vacancies_by_country": {
+    "NL": 166,
+    "UNKNOWN": 1
+   },
+   "nl_jobs": 167
   },
   {
    "id": "dho-logistics",
@@ -1684,12 +2006,14 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [],
    "rendering": "rendered ['https://dho.nl/', 'https://www.dho.nl/careers', 'https://www.dho.nl/en/careers'], found 0 link(s); saw ['/nl-be', '/en-ca', '/de-de', '/es-es', '/fr-fr', '/it-it']",
    "careers_link": "https://www.dho.nl/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1702,19 +2026,21 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-11-30",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
+    "https://www.dimerco.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/",
     "https://dimerco.com/careers/ -> HTTPError: 403 Client Error: Forbidden for url: https://dimerco.com/careers/",
     "https://www.dimerco.com/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/careers",
     "https://www.dimerco.com/en/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/en/careers",
     "https://www.dimerco.com/careers/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/careers/",
-    "https://www.dimerco.com/nl/werken-bij -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/nl/werken-bij",
-    "https://www.dimerco.com/werken-bij -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/werken-bij"
+    "https://www.dimerco.com/nl/werken-bij -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/nl/werken-bij"
    ],
    "rendering": "rendered ['https://dimerco.com/', 'https://dimerco.com/careers/'], found 0 link(s); saw ['/investor-information/', '/investor-information/overview/', '/investor-information/corporate-governance/', '/board-of-directors/', '/committee/', '/investor-information-internal-audit/']",
    "careers_link": "https://dimerco.com/careers/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1729,12 +2055,18 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "oracle",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://www.dpworld.com/en/careers",
+   "vacancies_total": 30,
+   "vacancies_by_country": {
+    "NL": 30
+   },
    "nl_jobs": 30
   },
   {
@@ -1749,12 +2081,19 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "rmk",
-   "descriptions_attempted": 29,
-   "descriptions_read": 29,
+   "descriptions_attempted": 20,
+   "descriptions_inline": 0,
+   "descriptions_read": 20,
+   "relevant_matches": 38,
    "careers_link": "https://www.dsv.com/en/careers/job-openings",
+   "vacancies_total": 60,
+   "vacancies_by_country": {
+    "UNKNOWN": 40,
+    "NL": 20
+   },
    "nl_jobs": 60
   },
   {
@@ -1766,12 +2105,14 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-11-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [],
    "rendering": "rendered ['https://dutchqargo.com/', 'https://www.dutchqargo.com/careers', 'https://www.dutchqargo.com/en/careers'], found 0 link(s); saw ['/onze-diensten/', '/over-ons/', '/veelgestelde-vragen/', '/en/homepage/', '/contact/', '/homepage/']",
    "careers_link": "https://www.dutchqargo.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1784,7 +2125,7 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": "2026-11-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -1797,6 +2138,8 @@
    ],
    "rendering": "rendered ['https://emrogers.co.uk/'], found 0 link(s); saw ['/contact-us/', '[other host] /vehicles/', '[other host] /sell-to-us/', '[other host] /about-us/', '[other host] /exports/', '[other host] /contact-us/']",
    "careers_link": "https://www.emrogers.co.uk/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1809,12 +2152,16 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 1,
+   "descriptions_inline": 0,
    "descriptions_read": 1,
+   "relevant_matches": 0,
    "careers_link": "https://www.vanwijkgroep.com/over-ons/vacatures/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -1827,7 +2174,7 @@
    "group": "check",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "site_unreachable",
    "vendor": null,
    "notes": [
@@ -1836,6 +2183,8 @@
    ],
    "rendering": "rendered [], found 0 link(s); Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://ecomclear.com/\nCall log:\n  - navigating t",
    "careers_link": "https://ecomclear.com/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1848,12 +2197,14 @@
    "group": "ports",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [],
    "rendering": "rendered ['https://ect.nl/', 'https://www.werkenbiject.nl', 'https://werkenbiject.nl/Www.werkenbiject.nl/', 'https://www.werkenbiject.nl/Www.werkenbiject.nl/', 'https://www.werkenbiject.nl/vacatures', 'https://www.werkenbiject.nl/vacatures/jobalert'], found 0 link(s); saw ['/nl', '/en', '/nl/search/node', '/nl/media-centre', '/nl/contact/klantenservice', '/nl/services']",
    "careers_link": "https://www.werkenbiject.nl",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1866,11 +2217,13 @@
    "group": "shipping",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "read_failed",
    "method": "recruitee",
    "detail": "HTTPError: 404 Client Error: Not Found for url: https://landing.recruitee.com/api/offers/",
    "careers_link": "https://eimskip.com/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1883,7 +2236,7 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -1896,6 +2249,8 @@
    ],
    "rendering": "rendered ['https://einride.tech/', 'https://careers.einride.tech', 'https://www.einride.tech/careers'], found 0 link(s); saw ['[other host] /en/what-is-behind-powered-by-cookiebot/', '[other host] /privacy.html', '[other host] /legal/privacy-policy', '[other host] /privacy/', '[other host] /privacy-policy', '[other host] /privacy-policy/']",
    "careers_link": "https://careers.einride.tech",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1908,12 +2263,18 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 3,
+   "descriptions_inline": 0,
    "descriptions_read": 3,
+   "relevant_matches": 1,
    "careers_link": "https://emons.eu/careers/",
+   "vacancies_total": 2,
+   "vacancies_by_country": {
+    "UNKNOWN": 2
+   },
    "nl_jobs": 2
   },
   {
@@ -1925,7 +2286,7 @@
    "group": "check",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "site_unreachable",
    "vendor": null,
    "notes": [
@@ -1934,6 +2295,8 @@
    ],
    "rendering": "rendered [], found 0 link(s); Error: Page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://emtransit.com/\nCall log:\n  - navig",
    "careers_link": "https://emtransit.com/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1946,7 +2309,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-11-29",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -1959,6 +2322,8 @@
    ],
    "rendering": "rendered ['https://senco.nl/'], found 0 link(s); saw ['/nl', '/nl/', '/nl/vind-een-dealer', '/nl/brand-assets', '/nl/contact', '/nl/producten/c/machines']",
    "careers_link": "https://www.senco.nl/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -1971,7 +2336,7 @@
    "group": "contract",
    "extra_keywords": [],
    "last_success": "2026-10-30",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "site_unreachable",
    "vendor": null,
    "notes": [
@@ -1981,6 +2346,10 @@
    ],
    "rendering": "rendered [], found 0 link(s); Error: Page.goto: net::ERR_HTTP2_PROTOCOL_ERROR at https://edcr.nl/\nCall log:\n  - navigating to \"",
    "careers_link": "https://edcr.nl/werken-bij-edcr/",
+   "vacancies_total": 4,
+   "vacancies_by_country": {
+    "UNKNOWN": 4
+   },
    "nl_jobs": 4,
    "showing_old_data": true
   },
@@ -1993,7 +2362,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -2006,6 +2375,8 @@
    ],
    "rendering": "rendered ['https://www.eusu-logistics.com/kr/sub/recruit/interview.asp', 'https://www.eusu-logistics.com/kr/sub/recruit/recruit.asp', 'https://www.eusu-logistics.com/kr/sub/recruit/welfare.asp'], found 0 link(s); Error: Page.goto: net::ERR_NAME_NOT_RESOLVED at https://eusu-logistics.com/\nCall log:\n  - navigat; saw ['/kr/', '/kr/sub/company/summary.asp', '/kr/sub/company/history.asp', '/kr/sub/company/ci.asp', '/kr/sub/company/network.asp', '/kr/sub/company/authentication.asp']",
    "careers_link": "https://www.eusu-logistics.com/kr/sub/recruit/interview.asp",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -2018,7 +2389,7 @@
    "group": "shipping",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -2031,6 +2402,8 @@
    ],
    "rendering": "rendered [], found 0 link(s); Error: Page.goto: net::ERR_CONNECTION_REFUSED at https://evergreen-marine.com/\nCall log:\n  - navi",
    "careers_link": "https://www.evergreen-marine.com/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -2043,12 +2416,18 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "smartrecruiters",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 1,
    "careers_link": "https://www.expeditors.com/careers/",
+   "vacancies_total": 1,
+   "vacancies_by_country": {
+    "UNKNOWN": 1
+   },
    "nl_jobs": 1
   },
   {
@@ -2060,12 +2439,18 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
-   "method": "careerpage",
+   "method": "careerpage (rendered)",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 1,
    "careers_link": "https://www.fairwayshipping.com/vacancies",
+   "vacancies_total": 1,
+   "vacancies_by_country": {
+    "UNKNOWN": 1
+   },
    "nl_jobs": 1
   },
   {
@@ -2078,12 +2463,18 @@
    "group": "parcel",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "workday",
    "descriptions_attempted": 6,
+   "descriptions_inline": 0,
    "descriptions_read": 6,
+   "relevant_matches": 4,
    "careers_link": "https://careers.fedex.com",
+   "vacancies_total": 7,
+   "vacancies_by_country": {
+    "UNKNOWN": 7
+   },
    "nl_jobs": 7
   },
   {
@@ -2095,7 +2486,7 @@
    "group": "contract",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -2108,6 +2499,8 @@
    ],
    "rendering": "rendered ['https://feniks-logistics.nl/', 'https://feniks-logistics.nl/werken-bij', 'https://www.feniks-logistics.nl/en/werken-bij/', 'https://www.feniks-logistics.nl/werken-bij/'], found 0 link(s); saw ['/diensten/', '/dienst/aangepaste-logistiek-slimme-oplossingen/', '/dienst/boekhouding-fiscale-naleving/', '/dienst/chauffeursdocumentatie-en-check-in/', '/dienst/containerverwerking-opslag/', '/dienst/cross-docking-operaties/']",
    "careers_link": "https://feniks-logistics.nl/werken-bij",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -2120,11 +2513,13 @@
    "group": "in_house",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "read_failed",
    "method": "teamtailor",
    "detail": "RuntimeError: not a usable job feed (mismatched tag: line 32, column 4)",
    "careers_link": "https://fenixoutdoor.se/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -2137,12 +2532,16 @@
    "group": "check",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 3,
+   "descriptions_inline": 0,
    "descriptions_read": 3,
+   "relevant_matches": 0,
    "careers_link": "https://www.flash.com.tr/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -2155,12 +2554,18 @@
    "group": "in_house",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "workday",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 2,
    "careers_link": "https://flex.com/",
+   "vacancies_total": 6,
+   "vacancies_by_country": {
+    "UNKNOWN": 6
+   },
    "nl_jobs": 6
   },
   {
@@ -2174,13 +2579,20 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "greenhouse",
    "descriptions_attempted": 0,
-   "descriptions_read": 0,
+   "descriptions_inline": 1,
+   "descriptions_read": 1,
+   "relevant_matches": 15,
    "careers_link": "https://www.flexport.com/careers/",
-   "nl_jobs": 20
+   "vacancies_total": 21,
+   "vacancies_by_country": {
+    "UNKNOWN": 20,
+    "NL": 1
+   },
+   "nl_jobs": 21
   },
   {
    "id": "fourkites",
@@ -2194,7 +2606,7 @@
     "onboarding"
    ],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -2207,6 +2619,8 @@
    ],
    "rendering": "rendered ['https://fourkites.com/', 'https://www.fourkites.ai/careers', 'https://www.fourkites.com/careers', 'https://fourkites.com/careers'], found 0 link(s); saw ['/platform', '/platform/network', '/platform/digital-twins/order-twin', '/platform/digital-twins/shipment-twin', '/platform/digital-twins/inventory-twin', '/platform/digital-twins/facility-twin']",
    "careers_link": "https://www.fourkites.ai/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -2219,12 +2633,18 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 1,
    "careers_link": "https://www.foxglobal.nl/careers/",
+   "vacancies_total": 5,
+   "vacancies_by_country": {
+    "UNKNOWN": 5
+   },
    "nl_jobs": 5
   },
   {
@@ -2236,14 +2656,19 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
    "descriptions_attempted": 4,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
-   "careers_link": "https://cyberfreight.nl/",
-   "nl_jobs": 0,
-   "retry_discovery": true
+   "relevant_matches": 0,
+   "careers_link": "https://cyberfreight.nl/vacatures/",
+   "vacancies_total": 4,
+   "vacancies_by_country": {
+    "UNKNOWN": 4
+   },
+   "nl_jobs": 4
   },
   {
    "id": "freightlive",
@@ -2254,7 +2679,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "site_unreachable",
    "vendor": null,
    "notes": [
@@ -2263,6 +2688,8 @@
    ],
    "rendering": "rendered [], found 0 link(s); TimeoutError: Page.goto: Timeout 15000ms exceeded.\nCall log:\n  - navigating to \"https://freightlive.nl/\"",
    "careers_link": "https://freightlive.nl/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -2276,12 +2703,14 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [],
    "rendering": "rendered ['https://koyanagiworldwide.com/', 'https://koyanagiworldwide.com/pages/company/recruit.html', 'https://www.koyanagiworldwide.com/careers'], found 0 link(s); saw ['/index.html', '/pages/company/company-profile_germany.html', '/pages/company/company-profile_france.html', '/pages/company/company-profile_thenetherlands.html', '/pages/company/company-profile_belgium.html', '/privacy.pdf']",
    "careers_link": "https://koyanagiworldwide.com/pages/company/recruit.html",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -2294,7 +2723,7 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": null,
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "site_unreachable",
    "vendor": null,
    "notes": [
@@ -2303,6 +2732,8 @@
    ],
    "rendering": "rendered [], found 0 link(s); Error: Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://kroog.nl/\nCall log:\n  - navigating t",
    "careers_link": "https://kroog.nl/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },
@@ -2315,12 +2746,18 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "careerpage",
-   "descriptions_attempted": 5,
-   "descriptions_read": 5,
+   "descriptions_attempted": 0,
+   "descriptions_inline": 0,
+   "descriptions_read": 0,
+   "relevant_matches": 2,
    "careers_link": "https://www.ksztransport.nl/nl-nl/vacatures",
+   "vacancies_total": 5,
+   "vacancies_by_country": {
+    "UNKNOWN": 5
+   },
    "nl_jobs": 5
   },
   {
@@ -2333,12 +2770,16 @@
    "group": "forwarders",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "phenom",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://jobs.kuehne-nagel.com/global/en",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -2352,15 +2793,19 @@
    "group": "road_rail",
    "extra_keywords": [],
    "last_success": "2026-11-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "site_unreachable",
    "vendor": null,
    "notes": [
     "https://lilymaas.nl/ -> SSLError: HTTPSConnectionPool(host='lilymaas.nl', port=443): Max retries exceeded with url: / (Cause",
     "https://www.lilymaas.nl/ -> SSLError: HTTPSConnectionPool(host='www.lilymaas.nl', port=443): Max retries exceeded with url: / (C"
    ],
-   "rendering": "rendered [], found 0 link(s); Error: Page.goto: net::ERR_CONNECTION_REFUSED at https://lilymaas.nl/\nCall log:\n  - navigating to",
+   "rendering": "rendered [], found 0 link(s); Error: Page.goto: net::ERR_SSL_VERSION_OR_CIPHER_MISMATCH at https://lilymaas.nl/\nCall log:\n  - n",
    "careers_link": "https://lilymaas.nl/",
+   "vacancies_total": 1,
+   "vacancies_by_country": {
+    "UNKNOWN": 1
+   },
    "nl_jobs": 1,
    "showing_old_data": true
   },
@@ -2375,12 +2820,16 @@
    "group": "contract",
    "extra_keywords": [],
    "last_success": "2026-12-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "ok",
    "method": "phenom",
    "descriptions_attempted": 0,
+   "descriptions_inline": 0,
    "descriptions_read": 0,
+   "relevant_matches": 0,
    "careers_link": "https://careers.onelineage.com/",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "retry_discovery": true
   },
@@ -2396,7 +2845,7 @@
     "onboarding"
    ],
    "last_success": "2026-11-01",
-   "checked_at": "2026-12-01T08:56+00:00",
+   "checked_at": "2026-12-01T21:34+00:00",
    "status": "no_careers_system_found",
    "vendor": null,
    "notes": [
@@ -2409,6 +2858,8 @@
    ],
    "rendering": "rendered ['https://loadmaster.ai/'], found 0 link(s); saw ['/stowai/', '/stackai/', '/jobai/', '/about-us/', '/blog/', '/contact/']",
    "careers_link": "https://www.loadmaster.ai/careers",
+   "vacancies_total": 0,
+   "vacancies_by_country": {},
    "nl_jobs": 0,
    "showing_old_data": false
   },

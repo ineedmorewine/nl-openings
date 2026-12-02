@@ -338,8 +338,7 @@
    "https://cjlogistics.com/werken-bij",
    "https://cjlogistics.com/vacatures",
    "https://cjlogistics.com/nl/vacatures",
-   "https://www.cjlogistics.com/en/page/about/cj-way",
-   "https://america.cjlogistics.com/careers"
+   "https://www.cjlogistics.com/en/page/about/cj-way"
   ],
   "reached_pages": [
    "https://cjlogistics.com/",
@@ -354,8 +353,7 @@
    "https://cjlogistics.com/careers/",
    "https://cjlogistics.com/werken-bij",
    "https://cjlogistics.com/vacatures",
-   "https://www.cjlogistics.com/en/page/about/cj-way",
-   "https://america.cjlogistics.com/careers"
+   "https://www.cjlogistics.com/en/page/about/cj-way"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -775,7 +773,8 @@
    "https://sf-express.com/werken-bij",
    "https://sf-express.com/vacatures",
    "https://sf-express.com/nl/vacatures",
-   "https://htm.sf-express.com/tw/en/talent_recruitment/"
+   "https://htm.sf-express.com/tw/en/talent_recruitment/",
+   "http://jobs.sf-express.com/"
   ],
   "reached_pages": [
    "https://www.sf-express.com/",
@@ -2830,7 +2829,8 @@
   ],
   "reached_pages": [
    "https://cet-logistics.com/",
-   "https://www.cet-logistics.com/"
+   "https://www.cet-logistics.com/",
+   "https://www.cet-logistics.com/en/carreiras"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -2914,15 +2914,11 @@
    "https://fairways.nl/",
    "https://www.fairways.nl/",
    "https://www.fairwayshipping.com/vacancies",
-   "http://www.fairways-logistics.com/",
-   "https://www.fairwayshipping.com/vacancies",
-   "https://www.fairwayshipping.com/vacancies/operator-waterklerk"
+   "http://www.fairways-logistics.com/"
   ],
   "reached_pages": [
    "https://www.fairwayshipping.com/vacancies",
-   "http://www.fairways-logistics.com/",
-   "https://www.fairwayshipping.com/vacancies",
-   "https://www.fairwayshipping.com/vacancies/operator-waterklerk"
+   "http://www.fairways-logistics.com/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -5352,46 +5348,6 @@
   ],
   "checked_at": "2026-12-01"
  },
- "wwl-als": {
-  "source": null,
-  "vendor": null,
-  "checked_pages": [
-   "https://rotterdamtransport.com/",
-   "https://www.rotterdamtransport.com/",
-   "https://www.rotterdamtransport.com/careers",
-   "https://www.rotterdamtransport.com/en/careers",
-   "https://www.rotterdamtransport.com/careers/",
-   "https://www.rotterdamtransport.com/nl/werken-bij",
-   "https://www.rotterdamtransport.com/werken-bij",
-   "https://www.rotterdamtransport.com/vacatures",
-   "https://www.rotterdamtransport.com/nl/vacatures",
-   "https://www.rotterdamtransport.com/jobs",
-   "https://www.rotterdamtransport.com/en/jobs",
-   "https://www.rotterdamtransport.com/career",
-   "https://www.rotterdamtransport.com/en/career",
-   "https://rotterdamtransport.com/careers",
-   "https://rotterdamtransport.com/en/careers",
-   "https://rotterdamtransport.com/careers/",
-   "https://rotterdamtransport.com/nl/werken-bij",
-   "https://rotterdamtransport.com/werken-bij",
-   "https://rotterdamtransport.com/vacatures",
-   "https://rotterdamtransport.com/nl/vacatures"
-  ],
-  "reached_pages": [
-   "https://rotterdamtransport.com/",
-   "https://www.rotterdamtransport.com/"
-  ],
-  "reason": "no_careers_system_found",
-  "notes": [
-   "https://www.rotterdamtransport.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/careers",
-   "https://www.rotterdamtransport.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/en/careers",
-   "https://www.rotterdamtransport.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/careers/",
-   "https://www.rotterdamtransport.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/nl/werken-bij",
-   "https://www.rotterdamtransport.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/werken-bij",
-   "https://www.rotterdamtransport.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/vacatures"
-  ],
-  "checked_at": "2026-12-01"
- },
  "euro-senko": {
   "source": null,
   "vendor": null,
@@ -5727,17 +5683,16 @@
    "https://dimerco.com/nl/vacatures"
   ],
   "reached_pages": [
-   "https://dimerco.com/",
-   "https://www.dimerco.com/"
+   "https://dimerco.com/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
+   "https://www.dimerco.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/",
    "https://dimerco.com/careers/ -> HTTPError: 403 Client Error: Forbidden for url: https://dimerco.com/careers/",
    "https://www.dimerco.com/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/careers",
    "https://www.dimerco.com/en/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/en/careers",
    "https://www.dimerco.com/careers/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/careers/",
-   "https://www.dimerco.com/nl/werken-bij -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/nl/werken-bij",
-   "https://www.dimerco.com/werken-bij -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/werken-bij"
+   "https://www.dimerco.com/nl/werken-bij -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/nl/werken-bij"
   ],
   "checked_at": "2026-12-01"
  },
@@ -5797,6 +5752,66 @@
    "https://lit.de/",
    "https://www.lit.de/",
    "https://www.jobs.lit.de/jobs/39367646/Initiativbewerbung/"
+  ],
+  "reason": "found",
+  "notes": [],
+  "checked_at": "2026-12-01"
+ },
+ "ns-transport": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://nstransportation.com/",
+   "https://www.nstransportation.com/",
+   "https://www.nstransportation.com/careers",
+   "https://www.nstransportation.com/en/careers",
+   "https://www.nstransportation.com/careers/",
+   "https://www.nstransportation.com/nl/werken-bij",
+   "https://www.nstransportation.com/werken-bij",
+   "https://www.nstransportation.com/vacatures",
+   "https://www.nstransportation.com/nl/vacatures",
+   "https://www.nstransportation.com/jobs",
+   "https://www.nstransportation.com/en/jobs",
+   "https://www.nstransportation.com/career",
+   "https://www.nstransportation.com/en/career",
+   "https://nstransportation.com/careers",
+   "https://nstransportation.com/en/careers",
+   "https://nstransportation.com/careers/",
+   "https://nstransportation.com/nl/werken-bij",
+   "https://nstransportation.com/werken-bij",
+   "https://nstransportation.com/vacatures",
+   "https://nstransportation.com/nl/vacatures"
+  ],
+  "reached_pages": [
+   "https://nstransportation.com/",
+   "https://www.nstransportation.com/"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://www.nstransportation.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/careers",
+   "https://www.nstransportation.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/en/careers",
+   "https://www.nstransportation.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/careers/",
+   "https://www.nstransportation.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/nl/werken-bij",
+   "https://www.nstransportation.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/werken-bij",
+   "https://www.nstransportation.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://nstransportation.com/vacatures"
+  ],
+  "checked_at": "2026-12-01"
+ },
+ "freight-international-holding": {
+  "source": {
+   "type": "careerpage",
+   "url": "https://cyberfreight.nl/vacatures/"
+  },
+  "vendor": null,
+  "checked_pages": [
+   "https://cyberfreight.nl/",
+   "https://www.cyberfreight.nl/",
+   "https://cyberfreight.nl/vacatures/"
+  ],
+  "reached_pages": [
+   "https://cyberfreight.nl/",
+   "https://www.cyberfreight.nl/",
+   "https://cyberfreight.nl/vacatures/"
   ],
   "reason": "found",
   "notes": [],
