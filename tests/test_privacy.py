@@ -187,3 +187,52 @@ class SourceStatisticsMeanWhatTheySay(unittest.TestCase):
         self.assertIn('entry["vacancies_total"]', source)
         self.assertIn('entry["vacancies_by_country"]', source)
         self.assertIn("def _by_country", source)
+
+
+class CorrectionsReachEveryPublishedRecord(unittest.TestCase):
+    """A run reads about half the employers, so the published file was a
+    mixture of shapes: 635 vacancies carried the country field while 975
+    carried forward from older runs still held 2,163 profile descriptors."""
+
+    def carried_forward(self):
+        return [{
+            "id": "old:1", "company_id": "x", "title": "Transport Planner",
+            "url": "https://x/1", "location": "Venlo, NL",
+            "match": {"score": 70, "location_note": "elsewhere in the Netherlands",
+                      "responsibilities": [
+                          {"id": "ftl_ltl", "label": "FTL", "ad": "you plan loads",
+                           "cv": "Weekly FTL shipments for contracted Dutch accounts"}]},
+        }, {
+            "id": "old:2", "company_id": "y", "title": "Disponent",
+            "url": "https://y/2", "location": "Bremen",
+            "match": {"score": 60, "country": "DE",
+                      "location_note": "elsewhere in the Netherlands",
+                      "responsibilities": []},
+        }, {
+            "id": "old:3", "company_id": "z", "title": "Forwarder",
+            "url": "https://z/3", "location": "",
+            "match": {"score": 50, "responsibilities": []},
+        }]
+
+    def test_profile_descriptors_are_stripped_from_carried_records(self):
+        from collector.run import bring_up_to_date
+        for job in bring_up_to_date(self.carried_forward()):
+            for item in job["match"].get("responsibilities") or []:
+                self.assertNotIn("cv", item)
+
+    def test_a_carried_record_gains_its_country(self):
+        from collector.run import bring_up_to_date
+        jobs = {j["id"]: j for j in bring_up_to_date(self.carried_forward())}
+        self.assertEqual(jobs["old:1"]["match"]["country"], "NL")
+        self.assertEqual(jobs["old:3"]["match"]["country"], "UNKNOWN")
+        self.assertIn("country_from", jobs["old:1"]["match"])
+
+    def test_a_german_record_loses_a_dutch_location_note(self):
+        from collector.run import bring_up_to_date
+        jobs = {j["id"]: j for j in bring_up_to_date(self.carried_forward())}
+        self.assertNotIn("Netherlands", jobs["old:2"]["match"]["location_note"])
+
+    def test_the_obsolete_source_field_is_no_longer_written(self):
+        source = (REPO / "collector" / "run.py").read_text()
+        self.assertNotIn('entry["nl_jobs"] =', source)
+        self.assertIn('entry.pop("nl_jobs", None)', source)

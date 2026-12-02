@@ -685,7 +685,6 @@ def main(argv=None):
             all_jobs.extend(kept)
             entry["vacancies_total"] = len(kept)
             entry["vacancies_by_country"] = _by_country(kept)
-            entry["nl_jobs"] = len(kept)  # retained for one release
             entry["showing_old_data"] = bool(kept)
         else:
             first_success = not before.get("last_success")
@@ -696,7 +695,6 @@ def main(argv=None):
             all_jobs.extend(jobs)
             entry["vacancies_total"] = len(jobs)
             entry["vacancies_by_country"] = _by_country(jobs)
-            entry["nl_jobs"] = len(jobs)  # retained for one release
             entry["last_success"] = today
             if not jobs and not company.get("source"):
                 # A guessed careers system that finds nothing may simply be the
@@ -722,6 +720,33 @@ def main(argv=None):
     publish(all_jobs, sources, discovery_cache, kept_descriptions, companies,
             filters, now, today)
     PARTIAL_FILE.unlink(missing_ok=True)
+
+
+def bring_up_to_date(jobs):
+    """Put every published record in the current shape, not only today's.
+
+    A run reads about half the employers, so the published file was a mixture:
+    635 vacancies carried the country field while 975 carried forward from
+    older runs still had the old shape, with 2,163 of her profile descriptors
+    among them. A correction that only reaches the employers read today is not
+    a correction to the published data.
+    """
+    for job in jobs:
+        match = job.get("match")
+        if not isinstance(match, dict):
+            continue
+        for item in match.get("responsibilities") or []:
+            item.pop("cv", None)
+        if not match.get("country"):
+            where = location_status(job.get("location") or "")
+            match["country"] = {"nl": "NL", "de": "DE"}.get(where, "UNKNOWN")
+            match["country_from"] = (
+                "the location stated on the vacancy" if where in ("nl", "de")
+                else "no usable location, so the country is not established")
+        if "Netherlands" in str(match.get("location_note") or "") \
+                and match["country"] == "DE":
+            match["location_note"] = "elsewhere in Germany"
+    return jobs
 
 
 def one_record_per_vacancy(jobs):
@@ -765,7 +790,7 @@ def publish(all_jobs, sources, discovery_cache, kept_descriptions, companies,
             filters, now, today):
     """Write every file the site reads. Called by a finished collection, or by
     --assemble over what a killed one managed to collect."""
-    all_jobs = one_record_per_vacancy(all_jobs)
+    all_jobs = bring_up_to_date(one_record_per_vacancy(all_jobs))
     all_jobs.sort(key=lambda j: (j.get("posted_at") or j["first_seen"], j["first_seen"]), reverse=True)
     # Vacancies she submitted by hand, kept unless the employer's own careers
     # page has since produced the same posting.
@@ -773,6 +798,11 @@ def publish(all_jobs, sources, discovery_cache, kept_descriptions, companies,
         all_jobs, load_json(MANUAL_FILE, {"vacancies": []})["vacancies"])
 
     save_json(JOBS_FILE, {"generated_at": now, "jobs": all_jobs})
+    for entry in sources:
+        # A carried-forward entry keeps whatever it was written with, so the
+        # obsolete field has to be removed here as well as stopped at source.
+        entry.pop("nl_jobs", None)
+        entry.setdefault("vacancies_total", 0)
     save_json(SOURCES_FILE, {"generated_at": now, "sources": sources})
     save_json(DISCOVERY_FILE, discovery_cache)
     # Only the advertisements still open are worth keeping text for.
@@ -785,6 +815,15 @@ def publish(all_jobs, sources, discovery_cache, kept_descriptions, companies,
     was = {item["id"]: item for item in
            load_json(DIRECTORY_FILE, {"companies": []}).get("companies", [])}
     entries = {entry["id"]: entry for entry in sources}
+    # Counted from the vacancies actually published, so the directory and the
+    # jobs file cannot disagree. They differed by 55, the duplicates the jobs
+    # file had already dropped.
+    published_per_company = {}
+    for job in all_jobs:
+        cid = job.get("company_id")
+        published_per_company[cid] = published_per_company.get(cid, 0) + 1
+    for entry in sources:
+        entry["vacancies_total"] = published_per_company.get(entry["id"], 0)
     directory_rows = []
     for company in companies:
         entry = entries.get(company["id"], {})

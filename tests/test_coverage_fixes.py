@@ -266,7 +266,7 @@ class SecondOpinionOnZero(unittest.TestCase):
                   '<a href="/job/Venlo-Rail-Coordinator/12346/">Rail Coordinator Venlo</a>')
         source, jobs = self.collect(markup)
         self.assertEqual(source["status"], "ok")
-        self.assertEqual(source["nl_jobs"], 2)
+        self.assertEqual(source["vacancies_total"], 2)
         self.assertEqual(source["method"], "recruitee+careerpage")
         self.assertEqual(sorted(j["title"] for j in jobs),
                          ["Rail Coordinator Venlo", "Transport Planner Rotterdam"])
@@ -274,7 +274,7 @@ class SecondOpinionOnZero(unittest.TestCase):
     def test_a_company_with_genuinely_nothing_open_still_reports_zero(self):
         source, jobs = self.collect("<p>Geen vacatures op dit moment.</p>")
         self.assertEqual(source["status"], "ok")
-        self.assertEqual(source["nl_jobs"], 0)
+        self.assertEqual(source["vacancies_total"], 0)
         self.assertEqual(source["method"], "recruitee")
         self.assertEqual(jobs, [])
 
