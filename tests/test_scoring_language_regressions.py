@@ -117,6 +117,69 @@ class ExperienceNumberRegression(unittest.TestCase):
         self.assertNotIn("a level above her", result["seniority_note"])
 
 
+
+class ScoringAuditRegression(unittest.TestCase):
+    def test_six_non_overlapping_components_sum_to_one_hundred(self):
+        from collector.scoring import WEIGHTS
+        self.assertEqual(
+            WEIGHTS,
+            {
+                "direct": 45,
+                "transferable": 15,
+                "experience": 15,
+                "systems": 10,
+                "industry": 10,
+                "education": 5,
+            },
+        )
+        self.assertEqual(sum(WEIGHTS.values()), 100)
+
+    def test_component_total_plus_adjustments_equals_final_score(self):
+        from collector.scoring import score_vacancy
+
+        description = (
+            "You plan daily FTL and LTL road shipments for international customers. "
+            "You source carrier capacity, negotiate transport rates, monitor shipments "
+            "from collection through delivery, resolve delays, communicate with carriers "
+            "and customers, work in a TMS, review KPIs and check transport documents."
+        )
+        found = score_vacancy(
+            "Teamlead Charter",
+            description,
+            {"id": "forwarder", "name": "Forwarder", "group": "forwarders"},
+            "nl",
+        )
+        self.assertAlmostEqual(sum(found["parts"].values()), found["base_score"], places=1)
+        self.assertEqual(
+            found["score"],
+            found["base_score"] + sum(item["delta"] for item in found["score_adjustments"]),
+        )
+        self.assertLessEqual(found["score"], 62)
+        self.assertTrue(any(
+            item["reason"] == "management-role ceiling"
+            for item in found["score_adjustments"]
+        ))
+
+    def test_title_only_floor_and_cap_are_reported_as_adjustments(self):
+        from collector.scoring import score_vacancy
+
+        found = score_vacancy(
+            "Transport Planner",
+            "",
+            {"id": "forwarder", "name": "Forwarder", "group": "forwarders"},
+            "nl",
+        )
+        self.assertEqual(found["confidence"], "title_only")
+        self.assertTrue(found["score_adjustments"])
+        self.assertEqual(
+            found["score"],
+            found["base_score"] + sum(item["delta"] for item in found["score_adjustments"]),
+        )
+        self.assertLessEqual(found["score"], 45)
+
+
+
+
 class StoredAssessmentRegression(unittest.TestCase):
     COMPANY = {
         "id": "sample-forwarder",
