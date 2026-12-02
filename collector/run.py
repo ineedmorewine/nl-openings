@@ -808,14 +808,81 @@ def one_record_per_vacancy(jobs):
     return kept
 
 
+def refresh_stored_assessments(jobs, kept_descriptions, companies):
+    """Re-score every carried-forward vacancy when assessment rules change.
+
+    Collection only reads a subset of employers per run. Previously, postings
+    belonging to companies not reached on that run retained their old score
+    indefinitely, even though their descriptions were already stored privately.
+    This pass updates every published vacancy from that private text store.
+    Where no description survives, it replaces a stale score with an honest
+    provisional title-only assessment rather than presenting an old score as
+    current.
+    """
+    by_id = {company["id"]: company for company in companies}
+    refreshed = {"from_saved_description": 0, "title_only_fallback": 0, "already_current": 0}
+
+    for job in jobs:
+        if job.get("company_id") == "manual":
+            # Manual submissions are rebuilt from the private inbox before
+            # publish(), using the current assessment functions.
+            continue
+        match = job.get("match") or {}
+        if match.get("rules") == ASSESSMENT_RULES:
+            refreshed["already_current"] += 1
+            continue
+
+        company = by_id.get(job.get("company_id")) or {
+            "name": job.get("company") or job.get("company_id") or "",
+            "group": match.get("employer_group"),
+        }
+        stated = location_status(job.get("location") or "")
+        if stated in ("nl", "de"):
+            country = stated
+        else:
+            saved_country = str(job.get("country") or match.get("country") or "").lower()
+            company_country = str(company.get("country") or "").lower()
+            country = (saved_country if saved_country in ("nl", "de")
+                       else company_country if company_country in ("nl", "de")
+                       else "unknown")
+
+        description = kept_descriptions.get(job.get("id")) or ""
+        if description:
+            job["match"] = assess(job.get("title") or "", description, company, country)
+            job["labels"] = language_labels(description)
+            job["labels_checked"] = job["labels"] is not None
+            job["country"] = job["match"].get("country", "UNKNOWN")
+            refreshed["from_saved_description"] += 1
+        else:
+            # Never keep a high-confidence score from an obsolete ruleset when
+            # the text needed to reproduce it is no longer available.
+            job["match"] = assess(job.get("title") or "", "", company, country)
+            job["labels"] = None
+            job["labels_checked"] = False
+            job["country"] = job["match"].get("country", "UNKNOWN")
+            refreshed["title_only_fallback"] += 1
+
+    return refreshed
+
+
 def publish(all_jobs, sources, discovery_cache, kept_descriptions, companies,
             filters, now, today):
     """Write every file the site reads. Called by a finished collection, or by
     --assemble over what a killed one managed to collect."""
-    all_jobs = bring_up_to_date(one_record_per_vacancy(all_jobs))
+    all_jobs = bring_up_to_date(all_jobs)
+    refreshed = refresh_stored_assessments(all_jobs, kept_descriptions, companies)
+    print("Assessment refresh: "
+          f"{refreshed['from_saved_description']} from saved descriptions, "
+          f"{refreshed['title_only_fallback']} title-only fallbacks, "
+          f"{refreshed['already_current']} already current.", flush=True)
+    # Deduplicate only after scores are current: shared portals can publish the
+    # same vacancy under more than one employer record.
+    all_jobs = one_record_per_vacancy(all_jobs)
+    all_jobs = bring_up_to_date(all_jobs)
     all_jobs.sort(key=lambda j: (j.get("posted_at") or j["first_seen"], j["first_seen"]), reverse=True)
     # Vacancies she submitted by hand, kept unless the employer's own careers
-    # page has since produced the same posting.
+    # page has since produced the same posting. They are rebuilt from the private
+    # inbox on every run and already carry today's assessment rules.
     all_jobs = manual.merge(
         all_jobs, load_json(MANUAL_FILE, {"vacancies": []})["vacancies"])
 
