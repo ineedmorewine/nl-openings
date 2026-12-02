@@ -521,7 +521,9 @@ def compatibility(description, country):
     elif "borderline" in checks:
         verdict = "borderline"
         why = "one or more required language levels are borderline"
-    elif "not_stated" in checks:
+    elif local_verdict == "not_stated":
+        # A separate language being optional or met does not prove that the
+        # country's own working language is unnecessary.
         verdict = "not_stated"
         why = COMPATIBILITY[verdict]
     else:
