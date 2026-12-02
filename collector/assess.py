@@ -11,6 +11,7 @@ the matched responsibilities with the sentence that matched, and the language
 and sponsorship evidence.
 """
 import hashlib
+import inspect
 import json
 
 from . import language, profile, requirements, scoring, sponsorship
@@ -62,8 +63,21 @@ def _rules_fingerprint():
         "levels": language.VERDICTS,
         "candidate_levels": language.HER_LEVELS,
     }
+    # Data constants are not enough: a parser bug fix can change the verdict
+    # without changing its regex list. Include the implementation of every
+    # decision function so algorithm changes necessarily invalidate old rows.
+    decision_functions = [
+        scoring.score_vacancy, scoring.matched_responsibilities,
+        scoring._seniority, scoring._systems, scoring._education,
+        language.classify, language.classify_level, language.requirements,
+        language.compatibility, candidate.language, candidate.system,
+        candidate.degree, candidate.experience, requirements.read,
+        requirements._judge, requirements.blockers, requirements.gaps,
+        sponsorship.vacancy_status, sponsorship.employer_status,
+    ]
+    implementations = [inspect.getsource(function) for function in decision_functions]
     parts = [profile_rules, scoring_rules, candidate_profile,
-             requirement_patterns, language_rules,
+             requirement_patterns, language_rules, implementations,
              sorted(sponsorship.EMPLOYER_STATES.items())]
     blob = json.dumps(parts, sort_keys=True, default=str).encode("utf-8")
     return "r" + hashlib.sha256(blob).hexdigest()[:10]
