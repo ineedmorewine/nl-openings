@@ -137,7 +137,7 @@ def assess(title, description, company, country=None):
     speech = language.classify(description, written_in_dutch=False, country=language_country)
     fit = language.compatibility(description, language_country)
     permit = sponsorship.vacancy_status(description)
-    employer = sponsorship.employer_status(company or {}, country)
+    employer = sponsorship.employer_status(company or {}, where)
 
     # What the vacancy demands, judged against what she has. Separate from the
     # score on purpose: a person can be able to do a job and still fail a
