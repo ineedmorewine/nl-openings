@@ -1,18 +1,18 @@
 """Score a vacancy against her experience, and show the working.
 
-Out of 100, from six parts:
+Out of 100, from six non-overlapping parts:
 
-    responsibility overlap        35
-    logistics sector relevance    20
+    direct transport duties       45
+    transferable duties           15
     experience and seniority      15
-    customer, carrier, accounts   15
-    systems, documents, reporting 10
-    location and arrangement       5
+    systems she has used           10
+    industry relevance              10
+    education                        5
 
-Every point is traceable: each matched responsibility carries the sentence from
-the advertisement that matched and the line of her CV that backs it. A vacancy
-is never rejected for one missing requirement, and the score says nothing about
-language or visas, which are judged separately and on their own terms.
+Each responsibility is assigned to one duty component only. Systems and
+education are judged against the candidate's recorded profile, not inferred
+from words that happen to appear in an advertisement. Language, work
+authorisation and application feasibility are assessed separately.
 """
 import re
 
