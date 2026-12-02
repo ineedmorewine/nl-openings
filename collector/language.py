@@ -189,45 +189,98 @@ def _find(text, rules):
     return None, ""
 
 
-def classify(description, written_in_dutch=False):
-    """What this advertisement asks for, the sentence proving it, and whether it blocks her.
+def classify(description, written_in_dutch=False, country="nl"):
+    """One canonical language reading for the vacancy's own country.
 
-    'gap' is true only where the demand is above her level: Dutch B2 or higher,
-    Dutch required without a level, or German required. Dutch B1 is within reach
-    of A2 to B1 and is not counted as a gap.
+    This compatibility assessment is the source for both the visible labels
+    and the Open to you filter. The advert's language, what it requires, what
+    it prefers, and whether the candidate meets it are not interchangeable.
     """
-    if not description:
-        return {"dutch": "dutch_unclear", "dutch_text": MEANING["dutch_unclear"][0],
-                "evidence": "", "german": None, "english": None, "gap": False, "read": False}
+    if not (description or "").strip():
+        return {
+            "dutch": "dutch_unclear", "dutch_text": MEANING["dutch_unclear"][0],
+            "evidence": "", "german": None, "english": None, "gap": False,
+            "english_friendly": None, "read": False, "local_language": country,
+            "compatibility": "unreadable", "compatibility_text": COMPATIBILITY["unreadable"],
+        }
 
-    text = fold(description)
-    dutch, evidence = _find(text, DUTCH_RULES)
-    german, german_evidence = _find(text, GERMAN_RULES)
-    other, other_evidence = _find(text, OTHER_LANGUAGE_RULES)
-    english, english_evidence = _find(text, ENGLISH_RULES)
+    fit = compatibility(description, country)
+    asked = fit.get("requirements") or {}
+    local = asked.get("local_language", "dutch")
+    evidence_map = asked.get("evidence") or {}
 
-    if dutch is None:
-        # Written in Dutch and silent about language: the office very probably
-        # runs in Dutch, but the advertisement does not say so, so neither do we.
-        dutch = "dutch_unclear"
-        evidence = ""
+    def local_state(language_name):
+        if asked.get("conflicting"):
+            return f"{language_name}_mandatory"
+        if asked.get("mandatory"):
+            level = asked.get("level_demanded")
+            return f"{language_name}_{level.lower()}" if level else f"{language_name}_mandatory"
+        if asked.get("explicitly_not_required"):
+            return f"{language_name}_not_required"
+        if asked.get("preferred"):
+            return f"{language_name}_preferred"
+        return f"{language_name}_unclear"
 
-    gap = MEANING[dutch][1] or (german == "german_mandatory") or bool(other)
+    local_state_name = local_state(local)
+    local_evidence = (asked.get("mandatory_evidence")
+                      or asked.get("preferred_evidence")
+                      or asked.get("not_required_evidence") or "")
+
+    # Keep any explicit requirement for the other local language visible too.
+    dutch = local_state_name if local == "dutch" else "dutch_unclear"
+    german = local_state_name if local == "german" else None
+    if local == "dutch" and any(k.startswith("german_") for k in evidence_map):
+        german = next(k for k in evidence_map if k.startswith("german_"))
+    if local == "german" and any(k.startswith("dutch_") for k in evidence_map):
+        dutch = next(k for k in evidence_map if k.startswith("dutch_"))
+
+    english = "english_workplace" if asked.get("english_is_the_workplace_language") else None
+    other = "other_language" if asked.get("another_language_required") else None
+    gap = fit.get("verdict") == "gap"
+    compatible = fit.get("verdict") == "compatible"
+
+    if local == "dutch":
+        dutch_text = {
+            "dutch_not_required": MEANING["dutch_not_required"][0],
+            "dutch_preferred": MEANING["dutch_preferred"][0],
+            "dutch_a2": MEANING["dutch_a2"][0],
+            "dutch_b1": MEANING["dutch_b1"][0],
+            "dutch_b2": MEANING["dutch_b2"][0],
+            "dutch_c1": MEANING["dutch_c1"][0],
+            "dutch_mandatory": MEANING["dutch_mandatory"][0],
+            "dutch_unclear": MEANING["dutch_unclear"][0],
+        }.get(dutch, MEANING["dutch_unclear"][0])
+        language_evidence = local_evidence
+    else:
+        dutch_text = MEANING.get(dutch, (MEANING["dutch_unclear"][0], False))[0]
+        language_evidence = local_evidence
+
+    german_evidence = evidence_map.get(german, "") if german else ""
+    english_evidence = evidence_map.get("english_workplace", "")
+    other_evidence = evidence_map.get("other_language", "")
+
     return {
         "dutch": dutch,
-        "dutch_text": MEANING[dutch][0],
-        "evidence": evidence,
+        "dutch_text": dutch_text,
+        "evidence": language_evidence,
         "german": german,
-        "german_text": MEANING[german][0] if german else None,
+        "german_text": MEANING[german][0] if german in MEANING else None,
         "german_evidence": german_evidence,
         "english": english,
         "english_evidence": english_evidence,
         "other": other,
-        "other_text": MEANING[other][0] if other else None,
+        "other_text": MEANING[other][0] if other in MEANING else None,
         "other_evidence": other_evidence,
         "written_in_dutch": bool(written_in_dutch),
         "gap": gap,
+        "english_friendly": True if compatible else False if gap or fit.get("verdict") == "borderline" else None,
         "read": True,
+        "local_language": local,
+        "compatibility": fit.get("verdict"),
+        "compatibility_text": fit.get("why"),
+        "requirements": asked,
+        "ad_language": fit.get("ad_language"),
+        "her_levels": fit.get("her_levels", {}),
     }
 
 
