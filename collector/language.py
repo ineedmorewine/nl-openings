@@ -155,6 +155,7 @@ CLASSES = {
     "dutch_high": "Dutch B2 or higher required, a confirmed gap",
     "dutch_a2": "Dutch A2 required",
     "dutch_unclear": "Dutch not mentioned, requirement unclear",
+    "german_high": "German B2 or higher required",
     "german_a2": "German A2 required",
     "german_b1": "German B1 required",
     "german_b2": "German B2 required",
@@ -162,6 +163,7 @@ CLASSES = {
     "german_preferred": "German preferred, not required",
     "german_mandatory": "German required, level unstated",
     "german_not_required": "German not required",
+    "german_unclear": "German not mentioned, requirement unclear",
     "german_unclear": "German not mentioned, requirement unclear",
     "unreadable": "No description available, cannot assess",
 }
