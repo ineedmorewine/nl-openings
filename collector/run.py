@@ -734,6 +734,11 @@ def bring_up_to_date(jobs):
     for job in jobs:
         match = job.get("match")
         if not isinstance(match, dict):
+            # Never assessed, usually a listing artefact such as a "Send CV"
+            # link. It still has to say which country it is in, or the answer
+            # is silence rather than UNKNOWN.
+            where = location_status(job.get("location") or "")
+            job["country"] = {"nl": "NL", "de": "DE"}.get(where, "UNKNOWN")
             continue
         for item in match.get("responsibilities") or []:
             item.pop("cv", None)
@@ -746,6 +751,7 @@ def bring_up_to_date(jobs):
         if "Netherlands" in str(match.get("location_note") or "") \
                 and match["country"] == "DE":
             match["location_note"] = "elsewhere in Germany"
+        job["country"] = match["country"]
     return jobs
 
 
@@ -798,11 +804,18 @@ def publish(all_jobs, sources, discovery_cache, kept_descriptions, companies,
         all_jobs, load_json(MANUAL_FILE, {"vacancies": []})["vacancies"])
 
     save_json(JOBS_FILE, {"generated_at": now, "jobs": all_jobs})
+    # Counted from the vacancies actually published, before sources.json is
+    # written. Setting these afterwards is why L.I.T. published 100 vacancies
+    # and its source record said nought.
+    published_per_company = {}
+    for job in all_jobs:
+        cid = job.get("company_id")
+        published_per_company[cid] = published_per_company.get(cid, 0) + 1
     for entry in sources:
         # A carried-forward entry keeps whatever it was written with, so the
         # obsolete field has to be removed here as well as stopped at source.
         entry.pop("nl_jobs", None)
-        entry.setdefault("vacancies_total", 0)
+        entry["vacancies_total"] = published_per_company.get(entry["id"], 0)
     save_json(SOURCES_FILE, {"generated_at": now, "sources": sources})
     save_json(DISCOVERY_FILE, discovery_cache)
     # Only the advertisements still open are worth keeping text for.
@@ -815,15 +828,6 @@ def publish(all_jobs, sources, discovery_cache, kept_descriptions, companies,
     was = {item["id"]: item for item in
            load_json(DIRECTORY_FILE, {"companies": []}).get("companies", [])}
     entries = {entry["id"]: entry for entry in sources}
-    # Counted from the vacancies actually published, so the directory and the
-    # jobs file cannot disagree. They differed by 55, the duplicates the jobs
-    # file had already dropped.
-    published_per_company = {}
-    for job in all_jobs:
-        cid = job.get("company_id")
-        published_per_company[cid] = published_per_company.get(cid, 0) + 1
-    for entry in sources:
-        entry["vacancies_total"] = published_per_company.get(entry["id"], 0)
     directory_rows = []
     for company in companies:
         entry = entries.get(company["id"], {})

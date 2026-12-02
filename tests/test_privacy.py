@@ -236,3 +236,34 @@ class CorrectionsReachEveryPublishedRecord(unittest.TestCase):
         source = (REPO / "collector" / "run.py").read_text()
         self.assertNotIn('entry["nl_jobs"] =', source)
         self.assertIn('entry.pop("nl_jobs", None)', source)
+
+
+class EveryRecordSaysWhichCountryEvenUnassessed(unittest.TestCase):
+    """17 published records had no country at all: listing artefacts such as a
+    "Send CV" link, which were never assessed and so had no match block."""
+
+    def test_an_unassessed_record_still_names_its_country(self):
+        from collector.run import bring_up_to_date
+        jobs = bring_up_to_date([
+            {"id": "a", "company_id": "x", "title": "Send CV", "location": "",
+             "url": "https://x/apply", "match": None},
+            {"id": "b", "company_id": "y", "title": "Send CV",
+             "location": "Rotterdam", "url": "https://y/apply", "match": None},
+        ])
+        self.assertEqual(jobs[0]["country"], "UNKNOWN")
+        self.assertEqual(jobs[1]["country"], "NL")
+
+    def test_an_assessed_record_carries_the_country_on_the_record_too(self):
+        from collector.run import bring_up_to_date
+        job = bring_up_to_date([{
+            "id": "c", "company_id": "z", "title": "Disponent", "location": "Bremen",
+            "url": "https://z/1", "match": {"score": 60, "responsibilities": []}}])[0]
+        self.assertEqual(job["country"], "DE")
+        self.assertEqual(job["match"]["country"], "DE")
+
+    def test_source_counts_are_written_before_the_file_is_saved(self):
+        """L.I.T. published 100 vacancies while its source record said nought."""
+        source = (REPO / "collector" / "run.py").read_text()
+        counted = source.index("published_per_company = {}")
+        saved = source.index("save_json(SOURCES_FILE")
+        self.assertLess(counted, saved, "the counts must exist before the save")
