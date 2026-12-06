@@ -305,12 +305,15 @@ class PublicationIsRefusedIfItWouldExposeHer(unittest.TestCase):
         with self.assertRaises(audit.PublicationRefused):
             audit.must_be_publishable(report)
 
-    def test_a_verbatim_cv_quotation_refuses_publication(self):
+    def test_long_prose_that_is_not_in_the_advertisement_refuses_publication(self):
         from collector import audit
         job = self.job()
         job["match"]["note"] = "x" * 400  # prose far too long for a record
         report = audit.manifest([job], [], "1", "abc", "now")
-        self.assertEqual(report["privacy"]["verbatim_cv_quotations"], 1)
+        # Length raises the question; attribution answers it. With no
+        # advertisement to trace this to, it stays a suspect.
+        self.assertEqual(report["privacy"]["unattributed_prose"], 1)
+        self.assertEqual(report["privacy"]["unattributed_fields"], ["note"])
         with self.assertRaises(audit.PublicationRefused):
             audit.must_be_publishable(report)
 

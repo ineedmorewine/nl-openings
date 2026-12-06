@@ -413,17 +413,36 @@ def _find_every(text, rules):
         for pattern in patterns:
             hit = re.search(pattern, text)
             if hit:
-                out[name] = _sentence_around(text, hit.start())
+                out[name] = _sentence_around(text, hit.start(), hit.end())
                 break
     return out
 
 
-def _sentence_around(text, at):
-    """The sentence a match sits in, as the evidence for it."""
-    start = max(text.rfind(".", 0, at), text.rfind(";", 0, at)) + 1
-    end = min([x for x in (text.find(".", at), text.find(";", at)) if x != -1]
-              or [len(text)])
-    return text[start:end].strip()[:240]
+# How far either side of a match the evidence may reach. Advertisements arrive
+# flattened, with the list markup and most of the punctuation stripped, so
+# there is frequently no full stop for thousands of characters. Looking for the
+# sentence first therefore returned the whole block, cut at 240 characters,
+# with the matched words at the very end and a page of benefits in front of
+# them. Those windows were the 134 strings the privacy audit refused to publish
+# as "verbatim CV quotations" in run 47521922154, and they were advertisement
+# text throughout. The window is bounded first, and a sentence boundary is used
+# only when one falls inside it.
+WINDOW = 85
+EVIDENCE_LIMIT = 190
+
+
+def _sentence_around(text, at, until=None):
+    """The words around a match, as the evidence for it."""
+    until = at if until is None else until
+    left, right = max(0, at - WINDOW), min(len(text), until + WINDOW)
+    # A boundary inside the window makes for a tidier quotation. One outside it
+    # is not this sentence in any useful sense.
+    before = max(text.rfind(".", left, at), text.rfind(";", left, at))
+    if before != -1:
+        left = before + 1
+    after = min([x for x in (text.find(".", until, right),
+                             text.find(";", until, right)) if x != -1] or [right])
+    return text[left:after].strip()[:EVIDENCE_LIMIT]
 
 
 def requirements(description, country):

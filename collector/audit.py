@@ -8,7 +8,7 @@ anyone's word for them. It carries counts and nothing else: no advertisement
 text, no profile evidence, nothing about her.
 """
 
-from .text import canonical_url
+from .text import canonical_url, fold
 
 # Fields a published vacancy may carry. Anything else is a leak until proven
 # otherwise, which is why the audit counts them rather than ignoring them.
@@ -53,32 +53,65 @@ def _walk(value, key=None):
             yield from _walk(item, key)
 
 
-def privacy(jobs):
-    """What of hers, if anything, is about to be published."""
+def privacy(jobs, descriptions=None):
+    """What of hers, if anything, is about to be published.
+
+    Long prose is the signal this started from, because a CV bullet is long
+    prose. But so is a quotation from an advertisement, and the audit could not
+    tell them apart: its only test was the length of a string under a key it
+    did not recognise, and the count was reported as "verbatim CV quotations".
+    Run 47521922154 refused to publish 1,494 vacancies over 154 of them, and
+    every one was employer text held under a language-evidence key that the
+    allow-list had never been told about. An allow-list of field names fails
+    exactly when a new field appears, which is the moment it is needed.
+
+    So length only raises the question, and attribution answers it: prose that
+    occurs in the employer's own advertisement is the employer's, whatever key
+    it sits under. Anything long that cannot be found there is reported with
+    its field path and refuses the publication. `cv` fields and raw submission
+    text remain refusals on sight.
+    """
+    descriptions = descriptions or {}
     cv_fields = 0
-    quotations = 0
     raw_text = 0
-    for name, item in _walk(jobs):
-        if name == "cv":
-            cv_fields += 1
-        if name in ("description", "submitted_text"):
-            raw_text += 1
-        if (isinstance(item, str) and len(item) > PROSE_LIMIT
-                and name not in LONG_IS_FINE):
-            # Prose this long in a published record is not a title or a label.
-            quotations += 1
+    attributed = 0
+    unattributed = []
+    for job in jobs:
+        advertisement = fold(descriptions.get(job.get("id")) or "")
+        for name, item in _walk(job):
+            if name == "cv":
+                cv_fields += 1
+            if name in ("description", "submitted_text"):
+                raw_text += 1
+            if not isinstance(item, str) or len(item) <= PROSE_LIMIT:
+                continue
+            if name in LONG_IS_FINE:
+                continue
+            if advertisement and (item in advertisement or fold(item) in advertisement):
+                attributed += 1
+            else:
+                unattributed.append({"record": job.get("id"), "field": name,
+                                     "length": len(item)})
     unexpected = sorted({field for job in jobs for field in job
                          if field not in ALLOWED_JOB_FIELDS})
     return {
         "records_checked": len(jobs),
         "cv_fields": cv_fields,
-        "verbatim_cv_quotations": quotations,
+        # Long prose found word for word in the employer's own advertisement.
+        "employer_evidence": attributed,
+        # Long prose that could not be traced to the advertisement. This is
+        # what refuses a publication, and it names where it was found so the
+        # cause can be fixed rather than allow-listed.
+        "unattributed_prose": len(unattributed),
+        "unattributed_fields": sorted({item["field"] for item in unattributed}),
+        "unattributed_examples": unattributed[:10],
         "raw_submission_text": raw_text,
         "unexpected_fields": unexpected,
     }
 
 
-def manifest(jobs, sources, run_id, commit, generated_at):
+def manifest(jobs, sources, run_id, commit, generated_at, descriptions=None,
+             coverage=None):
     """Aggregate figures for the whole publication, all reconcilable."""
     by_country, missing, duplicates = {}, 0, 0
     seen = set()
@@ -106,6 +139,7 @@ def manifest(jobs, sources, run_id, commit, generated_at):
     return {
         "generated_at": generated_at,
         "collection_run": run_id,
+        "coverage": coverage or {},
         "commit": commit,
         "vacancy_records": len(jobs),
         "by_country": by_country,
@@ -117,7 +151,8 @@ def manifest(jobs, sources, run_id, commit, generated_at):
         "descriptions_read_by_source": {
             e["id"]: e.get("descriptions_read", 0) for e in sources
             if e.get("descriptions_read")},
-        "privacy": privacy(jobs),
+        "privacy": privacy(jobs, descriptions),
+        "publication_verified": None,
     }
 
 
@@ -131,8 +166,10 @@ def must_be_publishable(report):
     problems = []
     if checks["cv_fields"]:
         problems.append(f"{checks['cv_fields']} cv fields")
-    if checks["verbatim_cv_quotations"]:
-        problems.append(f"{checks['verbatim_cv_quotations']} verbatim CV quotations")
+    if checks.get("unattributed_prose"):
+        where = ", ".join(checks.get("unattributed_fields") or []) or "unknown fields"
+        problems.append(f"{checks['unattributed_prose']} long strings that are not in "
+                        f"the employer's advertisement ({where})")
     if checks["raw_submission_text"]:
         problems.append(f"{checks['raw_submission_text']} raw descriptions")
     if problems:

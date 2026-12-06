@@ -19,7 +19,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from .adapters import ADAPTERS, careerpage
-from . import audit, directory, expatboard, manual, searches
+from . import audit, directory, expatboard, language, manual, searches
 from .sponsorship import EMPLOYER_STATES
 from .discovery import career_links, detect_source, discover, find_domain, homepages
 from .render import BrowserUnavailable, PageRenderer
@@ -636,6 +636,14 @@ def main(argv=None):
         return
     previous_jobs = load_json(JOBS_FILE, {"jobs": []}).get("jobs", [])
     previous_sources = {s["id"]: s for s in load_json(SOURCES_FILE, {"sources": []}).get("sources", [])}
+    # What the last run reached, whether or not it managed to publish it. The
+    # order employers are read in comes from their checked_at, and that lived
+    # only in the published file: when publication was refused on 4 and 5
+    # December, every employer still read 2 December, so four consecutive runs
+    # re-read the same first 161 employers and never reached the last 71.
+    # Progress has to survive a failed publication, and the checkpoint is
+    # committed on every run, so it is the other half of this state.
+    previous_jobs, previous_sources = _with_checkpoint(previous_jobs, previous_sources)
     discovery_cache = load_json(DISCOVERY_FILE, {})
 
     previous_by_id = {job["id"]: job for job in previous_jobs}
@@ -730,6 +738,60 @@ def main(argv=None):
     PARTIAL_FILE.unlink(missing_ok=True)
 
 
+def _with_checkpoint(published_jobs, published_sources):
+    """The published state brought forward by anything newer in the checkpoint.
+
+    Per employer, not wholesale: the checkpoint is by definition incomplete, so
+    it may only contribute employers it actually reached more recently than the
+    published file did. An employer the checkpoint never got to keeps whatever
+    was published for it, which is what stops a partial collection from
+    standing in for a complete one.
+    """
+    held = load_json(PARTIAL_FILE, None)
+    if not isinstance(held, dict) or not held.get("sources"):
+        return published_jobs, published_sources
+
+    newer = set()
+    sources = dict(published_sources)
+    for entry in held["sources"]:
+        cid = entry.get("id")
+        if not cid or entry.get("status") in (None, "not_checked_yet"):
+            continue
+        was = (sources.get(cid) or {}).get("checked_at") or ""
+        if (entry.get("checked_at") or "") > was:
+            sources[cid] = entry
+            newer.add(cid)
+
+    if not newer:
+        return published_jobs, published_sources
+
+    jobs = [job for job in published_jobs if job.get("company_id") not in newer]
+    jobs.extend(job for job in held.get("jobs") or []
+                if job.get("company_id") in newer)
+    print(f"carrying {len(newer)} employers forward from the checkpoint, "
+          f"{len(jobs)} vacancies in hand", flush=True)
+    return jobs, sources
+
+
+def _trim_evidence(block):
+    """Bound every quotation inside one language block, at any depth.
+
+    The evidence sits three levels down in places
+    (requirements_evidence.evidence.dutch_mandatory), so this walks rather
+    than reaching for the keys it happens to know.
+    """
+    if isinstance(block, dict):
+        for key, value in list(block.items()):
+            if isinstance(value, str):
+                if len(value) > language.EVIDENCE_LIMIT:
+                    block[key] = value[:language.EVIDENCE_LIMIT].strip()
+            else:
+                _trim_evidence(value)
+    elif isinstance(block, list):
+        for item in block:
+            _trim_evidence(item)
+
+
 def bring_up_to_date(jobs):
     """Put every published record in the current shape, not only today's.
 
@@ -747,6 +809,20 @@ def bring_up_to_date(jobs):
     # collected today or carried over.
     jobs = [job for job in jobs
             if not careerpage.names_a_family_of_jobs(job.get("title") or "")]
+    # Language evidence from before the window was bounded. Those quotations
+    # ran to 240 characters because the advertisement had no full stop to end
+    # them, and a record carried forward keeps whatever it was given. The
+    # employer's text beyond the stored 4,000 characters cannot be attributed
+    # any more, so it cannot be published, and it is the quotation that is
+    # oversized rather than the record that is wrong. Confined to the language
+    # block, which language.py takes from the advertisement: a shortened
+    # quotation elsewhere could hide a leak instead of fixing one.
+    for job in jobs:
+        speech = (job.get("match") or {}).get("language")
+        if not isinstance(speech, dict):
+            continue
+        _trim_evidence(speech)
+
     for job in jobs:
         match = job.get("match")
         if not isinstance(match, dict):
@@ -888,13 +964,42 @@ def publish(all_jobs, sources, discovery_cache, kept_descriptions, companies,
 
     # Checked before anything is written. A publication that would expose her
     # is refused rather than reported afterwards.
-    report = audit.manifest(all_jobs, sources,
-                            os.environ.get("GITHUB_RUN_ID", "local"),
-                            os.environ.get("GITHUB_SHA", "")[:12], now)
+    run_id = os.environ.get("GITHUB_RUN_ID", "local")
+    # What this run actually covered, so a partial collection cannot be read as
+    # a complete one. The states come from the source records themselves.
+    coverage = {
+        "employers_configured": len(companies),
+        "employers_in_this_publication": len(sources),
+        "checked_in_this_run": sum(1 for e in sources if e.get("checked_at") == now),
+        "read_successfully": sum(1 for e in sources if e.get("status") == "ok"),
+        "unreachable": sum(1 for e in sources
+                           if e.get("status") in ("site_unreachable", "read_failed")),
+        "no_careers_system": sum(1 for e in sources
+                                 if e.get("status") == "no_careers_system_found"),
+        "showing_earlier_results": sum(1 for e in sources if e.get("showing_old_data")),
+        "never_yet_checked": sum(1 for e in sources
+                                 if e.get("status") == "not_checked_yet"),
+        "deferred_to_a_later_run": sum(
+            1 for e in sources
+            if e.get("checked_at") != now and e.get("status") not in
+            (None, "not_checked_yet")),
+    }
+    coverage["complete"] = (coverage["checked_in_this_run"]
+                            >= coverage["employers_configured"])
+
+    report = audit.manifest(all_jobs, sources, run_id,
+                            os.environ.get("GITHUB_SHA", "")[:12], now,
+                            kept_descriptions, coverage)
     audit.must_be_publishable(report)
     save_json(AUDIT_FILE, report)
 
-    save_json(JOBS_FILE, {"generated_at": now, "jobs": all_jobs})
+    # The run id travels with the data, so the workflow can check that what is
+    # being served came from the run that claims to have published it. Seven
+    # "Daily data update" commits carried only the checkpoint while the site
+    # went on serving 2 December, and every one of those runs reported its save
+    # step as a success.
+    save_json(JOBS_FILE, {"generated_at": now, "collection_run": run_id,
+                          "coverage": coverage, "jobs": all_jobs})
     # Counted from the vacancies actually published, before sources.json is
     # written. Setting these afterwards is why L.I.T. published 100 vacancies
     # and its source record said nought.

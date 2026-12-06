@@ -50,6 +50,15 @@ jobs:
         # The browser applies the same keyword rules and repairs older saved
         # copies of them; both were untested in this workflow until now.
         run: node --test tests/*.test.mjs
+      - name: Note what is published now
+        # The verification compares against this, so an incomplete collection
+        # cannot quietly replace a fuller publication.
+        id: before
+        run: |
+          count=$(python -c "import json;print(len(json.load(open('docs/data/jobs.json'))['jobs']))" 2>/dev/null || echo 0)
+          echo "vacancies=$count" >> "$GITHUB_OUTPUT"
+          echo "$count vacancies are published at the moment."
+
       - name: Collect
         # Bounded here as well as inside the collector. Three collections hung
         # inside a browser call that no in-process guard could interrupt, and
@@ -61,6 +70,17 @@ jobs:
       - name: Publish what was collected if the run was cut short
         if: failure()
         run: python -m collector.run --assemble
+      - name: Verify the publication
+        # A commit is not a publication. Seven runs committed the checkpoint
+        # alone while the site went on serving 2 December, and each one
+        # reported its save step as a success. This reads the published files
+        # back and fails the run when they did not come from it.
+        if: always()
+        run: |
+          python -m collector.verify \
+            --run-id "$GITHUB_RUN_ID" \
+            --was "${{ steps.before.outputs.vacancies }}"
+
       - name: Save results
         if: always()
         run: |
@@ -75,7 +95,14 @@ jobs:
             echo "Nothing changed."
             exit 0
           fi
-          git commit -m "Daily data update"
+          # The message says which run wrote it and whether the published
+          # vacancies moved, so the history stops reading as seven successful
+          # daily updates that published nothing.
+          if git diff --cached --name-only | grep -q "^docs/data/jobs.json$"; then
+            git commit -m "Publish collection $GITHUB_RUN_ID"
+          else
+            git commit -m "Checkpoint only, nothing published (run $GITHUB_RUN_ID)"
+          fi
           # The data files are rewritten in full every run, so on a clash the
           # freshly collected version is always the one to keep. Without this
           # the run collected for an hour and then failed to save.
