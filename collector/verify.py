@@ -93,7 +93,10 @@ def check(run_id=None, was=None):
 
     if not jobs:
         problems.append("no vacancies are published")
-    if was and len(jobs) < was * KEEP_AT_LEAST:
+    if was is None:
+        problems.append("the previous vacancy count was not supplied, so this "
+                        "publication cannot be checked for losing records")
+    elif len(jobs) < was * KEEP_AT_LEAST:
         problems.append(f"{len(jobs)} vacancies published against {was} before, "
                         f"a drop of {100 - round(100 * len(jobs) / was)}%: an "
                         "incomplete collection must not replace a fuller one")
@@ -108,10 +111,18 @@ def check(run_id=None, was=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run-id", help="the run that claims to have published")
-    parser.add_argument("--was", type=int, help="vacancies published before this run")
+    # An empty value, not an absent one: the workflow passes --was "" when the
+    # step that counts was skipped. Parsing that as an integer crashed the
+    # verifier, which failed for the wrong reason while the comparison it
+    # exists for never ran at all.
+    parser.add_argument("--was", default="", help="vacancies published before this run")
     args = parser.parse_args(argv)
 
-    problems, facts = check(args.run_id, args.was)
+    was = int(args.was) if str(args.was).strip().isdigit() else None
+    if str(args.was).strip() and was is None:
+        print(f"could not read {args.was!r} as a previous vacancy count", file=sys.stderr)
+        return 1
+    problems, facts = check(args.run_id, was)
     if facts:
         coverage = facts.get("coverage") or {}
         print(f"published: run {facts['run']} at {facts['generated_at']}, "

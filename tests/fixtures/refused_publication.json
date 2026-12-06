@@ -1,0 +1,181 @@
+{
+ "note": "Reconstructs the records run 47521922154 refused to publish: language evidence cut at 240 characters because the flattened advertisement had no full stop to end the sentence on. Frozen, because the live checkpoint is rewritten by every collection and tests that measured it broke the moment one ran.",
+ "jobs": [
+  {
+   "id": "fixture-employer:0",
+   "company_id": "fixture-employer",
+   "company": "Fixture Employer",
+   "country": "NL",
+   "title": "Transportplanner",
+   "url": "https://example.invalid/0",
+   "location": "Rotterdam",
+   "first_seen": "2026-12-05",
+   "last_seen": "2026-12-05",
+   "rules": "r0000000000",
+   "match": {
+    "score": 61,
+    "tier": 1,
+    "language": {
+     "read": true,
+     "level": "dutch_required",
+     "evidence": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+     "other_evidence": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+     "requirements_evidence": {
+      "evidence": {
+       "dutch_mandatory": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+       "dutch_preferred": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "fixture-employer:1",
+   "company_id": "fixture-employer",
+   "company": "Fixture Employer",
+   "country": "NL",
+   "title": "Transportplanner",
+   "url": "https://example.invalid/1",
+   "location": "Rotterdam",
+   "first_seen": "2026-12-05",
+   "last_seen": "2026-12-05",
+   "rules": "r0000000000",
+   "match": {
+    "score": 61,
+    "tier": 1,
+    "language": {
+     "read": true,
+     "level": "dutch_required",
+     "evidence": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+     "other_evidence": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+     "requirements_evidence": {
+      "evidence": {
+       "dutch_mandatory": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+       "dutch_preferred": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "fixture-employer:2",
+   "company_id": "fixture-employer",
+   "company": "Fixture Employer",
+   "country": "NL",
+   "title": "Transportplanner",
+   "url": "https://example.invalid/2",
+   "location": "Rotterdam",
+   "first_seen": "2026-12-05",
+   "last_seen": "2026-12-05",
+   "rules": "r0000000000",
+   "match": {
+    "score": 61,
+    "tier": 1,
+    "language": {
+     "read": true,
+     "level": "dutch_required",
+     "evidence": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+     "other_evidence": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+     "requirements_evidence": {
+      "evidence": {
+       "dutch_mandatory": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+       "dutch_preferred": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "fixture-employer:3",
+   "company_id": "fixture-employer",
+   "company": "Fixture Employer",
+   "country": "NL",
+   "title": "Transportplanner",
+   "url": "https://example.invalid/3",
+   "location": "Rotterdam",
+   "first_seen": "2026-12-05",
+   "last_seen": "2026-12-05",
+   "rules": "r0000000000",
+   "match": {
+    "score": 61,
+    "tier": 1,
+    "language": {
+     "read": true,
+     "level": "dutch_required",
+     "evidence": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+     "other_evidence": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+     "requirements_evidence": {
+      "evidence": {
+       "dutch_mandatory": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+       "dutch_preferred": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "fixture-employer:4",
+   "company_id": "fixture-employer",
+   "company": "Fixture Employer",
+   "country": "NL",
+   "title": "Transportplanner",
+   "url": "https://example.invalid/4",
+   "location": "Rotterdam",
+   "first_seen": "2026-12-05",
+   "last_seen": "2026-12-05",
+   "rules": "r0000000000",
+   "match": {
+    "score": 61,
+    "tier": 1,
+    "language": {
+     "read": true,
+     "level": "dutch_required",
+     "evidence": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+     "other_evidence": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+     "requirements_evidence": {
+      "evidence": {
+       "dutch_mandatory": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+       "dutch_preferred": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "fixture-employer:5",
+   "company_id": "fixture-employer",
+   "company": "Fixture Employer",
+   "country": "NL",
+   "title": "Transportplanner",
+   "url": "https://example.invalid/5",
+   "location": "Rotterdam",
+   "first_seen": "2026-12-05",
+   "last_seen": "2026-12-05",
+   "rules": "r0000000000",
+   "match": {
+    "score": 61,
+    "tier": 1,
+    "language": {
+     "read": true,
+     "level": "dutch_required",
+     "evidence": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+     "other_evidence": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+     "requirements_evidence": {
+      "evidence": {
+       "dutch_mandatory": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands",
+       "dutch_preferred": " benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands"
+      }
+     }
+    }
+   }
+  }
+ ],
+ "descriptions": {
+  "fixture-employer:0": "wat ga je doen als transportplanner plan je dagelijks ritten voor onze klanten in de benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands in woord en geschrift en beheerst engels op goed niveau je hebt minimaal twee jaar ervaring in de logistiek wat wij bieden een goed salaris vakantiegeld een pensioenregeling een reiskostenvergoeding achtentwintig vakantiedagen en de mogelijkheid om door te groeien binnen een internationaal familiebedrijf met vestigingen in heel europa",
+  "fixture-employer:1": "wat ga je doen als transportplanner plan je dagelijks ritten voor onze klanten in de benelux je koopt vervoer in bij cha",
+  "fixture-employer:2": "wat ga je doen als transportplanner plan je dagelijks ritten voor onze klanten in de benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands in woord en geschrift en beheerst engels op goed niveau je hebt minimaal twee jaar ervaring in de logistiek wat wij bieden een goed salaris vakantiegeld een pensioenregeling een reiskostenvergoeding achtentwintig vakantiedagen en de mogelijkheid om door te groeien binnen een internationaal familiebedrijf met vestigingen in heel europa",
+  "fixture-employer:3": "wat ga je doen als transportplanner plan je dagelijks ritten voor onze klanten in de benelux je koopt vervoer in bij cha",
+  "fixture-employer:4": "wat ga je doen als transportplanner plan je dagelijks ritten voor onze klanten in de benelux je koopt vervoer in bij charters onderhandelt tarieven en bewaakt zendingen van laden tot lossen je bent het operationele aanspreekpunt voor de klant en voert periodieke kpi reviews uit wat vragen wij je spreekt vloeiend nederlands in woord en geschrift en beheerst engels op goed niveau je hebt minimaal twee jaar ervaring in de logistiek wat wij bieden een goed salaris vakantiegeld een pensioenregeling een reiskostenvergoeding achtentwintig vakantiedagen en de mogelijkheid om door te groeien binnen een internationaal familiebedrijf met vestigingen in heel europa",
+  "fixture-employer:5": "wat ga je doen als transportplanner plan je dagelijks ritten voor onze klanten in de benelux je koopt vervoer in bij cha"
+ }
+}

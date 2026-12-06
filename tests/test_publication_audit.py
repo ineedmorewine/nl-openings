@@ -19,6 +19,8 @@ from collector import audit, language
 from collector.run import bring_up_to_date
 
 CHECKPOINT = os.path.join(os.path.dirname(__file__), "..", "data", "partial.json")
+FIXTURE = os.path.join(os.path.dirname(__file__), "fixtures",
+                       "refused_publication.json")
 
 # A sentence shaped like the ones that really were published, from her CV,
 # written here as a test fixture and nowhere near the published files.
@@ -121,38 +123,62 @@ class TheEmployersOwnWordsAreNotALeak(unittest.TestCase):
 
 
 class TheFailureFromRun47521922154(unittest.TestCase):
-    """The production dataset that could not be published, audited again.
+    """The records that could not be published, as a frozen fixture.
 
-    This reads the checkpoint the failing run left behind, which is in the
-    repository, so the test is the real 1,494 records rather than a synthetic
-    stand-in. It skips if the checkpoint is not on the machine.
+    This first measured the live checkpoint in data/partial.json, which was a
+    mistake twice over: a successful publication deletes that file, and every
+    collection rewrites it, so the assertions broke the moment a run succeeded
+    and a failing test then blocked collection before it started. The pathology
+    is reproduced here instead, where no run can move it.
     """
 
     @classmethod
     def setUpClass(cls):
-        if not os.path.exists(CHECKPOINT):
-            raise unittest.SkipTest("no checkpoint on this machine")
-        with open(CHECKPOINT, encoding="utf-8") as handle:
-            cls.checkpoint = json.load(handle)
+        with open(FIXTURE, encoding="utf-8") as handle:
+            cls.fixture = json.load(handle)
 
-    def test_the_checkpoint_is_production_sized(self):
-        self.assertGreater(len(self.checkpoint["jobs"]), 1000)
+    def test_the_oversized_quotations_are_there_to_be_found(self):
+        # The state production was stuck in: evidence cut at 240 characters
+        # because the advertisement had no full stop to end it on.
+        long_ones = sum(
+            1 for job in self.fixture["jobs"] for name, item in audit._walk(job)
+            if isinstance(item, str) and len(item) > audit.PROSE_LIMIT
+            and name not in audit.LONG_IS_FINE)
+        self.assertEqual(long_ones, 18)
+
+    def test_untraceable_quotations_refuse_the_publication(self):
+        # Three of the six advertisements are truncated past the quotation, so
+        # those quotations cannot be attributed and must not be published.
+        report = audit.privacy(self.fixture["jobs"], self.fixture["descriptions"])
+        self.assertEqual(report["unattributed_prose"], 9)
+        with self.assertRaises(audit.PublicationRefused):
+            audit.must_be_publishable({"privacy": report})
 
     def test_it_publishes_once_the_stale_evidence_is_bounded(self):
-        jobs = bring_up_to_date(json.loads(json.dumps(self.checkpoint["jobs"])))
-        report = audit.privacy(jobs, self.checkpoint.get("descriptions") or {})
+        jobs = bring_up_to_date(json.loads(json.dumps(self.fixture["jobs"])))
+        report = audit.privacy(jobs, self.fixture["descriptions"])
         self.assertEqual(report["cv_fields"], 0)
         self.assertEqual(report["raw_submission_text"], 0)
         self.assertEqual(report["unattributed_prose"], 0,
                          report.get("unattributed_examples"))
         audit.must_be_publishable({"privacy": report})
 
-    def test_the_same_records_were_refused_before_the_fix(self):
-        # Without the publish-time bound, the oversized quotations are there to
-        # be found. This is the state production was stuck in.
-        jobs = json.loads(json.dumps(self.checkpoint["jobs"]))
-        long_ones = sum(
-            1 for job in jobs for name, item in audit._walk(job)
-            if isinstance(item, str) and len(item) > audit.PROSE_LIMIT
-            and name not in audit.LONG_IS_FINE)
-        self.assertGreater(long_ones, 100)
+
+class WhateverCheckpointIsOnThisMachine(unittest.TestCase):
+    """If a checkpoint happens to be here, it must be publishable.
+
+    Conditional on purpose. The file is absent after a successful publication
+    and is rewritten by every run, so its size is not something to assert.
+    """
+
+    def test_a_checkpoint_present_here_can_be_published(self):
+        if not os.path.exists(CHECKPOINT):
+            raise unittest.SkipTest("no checkpoint on this machine, which is normal")
+        with open(CHECKPOINT, encoding="utf-8") as handle:
+            held = json.load(handle)
+        jobs = bring_up_to_date(json.loads(json.dumps(held.get("jobs") or [])))
+        if not jobs:
+            raise unittest.SkipTest("the checkpoint holds no vacancies")
+        report = audit.privacy(jobs, held.get("descriptions") or {})
+        self.assertEqual(report["unattributed_prose"], 0,
+                         report.get("unattributed_examples"))

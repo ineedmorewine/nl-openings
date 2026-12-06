@@ -52,7 +52,10 @@ jobs:
         run: node --test tests/*.test.mjs
       - name: Note what is published now
         # The verification compares against this, so an incomplete collection
-        # cannot quietly replace a fuller publication.
+        # cannot quietly replace a fuller publication. It runs even when the
+        # tests fail: when this step was skipped the count arrived empty, the
+        # comparison never happened, and a 577-vacancy recovery replaced 1,641.
+        if: always()
         id: before
         run: |
           count=$(python -c "import json;print(len(json.load(open('docs/data/jobs.json'))['jobs']))" 2>/dev/null || echo 0)
@@ -74,45 +77,75 @@ jobs:
         # A commit is not a publication. Seven runs committed the checkpoint
         # alone while the site went on serving 2 December, and each one
         # reported its save step as a success. This reads the published files
-        # back and fails the run when they did not come from it.
+        # back and decides whether they may be committed at all: being a step
+        # that merely failed afterwards, it watched an incomplete dataset
+        # replace a complete one in run 47651514880.
+        id: verify
         if: always()
+        continue-on-error: true
         run: |
-          python -m collector.verify \
-            --run-id "$GITHUB_RUN_ID" \
-            --was "${{ steps.before.outputs.vacancies }}"
+          if python -m collector.verify \
+               --run-id "$GITHUB_RUN_ID" \
+               --was "${{ steps.before.outputs.vacancies }}"; then
+            echo "publish=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=no" >> "$GITHUB_OUTPUT"
+            echo "::error::The collected data did not pass verification, so it will not be published. The site keeps the dataset it is serving."
+            exit 1
+          fi
 
       - name: Save results
         if: always()
+        env:
+          PUBLISH: ${{ steps.verify.outputs.publish }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # data/ holds the advertisement text, which is what lets a stale
-          # verdict be recalculated without opening the posting again. Staging
-          # only docs/data meant it was written on the runner and discarded,
-          # so every run started with an empty store.
-          git add docs/data data
-          if git diff --cached --quiet; then
-            echo "Nothing changed."
-            exit 0
+
+          # Verification decides what may be saved. Unverified vacancies are
+          # discarded and the site keeps what it is serving; the checkpoint is
+          # still kept, because the next run resumes from it and 150 minutes of
+          # reading is worth preserving either way.
+          if [ "$PUBLISH" != "yes" ]; then
+            echo "Verification did not pass, so docs/data is being left alone."
+            git checkout -- docs/data 2>/dev/null || true
           fi
-          # The message says which run wrote it and whether the published
-          # vacancies moved, so the history stops reading as seven successful
-          # daily updates that published nothing.
-          if git diff --cached --name-only | grep -q "^docs/data/jobs.json$"; then
-            git commit -m "Publish collection $GITHUB_RUN_ID"
-          else
-            git commit -m "Checkpoint only, nothing published (run $GITHUB_RUN_ID)"
-          fi
-          # The data files are rewritten in full every run, so on a clash the
-          # freshly collected version is always the one to keep. Without this
-          # the run collected for an hour and then failed to save.
+
+          # The generated files are this run's product, not a shared edit, so
+          # they are set aside and replayed on top of whatever the remote has
+          # moved to. Rebasing them conflicted instead: a successful publish
+          # deletes the checkpoint while an overlapping run modifies it, which
+          # is a modify/delete that no merge strategy resolves, and run
+          # 47585624932 lost a complete, verified dataset to it.
+          keep=$(mktemp -d)
+          mkdir -p "$keep/docs"
+          [ -d docs/data ] && cp -a docs/data "$keep/docs/data"
+          [ -d data ] && cp -a data "$keep/data"
+
           for attempt in 1 2 3; do
             git fetch origin main
-            git rebase --strategy-option=theirs origin/main || git rebase --abort
+            git reset --hard FETCH_HEAD
+            rm -rf docs/data data
+            [ -d "$keep/docs/data" ] && cp -a "$keep/docs/data" docs/data
+            [ -d "$keep/data" ] && cp -a "$keep/data" data
+            git add -A -- docs/data data
+
+            if git diff --cached --quiet; then
+              echo "Nothing changed."
+              exit 0
+            fi
+            # The message says what the commit actually did, so the history
+            # stops reading as a run of successful daily updates that published
+            # nothing at all.
+            if git diff --cached --name-only | grep -q "^docs/data/jobs.json$"; then
+              git commit -q -m "Publish collection $GITHUB_RUN_ID"
+            else
+              git commit -q -m "Checkpoint only, nothing published (run $GITHUB_RUN_ID)"
+            fi
             if git push origin HEAD:main; then
               exit 0
             fi
-            sleep 10
+            sleep $((attempt * 15))
           done
           echo "Could not save results after three attempts." >&2
           exit 1

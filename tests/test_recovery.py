@@ -190,3 +190,64 @@ class APublicationHasToProveItself(unittest.TestCase):
         self.published(self.tmp, jobs=0, run="99")
         problems, _ = verify.check(run_id="99")
         self.assertTrue(any("no vacancies" in p for p in problems))
+
+
+class TheSaveStepCannotConflictWithItself(unittest.TestCase):
+    """Run 47585624932 collected for 158 minutes, published, passed
+    verification, and then threw the result away: its commit deletes the
+    checkpoint after a successful publication while an overlapping run had
+    modified it, and no merge strategy resolves a modify/delete. The step
+    rebased, aborted, pushed a branch that was behind, and gave up.
+
+    The generated files are a run's product, not a shared edit, so the fix is
+    to replay them on top of the remote rather than to merge them. These tests
+    read the workflow, because that is where the logic lives.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        import os
+        here = os.path.dirname(__file__)
+        with open(os.path.join(here, "..", ".github", "workflows", "daily.yml"),
+                  encoding="utf-8") as handle:
+            cls.workflow = handle.read()
+
+    def test_the_outputs_are_replayed_onto_the_remote_not_rebased(self):
+        save = self.workflow[self.workflow.index("- name: Save results"):]
+        self.assertIn("git reset --hard FETCH_HEAD", save)
+        self.assertNotIn("git rebase", save)
+
+    def test_a_push_is_retried_with_a_growing_pause(self):
+        save = self.workflow[self.workflow.index("- name: Save results"):]
+        self.assertIn("sleep $((attempt * 15))", save)
+        self.assertIn("Could not save results after three attempts.", save)
+
+    def test_verification_decides_whether_docs_data_is_committed(self):
+        # The verification used to be a step that failed after the fact, and it
+        # watched a 577-vacancy recovery replace 1,641 published vacancies.
+        self.assertIn('PUBLISH: ${{ steps.verify.outputs.publish }}', self.workflow)
+        save = self.workflow[self.workflow.index("- name: Save results"):]
+        self.assertIn('if [ "$PUBLISH" != "yes" ]', save)
+        self.assertIn("git checkout -- docs/data", save)
+
+    def test_the_checkpoint_is_kept_even_when_nothing_is_published(self):
+        # 150 minutes of reading is worth keeping whatever the verdict was,
+        # because the next run resumes from it.
+        save = self.workflow[self.workflow.index("- name: Save results"):]
+        self.assertIn('cp -a "$keep/data" data', save)
+        self.assertIn("Checkpoint only, nothing published", save)
+
+    def test_the_previous_count_is_taken_even_when_the_tests_fail(self):
+        # It was skipped in run 47651514880, so --was arrived empty and the one
+        # check that would have stopped the loss never ran.
+        before = self.workflow[self.workflow.index("- name: Note what is published now"):]
+        before = before[:before.index("- name: Collect")]
+        self.assertIn("if: always()", before)
+
+
+class AnUnknownPreviousCountIsNotAPass(unittest.TestCase):
+
+    def test_a_missing_count_refuses_rather_than_skipping_the_check(self):
+        problems, _ = verify.check(run_id=None, was=None)
+        self.assertTrue(any("cannot be checked for losing records" in p
+                            for p in problems))
