@@ -23,7 +23,11 @@ import unittest
 
 HERE = os.path.dirname(__file__)
 CALIBRATION = os.path.join(HERE, "calibration.json")
-DESCRIPTIONS = "/tmp/verify-published/data/descriptions.json"
+# The repository's own stored advertisements, which is what the collector
+# reads. This pointed at a working copy under /tmp, so the whole class skipped
+# in CI: a class-level skip removes its tests from the count, which is why CI
+# reported 447 tests where this machine reported 450.
+DESCRIPTIONS = os.path.join(HERE, "..", "data", "descriptions.json")
 
 # What each band is allowed to score. The bands overlap at their edges on
 # purpose: a strong match can be a 55 when the advertisement is thin, and a
