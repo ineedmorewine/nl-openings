@@ -1,0 +1,11 @@
+{
+  "name": "nl-openings-tests",
+  "private": true,
+  "description": "Test-only dependencies. The published site loads no modules: docs/ is plain HTML, CSS and one script, served by GitHub Pages as it is.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

@@ -57,6 +57,12 @@ jobs:
         env:
           NL_OPENINGS_NO_BROWSER: "1"
         run: python -m unittest discover -s tests -t .
+      - name: Install the frontend test dependencies
+        # jsdom only, and only for the tests: the published page loads no
+        # modules of its own. Without it the integration test that runs the
+        # real docs/app.js cannot run, and that test is the one that catches a
+        # control which is wired up but never populated.
+        run: npm install --no-audit --no-fund
       - name: Test the page's own filtering
         # The browser applies the same keyword rules and repairs older saved
         # copies of them; both were untested in this workflow until now.

@@ -158,6 +158,38 @@ function platformsPresent() {
   return [...counts.values()].sort((a, b) => b[2] - a[2]);
 }
 
+function refreshDynamicFilters() {
+  // Rebuilt from the loaded data, and again whenever a selection changes, so
+  // the counts follow the other filters. A selection that is still available
+  // is kept; one that the current data no longer offers is dropped, because
+  // leaving it set would filter every vacancy away with no way to see why.
+  const category = $("category");
+  const platform = $("platform");
+  if (!category || !platform) return;
+
+  const availableCategories = categoriesPresent();
+  if (state.ui.category && !availableCategories.some(([id]) => id === state.ui.category)) {
+    state.ui.category = "";
+  }
+  category.replaceChildren(
+    el("option", { value: "", text: t("category_all") }),
+    ...availableCategories.map(([id, label, n]) =>
+      el("option", { value: id, text: `${label} (${n})` })),
+  );
+  category.value = state.ui.category;
+
+  const availablePlatforms = platformsPresent();
+  if (state.ui.platform && !availablePlatforms.some(([id]) => id === state.ui.platform)) {
+    state.ui.platform = "";
+  }
+  platform.replaceChildren(
+    el("option", { value: "", text: t("platform_all") }),
+    ...availablePlatforms.map(([id, label, n]) =>
+      el("option", { value: id, text: `${label} (${n})` })),
+  );
+  platform.value = state.ui.platform;
+}
+
 function isEligible(job, tab = state.ui.tab) {
   const status = (job.match || {}).relevance;
   if (tab === "needs-review") return status === "needs_review";
@@ -401,19 +433,22 @@ function renderJob(job) {
   const labels = [];
   // Every card says which country it is in and what kind of work it is, so a
   // vacancy can be placed at a glance without opening it.
+  // Always shown, including when it is not known: omitting the badge left a
+  // card that said nothing about where the job is, which reads as an
+  // oversight rather than as an honest gap.
   const inCountry = countryForView(job, state.companies.get(job.company_id) || {});
-  if (inCountry && inCountry !== "UNKNOWN") {
-    labels.push(el("span", { className: "label country", text: inCountry }));
-  }
+  labels.push(el("span", {
+    className: inCountry && inCountry !== "UNKNOWN" ? "label country" : "label country unknown",
+    text: inCountry && inCountry !== "UNKNOWN" ? inCountry : t("country_not_stated"),
+  }));
   for (const category of (((job.match || {}).categories) || []).slice(0, 2)) {
     labels.push(el("span", { className: "label category", text: category.label }));
   }
   if ((job.match || {}).relevance === "adjacent") {
     labels.push(el("span", { className: "label adjacent", text: t("relevance_adjacent") }));
   }
-  if (job.platform_label) {
-    labels.push(el("span", { className: "label platform", text: job.platform_label }));
-  }
+  labels.push(el("span", { className: "label platform",
+                           text: job.platform_label || t("platform_unknown") }));
   if (arrivedOnLastRun(job)) labels.push(el("span", { className: "label arrived", text: t("arrived_last_run") }));
   if (mark.applied) labels.push(el("span", { className: "label applied", text: t("applied") }));
   const speech = currentAssessment ? match.language || {} : {};
@@ -521,8 +556,19 @@ function renderJob(job) {
     ]),
     el("div", {}, [
       el("h3", {}, [title]), where, datesNote,
-      !currentAssessment && match ? el("div", { className: "labels" }, [el("span", { className: "label", text: t("label_reassessment_pending") })])
-        : labels.length ? el("div", { className: "labels" }, labels) : null,
+      // A stale assessment hides the score and the language and sponsorship
+      // verdicts, because those would be out of date. The country, the
+      // profession and the recruitment system are not verdicts: they are facts
+      // about the vacancy, and replacing the whole label row with the notice
+      // stripped them from every card between a rules change and the next
+      // collection.
+      labels.length || (!currentAssessment && match)
+        ? el("div", { className: "labels" },
+             !currentAssessment && match
+               ? [...labels, el("span", { className: "label",
+                                          text: t("label_reassessment_pending") })]
+               : labels)
+        : null,
       why,
       currentAssessment ? feasibility(match) : null,
     ]),
@@ -543,19 +589,40 @@ function jobsWithoutUserFilters(tab) {
   // Same tab, without the choices made in this browser, so the page can say
   // how many its own filters are hiding.
   const saved = { ...state.ui };
-  state.ui.search = "";
-  state.ui.group = "";
-  state.ui.showHidden = true;
+  // Every toolbar filter, the two new ones included. Leaving the category and
+  // the platform out meant that narrowing by them changed nothing in the
+  // count, so the "filters are narrowing this list" line and the clear control
+  // beside it never appeared.
+  Object.assign(state.ui, {
+    search: "", group: "", category: "", platform: "",
+    minScore: "", tier: "", language: "", sponsor: "", showHidden: true,
+  });
   const count = jobsForTab(tab).length;
   state.ui = saved;
   return count;
 }
 
 function clearFilters() {
-  state.ui.search = "";
-  state.ui.group = "";
-  $("search").value = "";
-  $("group").value = "";
+  // Every toolbar filter, and the controls set to match. Resetting the state
+  // without the controls left the page showing one thing and the dropdowns
+  // saying another. The country is kept, because it is a standing choice
+  // rather than a filter, and so are the applied and hidden marks: clearing
+  // filters must not erase what she has done.
+  Object.assign(state.ui, {
+    search: "", group: "", category: "", platform: "",
+    minScore: "", tier: "", language: "", sponsor: "",
+    airOcean: false, abroad: false, everything: false,
+  });
+  for (const [id, value] of [["search", ""], ["group", ""], ["category", ""],
+                             ["platform", ""], ["min-score", ""], ["tier", ""],
+                             ["language", ""], ["sponsor", ""]]) {
+    const control = $(id);
+    if (control) control.value = value;
+  }
+  for (const id of ["air-ocean", "abroad", "everything"]) {
+    const control = $(id);
+    if (control && "checked" in control) control.checked = false;
+  }
   // Keyword edits live in this browser only, so clearing them restores the
   // list everyone else would see.
   state.filters = structuredClone(state.defaultFilters);
@@ -899,6 +966,9 @@ function renderSources() {
 }
 
 function render() {
+  // The facet options are rebuilt on every render, so their counts follow the
+  // country, category and platform choices rather than claiming a fixed total.
+  refreshDynamicFilters();
   renderTabs();
   if (state.ui.tab === "sources") renderSources();
   else renderJobs();
@@ -967,25 +1037,10 @@ function applyStaticText() {
     ...Object.keys(state.strings.groups || {}).map((key) => el("option", { value: key, text: t(`groups.${key}`) })),
   );
 
-  // The professions actually present in the data, with their counts, so the
-  // list cannot offer a category that no vacancy belongs to.
-  const category = $("category");
-  category.setAttribute("aria-label", t("category_all"));
-  category.replaceChildren(
-    el("option", { value: "", text: t("category_all") }),
-    ...categoriesPresent().map(([id, label, n]) =>
-      el("option", { value: id, text: `${label} (${n})` })),
-  );
-  category.value = state.ui.category;
-
-  const platform = $("platform");
-  platform.setAttribute("aria-label", t("platform_all"));
-  platform.replaceChildren(
-    el("option", { value: "", text: t("platform_all") }),
-    ...platformsPresent().map(([id, label, n]) =>
-      el("option", { value: id, text: `${label} (${n})` })),
-  );
-  platform.value = state.ui.platform;
+  // The two data-driven selectors are built by refreshDynamicFilters, after
+  // the dataset has loaded. Built here they were empty: applyStaticText runs
+  // before the fetches, so both dropdowns offered nothing but "all" and the
+  // filters were dead on the published site.
 
   const sort = $("sort");
   sort.setAttribute("aria-label", t("sort_label"));

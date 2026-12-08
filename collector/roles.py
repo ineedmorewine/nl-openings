@@ -87,19 +87,22 @@ CATEGORIES = [
         r"douane|declarant|zollabwicklung|customs\s+documentation|ncts",
         r"in.?\s?and\s?outbound|inbound\s+and\s+outbound\s+(shipments|transport)"]),
     ("control_tower", "Control tower & shipment monitoring", [
-        r"control\s?tower|\bvisibility\b|track\s+and\s+trace|tracking\s+and\s+tracing",
+        r"control\s?tower|control\s+room|\bvisibility\b|track\s+and\s+trace|tracking\s+and\s+tracing",
         r"exception\s+(management|handling)|st[oö]rungsmanagement|afwijkingen\s+in\s+(het\s+)?transport",
         r"monitoring\s+(of\s+)?(shipments|transports|deliveries|zendingen|sendungen)",
         r"sendungsverfolgung|transport[uü]berwachung|laufzeit[uü]berwachung",
         r"shipment\s+(status|monitoring)|zendingen\s+bewaken"]),
     ("customer_operations", "Logistics customer & account operations", [
-        r"customer\s+(service|operations|care|support)\s+(representative|medewerker|specialist|agent|coordinator|advisor)?",
+        r"customer\s+(service|operations|care|support)"
+        r"(\s+(representative|medewerker|specialist|agent|coordinator|advisor|officer|"
+        r"manager|executive|administrator))?",
         r"klantenservice|klantcontact|customer\s+experience|kundenbetreuung|kundenservice",
         r"order\s+(management|entry|processing|desk|fulfilment|fulfillment)|orderverwerking|auftragsabwicklung",
         r"account\s+(operations|coordinator|support)|operational\s+account",
         r"\bservice\s+coordinator|binnendienst"]),
     ("carrier_procurement", "Carrier procurement & capacity planning", [
-        r"carrier\s+(management|procurement|sourcing|coordinator|relations|development)",
+        r"carrier\s+(manager|management|procurement|sourcing|coordinator|relations|development)",
+        r"fleet\s+(manager|management|coordinator|planner)\s*(trailer|truck|transport)?",
         r"capacity\s+(planning|planner|management)\s*(transport|freight|carrier|fleet)?",
         r"spot\s+(freight|buying|market|rates)|inkoop\s+(transport|vervoer|charters)",
         r"charter\s?inkoop|frachteinkauf|transporteinkauf|procurement\s+of\s+transport",
@@ -115,6 +118,19 @@ CATEGORIES = [
         r"logistiek\s+(planner|co[oö]rdinator|medewerker\s+planning)",
         r"demand\s+(and\s+supply\s+)?planning|s&op|materials\s+planner",
         r"logistikplaner|logistikkoordinator"]),
+    # Title-only. This is the catch-all, so the bar is that the vacancy calls
+    # itself the thing: read from the body it collected a healthcare processes
+    # supervisor and a warehouse inbound process expert.
+    ("other_logistics!title", "Other logistics operations", [
+        # Named logistics work that none of the professions above describes.
+        # It needs its own evidence like any other category, and the
+        # transport-context rule applies on top.
+        r"logistics\s+(operations|process|specialist|officer|administrator)",
+        r"logistiek\s+(co[oö]rdinator|specialist|administratie)",
+        r"transport\s+(administration|administrator|support|desk)",
+        r"transportadministratie|vervoersadministratie|expeditie\s?medewerker",
+        r"shipping\s+(coordinator|specialist|officer|clerk)|verzendadministratie",
+        r"operational\s+(excellence|support)\s+(logistics|transport|supply\s+chain)"]),
     ("air_ocean", "Air & ocean freight", [
         r"air\s?freight|luchtvracht|luftfracht|\bair\s+(export|import|operations)",
         r"\bocean\s?freight|sea\s?freight|zeevracht|seefracht|\bocean\s+(export|import)",
@@ -142,7 +158,13 @@ NOT_HER_PROFESSION = [
      r"\bsoc\s+analyst|network\s+engineer|application\s+(analyst|manager)",
      "a software, IT or security role"),
     (r"(design|mechanical|electrical|automation|hardware|test|quality|process)\s+engineer|"
-     r"\bscientist\b|laborant|\blab\s+technician|r\s?&\s?d\s+engineer",
+     r"\bscientist\b|laborant|\blab\s+technician|r\s?&\s?d\s+engineer|"
+     # An employer that builds autonomous supply chains advertises engineering
+     # roles too. "Staff Applied AI Engineer, Autonomous Supply Chains" was
+     # admitted as relevant because every word around it is freight.
+     r"applied\s+ai|\bai\s+engineer|machine\s+learning|\bml\s+engineer|"
+     r"data\s+analyst|staff\s+engineer|research\s+engineer|robotics|"
+     r"autonomous\s+(supply|vehicle|driving)|\balgorithm",
      "an engineering or laboratory role"),
     (r"\bsales\s+(manager|representative|executive|engineer)|business\s+development|"
      r"acquisitie|new\s+business|commercieel\s+manager|key\s+account\s+manager\b",
@@ -158,6 +180,29 @@ NOT_HER_PROFESSION = [
     (r"\bdriver\b|chauffeur|berufskraftfahrer|bestuurder|bezorger|courier|koerier|"
      r"deliverer|\w*fahrer(in)?\b|\bfahrer\b|rangierer",
      "a driving role"),
+    # Warehouse management and supervision is warehouse work, not transport
+    # operations. Her experience is planning and moving freight, and 11 of the
+    # 54 category-less records admitted to the feeds were warehouse team leads.
+    (r"warehouse\s+(manager|supervisor|teamlead|team\s+lead|teamleider|support|"
+     r"operator|operative|handler|coordinator\s+inbound)|"
+     r"teamleider\s+logistiek|assistent\s+teamleider|logistiek\s+teamleider|"
+     r"lagerleiter|lagerleitung|schichtleiter\s+lager|"
+     r"operator\s+logistiek|logistiek\s+medewerker\b|handler\b|"
+     r"machinist|kraanmachinist|shunter|rangeerder|terminal\s+operator",
+     "a warehouse or terminal floor role"),
+    # Administrative and financial-administrative work at a logistics employer.
+    (r"administratief\s+medewerker|administratie\s?medewerker|financieel\s+administratief|"
+     r"financial\s+administrator|logistics\s+financial|duty\s+billing|"
+     r"sachbearbeiter\s+buchhaltung|office\s+administrator|data\s+entry",
+     "an administrative or financial-administration role"),
+    # Business analysis, process and outsourcing roles.
+    (r"\bbpo\b|business\s+(analyst|analysis|process\s+specialist|systems\s+specialist|"
+     r"support\s+manager)|product\s+specialist|solution\s+delivery|"
+     r"proserve|professional\s+services|inventory\s+analyst",
+     "a business analysis or professional services role"),
+    (r"security\s+(manager|specialist|advisor)|quality\s+(specialist|manager|engineer)|"
+     r"laborator|analytisch\s+laboratorium|\blab\s+team",
+     "a security, quality or laboratory role"),
     (r"\bretail\b|\bstore\s+(manager|associate|employee)|verkoopmedewerker|winkel|"
      r"filiaal|kassamedewerker|shop\s+assistant",
      "a retail role"),
@@ -214,17 +259,20 @@ def categories(title, duties, responsibilities=None):
     folded_title = fold(title or "")
     found = []
     for cid, label, patterns in CATEGORIES:
+        title_only = cid.endswith("!title")
+        cid = cid.removesuffix("!title")
         for pattern in patterns:
-            hit = re.search(pattern, haystack, re.I)
+            hit = re.search(pattern, folded_title if title_only else haystack, re.I)
             if not hit:
                 continue
-            if not in_transport_context(haystack, hit.start(), hit.end()):
+            where = folded_title if title_only else haystack
+            if not in_transport_context(where, hit.start(), hit.end()):
                 continue
             found.append({
                 "id": cid,
                 "label": label,
                 "from_title": bool(re.search(pattern, folded_title, re.I)),
-                "ad": " ".join(haystack[max(0, hit.start() - 60):hit.end() + 60].split()),
+                "ad": " ".join(where[max(0, hit.start() - 60):hit.end() + 60].split()),
             })
             break
     return found
@@ -254,6 +302,13 @@ def classify(title, duties, core_duties, categories_found, read, score):
     if categories_found:
         return ADJACENT, (f"logistics work ({categories_found[0]['label'].lower()}) "
                           "without a transport duty of hers stated outright")
+    # A transport duty with no profession named is not enough to put a vacancy
+    # in the feeds. Fifty-four records were admitted on a single matched duty
+    # and included warehouse team leads, financial administrators, a security
+    # manager and a laboratory team lead. Every vacancy in the feeds has to
+    # have a defensible profession; the rest goes to review, where it can be
+    # looked at rather than deleted.
     if core_duties:
-        return ADJACENT, "a transport duty stated, but no logistics profession named"
+        return NEEDS_REVIEW, ("a transport duty is stated but the advertisement names "
+                              "no logistics profession, so the work is unclear")
     return EXCLUDED, "no transport duty and no logistics profession in the advertisement"

@@ -704,3 +704,6 @@ button.linklike {
 
 :root[data-theme="dark"] .label.category { background: #16252e; border-color: #2c4656; color: #a9cde0; }
 :root[data-theme="dark"] .label.adjacent { background: #2a2114; border-color: #4d3f22; color: #e8c279; }
+
+/* An unknown country is stated rather than left blank. */
+.label.country.unknown { color: var(--muted); font-variant: normal; letter-spacing: 0; }
