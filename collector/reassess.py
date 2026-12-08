@@ -65,6 +65,31 @@ def reassess(jobs, descriptions, companies):
                 changed["categories"] += 1
             job["match"] = now
 
+        # Nothing reaches the feeds without a profession, including a record
+        # whose advertisement was never stored and which therefore still
+        # carries the verdict it was given under the old rules. Twenty-five
+        # survived that way, "Warehouse Supervisor - Cold Store" among them,
+        # and they are the reason a card could still appear with no category.
+        verdict = job.get("match") or {}
+        # A title-level exclusion needs nothing but the title, so it applies to
+        # every record, including the 1,052 whose advertisement was never
+        # stored and which therefore keep whatever verdict the old rules gave
+        # them. "Warehouse Supervisor - Cold Store" was still relevant that way.
+        wrong = roles.wrong_profession(job.get("title"))
+        if wrong and verdict.get("relevance") != roles.EXCLUDED:
+            verdict["relevance"] = roles.EXCLUDED
+            verdict["relevance_text"] = roles.STATUS_TEXT[roles.EXCLUDED]
+            verdict["relevance_why"] = wrong
+            changed["relevance"] += 1
+        if verdict.get("relevance") in (roles.RELEVANT, roles.ADJACENT) \
+                and not verdict.get("categories"):
+            verdict["relevance"] = roles.NEEDS_REVIEW
+            verdict["relevance_text"] = roles.STATUS_TEXT[roles.NEEDS_REVIEW]
+            verdict["relevance_why"] = ("no logistics profession is evidenced for this "
+                                        "vacancy, so it is held back for review")
+            verdict.setdefault("categories", [])
+            changed["relevance"] += 1
+
         found, label = platform.identify(job.get("url"), (job.get("source") or {}).get("adapter")
                                          if isinstance(job.get("source"), dict)
                                          else job.get("source"))

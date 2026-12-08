@@ -228,7 +228,21 @@ class TheSaveStepCannotConflictWithItself(unittest.TestCase):
         self.assertIn('PUBLISH: ${{ steps.verify.outputs.publish }}', self.workflow)
         save = self.workflow[self.workflow.index("- name: Save results"):]
         self.assertIn('if [ "$PUBLISH" != "yes" ]', save)
-        self.assertIn("git checkout -- docs/data", save)
+        # Restoring docs/data from the run's own checkout was the wrong
+        # instrument, and it reverted the site: run 48016662205 started before
+        # run 48010481424 published, so its checkout held the older dataset and
+        # replaying that over the remote dropped the site from 1,656 vacancies
+        # to 1,653. An unverified run must leave docs/data alone entirely.
+        self.assertNotIn("git checkout -- docs/data", save)
+        self.assertIn("PUBLISH_DATA=no", save)
+        self.assertIn('if [ "$PUBLISH_DATA" = "yes" ]', save)
+        self.assertIn("git add -A -- data", save)
+
+    def test_an_unverified_run_never_writes_the_published_vacancies(self):
+        save = self.workflow[self.workflow.index("- name: Save results"):]
+        # The copy is taken only when the vacancies are to be published, so
+        # there is nothing to replay over a newer publication.
+        self.assertIn('if [ "$PUBLISH_DATA" = "yes" ] && [ -d docs/data ]', save)
 
     def test_the_checkpoint_is_kept_even_when_nothing_is_published(self):
         # 150 minutes of reading is worth keeping whatever the verdict was,

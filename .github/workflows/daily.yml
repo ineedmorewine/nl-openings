@@ -135,9 +135,17 @@ jobs:
           # discarded and the site keeps what it is serving; the checkpoint is
           # still kept, because the next run resumes from it and 150 minutes of
           # reading is worth preserving either way.
+          # Verification decides whether this run's vacancies are published.
+          # When it does not pass, docs/data is dropped from what gets replayed
+          # so that whatever the remote already has survives untouched.
+          # Restoring it from this run's own checkout was worse than useless:
+          # run 48016662205 started before run 48010481424 published, so its
+          # checkout held the older dataset, and replaying that over the remote
+          # reverted the site from 1,656 vacancies to 1,653.
+          PUBLISH_DATA=yes
           if [ "$PUBLISH" != "yes" ]; then
-            echo "Verification did not pass, so docs/data is being left alone."
-            git checkout -- docs/data 2>/dev/null || true
+            echo "Verification did not pass. The published vacancies are left exactly as the remote has them."
+            PUBLISH_DATA=no
           fi
 
           # The generated files are this run's product, not a shared edit, so
@@ -148,16 +156,28 @@ jobs:
           # 47585624932 lost a complete, verified dataset to it.
           keep=$(mktemp -d)
           mkdir -p "$keep/docs"
-          [ -d docs/data ] && cp -a docs/data "$keep/docs/data"
+          if [ "$PUBLISH_DATA" = "yes" ] && [ -d docs/data ]; then
+            cp -a docs/data "$keep/docs/data"
+          fi
+          # The checkpoint is kept either way: the next run resumes from it, and
+          # two and a half hours of reading is worth preserving whatever the
+          # verdict on the vacancies was.
           [ -d data ] && cp -a data "$keep/data"
 
           for attempt in 1 2 3; do
             git fetch origin main
             git reset --hard FETCH_HEAD
-            rm -rf docs/data data
-            [ -d "$keep/docs/data" ] && cp -a "$keep/docs/data" docs/data
+            rm -rf data
             [ -d "$keep/data" ] && cp -a "$keep/data" data
-            git add -A -- docs/data data
+            if [ "$PUBLISH_DATA" = "yes" ]; then
+              rm -rf docs/data
+              cp -a "$keep/docs/data" docs/data
+              git add -A -- docs/data data
+            else
+              # docs/data is not touched at all, so the remote's publication
+              # stays whatever it is, newer or older than this run.
+              git add -A -- data
+            fi
 
             if git diff --cached --quiet; then
               echo "Nothing changed."

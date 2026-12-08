@@ -1,3134 +1,3135 @@
 {
-  "_note": "domain and careers_url were entered from general knowledge and are checked on every run; see the Sources tab.",
-  "companies": [
-    {
-      "id": "a2b-online",
-      "name": "A2B-Online",
-      "entities": [
-        "A2B-Online B.V."
-      ],
-      "group": "road_rail",
-      "domain": "a2b-online.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "al-international-transport-logistics",
-      "name": "AL International Transport & Logistics",
-      "entities": [
-        "AL International Transport & Logistics B.V."
-      ],
-      "group": "road_rail",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "barsan-global-logistics",
-      "name": "Barsan Global Logistics",
-      "entities": [
-        "Barsan Global Logistics B.V."
-      ],
-      "group": "road_rail",
-      "domain": "barsan.com",
-      "careers_url": "https://www.barsan.nl/jobs",
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "bertschi",
-      "name": "Bertschi",
-      "entities": [
-        "Bertschi B.V."
-      ],
-      "group": "road_rail",
-      "domain": "bertschi.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "boekestijn-transport-service",
-      "name": "Boekestijn Transport Service",
-      "entities": [
-        "Boekestijn Transport Service B.V."
-      ],
-      "group": "road_rail",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "careers_url": "https://boekestijntransport.com/vacancies",
-      "careers_verified": "2026-11-30",
-      "country": "NL"
-    },
-    {
-      "id": "boreas-logistics",
-      "name": "Boreas Logistics",
-      "entities": [
-        "Boreas Logistics Holdings B.V."
-      ],
-      "group": "road_rail",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "cabooter",
-      "name": "Cabooter",
-      "entities": [
-        "Cabooter Logistics B.V."
-      ],
-      "group": "road_rail",
-      "domain": "cabooter.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "coyote-logistics",
-      "name": "Coyote Logistics",
-      "entities": [
-        "Coyote Logistics Nederland B.V."
-      ],
-      "group": "road_rail",
-      "domain": "rxo.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "de-zwaluw-logistiek",
-      "name": "De Zwaluw Logistiek",
-      "entities": [
-        "De Zwaluw Logistiek B.V."
-      ],
-      "group": "road_rail",
-      "domain": "zwaluwlogistiek.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "careers_status": "none_published",
-      "why": "A four-page site for a small Apeldoorn forwarder, with no careers section of any kind",
-      "country": "NL"
-    },
-    {
-      "id": "den-hartogh",
-      "name": "Den Hartogh",
-      "entities": [
-        "Den Hartogh Shared Services B.V."
-      ],
-      "group": "road_rail",
-      "domain": "denhartogh.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "dfds",
-      "name": "DFDS",
-      "entities": [
-        "DFDS Distri Holding B.V.",
-        "DFDS Logistics Winterswijk B.V.",
-        "DFDS Seaways B.V."
-      ],
-      "group": "road_rail",
-      "domain": "dfds.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "dp-world",
-      "name": "DP World",
-      "entities": [
-        "DP World Inland B.V.",
-        "DP World Logistics Europe B.V.",
-        "DP World Logistics Netherlands B.V."
-      ],
-      "group": "road_rail",
-      "domain": "dpworld.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "dsv",
-      "name": "DSV",
-      "entities": [
-        "DSV Road B.V.",
-        "DSV Road Holding N.V.",
-        "DSV Air & Sea Nederland B.V.",
-        "DSV Contract Logistics B.V."
-      ],
-      "group": "road_rail",
-      "domain": "dsv.com",
-      "careers_url": null,
-      "source": {
-        "type": "rmk",
-        "base_url": "https://jobs.dsv.com"
-      },
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "e-m-rogers-transport",
-      "name": "E.M. Rogers Transport",
-      "entities": [
-        "E.M. Rogers (Transport) B.V."
-      ],
-      "group": "road_rail",
-      "domain": "emrogers.co.uk",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "watch": false,
-      "why": "A truck and trailer dealership, not a transport operator",
-      "country": "NL"
-    },
-    {
-      "id": "einride",
-      "name": "Einride",
-      "entities": [
-        "Einride Technologies Netherlands B.V."
-      ],
-      "group": "road_rail",
-      "domain": "einride.tech",
-      "careers_url": "https://careers.einride.tech",
-      "source": null,
-      "extra_keywords": [],
-      "careers_verified": "2026-11-30",
-      "country": "NL"
-    },
-    {
-      "id": "emons-group",
-      "name": "Emons Group",
-      "entities": [
-        "Emons Group B.V."
-      ],
-      "group": "road_rail",
-      "domain": "emons.eu",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "gvt-intermodal",
-      "name": "GVT Intermodal",
-      "entities": [
-        "GVT Intermodal Freightmanagement B.V."
-      ],
-      "group": "road_rail",
-      "domain": "gvt.nl",
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "hoyer",
-      "name": "Hoyer",
-      "entities": [
-        "Hoyer Global Transport B.V."
-      ],
-      "group": "road_rail",
-      "domain": "hoyer-group.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "jona-international-transport",
-      "name": "Jona International Transport",
-      "entities": [
-        "Jona International Transport B.V."
-      ],
-      "group": "road_rail",
-      "domain": "jona.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "klg-europe",
-      "name": "KLG Europe",
-      "entities": [
-        "KLG Europe Venlo B.V."
-      ],
-      "group": "road_rail",
-      "domain": "klgeurope.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "ksz-transport",
-      "name": "KSZ Transport",
-      "entities": [
-        "KSZ Transport B.V."
-      ],
-      "group": "road_rail",
-      "domain": "ksztransport.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "lily-maas",
-      "name": "Lily Maas",
-      "entities": [
-        "Lily Maas",
-        "Lily Maas Logistics B.V."
-      ],
-      "group": "road_rail",
-      "domain": "lilymaas.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "m-s-logistics",
-      "name": "M & S Logistics",
-      "entities": [
-        "M & S Logistics B.V."
-      ],
-      "group": "road_rail",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "neele-vat",
-      "name": "Neele-Vat",
-      "entities": [
-        "Neele-Vat Transport B.V.",
-        "Neele-Vat Services B.V."
-      ],
-      "group": "road_rail",
-      "domain": "neelevat.com",
-      "careers_url": "https://werkenbijneelevat.com/vacancies/",
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "nunner-logistics",
-      "name": "Nunner Logistics",
-      "entities": [
-        "Nunner Logistics B.V."
-      ],
-      "group": "road_rail",
-      "domain": "nunner.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "oranje-transport",
-      "name": "Oranje Transport",
-      "entities": [
-        "Oranje Transport B.V."
-      ],
-      "group": "road_rail",
-      "domain": "oranjetransport.nl",
-      "careers_url": "https://www.oranjetransport.nl/vacatures",
-      "source": null,
-      "extra_keywords": [],
-      "careers_verified": "2026-11-30",
-      "country": "NL"
-    },
-    {
-      "id": "p-o-ferrymasters",
-      "name": "P&O Ferrymasters",
-      "entities": [
-        "P & O Ferrymasters"
-      ],
-      "group": "road_rail",
-      "domain": "poferrymasters.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "prospect-transport-logistiek",
-      "name": "Prospect Transport & Logistiek",
-      "entities": [
-        "Prospect Transport & Logistiek B.V."
-      ],
-      "group": "road_rail",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "samskip",
-      "name": "Samskip",
-      "entities": [
-        "Samskip Services B.V."
-      ],
-      "group": "road_rail",
-      "domain": "samskip.com",
-      "source": null,
-      "extra_keywords": [],
-      "careers_url": "https://careers.samskip.com/",
-      "careers_verified": "2026-11-30",
-      "country": "NL"
-    },
-    {
-      "id": "sennder",
-      "name": "sennder",
-      "entities": [
-        "sennder Benelux B.V."
-      ],
-      "group": "road_rail",
-      "domain": "sennder.com",
-      "careers_url": "https://sennder.com/career",
-      "source": null,
-      "extra_keywords": [],
-      "careers_verified": "2026-11-30",
-      "country": "NL"
-    },
-    {
-      "id": "soderberg-transport",
-      "name": "Soderberg Transport",
-      "entities": [
-        "Soderberg Transport"
-      ],
-      "group": "road_rail",
-      "domain": "soderbergtransport.se",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "uber-freight",
-      "name": "Uber Freight",
-      "entities": [
-        "Uber Freight Europe Holdings B.V."
-      ],
-      "group": "road_rail",
-      "domain": "uberfreight.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "van-berkel-logistics",
-      "name": "Van Berkel Logistics",
-      "entities": [
-        "Van Berkel Logistics B.V."
-      ],
-      "group": "road_rail",
-      "domain": "vanberkellogistics.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "aero-express",
-      "name": "Aero Express",
-      "entities": [
-        "Aero Express B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "aircargo-nl",
-      "name": "Aircargo.nl",
-      "entities": [
-        "Aircargo.nl B.V."
-      ],
-      "group": "forwarders",
-      "domain": "aircargo.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "airtrade-holland",
-      "name": "Airtrade Holland",
-      "entities": [
-        "Airtrade Holland B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "ait-worldwide-logistics",
-      "name": "AIT Worldwide Logistics",
-      "entities": [
-        "AIT Worldwide Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "aitworldwide.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "anji-logistics-europe",
-      "name": "Anji Logistics Europe",
-      "entities": [
-        "Anji Logistics Europe B.V."
-      ],
-      "group": "forwarders",
-      "domain": "anji-logistics.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "apex-global-logistics",
-      "name": "Apex Global Logistics",
-      "entities": [
-        "Apex Global Logistics (NL) B.V."
-      ],
-      "group": "forwarders",
-      "domain": "apexglobe.com",
-      "careers_url": "https://www.apexglobe.com/careers.html",
-      "source": null,
-      "extra_keywords": [],
-      "careers_verified": "2026-11-30, read from the company's own navigation",
-      "country": "NL"
-    },
-    {
-      "id": "apl-logistics",
-      "name": "APL Logistics",
-      "entities": [
-        "APL Logistics Europe B.V."
-      ],
-      "group": "forwarders",
-      "domain": "apllogistics.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "atlantic-logistics",
-      "name": "Atlantic Logistics",
-      "entities": [
-        "Atlantic Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "bdp-international",
-      "name": "BDP International",
-      "entities": [
-        "BDP Global Services B.V."
-      ],
-      "group": "forwarders",
-      "domain": "bdpint.com",
-      "careers_url": "https://psabdp.com/careers/career-opportunities",
-      "source": null,
-      "extra_keywords": [],
-      "careers_verified": "2026-11-30, read from the company's own navigation",
-      "country": "NL"
-    },
-    {
-      "id": "berg-van-rijk-logistics",
-      "name": "Berg Van Rijk Logistics",
-      "entities": [
-        "Berg Van Rijk Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "bf-global-logistics",
-      "name": "BF Global Logistics",
-      "entities": [
-        "BF Global Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "bfglobal.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "blue-water-shipping",
-      "name": "Blue Water Shipping",
-      "entities": [
-        "Blue Water Shipping B.V."
-      ],
-      "group": "forwarders",
-      "domain": "bws.dk",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "bluerock-logistics",
-      "name": "BlueRock Logistics",
-      "entities": [
-        "BlueRock Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "bluerocklogistics.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "bring-cargo",
-      "name": "Bring Cargo",
-      "entities": [
-        "Bring Cargo B.V."
-      ],
-      "group": "forwarders",
-      "domain": "bring.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "c-h-robinson",
-      "name": "C.H. Robinson",
-      "entities": [
-        "C.H. Robinson Europe B.V."
-      ],
-      "group": "forwarders",
-      "domain": "chrobinson.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "cainiao",
-      "name": "Cainiao",
-      "entities": [
-        "Cainiao (Netherlands) B.V.",
-        "Cainiao Supply Chain Netherlands B.V."
-      ],
-      "group": "forwarders",
-      "domain": "cainiao.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "cet-logistics",
-      "name": "CET Logistics",
-      "entities": [
-        "CET Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "ceva-logistics",
-      "name": "CEVA Logistics",
-      "entities": [
-        "CEVA Freight Holland B.V.",
-        "CEVA Logistics Headoffice B.V.",
-        "CEVA Logistics Netherlands B.V."
-      ],
-      "group": "forwarders",
-      "domain": "cevalogistics.com",
-      "careers_url": "https://jobs.cmacgm-group.com/CEVALogistics/?locale=en_GB",
-      "source": {
-        "type": "rmk",
-        "base_url": "https://jobs.cmacgm-group.com/CEVALogistics"
-      },
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "cj-logistics-europe",
-      "name": "CJ Logistics Europe",
-      "entities": [
-        "CJ Logistics Europe B.V."
-      ],
-      "group": "forwarders",
-      "domain": "cjlogistics.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "crane-worldwide-logistics",
-      "name": "Crane Worldwide Logistics",
-      "entities": [
-        "Crane Worldwide Group Cooperatief U.A.",
-        "Crane Worldwide Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "craneww.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "cts-international-logistics",
-      "name": "CTS International Logistics",
-      "entities": [
-        "CTS International Logistics (Netherlands) B.V."
-      ],
-      "group": "forwarders",
-      "domain": "cts-logistics.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "cyber-freight-amsterdam",
-      "name": "Cyber Freight Amsterdam",
-      "entities": [
-        "Cyber Freight Amsterdam B.V."
-      ],
-      "group": "forwarders",
-      "domain": "cyberfreight.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "dachser",
-      "name": "Dachser",
-      "entities": [
-        "Dachser Netherlands B.V."
-      ],
-      "group": "forwarders",
-      "domain": "dachser.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "delmar-international",
-      "name": "Delmar International",
-      "entities": [
-        "Delmar International (Netherlands) B.V."
-      ],
-      "group": "forwarders",
-      "domain": "delmarcargo.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "dho-logistics",
-      "name": "DHO Logistics",
-      "entities": [
-        "DHO Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "dho.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "dimerco-express",
-      "name": "Dimerco Express",
-      "entities": [
-        "Dimerco Express Netherlands B.V."
-      ],
-      "group": "forwarders",
-      "domain": "dimerco.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "dutch-qargo",
-      "name": "Dutch Qargo",
-      "entities": [
-        "Dutch Qargo B.V."
-      ],
-      "group": "forwarders",
-      "domain": "dutchqargo.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "e-van-wijk-forwarding-group",
-      "name": "E. van Wijk Forwarding Group",
-      "entities": [
-        "E. van Wijk Forwarding Group B.V."
-      ],
-      "group": "forwarders",
-      "domain": "vanwijkgroep.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "euro-senko",
-      "name": "Euro Senko",
-      "entities": [
-        "Euro Senko"
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "eusu-logistics",
-      "name": "Eusu Logistics",
-      "entities": [
-        "Eusu Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "eusu-logistics.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "expeditors",
-      "name": "Expeditors",
-      "entities": [
-        "Expeditors International B.V."
-      ],
-      "group": "forwarders",
-      "domain": "expeditors.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "fairways-logistics",
-      "name": "Fairways Logistics",
-      "entities": [
-        "Fairways Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "fairways.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "flexport",
-      "name": "Flexport",
-      "entities": [
-        "Flexport Group B.V.",
-        "Flexport International B.V.",
-        "Flexport Customs B.V."
-      ],
-      "group": "forwarders",
-      "domain": "flexport.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "fox-global-logistics",
-      "name": "FOX Global Logistics",
-      "entities": [
-        "FOX Global Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "foxglobal.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "freight-international-holding",
-      "name": "Freight International Holding",
-      "entities": [
-        "Freight International Holding B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "freightlive",
-      "name": "Freightlive",
-      "entities": [
-        "Freightlive B.V."
-      ],
-      "group": "forwarders",
-      "domain": "freightlive.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "fuji-logistics-fujitrans",
-      "name": "Fuji Logistics / Fujitrans",
-      "entities": [
-        "Fuji Logistics Europe B.V.",
-        "Fuji Transport Systems (Rotterdam) B.V.",
-        "FUJITRANS (EUROPE) B.V."
-      ],
-      "group": "forwarders",
-      "domain": "fujitrans.co.jp",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "gd-its-forwarding",
-      "name": "GD-iTS Forwarding",
-      "entities": [
-        "GD-iTS Forwarding B.V."
-      ],
-      "group": "forwarders",
-      "domain": "gd-its.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "geodis",
-      "name": "GEODIS",
-      "entities": [
-        "GEODIS FF Netherlands B.V.",
-        "Geodis C.L. Netherlands B.V."
-      ],
-      "group": "forwarders",
-      "domain": "geodis.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "gerlach",
-      "name": "Gerlach",
-      "entities": [
-        "Gerlach & Co. Internationale Expediteurs B.V."
-      ],
-      "group": "forwarders",
-      "domain": "gerlachcs.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "hanjin-global-logistics",
-      "name": "Hanjin Global Logistics",
-      "entities": [
-        "Hanjin Global Logistics Europe Sro."
-      ],
-      "group": "forwarders",
-      "domain": "hanjin.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "hankyu-hanshin-express",
-      "name": "Hankyu Hanshin Express",
-      "entities": [
-        "Hankyu Hanshin Express (Netherlands) B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "hellmann-worldwide-logistics",
-      "name": "Hellmann Worldwide Logistics",
-      "entities": [
-        "Hellmann Worldwide Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "hellmann.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "htns-benelux",
-      "name": "HTNS Benelux",
-      "entities": [
-        "HTNS Benelux B.V."
-      ],
-      "group": "forwarders",
-      "domain": "htns.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "international-airfreight-associates",
-      "name": "International Airfreight Associates",
-      "entities": [
-        "International Airfreight Associates B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "janssen-air-ocean",
-      "name": "Janssen Air & Ocean",
-      "entities": [
-        "Janssen Air & Ocean B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "jas-worldwide",
-      "name": "JAS Worldwide",
-      "entities": [
-        "JAS Forwarding (Netherlands) B.V."
-      ],
-      "group": "forwarders",
-      "domain": "jas.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "jd-logistics",
-      "name": "JD Logistics",
-      "entities": [
-        "JINGDONG LOGISTICS (NETHERLANDS) B.V."
-      ],
-      "group": "forwarders",
-      "domain": "jdlogistics.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "just-ride-logistics",
-      "name": "Just Ride Logistics",
-      "entities": [
-        "Just Ride Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "kintetsu-world-express",
-      "name": "Kintetsu World Express",
-      "entities": [
-        "Kintetsu World Express (Benelux) B.V.",
-        "Kintetsu World Express (EA) B.V."
-      ],
-      "group": "forwarders",
-      "domain": "kwe.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "kln-logistics",
-      "name": "KLN Logistics",
-      "entities": [
-        "KLN Logistics Holding B.V."
-      ],
-      "group": "forwarders",
-      "domain": "kln.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "koyanagi-worldwide",
-      "name": "Koyanagi Worldwide",
-      "entities": [
-        "Koyanagi Worldwide B.V.",
-        "Koyanagi Worldwide Ltd"
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "kroog-logistics",
-      "name": "Kroog Logistics",
-      "entities": [
-        "Kroog Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "kroog.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "kuehne-nagel",
-      "name": "Kuehne+Nagel",
-      "entities": [
-        "Kuehne + Nagel N.V.",
-        "Kuehne + Nagel Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "kuehne-nagel.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "logisteed-europe",
-      "name": "LOGISTEED Europe",
-      "entities": [
-        "LOGISTEED Europe B.V."
-      ],
-      "group": "forwarders",
-      "domain": "logisteed.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "logistic-business-partners",
-      "name": "Logistic Business Partners",
-      "entities": [
-        "Logistic Business Partners (Rotterdam) B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "lotte-global-logistics",
-      "name": "LOTTE Global Logistics",
-      "entities": [
-        "LOTTE Global Logistics Hungary KFT, Netherlands Branch"
-      ],
-      "group": "forwarders",
-      "domain": "lotteglogis.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "loyal-cargo-services",
-      "name": "Loyal Cargo Services",
-      "entities": [
-        "Loyal Cargo Services B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "careers_status": "publishes_via_job_boards",
-      "country": "NL"
-    },
-    {
-      "id": "lx-pantos",
-      "name": "LX Pantos",
-      "entities": [
-        "LX Pantos Netherlands B.V."
-      ],
-      "group": "forwarders",
-      "domain": "lxpantos.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "careers_status": "parent_group_recruitment_only",
-      "careers_note": "Group recruitment site in Korea, no Dutch vacancies",
-      "country": "NL"
-    },
-    {
-      "id": "mach-2-pharmafreight",
-      "name": "Mach 2 Pharmafreight",
-      "entities": [
-        "Mach 2 Pharmafreight B.V."
-      ],
-      "group": "forwarders",
-      "domain": "mach2.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "careers_status": "publishes_via_job_boards",
-      "country": "NL"
-    },
-    {
-      "id": "maersk",
-      "name": "Maersk",
-      "entities": [
-        "Maersk Logistics & Services International B.V.",
-        "Maersk Logistics and Services Netherlands B.V.",
-        "Maersk Line Netherlands B.V.",
-        "Hamburg Sud Nederland"
-      ],
-      "group": "forwarders",
-      "domain": "maersk.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "mainfreight",
-      "name": "Mainfreight",
-      "entities": [
-        "Mainfreight B.V.",
-        "Mainfreight Holding B.V.",
-        "Mainfreight Logistic Services Netherlands B.V."
-      ],
-      "group": "forwarders",
-      "domain": "mainfreight.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "marinetrans-benelux",
-      "name": "Marinetrans Benelux",
-      "entities": [
-        "Marinetrans Benelux B.V."
-      ],
-      "group": "forwarders",
-      "domain": "marinetrans.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "mitsubishi-logistics-europe",
-      "name": "Mitsubishi Logistics Europe",
-      "entities": [
-        "Mitsubishi Logistics Europe B.V."
-      ],
-      "group": "forwarders",
-      "domain": "mitsubishi-logistics.co.jp",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "careers_status": "parent_group_recruitment_only",
-      "careers_note": "Japanese parent site, no Dutch careers page",
-      "country": "NL"
-    },
-    {
-      "id": "mn-logistics-international",
-      "name": "MN Logistics International",
-      "entities": [
-        "MN Logistics International B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "careers_status": "publishes_via_job_boards",
-      "country": "NL"
-    },
-    {
-      "id": "mol-logistics",
-      "name": "MOL Logistics",
-      "entities": [
-        "MOL Logistics (Netherlands) B.V.",
-        "MOL Logistics Holding (Europe) B.V."
-      ],
-      "group": "forwarders",
-      "domain": "mol-logistics-group.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "careers_status": "parent_group_recruitment_only",
-      "careers_note": "Group recruitment site in Japan, no Dutch vacancies",
-      "country": "NL"
-    },
-    {
-      "id": "morgan-cargo",
-      "name": "Morgan Cargo",
-      "entities": [
-        "Morgan Cargo (Netherlands) B.V."
-      ],
-      "group": "forwarders",
-      "domain": "morgancargo.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "morrison-express",
-      "name": "Morrison Express",
-      "entities": [
-        "Morrison Express Netherlands B.V."
-      ],
-      "group": "forwarders",
-      "domain": "morrisonexpress.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "mpc-shipping-logistics",
-      "name": "MPC Shipping & Logistics",
-      "entities": [
-        "MPC Shipping & Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "myon-forwarding-customs",
-      "name": "Myon Forwarding & Customs",
-      "entities": [
-        "Myon Forwarding & Customs B.V."
-      ],
-      "group": "forwarders",
-      "domain": "myon.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "careers_status": "publishes_via_job_boards",
-      "country": "NL"
-    },
-    {
-      "id": "nedair-freight",
-      "name": "Nedair Freight",
-      "entities": [
-        "Nedair Freight B.V."
-      ],
-      "group": "forwarders",
-      "domain": "nedair.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "nippon-express",
-      "name": "Nippon Express",
-      "entities": [
-        "Nippon Express (Nederland) B.V."
-      ],
-      "group": "forwarders",
-      "domain": "nipponexpress.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "nnr-global-logistics",
-      "name": "NNR Global Logistics",
-      "entities": [
-        "NNR Global Logistics Netherlands B.V."
-      ],
-      "group": "forwarders",
-      "domain": "nnrglobal.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "careers_status": "publishes_via_job_boards",
-      "country": "NL"
-    },
-    {
-      "id": "oocl",
-      "name": "OOCL",
-      "entities": [
-        "OOCL Logistics (Europe) Ltd",
-        "Orient Overseas Container Line Limited"
-      ],
-      "group": "forwarders",
-      "domain": "oocl.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "p-m-t-cargo-smartpoint",
-      "name": "P.M.T. Cargo Smartpoint",
-      "entities": [
-        "P.M.T. CARGO SMARTPOINT B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "penske-logistics",
-      "name": "Penske Logistics",
-      "entities": [
-        "Penske Logistics Support Services B.V."
-      ],
-      "group": "forwarders",
-      "domain": "penskelogistics.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "qbex-logistics",
-      "name": "Qbex Logistics",
-      "entities": [
-        "Qbex Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "qbex.nl",
-      "careers_url": "https://qbex.nl/about-us/careers",
-      "source": null,
-      "extra_keywords": [],
-      "careers_verified": "2026-11-30",
-      "country": "NL"
-    },
-    {
-      "id": "rapid-logistics",
-      "name": "Rapid Logistics",
-      "entities": [
-        "Rapid Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "rapidlogistics.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "careers_status": "publishes_via_job_boards",
-      "country": "NL"
-    },
-    {
-      "id": "rhenus",
-      "name": "Rhenus",
-      "entities": [
-        "Rhenus Air & Ocean B.V.",
-        "Rhenus Warehousing Solutions Netherlands B.V."
-      ],
-      "group": "forwarders",
-      "domain": "rhenus.group",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "rotra",
-      "name": "Rotra",
-      "entities": [
-        "Rotra Air & Ocean B.V."
-      ],
-      "group": "forwarders",
-      "domain": "rotra.eu",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "samsung-sds",
-      "name": "Samsung SDS",
-      "entities": [
-        "Samsung SDS Global SCL Netherlands Coöperatief U.A."
-      ],
-      "group": "forwarders",
-      "domain": "samsungsds.com",
-      "careers_url": "https://www.samsungsds.com/eu/careers/careers.html",
-      "source": null,
-      "extra_keywords": [],
-      "careers_verified": "2026-11-30",
-      "country": "NL"
-    },
-    {
-      "id": "samyang-logistics-europe",
-      "name": "Samyang Logistics Europe",
-      "entities": [
-        "Samyang Logistics Europe B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "sankyu-europe",
-      "name": "Sankyu Europe",
-      "entities": [
-        "Sankyu (Europe) B.V."
-      ],
-      "group": "forwarders",
-      "domain": "sankyu.co.jp",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "santova-logistics",
-      "name": "Santova Logistics",
-      "entities": [
-        "Santova Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "santova.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "db-schenker",
-      "name": "DB Schenker",
-      "entities": [
-        "Schenker Global Management & Services GmbH",
-        "Schenker Logistics Nederland B.V."
-      ],
-      "group": "forwarders",
-      "domain": "dbschenker.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "sevenhills-logistics",
-      "name": "Sevenhills Logistics",
-      "entities": [
-        "Sevenhills Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "sevenhills.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "shaoke-logistics",
-      "name": "Shaoke Logistics",
-      "entities": [
-        "Shaoke Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "shaoke.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "sharp-jusda-logistics",
-      "name": "Sharp Jusda Logistics",
-      "entities": [
-        "Sharp Jusda Logistics (Netherlands) B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "shypple",
-      "name": "Shypple",
-      "entities": [
-        "Shypple B.V."
-      ],
-      "group": "forwarders",
-      "domain": "shypple.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "simex-transport-and-forwarding",
-      "name": "Simex Transport and Forwarding",
-      "entities": [
-        "Simex Transport and Forwarding B.V."
-      ],
-      "group": "forwarders",
-      "domain": "simex.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "sinotrans",
-      "name": "Sinotrans",
-      "entities": [
-        "Sinotrans Air Transportation GmbH Netherlands Branch"
-      ],
-      "group": "forwarders",
-      "domain": "sinotrans.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "sms-global-logistics",
-      "name": "SMS Global Logistics",
-      "entities": [
-        "SMS Global Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "smsgloballogistics.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "t-w-s-transit-world-service",
-      "name": "T.W.S. Transit World Service",
-      "entities": [
-        "T.W.S. Transit World Service B.V."
-      ],
-      "group": "forwarders",
-      "domain": "tws.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "tito-smart-modal-logistics",
-      "name": "Tito Smart Modal Logistics",
-      "entities": [
-        "Tito Smart Modal Logistics Europe"
-      ],
-      "group": "forwarders",
-      "domain": "titologistics.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "watch": false,
-      "set_aside_reason": "US road haulage, hires drivers in Illinois only",
-      "country": "NL"
-    },
-    {
-      "id": "tlogistics",
-      "name": "TLogistics",
-      "entities": [
-        "TLogistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "tlogistics.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "toll-global-forwarding",
-      "name": "Toll Global Forwarding",
-      "entities": [
-        "Toll Global Forwarding"
-      ],
-      "group": "forwarders",
-      "domain": "tollgroup.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "ups",
-      "name": "UPS",
-      "entities": [
-        "UPS SCS (Nederland) B.V.",
-        "United Parcel Service Nederland B.V."
-      ],
-      "group": "forwarders",
-      "domain": "ups.com",
-      "careers_url": "https://www.jobs-ups.com/",
-      "source": null,
-      "extra_keywords": [],
-      "careers_verified": "2026-11-30",
-      "country": "NL"
-    },
-    {
-      "id": "world-asia-logistics",
-      "name": "World Asia Logistics",
-      "entities": [
-        "World Asia Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "world-freight-logistics",
-      "name": "World Freight Logistics",
-      "entities": [
-        "World Freight Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "worldfreight.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "careers_status": "publishes_via_job_boards",
-      "country": "NL"
-    },
-    {
-      "id": "yamato-transport-europe",
-      "name": "Yamato Transport Europe",
-      "entities": [
-        "Yamato Transport Europe B.V."
-      ],
-      "group": "forwarders",
-      "domain": "yamatoeurope.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "careers_status": "site_times_out",
-      "country": "NL"
-    },
-    {
-      "id": "yusen-logistics",
-      "name": "Yusen Logistics",
-      "entities": [
-        "Yusen Logistics (Benelux) B.V.",
-        "Yusen Logistics (Europe) B.V."
-      ],
-      "group": "forwarders",
-      "domain": "nl.yusen-logistics.com",
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "zencargo",
-      "name": "Zencargo",
-      "entities": [
-        "Zencargo NL B.V."
-      ],
-      "group": "forwarders",
-      "domain": "zencargo.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "americold",
-      "name": "Americold",
-      "entities": [
-        "Americold Netherlands II B.V."
-      ],
-      "group": "contract",
-      "domain": "americold.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "arvato",
-      "name": "Arvato",
-      "entities": [
-        "Arvato Netherlands B.V."
-      ],
-      "group": "contract",
-      "domain": "arvato.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "bleckmann",
-      "name": "Bleckmann",
-      "entities": [
-        "Bleckmann Nederland B.V.",
-        "Bleckmann Solutions B.V."
-      ],
-      "group": "contract",
-      "domain": "bleckmann.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "broekman-contract-logistics",
-      "name": "Broekman Contract Logistics",
-      "entities": [
-        "Broekman Contract Logistics B.V."
-      ],
-      "group": "contract",
-      "domain": "broekmanlogistics.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "steinweg",
-      "name": "Steinweg",
-      "entities": [
-        "C. Steinweg-Handelsveem B.V."
-      ],
-      "group": "contract",
-      "domain": "steinweg.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "century-distribution-systems",
-      "name": "Century Distribution Systems",
-      "entities": [
-        "Century Distribution Systems (Europe) B.V."
-      ],
-      "group": "contract",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "watch": false,
-      "set_aside_reason": "Customer support desk, publishes no vacancies",
-      "country": "NL"
-    },
-    {
-      "id": "construction-logistics-group",
-      "name": "Construction Logistics Group",
-      "entities": [
-        "Construction Logistics Group B.V."
-      ],
-      "group": "contract",
-      "domain": "clg.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "cycleon",
-      "name": "Cycleon",
-      "entities": [
-        "Cycleon B.V."
-      ],
-      "group": "contract",
-      "domain": "cycleon.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "european-distribution-centre-roosendaal",
-      "name": "European Distribution Centre Roosendaal",
-      "entities": [
-        "European Distribution Centre Roosendaal (E.D.C.R.) B.V."
-      ],
-      "group": "contract",
-      "domain": "edcr.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "feniks-warehousing-solutions",
-      "name": "Feniks Warehousing Solutions",
-      "entities": [
-        "Feniks Warehousing Solutions B.V."
-      ],
-      "group": "contract",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "fulfilment-solutions",
-      "name": "Fulfilment Solutions",
-      "entities": [
-        "Fulfilment Solutions B.V."
-      ],
-      "group": "contract",
-      "domain": "fulfilmentsolutions.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "grolleman-vrieshuis",
-      "name": "Grolleman Vrieshuis",
-      "entities": [
-        "Grolleman Vrieshuis Exploitatie Maatschappij B.V."
-      ],
-      "group": "contract",
-      "domain": "grolleman.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "gxo-logistics",
-      "name": "GXO Logistics",
-      "entities": [
-        "GXO LOGISTICS NETHERLANDS B.V.",
-        "GXO LOGISTICS NETHERLANDS III B.V.",
-        "GXO LOGISTICS SERVICES NETHERLANDS B.V."
-      ],
-      "group": "contract",
-      "domain": "gxo.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "ice-cold-storage",
-      "name": "Ice Cold Storage",
-      "entities": [
-        "Ice Cold Storage Holding B.V."
-      ],
-      "group": "contract",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "id-logistics",
-      "name": "ID Logistics",
-      "entities": [
-        "ID Logistics Tilburg B.V."
-      ],
-      "group": "contract",
-      "domain": "id-logistics.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "lineage",
-      "name": "Lineage",
-      "entities": [
-        "Lineage Dutch Coöperatief U.A.",
-        "Lineage NL 3 TRS B.V.",
-        "Lineage Rotterdam Maasvlakte B.V."
-      ],
-      "group": "contract",
-      "domain": "onelineage.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "moduslink",
-      "name": "ModusLink",
-      "entities": [
-        "ModusLink B.V."
-      ],
-      "group": "contract",
-      "domain": "moduslink.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "monta",
-      "name": "Monta",
-      "entities": [
-        "Monta Services B.V."
-      ],
-      "group": "contract",
-      "domain": "monta.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "movianto",
-      "name": "Movianto",
-      "entities": [
-        "Movianto Nederland B.V."
-      ],
-      "group": "contract",
-      "domain": "movianto.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "newcold",
-      "name": "NewCold",
-      "entities": [
-        "NewCold Coöperatief U.A.",
-        "NewCold Development B.V.",
-        "NewCold Digital B.V.",
-        "NewCold NL Operations B.V."
-      ],
-      "group": "contract",
-      "domain": "newcold.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "odin-warehousing-logistics",
-      "name": "Odin Warehousing & Logistics",
-      "entities": [
-        "Odin Warehousing & Logistics B.V."
-      ],
-      "group": "contract",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "re-teck",
-      "name": "Re-Teck",
-      "entities": [
-        "Re-Teck Reverse Supply Chain Management B.V."
-      ],
-      "group": "contract",
-      "domain": "re-teck.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "dhl-group",
-      "name": "DHL Group",
-      "entities": [
-        "DHL Freight (Netherlands) B.V.",
-        "DHL Global Forwarding (Netherlands) B.V.",
-        "DHL Supply Chain (Netherlands) B.V.",
-        "DHL Supply Chain Management B.V.",
-        "DHL eCommerce (Netherlands) B.V.",
-        "DHL Express",
-        "Deutsche Post International B.V."
-      ],
-      "group": "parcel",
-      "domain": "dhl.com",
-      "careers_url": "https://careers.dhl.com",
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "postnl",
-      "name": "PostNL",
-      "entities": [
-        "Koninklijke PostNL B.V.",
-        "PostNL Holding B.V."
-      ],
-      "group": "parcel",
-      "domain": "werkenbijpostnl.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "fedex",
-      "name": "FedEx",
-      "entities": [
-        "FedEx Express International B.V.",
-        "FedEx Express Netherlands B.V."
-      ],
-      "group": "parcel",
-      "domain": "fedex.com",
-      "careers_url": "https://careers.fedex.com",
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "gls",
-      "name": "GLS",
-      "entities": [
-        "General Logistics Systems B.V."
-      ],
-      "group": "parcel",
-      "domain": "gls-group.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "aramex",
-      "name": "Aramex",
-      "entities": [
-        "Aramex Nederland B.V."
-      ],
-      "group": "parcel",
-      "domain": "aramex.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "sf-express",
-      "name": "SF Express",
-      "entities": [
-        "SF Express (Netherlands) B.V."
-      ],
-      "group": "parcel",
-      "domain": "sf-express.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "world-courier",
-      "name": "World Courier",
-      "entities": [
-        "World Courier Holland B.V."
-      ],
-      "group": "parcel",
-      "domain": "worldcourier.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "cma-cgm",
-      "name": "CMA CGM",
-      "entities": [
-        "CMA-CGM (Holland) B.V."
-      ],
-      "group": "shipping",
-      "domain": "cma-cgm.com",
-      "careers_url": "https://jobs.cmacgm-group.com/CMACGM/?locale=en_GB",
-      "source": {
-        "type": "rmk",
-        "base_url": "https://jobs.cmacgm-group.com/CMACGM"
-      },
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "msc",
-      "name": "MSC",
-      "entities": [
-        "Mediterranean Shipping Company (Nederland) B.V."
-      ],
-      "group": "shipping",
-      "domain": "msc.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "cosco-shipping-lines",
-      "name": "COSCO Shipping Lines",
-      "entities": [
-        "Cosco Shipping Lines (Netherlands) B.V."
-      ],
-      "group": "shipping",
-      "domain": "lines.coscoshipping.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "ocean-network-express",
-      "name": "Ocean Network Express",
-      "entities": [
-        "Ocean Network Express (Netherlands) B.V."
-      ],
-      "group": "shipping",
-      "domain": "one-line.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "hmm",
-      "name": "HMM",
-      "entities": [
-        "HMM (Netherlands) shipping B.V."
-      ],
-      "group": "shipping",
-      "domain": "hmm21.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "yang-ming",
-      "name": "Yang Ming",
-      "entities": [
-        "Yang Ming (Netherlands) B.V."
-      ],
-      "group": "shipping",
-      "domain": "yangming.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "evergreen",
-      "name": "Evergreen",
-      "entities": [
-        "Evergreen Shipping Agency (Europe) GMBH"
-      ],
-      "group": "shipping",
-      "domain": "evergreen-marine.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "stena-line",
-      "name": "Stena Line",
-      "entities": [
-        "Stena Line B.V."
-      ],
-      "group": "shipping",
-      "domain": "stenaline.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "eimskip",
-      "name": "Eimskip",
-      "entities": [
-        "Eimskip Nederland B.V."
-      ],
-      "group": "shipping",
-      "domain": "eimskip.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "combined-barge-operators",
-      "name": "Combined Barge Operators",
-      "entities": [
-        "Combined Barge Operators (C.B.O.) B.V."
-      ],
-      "group": "shipping",
-      "domain": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "apm-terminals",
-      "name": "APM Terminals",
-      "entities": [
-        "APM Terminals Maasvlakte II B.V.",
-        "APM Terminals Management B.V."
-      ],
-      "group": "ports",
-      "domain": "apmterminals.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "ect-delta-terminal",
-      "name": "ECT Delta Terminal",
-      "entities": [
-        "ECT Delta Terminal B.V."
-      ],
-      "group": "ports",
-      "domain": "ect.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "port-of-rotterdam",
-      "name": "Port of Rotterdam",
-      "entities": [
-        "Havenbedrijf Rotterdam N.V."
-      ],
-      "group": "ports",
-      "domain": "portofrotterdam.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "port-of-amsterdam",
-      "name": "Port of Amsterdam",
-      "entities": [
-        "Port of Amsterdam"
-      ],
-      "group": "ports",
-      "domain": "portofamsterdam.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "abbott",
-      "name": "Abbott",
-      "entities": [
-        "Abbott Logistics B.V."
-      ],
-      "group": "in_house",
-      "domain": "abbott.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "abbvie",
-      "name": "AbbVie",
-      "entities": [
-        "AbbVie Logistics B.V."
-      ],
-      "group": "in_house",
-      "domain": "abbvie.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "action",
-      "name": "Action",
-      "entities": [
-        "Action Service & Distributie"
-      ],
-      "group": "in_house",
-      "domain": "action.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "amazon",
-      "name": "Amazon",
-      "entities": [
-        "Amazon Transport Netherlands B.V."
-      ],
-      "group": "in_house",
-      "domain": "amazon.jobs",
-      "careers_url": null,
-      "source": {
-        "type": "amazon"
-      },
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "arthrex",
-      "name": "Arthrex",
-      "entities": [
-        "Arthrex Distribution Hub EMEA B.V"
-      ],
-      "group": "in_house",
-      "domain": "arthrex.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "zimmer-biomet",
-      "name": "Zimmer Biomet",
-      "entities": [
-        "Biomet Global Supply Chain Center B.V."
-      ],
-      "group": "in_house",
-      "domain": "zimmerbiomet.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "fenix-outdoor",
-      "name": "Fenix Outdoor",
-      "entities": [
-        "Fenix Outdoor Logistics B.V."
-      ],
-      "group": "in_house",
-      "domain": "fenixoutdoor.se",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "flex",
-      "name": "Flex",
-      "entities": [
-        "Flextronics Logistics B.V."
-      ],
-      "group": "in_house",
-      "domain": "flex.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "henkel",
-      "name": "Henkel",
-      "entities": [
-        "Henkel Global Supply Chain B.V."
-      ],
-      "group": "in_house",
-      "domain": "henkel.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "samsung-electronics-europe-logistics",
-      "name": "Samsung Electronics Europe Logistics",
-      "entities": [
-        "Samsung Electronics Europe Logistics B.V."
-      ],
-      "group": "in_house",
-      "domain": "samsung.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "scania",
-      "name": "Scania",
-      "entities": [
-        "Scania Logistics Netherlands B.V."
-      ],
-      "group": "in_house",
-      "domain": "scania.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "stryker",
-      "name": "Stryker",
-      "entities": [
-        "Stryker EMEA Supply Chain Services B.V."
-      ],
-      "group": "in_house",
-      "domain": "stryker.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "tiktok",
-      "name": "TikTok",
-      "entities": [
-        "TikTok Logistics Netherlands B.V."
-      ],
-      "group": "in_house",
-      "domain": "lifeattiktok.com",
-      "careers_url": "https://lifeattiktok.com",
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "zalando",
-      "name": "Zalando",
-      "entities": [
-        "Zalando Logistics Operations Netherlands B.V."
-      ],
-      "group": "in_house",
-      "domain": "zalando.com",
-      "careers_url": "https://jobs.zalando.com",
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "fourkites",
-      "name": "FourKites",
-      "entities": [
-        "FourKites B.V."
-      ],
-      "group": "software",
-      "domain": "fourkites.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [
-        "implementation",
-        "onboarding"
-      ],
-      "country": "NL"
-    },
-    {
-      "id": "project44",
-      "name": "project44",
-      "entities": [
-        "Project44 B.V."
-      ],
-      "group": "software",
-      "domain": "project44.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [
-        "implementation",
-        "onboarding"
-      ],
-      "country": "NL"
-    },
-    {
-      "id": "simacan",
-      "name": "Simacan",
-      "entities": [
-        "Simacan B.V."
-      ],
-      "group": "software",
-      "domain": "simacan.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [
-        "implementation",
-        "onboarding"
-      ],
-      "country": "NL"
-    },
-    {
-      "id": "nextlogic",
-      "name": "Nextlogic",
-      "entities": [
-        "Nextlogic B.V."
-      ],
-      "group": "software",
-      "domain": "nextlogic.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [
-        "implementation",
-        "onboarding"
-      ],
-      "country": "NL"
-    },
-    {
-      "id": "portbase",
-      "name": "Portbase",
-      "entities": [
-        "Portbase B.V."
-      ],
-      "group": "software",
-      "domain": "portbase.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [
-        "implementation",
-        "onboarding"
-      ],
-      "country": "NL"
-    },
-    {
-      "id": "mendrix",
-      "name": "MendriX",
-      "entities": [
-        "MendriX B.V."
-      ],
-      "group": "software",
-      "domain": "mendrix.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [
-        "implementation",
-        "onboarding"
-      ],
-      "country": "NL"
-    },
-    {
-      "id": "cofano",
-      "name": "Cofano",
-      "entities": [
-        "Cofano Software Solutions B.V."
-      ],
-      "group": "software",
-      "domain": "cofano.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [
-        "implementation",
-        "onboarding"
-      ],
-      "country": "NL"
-    },
-    {
-      "id": "intermodal-telematics",
-      "name": "Intermodal Telematics",
-      "entities": [
-        "Intermodal Telematics B.V."
-      ],
-      "group": "software",
-      "domain": "intermodaltelematics.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [
-        "implementation",
-        "onboarding"
-      ],
-      "country": "NL"
-    },
-    {
-      "id": "shipsy",
-      "name": "Shipsy",
-      "entities": [
-        "Shipsy B.V."
-      ],
-      "group": "software",
-      "domain": "shipsy.io",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [
-        "implementation",
-        "onboarding"
-      ],
-      "country": "NL"
-    },
-    {
-      "id": "loadmaster-ai",
-      "name": "loadmaster.ai",
-      "entities": [
-        "loadmaster.ai B.V."
-      ],
-      "group": "software",
-      "domain": "loadmaster.ai",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [
-        "implementation",
-        "onboarding"
-      ],
-      "country": "NL"
-    },
-    {
-      "id": "cargo-king",
-      "name": "Cargo King",
-      "entities": [
-        "Cargo King B.V."
-      ],
-      "group": "check",
-      "domain": "cargoking.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "careers_status": "site_certificate_invalid",
-      "country": "NL"
-    },
-    {
-      "id": "ecom-clear",
-      "name": "Ecom Clear",
-      "entities": [
-        "Ecom Clear B.V."
-      ],
-      "group": "check",
-      "domain": "ecomclear.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "emtransit",
-      "name": "emTransit",
-      "entities": [
-        "emTransit B.V."
-      ],
-      "group": "check",
-      "domain": "emtransit.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "flash-shipping",
-      "name": "Flash Shipping",
-      "entities": [
-        "Flash Shipping B.V."
-      ],
-      "group": "check",
-      "domain": "flash.com.tr",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "gl-link-europe",
-      "name": "GL Link (Europe)",
-      "entities": [
-        "GL Link (Europe) B.V."
-      ],
-      "group": "check",
-      "domain": "gl-link.com",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "hl-terminal-holding",
-      "name": "HL Terminal Holding",
-      "entities": [
-        "HL Terminal Holding B.V."
-      ],
-      "group": "check",
-      "domain": "hlterminal.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "top-cargo",
-      "name": "Top Cargo",
-      "entities": [
-        "Top Cargo B.V."
-      ],
-      "group": "check",
-      "domain": "topcargo.nl",
-      "careers_url": "https://topcargo.nl/Career.cshtml",
-      "source": null,
-      "extra_keywords": [],
-      "careers_verified": "2026-11-30",
-      "country": "NL"
-    },
-    {
-      "id": "transporting-wheels",
-      "name": "Transporting Wheels",
-      "entities": [
-        "Transporting Wheels B.V."
-      ],
-      "group": "check",
-      "domain": "transportingwheels.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "wispex-transit-nl",
-      "name": "Wispex Transit NL",
-      "entities": [
-        "Wispex Transit NL B.V."
-      ],
-      "group": "check",
-      "domain": "wispex.nl",
-      "careers_url": null,
-      "source": null,
-      "extra_keywords": [],
-      "country": "NL"
-    },
-    {
-      "id": "at-forwarding",
-      "name": "AT Forwarding",
-      "entities": [
-        "AT Forwarding B.V."
-      ],
-      "group": "forwarders",
-      "domain": "",
-      "careers_url": "",
-      "extra_keywords": [],
-      "added_from": "IND register, reviewed by hand",
-      "country": "NL"
-    },
-    {
-      "id": "mnx-global-logistics",
-      "name": "MNX Global Logistics",
-      "entities": [
-        "MNX Global Logistics B.V."
-      ],
-      "group": "forwarders",
-      "domain": "",
-      "careers_url": "",
-      "extra_keywords": [],
-      "added_from": "IND register, reviewed by hand",
-      "country": "NL"
-    },
-    {
-      "id": "nx-logistics",
-      "name": "NX Logistics Nederland",
-      "entities": [
-        "NX Logistics (Nederland) B.V."
-      ],
-      "group": "contract",
-      "domain": "",
-      "careers_url": "",
-      "extra_keywords": [],
-      "added_from": "IND register, reviewed by hand",
-      "country": "NL"
-    },
-    {
-      "id": "gofo-logistics",
-      "name": "GOFO Logistics Solution",
-      "entities": [
-        "GOFO Logistics Solution B.V."
-      ],
-      "group": "forwarders",
-      "domain": "",
-      "careers_url": "https://gofo.com/us/Careers",
-      "extra_keywords": [],
-      "added_from": "IND register, reviewed by hand",
-      "careers_verified": "2026-11-30",
-      "country": "NL"
-    },
-    {
-      "id": "wwl-als",
-      "name": "WWL ALS Nederland",
-      "entities": [
-        "WWL ALS (Wallenius Wilhelmsen Logistics Abnormal Load Services) Nederland B.V."
-      ],
-      "group": "road_rail",
-      "domain": "",
-      "careers_url": "",
-      "extra_keywords": [],
-      "added_from": "IND register, reviewed by hand",
-      "country": "NL"
-    },
-    {
-      "id": "orient-express-container",
-      "name": "Orient Express Container",
-      "entities": [
-        "Orient Express Container (Netherlands) B.V."
-      ],
-      "group": "shipping",
-      "domain": "",
-      "careers_url": "",
-      "extra_keywords": [],
-      "added_from": "IND register, reviewed by hand",
-      "country": "NL"
-    },
-    {
-      "id": "ns-transport",
-      "name": "NS Transport",
-      "entities": [
-        "NS Transport B.V."
-      ],
-      "group": "road_rail",
-      "domain": "",
-      "careers_url": "",
-      "extra_keywords": [],
-      "added_from": "IND register, reviewed by hand",
-      "country": "NL"
-    },
-    {
-      "id": "swissport-cargo",
-      "name": "Swissport Cargo Services",
-      "entities": [
-        "Swissport Cargo Services The Netherlands B.V."
-      ],
-      "group": "contract",
-      "domain": "",
-      "careers_url": "",
-      "extra_keywords": [],
-      "added_from": "IND register, reviewed by hand",
-      "country": "NL"
-    },
-    {
-      "id": "menzies-aviation",
-      "name": "Menzies Aviation Freighter Handling",
-      "entities": [
-        "Menzies Aviation (Freighter Handling) B.V."
-      ],
-      "group": "contract",
-      "domain": "",
-      "careers_url": "",
-      "extra_keywords": [],
-      "added_from": "IND register, reviewed by hand",
-      "country": "NL"
-    },
-    {
-      "id": "cosco-heavy-transport",
-      "name": "COSCO Shipping Heavy Transport",
-      "entities": [
-        "COSCO SHIPPING Heavy Transport (Europe) B.V."
-      ],
-      "group": "shipping",
-      "domain": "",
-      "careers_url": "",
-      "extra_keywords": [],
-      "added_from": "IND register, reviewed by hand",
-      "country": "NL"
-    },
-    {
-      "id": "marvesa",
-      "name": "Marvesa Supply Chain Services",
-      "entities": [
-        "Marvesa Supply Chain Services B.V."
-      ],
-      "group": "contract",
-      "domain": "",
-      "careers_url": "",
-      "extra_keywords": [],
-      "added_from": "IND register, reviewed by hand",
-      "country": "NL"
-    },
-    {
-      "id": "anthony-veder",
-      "name": "Anthony Veder",
-      "entities": [
-        "Anthony Veder Rederijzaken B.V."
-      ],
-      "group": "shipping",
-      "domain": "",
-      "careers_url": "",
-      "extra_keywords": [],
-      "added_from": "IND register, reviewed by hand",
-      "country": "NL"
-    },
-    {
-      "id": "breadbox-shipping",
-      "name": "Breadbox Shipping Lines",
-      "entities": [
-        "Breadbox Shipping Lines B.V."
-      ],
-      "group": "shipping",
-      "domain": "",
-      "careers_url": "https://breadbox-shipping.com/career/",
-      "extra_keywords": [],
-      "added_from": "IND register, reviewed by hand",
-      "careers_verified": "2026-11-30",
-      "country": "NL"
-    },
-    {
-      "id": "nippon-cargo-airlines",
-      "name": "Nippon Cargo Airlines",
-      "entities": [
-        "Nippon Cargo Airlines"
-      ],
-      "group": "shipping",
-      "domain": "",
-      "careers_url": "",
-      "extra_keywords": [],
-      "added_from": "IND register, reviewed by hand",
-      "country": "NL"
-    },
-    {
-      "id": "china-cargo-airlines",
-      "name": "China Cargo Airlines",
-      "entities": [
-        "China Cargo Airlines Company Limited"
-      ],
-      "group": "shipping",
-      "domain": "",
-      "careers_url": "",
-      "extra_keywords": [],
-      "added_from": "IND register, reviewed by hand",
-      "country": "NL"
-    },
-    {
-      "id": "duvenbeck-de",
-      "name": "Duvenbeck Gruppe",
-      "country": "DE",
-      "group": "road_rail",
-      "domain": "duvenbeck.de",
-      "careers_url": "https://www.duvenbeck.de/de/karriere/alle-jobs-nach-standorten",
-      "careers_verified": "2026-12-01",
-      "entities": [],
-      "segments": [
-        "road_freight",
-        "automotive_logistics",
-        "contract_logistics"
-      ],
-      "careers_note": "Jobs-by-location page confirmed on 2026-12-01 but slow: it rendered once and timed out at 15 seconds twice. The address is right; the site is intermittent."
-    },
-    {
-      "id": "blg-de",
-      "name": "BLG Logistics Group",
-      "country": "DE",
-      "group": "contract",
-      "domain": "blg-logistics.com",
-      "careers_url": "https://www.blg-logistics.com/berufserfahrene",
-      "careers_verified": "2026-12-01",
-      "entities": [],
-      "segments": [
-        "automotive_logistics",
-        "contract_logistics",
-        "container_logistics"
-      ]
-    },
-    {
-      "id": "gebruder-weiss-de",
-      "name": "Gebruder Weiss",
-      "country": "DE",
-      "group": "forwarders",
-      "domain": "gw-world.com",
-      "careers_url": "https://www.gw-world.com/de/karriere/jobportal",
-      "careers_verified": "2026-12-01",
-      "entities": [],
-      "segments": [
-        "road_freight",
-        "forwarding",
-        "intermodal"
-      ]
-    },
-    {
-      "id": "lit-de",
-      "name": "L.I.T. Gruppe",
-      "country": "DE",
-      "group": "road_rail",
-      "domain": "lit.de",
-      "careers_url": "https://www.jobs.lit.de/",
-      "careers_verified": "2026-12-01",
-      "entities": [],
-      "segments": [
-        "road_freight",
-        "contract_logistics"
-      ],
-      "source": {
-        "type": "jobfeed",
-        "url": "https://www.jobs.lit.de/jobs/jobs.feed.json"
-      },
-      "careers_note": "Publishes a schema.org DataFeed of its vacancies with each description included, which is read directly."
-    },
-    {
-      "id": "noerpel-de",
-      "name": "Spedition Noerpel",
-      "country": "DE",
-      "group": "road_rail",
-      "domain": "noerpel.de",
-      "careers_url": "https://noerpel.de/karriere/",
-      "careers_verified": "2026-12-01",
-      "entities": [],
-      "segments": [
-        "road_freight",
-        "groupage",
-        "contract_logistics"
-      ],
-      "careers_note": "The address pinned earlier, /karriere/stellenboerse, was the site's 404 page: it returned 5,854 characters of navigation, which I mistook for a working page. work.noerpel.de is Noerpel L&S, a staffing subsidiary, not the group's own recruitment."
-    },
-    {
-      "id": "fiege-de",
-      "name": "FIEGE Logistik",
-      "country": "DE",
-      "group": "contract",
-      "domain": "fiege.com",
-      "careers_url": "https://karriere.fiege.com/de",
-      "careers_verified": "2026-12-01",
-      "entities": [],
-      "segments": [
-        "contract_logistics",
-        "industrial_logistics"
-      ],
-      "careers_note": "The address pinned earlier, fiege.com/de/karriere/stellenangebote, is the site's 404 page. Its real careers site is karriere.fiege.com."
-    }
-  ]
+ "_note": "domain and careers_url were entered from general knowledge and are checked on every run; see the Sources tab.",
+ "companies": [
+  {
+   "id": "a2b-online",
+   "name": "A2B-Online",
+   "entities": [
+    "A2B-Online B.V."
+   ],
+   "group": "road_rail",
+   "domain": "a2b-online.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "al-international-transport-logistics",
+   "name": "AL International Transport & Logistics",
+   "entities": [
+    "AL International Transport & Logistics B.V."
+   ],
+   "group": "road_rail",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "barsan-global-logistics",
+   "name": "Barsan Global Logistics",
+   "entities": [
+    "Barsan Global Logistics B.V."
+   ],
+   "group": "road_rail",
+   "domain": "barsan.com",
+   "careers_url": "https://www.barsan.nl/jobs",
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "bertschi",
+   "name": "Bertschi",
+   "entities": [
+    "Bertschi B.V."
+   ],
+   "group": "road_rail",
+   "domain": "bertschi.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "boekestijn-transport-service",
+   "name": "Boekestijn Transport Service",
+   "entities": [
+    "Boekestijn Transport Service B.V."
+   ],
+   "group": "road_rail",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "careers_url": "https://boekestijntransport.com/vacancies",
+   "careers_verified": "2026-11-30",
+   "country": "NL"
+  },
+  {
+   "id": "boreas-logistics",
+   "name": "Boreas Logistics",
+   "entities": [
+    "Boreas Logistics Holdings B.V."
+   ],
+   "group": "road_rail",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "cabooter",
+   "name": "Cabooter",
+   "entities": [
+    "Cabooter Logistics B.V."
+   ],
+   "group": "road_rail",
+   "domain": "cabooter.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "coyote-logistics",
+   "name": "Coyote Logistics",
+   "entities": [
+    "Coyote Logistics Nederland B.V."
+   ],
+   "group": "road_rail",
+   "domain": "rxo.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "de-zwaluw-logistiek",
+   "name": "De Zwaluw Logistiek",
+   "entities": [
+    "De Zwaluw Logistiek B.V."
+   ],
+   "group": "road_rail",
+   "domain": "zwaluwlogistiek.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "careers_status": "none_published",
+   "why": "A four-page site for a small Apeldoorn forwarder, with no careers section of any kind",
+   "country": "NL"
+  },
+  {
+   "id": "den-hartogh",
+   "name": "Den Hartogh",
+   "entities": [
+    "Den Hartogh Shared Services B.V."
+   ],
+   "group": "road_rail",
+   "domain": "denhartogh.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "dfds",
+   "name": "DFDS",
+   "entities": [
+    "DFDS Distri Holding B.V.",
+    "DFDS Logistics Winterswijk B.V.",
+    "DFDS Seaways B.V."
+   ],
+   "group": "road_rail",
+   "domain": "dfds.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "dp-world",
+   "name": "DP World",
+   "entities": [
+    "DP World Inland B.V.",
+    "DP World Logistics Europe B.V.",
+    "DP World Logistics Netherlands B.V."
+   ],
+   "group": "road_rail",
+   "domain": "dpworld.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "dsv",
+   "name": "DSV",
+   "entities": [
+    "DSV Road B.V.",
+    "DSV Road Holding N.V.",
+    "DSV Air & Sea Nederland B.V.",
+    "DSV Contract Logistics B.V."
+   ],
+   "group": "road_rail",
+   "domain": "dsv.com",
+   "careers_url": null,
+   "source": {
+    "type": "rmk",
+    "base_url": "https://jobs.dsv.com"
+   },
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "e-m-rogers-transport",
+   "name": "E.M. Rogers Transport",
+   "entities": [
+    "E.M. Rogers (Transport) B.V."
+   ],
+   "group": "road_rail",
+   "domain": "emrogers.co.uk",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "watch": false,
+   "why": "A truck and trailer dealership, not a transport operator",
+   "country": "NL"
+  },
+  {
+   "id": "einride",
+   "name": "Einride",
+   "entities": [
+    "Einride Technologies Netherlands B.V."
+   ],
+   "group": "road_rail",
+   "domain": "einride.tech",
+   "careers_url": "https://careers.einride.tech",
+   "source": null,
+   "extra_keywords": [],
+   "careers_verified": "2026-11-30",
+   "country": "NL"
+  },
+  {
+   "id": "emons-group",
+   "name": "Emons Group",
+   "entities": [
+    "Emons Group B.V."
+   ],
+   "group": "road_rail",
+   "domain": "emons.eu",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "gvt-intermodal",
+   "name": "GVT Intermodal",
+   "entities": [
+    "GVT Intermodal Freightmanagement B.V."
+   ],
+   "group": "road_rail",
+   "domain": "gvt.nl",
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "hoyer",
+   "name": "Hoyer",
+   "entities": [
+    "Hoyer Global Transport B.V."
+   ],
+   "group": "road_rail",
+   "domain": "hoyer-group.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "jona-international-transport",
+   "name": "Jona International Transport",
+   "entities": [
+    "Jona International Transport B.V."
+   ],
+   "group": "road_rail",
+   "domain": "jona.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "klg-europe",
+   "name": "KLG Europe",
+   "entities": [
+    "KLG Europe Venlo B.V."
+   ],
+   "group": "road_rail",
+   "domain": "klgeurope.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "ksz-transport",
+   "name": "KSZ Transport",
+   "entities": [
+    "KSZ Transport B.V."
+   ],
+   "group": "road_rail",
+   "domain": "ksztransport.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "lily-maas",
+   "name": "Lily Maas",
+   "entities": [
+    "Lily Maas",
+    "Lily Maas Logistics B.V."
+   ],
+   "group": "road_rail",
+   "domain": "lilymaas.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "m-s-logistics",
+   "name": "M & S Logistics",
+   "entities": [
+    "M & S Logistics B.V."
+   ],
+   "group": "road_rail",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "neele-vat",
+   "name": "Neele-Vat",
+   "entities": [
+    "Neele-Vat Transport B.V.",
+    "Neele-Vat Services B.V."
+   ],
+   "group": "road_rail",
+   "domain": "neelevat.com",
+   "careers_url": "https://werkenbijneelevat.com/vacancies/",
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "nunner-logistics",
+   "name": "Nunner Logistics",
+   "entities": [
+    "Nunner Logistics B.V."
+   ],
+   "group": "road_rail",
+   "domain": "nunner.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "oranje-transport",
+   "name": "Oranje Transport",
+   "entities": [
+    "Oranje Transport B.V."
+   ],
+   "group": "road_rail",
+   "domain": "oranjetransport.nl",
+   "careers_url": "https://www.oranjetransport.nl/vacatures",
+   "source": null,
+   "extra_keywords": [],
+   "careers_verified": "2026-11-30",
+   "country": "NL"
+  },
+  {
+   "id": "p-o-ferrymasters",
+   "name": "P&O Ferrymasters",
+   "entities": [
+    "P & O Ferrymasters"
+   ],
+   "group": "road_rail",
+   "domain": "poferrymasters.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "prospect-transport-logistiek",
+   "name": "Prospect Transport & Logistiek",
+   "entities": [
+    "Prospect Transport & Logistiek B.V."
+   ],
+   "group": "road_rail",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "samskip",
+   "name": "Samskip",
+   "entities": [
+    "Samskip Services B.V."
+   ],
+   "group": "road_rail",
+   "domain": "samskip.com",
+   "source": null,
+   "extra_keywords": [],
+   "careers_url": "https://careers.samskip.com/vacancies",
+   "careers_verified": "2026-11-30",
+   "country": "NL",
+   "careers_note": "Verified 2026-12-08 from search evidence: the vacancy list is at careers.samskip.com/vacancies. The subdomain was already configured and 23 probes still found nothing, so the cause is the listing itself, not the address; the individual vacancies are linked as ?p=NNNN query strings. Untested against the collector as of this change."
+  },
+  {
+   "id": "sennder",
+   "name": "sennder",
+   "entities": [
+    "sennder Benelux B.V."
+   ],
+   "group": "road_rail",
+   "domain": "sennder.com",
+   "careers_url": "https://sennder.com/career",
+   "source": null,
+   "extra_keywords": [],
+   "careers_verified": "2026-11-30",
+   "country": "NL"
+  },
+  {
+   "id": "soderberg-transport",
+   "name": "Soderberg Transport",
+   "entities": [
+    "Soderberg Transport"
+   ],
+   "group": "road_rail",
+   "domain": "soderbergtransport.se",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "uber-freight",
+   "name": "Uber Freight",
+   "entities": [
+    "Uber Freight Europe Holdings B.V."
+   ],
+   "group": "road_rail",
+   "domain": "uberfreight.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "van-berkel-logistics",
+   "name": "Van Berkel Logistics",
+   "entities": [
+    "Van Berkel Logistics B.V."
+   ],
+   "group": "road_rail",
+   "domain": "vanberkellogistics.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "aero-express",
+   "name": "Aero Express",
+   "entities": [
+    "Aero Express B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "aircargo-nl",
+   "name": "Aircargo.nl",
+   "entities": [
+    "Aircargo.nl B.V."
+   ],
+   "group": "forwarders",
+   "domain": "aircargo.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "airtrade-holland",
+   "name": "Airtrade Holland",
+   "entities": [
+    "Airtrade Holland B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "ait-worldwide-logistics",
+   "name": "AIT Worldwide Logistics",
+   "entities": [
+    "AIT Worldwide Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "aitworldwide.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "anji-logistics-europe",
+   "name": "Anji Logistics Europe",
+   "entities": [
+    "Anji Logistics Europe B.V."
+   ],
+   "group": "forwarders",
+   "domain": "anji-logistics.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "apex-global-logistics",
+   "name": "Apex Global Logistics",
+   "entities": [
+    "Apex Global Logistics (NL) B.V."
+   ],
+   "group": "forwarders",
+   "domain": "apexglobe.com",
+   "careers_url": "https://www.apexglobe.com/careers.html",
+   "source": null,
+   "extra_keywords": [],
+   "careers_verified": "2026-11-30, read from the company's own navigation",
+   "country": "NL"
+  },
+  {
+   "id": "apl-logistics",
+   "name": "APL Logistics",
+   "entities": [
+    "APL Logistics Europe B.V."
+   ],
+   "group": "forwarders",
+   "domain": "apllogistics.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "atlantic-logistics",
+   "name": "Atlantic Logistics",
+   "entities": [
+    "Atlantic Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "bdp-international",
+   "name": "BDP International",
+   "entities": [
+    "BDP Global Services B.V."
+   ],
+   "group": "forwarders",
+   "domain": "bdpint.com",
+   "careers_url": "https://psabdp.com/careers/career-opportunities",
+   "source": null,
+   "extra_keywords": [],
+   "careers_verified": "2026-11-30, read from the company's own navigation",
+   "country": "NL"
+  },
+  {
+   "id": "berg-van-rijk-logistics",
+   "name": "Berg Van Rijk Logistics",
+   "entities": [
+    "Berg Van Rijk Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "bf-global-logistics",
+   "name": "BF Global Logistics",
+   "entities": [
+    "BF Global Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "bfglobal.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "blue-water-shipping",
+   "name": "Blue Water Shipping",
+   "entities": [
+    "Blue Water Shipping B.V."
+   ],
+   "group": "forwarders",
+   "domain": "bws.dk",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "bluerock-logistics",
+   "name": "BlueRock Logistics",
+   "entities": [
+    "BlueRock Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "bluerocklogistics.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "bring-cargo",
+   "name": "Bring Cargo",
+   "entities": [
+    "Bring Cargo B.V."
+   ],
+   "group": "forwarders",
+   "domain": "bring.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "c-h-robinson",
+   "name": "C.H. Robinson",
+   "entities": [
+    "C.H. Robinson Europe B.V."
+   ],
+   "group": "forwarders",
+   "domain": "chrobinson.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "cainiao",
+   "name": "Cainiao",
+   "entities": [
+    "Cainiao (Netherlands) B.V.",
+    "Cainiao Supply Chain Netherlands B.V."
+   ],
+   "group": "forwarders",
+   "domain": "cainiao.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "cet-logistics",
+   "name": "CET Logistics",
+   "entities": [
+    "CET Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "ceva-logistics",
+   "name": "CEVA Logistics",
+   "entities": [
+    "CEVA Freight Holland B.V.",
+    "CEVA Logistics Headoffice B.V.",
+    "CEVA Logistics Netherlands B.V."
+   ],
+   "group": "forwarders",
+   "domain": "cevalogistics.com",
+   "careers_url": "https://jobs.cmacgm-group.com/CEVALogistics/?locale=en_GB",
+   "source": {
+    "type": "rmk",
+    "base_url": "https://jobs.cmacgm-group.com/CEVALogistics"
+   },
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "cj-logistics-europe",
+   "name": "CJ Logistics Europe",
+   "entities": [
+    "CJ Logistics Europe B.V."
+   ],
+   "group": "forwarders",
+   "domain": "cjlogistics.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "crane-worldwide-logistics",
+   "name": "Crane Worldwide Logistics",
+   "entities": [
+    "Crane Worldwide Group Cooperatief U.A.",
+    "Crane Worldwide Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "craneww.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "cts-international-logistics",
+   "name": "CTS International Logistics",
+   "entities": [
+    "CTS International Logistics (Netherlands) B.V."
+   ],
+   "group": "forwarders",
+   "domain": "cts-logistics.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "cyber-freight-amsterdam",
+   "name": "Cyber Freight Amsterdam",
+   "entities": [
+    "Cyber Freight Amsterdam B.V."
+   ],
+   "group": "forwarders",
+   "domain": "cyberfreight.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "dachser",
+   "name": "Dachser",
+   "entities": [
+    "Dachser Netherlands B.V."
+   ],
+   "group": "forwarders",
+   "domain": "dachser.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "delmar-international",
+   "name": "Delmar International",
+   "entities": [
+    "Delmar International (Netherlands) B.V."
+   ],
+   "group": "forwarders",
+   "domain": "delmarcargo.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "dho-logistics",
+   "name": "DHO Logistics",
+   "entities": [
+    "DHO Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "dho.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "dimerco-express",
+   "name": "Dimerco Express",
+   "entities": [
+    "Dimerco Express Netherlands B.V."
+   ],
+   "group": "forwarders",
+   "domain": "dimerco.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "dutch-qargo",
+   "name": "Dutch Qargo",
+   "entities": [
+    "Dutch Qargo B.V."
+   ],
+   "group": "forwarders",
+   "domain": "dutchqargo.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "e-van-wijk-forwarding-group",
+   "name": "E. van Wijk Forwarding Group",
+   "entities": [
+    "E. van Wijk Forwarding Group B.V."
+   ],
+   "group": "forwarders",
+   "domain": "vanwijkgroep.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "euro-senko",
+   "name": "Euro Senko",
+   "entities": [
+    "Euro Senko"
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "eusu-logistics",
+   "name": "Eusu Logistics",
+   "entities": [
+    "Eusu Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "eusu-logistics.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "expeditors",
+   "name": "Expeditors",
+   "entities": [
+    "Expeditors International B.V."
+   ],
+   "group": "forwarders",
+   "domain": "expeditors.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "fairways-logistics",
+   "name": "Fairways Logistics",
+   "entities": [
+    "Fairways Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "fairways.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "flexport",
+   "name": "Flexport",
+   "entities": [
+    "Flexport Group B.V.",
+    "Flexport International B.V.",
+    "Flexport Customs B.V."
+   ],
+   "group": "forwarders",
+   "domain": "flexport.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "fox-global-logistics",
+   "name": "FOX Global Logistics",
+   "entities": [
+    "FOX Global Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "foxglobal.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "freight-international-holding",
+   "name": "Freight International Holding",
+   "entities": [
+    "Freight International Holding B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "freightlive",
+   "name": "Freightlive",
+   "entities": [
+    "Freightlive B.V."
+   ],
+   "group": "forwarders",
+   "domain": "freightlive.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "fuji-logistics-fujitrans",
+   "name": "Fuji Logistics / Fujitrans",
+   "entities": [
+    "Fuji Logistics Europe B.V.",
+    "Fuji Transport Systems (Rotterdam) B.V.",
+    "FUJITRANS (EUROPE) B.V."
+   ],
+   "group": "forwarders",
+   "domain": "fujitrans.co.jp",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "gd-its-forwarding",
+   "name": "GD-iTS Forwarding",
+   "entities": [
+    "GD-iTS Forwarding B.V."
+   ],
+   "group": "forwarders",
+   "domain": "gd-its.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "geodis",
+   "name": "GEODIS",
+   "entities": [
+    "GEODIS FF Netherlands B.V.",
+    "Geodis C.L. Netherlands B.V."
+   ],
+   "group": "forwarders",
+   "domain": "geodis.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "gerlach",
+   "name": "Gerlach",
+   "entities": [
+    "Gerlach & Co. Internationale Expediteurs B.V."
+   ],
+   "group": "forwarders",
+   "domain": "gerlachcs.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "hanjin-global-logistics",
+   "name": "Hanjin Global Logistics",
+   "entities": [
+    "Hanjin Global Logistics Europe Sro."
+   ],
+   "group": "forwarders",
+   "domain": "hanjin.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "hankyu-hanshin-express",
+   "name": "Hankyu Hanshin Express",
+   "entities": [
+    "Hankyu Hanshin Express (Netherlands) B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "hellmann-worldwide-logistics",
+   "name": "Hellmann Worldwide Logistics",
+   "entities": [
+    "Hellmann Worldwide Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "hellmann.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "htns-benelux",
+   "name": "HTNS Benelux",
+   "entities": [
+    "HTNS Benelux B.V."
+   ],
+   "group": "forwarders",
+   "domain": "htns.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "international-airfreight-associates",
+   "name": "International Airfreight Associates",
+   "entities": [
+    "International Airfreight Associates B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "janssen-air-ocean",
+   "name": "Janssen Air & Ocean",
+   "entities": [
+    "Janssen Air & Ocean B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "jas-worldwide",
+   "name": "JAS Worldwide",
+   "entities": [
+    "JAS Forwarding (Netherlands) B.V."
+   ],
+   "group": "forwarders",
+   "domain": "jas.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "jd-logistics",
+   "name": "JD Logistics",
+   "entities": [
+    "JINGDONG LOGISTICS (NETHERLANDS) B.V."
+   ],
+   "group": "forwarders",
+   "domain": "jdlogistics.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "just-ride-logistics",
+   "name": "Just Ride Logistics",
+   "entities": [
+    "Just Ride Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "kintetsu-world-express",
+   "name": "Kintetsu World Express",
+   "entities": [
+    "Kintetsu World Express (Benelux) B.V.",
+    "Kintetsu World Express (EA) B.V."
+   ],
+   "group": "forwarders",
+   "domain": "kwe.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "kln-logistics",
+   "name": "KLN Logistics",
+   "entities": [
+    "KLN Logistics Holding B.V."
+   ],
+   "group": "forwarders",
+   "domain": "kln.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "koyanagi-worldwide",
+   "name": "Koyanagi Worldwide",
+   "entities": [
+    "Koyanagi Worldwide B.V.",
+    "Koyanagi Worldwide Ltd"
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "kroog-logistics",
+   "name": "Kroog Logistics",
+   "entities": [
+    "Kroog Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "kroog.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "kuehne-nagel",
+   "name": "Kuehne+Nagel",
+   "entities": [
+    "Kuehne + Nagel N.V.",
+    "Kuehne + Nagel Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "kuehne-nagel.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "logisteed-europe",
+   "name": "LOGISTEED Europe",
+   "entities": [
+    "LOGISTEED Europe B.V."
+   ],
+   "group": "forwarders",
+   "domain": "logisteed.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "logistic-business-partners",
+   "name": "Logistic Business Partners",
+   "entities": [
+    "Logistic Business Partners (Rotterdam) B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "lotte-global-logistics",
+   "name": "LOTTE Global Logistics",
+   "entities": [
+    "LOTTE Global Logistics Hungary KFT, Netherlands Branch"
+   ],
+   "group": "forwarders",
+   "domain": "lotteglogis.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "loyal-cargo-services",
+   "name": "Loyal Cargo Services",
+   "entities": [
+    "Loyal Cargo Services B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "careers_status": "publishes_via_job_boards",
+   "country": "NL"
+  },
+  {
+   "id": "lx-pantos",
+   "name": "LX Pantos",
+   "entities": [
+    "LX Pantos Netherlands B.V."
+   ],
+   "group": "forwarders",
+   "domain": "lxpantos.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "careers_status": "parent_group_recruitment_only",
+   "careers_note": "Group recruitment site in Korea, no Dutch vacancies",
+   "country": "NL"
+  },
+  {
+   "id": "mach-2-pharmafreight",
+   "name": "Mach 2 Pharmafreight",
+   "entities": [
+    "Mach 2 Pharmafreight B.V."
+   ],
+   "group": "forwarders",
+   "domain": "mach2.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "careers_status": "publishes_via_job_boards",
+   "country": "NL"
+  },
+  {
+   "id": "maersk",
+   "name": "Maersk",
+   "entities": [
+    "Maersk Logistics & Services International B.V.",
+    "Maersk Logistics and Services Netherlands B.V.",
+    "Maersk Line Netherlands B.V.",
+    "Hamburg Sud Nederland"
+   ],
+   "group": "forwarders",
+   "domain": "maersk.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "mainfreight",
+   "name": "Mainfreight",
+   "entities": [
+    "Mainfreight B.V.",
+    "Mainfreight Holding B.V.",
+    "Mainfreight Logistic Services Netherlands B.V."
+   ],
+   "group": "forwarders",
+   "domain": "mainfreight.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "marinetrans-benelux",
+   "name": "Marinetrans Benelux",
+   "entities": [
+    "Marinetrans Benelux B.V."
+   ],
+   "group": "forwarders",
+   "domain": "marinetrans.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "mitsubishi-logistics-europe",
+   "name": "Mitsubishi Logistics Europe",
+   "entities": [
+    "Mitsubishi Logistics Europe B.V."
+   ],
+   "group": "forwarders",
+   "domain": "mitsubishi-logistics.co.jp",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "careers_status": "parent_group_recruitment_only",
+   "careers_note": "Japanese parent site, no Dutch careers page",
+   "country": "NL"
+  },
+  {
+   "id": "mn-logistics-international",
+   "name": "MN Logistics International",
+   "entities": [
+    "MN Logistics International B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "careers_status": "publishes_via_job_boards",
+   "country": "NL"
+  },
+  {
+   "id": "mol-logistics",
+   "name": "MOL Logistics",
+   "entities": [
+    "MOL Logistics (Netherlands) B.V.",
+    "MOL Logistics Holding (Europe) B.V."
+   ],
+   "group": "forwarders",
+   "domain": "mol-logistics-group.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "careers_status": "parent_group_recruitment_only",
+   "careers_note": "Group recruitment site in Japan, no Dutch vacancies",
+   "country": "NL"
+  },
+  {
+   "id": "morgan-cargo",
+   "name": "Morgan Cargo",
+   "entities": [
+    "Morgan Cargo (Netherlands) B.V."
+   ],
+   "group": "forwarders",
+   "domain": "morgancargo.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "morrison-express",
+   "name": "Morrison Express",
+   "entities": [
+    "Morrison Express Netherlands B.V."
+   ],
+   "group": "forwarders",
+   "domain": "morrisonexpress.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "mpc-shipping-logistics",
+   "name": "MPC Shipping & Logistics",
+   "entities": [
+    "MPC Shipping & Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "myon-forwarding-customs",
+   "name": "Myon Forwarding & Customs",
+   "entities": [
+    "Myon Forwarding & Customs B.V."
+   ],
+   "group": "forwarders",
+   "domain": "myon.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "careers_status": "publishes_via_job_boards",
+   "country": "NL"
+  },
+  {
+   "id": "nedair-freight",
+   "name": "Nedair Freight",
+   "entities": [
+    "Nedair Freight B.V."
+   ],
+   "group": "forwarders",
+   "domain": "nedair.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "nippon-express",
+   "name": "Nippon Express",
+   "entities": [
+    "Nippon Express (Nederland) B.V."
+   ],
+   "group": "forwarders",
+   "domain": "nipponexpress.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "nnr-global-logistics",
+   "name": "NNR Global Logistics",
+   "entities": [
+    "NNR Global Logistics Netherlands B.V."
+   ],
+   "group": "forwarders",
+   "domain": "nnrglobal.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "careers_status": "publishes_via_job_boards",
+   "country": "NL"
+  },
+  {
+   "id": "oocl",
+   "name": "OOCL",
+   "entities": [
+    "OOCL Logistics (Europe) Ltd",
+    "Orient Overseas Container Line Limited"
+   ],
+   "group": "forwarders",
+   "domain": "oocl.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "p-m-t-cargo-smartpoint",
+   "name": "P.M.T. Cargo Smartpoint",
+   "entities": [
+    "P.M.T. CARGO SMARTPOINT B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "penske-logistics",
+   "name": "Penske Logistics",
+   "entities": [
+    "Penske Logistics Support Services B.V."
+   ],
+   "group": "forwarders",
+   "domain": "penskelogistics.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "qbex-logistics",
+   "name": "Qbex Logistics",
+   "entities": [
+    "Qbex Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "qbex.nl",
+   "careers_url": "https://qbex.nl/about-us/careers",
+   "source": null,
+   "extra_keywords": [],
+   "careers_verified": "2026-11-30",
+   "country": "NL"
+  },
+  {
+   "id": "rapid-logistics",
+   "name": "Rapid Logistics",
+   "entities": [
+    "Rapid Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "rapidlogistics.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "careers_status": "publishes_via_job_boards",
+   "country": "NL"
+  },
+  {
+   "id": "rhenus",
+   "name": "Rhenus",
+   "entities": [
+    "Rhenus Air & Ocean B.V.",
+    "Rhenus Warehousing Solutions Netherlands B.V."
+   ],
+   "group": "forwarders",
+   "domain": "rhenus.group",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "rotra",
+   "name": "Rotra",
+   "entities": [
+    "Rotra Air & Ocean B.V."
+   ],
+   "group": "forwarders",
+   "domain": "rotra.eu",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "samsung-sds",
+   "name": "Samsung SDS",
+   "entities": [
+    "Samsung SDS Global SCL Netherlands Coöperatief U.A."
+   ],
+   "group": "forwarders",
+   "domain": "samsungsds.com",
+   "careers_url": "https://www.samsungsds.com/eu/careers/careers.html",
+   "source": null,
+   "extra_keywords": [],
+   "careers_verified": "2026-11-30",
+   "country": "NL"
+  },
+  {
+   "id": "samyang-logistics-europe",
+   "name": "Samyang Logistics Europe",
+   "entities": [
+    "Samyang Logistics Europe B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "sankyu-europe",
+   "name": "Sankyu Europe",
+   "entities": [
+    "Sankyu (Europe) B.V."
+   ],
+   "group": "forwarders",
+   "domain": "sankyu.co.jp",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "santova-logistics",
+   "name": "Santova Logistics",
+   "entities": [
+    "Santova Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "santova.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "db-schenker",
+   "name": "DB Schenker",
+   "entities": [
+    "Schenker Global Management & Services GmbH",
+    "Schenker Logistics Nederland B.V."
+   ],
+   "group": "forwarders",
+   "domain": "dbschenker.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "sevenhills-logistics",
+   "name": "Sevenhills Logistics",
+   "entities": [
+    "Sevenhills Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "sevenhills.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "shaoke-logistics",
+   "name": "Shaoke Logistics",
+   "entities": [
+    "Shaoke Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "shaoke.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "sharp-jusda-logistics",
+   "name": "Sharp Jusda Logistics",
+   "entities": [
+    "Sharp Jusda Logistics (Netherlands) B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "shypple",
+   "name": "Shypple",
+   "entities": [
+    "Shypple B.V."
+   ],
+   "group": "forwarders",
+   "domain": "shypple.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "simex-transport-and-forwarding",
+   "name": "Simex Transport and Forwarding",
+   "entities": [
+    "Simex Transport and Forwarding B.V."
+   ],
+   "group": "forwarders",
+   "domain": "simex.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "sinotrans",
+   "name": "Sinotrans",
+   "entities": [
+    "Sinotrans Air Transportation GmbH Netherlands Branch"
+   ],
+   "group": "forwarders",
+   "domain": "sinotrans.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "sms-global-logistics",
+   "name": "SMS Global Logistics",
+   "entities": [
+    "SMS Global Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "smsgloballogistics.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "t-w-s-transit-world-service",
+   "name": "T.W.S. Transit World Service",
+   "entities": [
+    "T.W.S. Transit World Service B.V."
+   ],
+   "group": "forwarders",
+   "domain": "tws.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "tito-smart-modal-logistics",
+   "name": "Tito Smart Modal Logistics",
+   "entities": [
+    "Tito Smart Modal Logistics Europe"
+   ],
+   "group": "forwarders",
+   "domain": "titologistics.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "watch": false,
+   "set_aside_reason": "US road haulage, hires drivers in Illinois only",
+   "country": "NL"
+  },
+  {
+   "id": "tlogistics",
+   "name": "TLogistics",
+   "entities": [
+    "TLogistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "tlogistics.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "toll-global-forwarding",
+   "name": "Toll Global Forwarding",
+   "entities": [
+    "Toll Global Forwarding"
+   ],
+   "group": "forwarders",
+   "domain": "tollgroup.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "ups",
+   "name": "UPS",
+   "entities": [
+    "UPS SCS (Nederland) B.V.",
+    "United Parcel Service Nederland B.V."
+   ],
+   "group": "forwarders",
+   "domain": "ups.com",
+   "careers_url": "https://www.jobs-ups.com/",
+   "source": null,
+   "extra_keywords": [],
+   "careers_verified": "2026-11-30",
+   "country": "NL"
+  },
+  {
+   "id": "world-asia-logistics",
+   "name": "World Asia Logistics",
+   "entities": [
+    "World Asia Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "world-freight-logistics",
+   "name": "World Freight Logistics",
+   "entities": [
+    "World Freight Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "worldfreight.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "careers_status": "publishes_via_job_boards",
+   "country": "NL"
+  },
+  {
+   "id": "yamato-transport-europe",
+   "name": "Yamato Transport Europe",
+   "entities": [
+    "Yamato Transport Europe B.V."
+   ],
+   "group": "forwarders",
+   "domain": "yamatoeurope.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "careers_status": "site_times_out",
+   "country": "NL"
+  },
+  {
+   "id": "yusen-logistics",
+   "name": "Yusen Logistics",
+   "entities": [
+    "Yusen Logistics (Benelux) B.V.",
+    "Yusen Logistics (Europe) B.V."
+   ],
+   "group": "forwarders",
+   "domain": "nl.yusen-logistics.com",
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "zencargo",
+   "name": "Zencargo",
+   "entities": [
+    "Zencargo NL B.V."
+   ],
+   "group": "forwarders",
+   "domain": "zencargo.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "americold",
+   "name": "Americold",
+   "entities": [
+    "Americold Netherlands II B.V."
+   ],
+   "group": "contract",
+   "domain": "americold.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "arvato",
+   "name": "Arvato",
+   "entities": [
+    "Arvato Netherlands B.V."
+   ],
+   "group": "contract",
+   "domain": "arvato.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "bleckmann",
+   "name": "Bleckmann",
+   "entities": [
+    "Bleckmann Nederland B.V.",
+    "Bleckmann Solutions B.V."
+   ],
+   "group": "contract",
+   "domain": "bleckmann.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "broekman-contract-logistics",
+   "name": "Broekman Contract Logistics",
+   "entities": [
+    "Broekman Contract Logistics B.V."
+   ],
+   "group": "contract",
+   "domain": "broekmanlogistics.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "steinweg",
+   "name": "Steinweg",
+   "entities": [
+    "C. Steinweg-Handelsveem B.V."
+   ],
+   "group": "contract",
+   "domain": "steinweg.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "century-distribution-systems",
+   "name": "Century Distribution Systems",
+   "entities": [
+    "Century Distribution Systems (Europe) B.V."
+   ],
+   "group": "contract",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "watch": false,
+   "set_aside_reason": "Customer support desk, publishes no vacancies",
+   "country": "NL"
+  },
+  {
+   "id": "construction-logistics-group",
+   "name": "Construction Logistics Group",
+   "entities": [
+    "Construction Logistics Group B.V."
+   ],
+   "group": "contract",
+   "domain": "clg.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "cycleon",
+   "name": "Cycleon",
+   "entities": [
+    "Cycleon B.V."
+   ],
+   "group": "contract",
+   "domain": "cycleon.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "european-distribution-centre-roosendaal",
+   "name": "European Distribution Centre Roosendaal",
+   "entities": [
+    "European Distribution Centre Roosendaal (E.D.C.R.) B.V."
+   ],
+   "group": "contract",
+   "domain": "edcr.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "feniks-warehousing-solutions",
+   "name": "Feniks Warehousing Solutions",
+   "entities": [
+    "Feniks Warehousing Solutions B.V."
+   ],
+   "group": "contract",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "fulfilment-solutions",
+   "name": "Fulfilment Solutions",
+   "entities": [
+    "Fulfilment Solutions B.V."
+   ],
+   "group": "contract",
+   "domain": "fulfilmentsolutions.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "grolleman-vrieshuis",
+   "name": "Grolleman Vrieshuis",
+   "entities": [
+    "Grolleman Vrieshuis Exploitatie Maatschappij B.V."
+   ],
+   "group": "contract",
+   "domain": "grolleman.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "gxo-logistics",
+   "name": "GXO Logistics",
+   "entities": [
+    "GXO LOGISTICS NETHERLANDS B.V.",
+    "GXO LOGISTICS NETHERLANDS III B.V.",
+    "GXO LOGISTICS SERVICES NETHERLANDS B.V."
+   ],
+   "group": "contract",
+   "domain": "gxo.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "ice-cold-storage",
+   "name": "Ice Cold Storage",
+   "entities": [
+    "Ice Cold Storage Holding B.V."
+   ],
+   "group": "contract",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "id-logistics",
+   "name": "ID Logistics",
+   "entities": [
+    "ID Logistics Tilburg B.V."
+   ],
+   "group": "contract",
+   "domain": "id-logistics.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "lineage",
+   "name": "Lineage",
+   "entities": [
+    "Lineage Dutch Coöperatief U.A.",
+    "Lineage NL 3 TRS B.V.",
+    "Lineage Rotterdam Maasvlakte B.V."
+   ],
+   "group": "contract",
+   "domain": "onelineage.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "moduslink",
+   "name": "ModusLink",
+   "entities": [
+    "ModusLink B.V."
+   ],
+   "group": "contract",
+   "domain": "moduslink.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "monta",
+   "name": "Monta",
+   "entities": [
+    "Monta Services B.V."
+   ],
+   "group": "contract",
+   "domain": "monta.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "movianto",
+   "name": "Movianto",
+   "entities": [
+    "Movianto Nederland B.V."
+   ],
+   "group": "contract",
+   "domain": "movianto.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "newcold",
+   "name": "NewCold",
+   "entities": [
+    "NewCold Coöperatief U.A.",
+    "NewCold Development B.V.",
+    "NewCold Digital B.V.",
+    "NewCold NL Operations B.V."
+   ],
+   "group": "contract",
+   "domain": "newcold.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "odin-warehousing-logistics",
+   "name": "Odin Warehousing & Logistics",
+   "entities": [
+    "Odin Warehousing & Logistics B.V."
+   ],
+   "group": "contract",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "re-teck",
+   "name": "Re-Teck",
+   "entities": [
+    "Re-Teck Reverse Supply Chain Management B.V."
+   ],
+   "group": "contract",
+   "domain": "re-teck.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "dhl-group",
+   "name": "DHL Group",
+   "entities": [
+    "DHL Freight (Netherlands) B.V.",
+    "DHL Global Forwarding (Netherlands) B.V.",
+    "DHL Supply Chain (Netherlands) B.V.",
+    "DHL Supply Chain Management B.V.",
+    "DHL eCommerce (Netherlands) B.V.",
+    "DHL Express",
+    "Deutsche Post International B.V."
+   ],
+   "group": "parcel",
+   "domain": "dhl.com",
+   "careers_url": "https://careers.dhl.com",
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "postnl",
+   "name": "PostNL",
+   "entities": [
+    "Koninklijke PostNL B.V.",
+    "PostNL Holding B.V."
+   ],
+   "group": "parcel",
+   "domain": "werkenbijpostnl.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "fedex",
+   "name": "FedEx",
+   "entities": [
+    "FedEx Express International B.V.",
+    "FedEx Express Netherlands B.V."
+   ],
+   "group": "parcel",
+   "domain": "fedex.com",
+   "careers_url": "https://careers.fedex.com",
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "gls",
+   "name": "GLS",
+   "entities": [
+    "General Logistics Systems B.V."
+   ],
+   "group": "parcel",
+   "domain": "gls-group.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "aramex",
+   "name": "Aramex",
+   "entities": [
+    "Aramex Nederland B.V."
+   ],
+   "group": "parcel",
+   "domain": "aramex.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "sf-express",
+   "name": "SF Express",
+   "entities": [
+    "SF Express (Netherlands) B.V."
+   ],
+   "group": "parcel",
+   "domain": "sf-express.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "world-courier",
+   "name": "World Courier",
+   "entities": [
+    "World Courier Holland B.V."
+   ],
+   "group": "parcel",
+   "domain": "worldcourier.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "cma-cgm",
+   "name": "CMA CGM",
+   "entities": [
+    "CMA-CGM (Holland) B.V."
+   ],
+   "group": "shipping",
+   "domain": "cma-cgm.com",
+   "careers_url": "https://jobs.cmacgm-group.com/CMACGM/?locale=en_GB",
+   "source": {
+    "type": "rmk",
+    "base_url": "https://jobs.cmacgm-group.com/CMACGM"
+   },
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "msc",
+   "name": "MSC",
+   "entities": [
+    "Mediterranean Shipping Company (Nederland) B.V."
+   ],
+   "group": "shipping",
+   "domain": "msc.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "cosco-shipping-lines",
+   "name": "COSCO Shipping Lines",
+   "entities": [
+    "Cosco Shipping Lines (Netherlands) B.V."
+   ],
+   "group": "shipping",
+   "domain": "lines.coscoshipping.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "ocean-network-express",
+   "name": "Ocean Network Express",
+   "entities": [
+    "Ocean Network Express (Netherlands) B.V."
+   ],
+   "group": "shipping",
+   "domain": "one-line.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "hmm",
+   "name": "HMM",
+   "entities": [
+    "HMM (Netherlands) shipping B.V."
+   ],
+   "group": "shipping",
+   "domain": "hmm21.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "yang-ming",
+   "name": "Yang Ming",
+   "entities": [
+    "Yang Ming (Netherlands) B.V."
+   ],
+   "group": "shipping",
+   "domain": "yangming.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "evergreen",
+   "name": "Evergreen",
+   "entities": [
+    "Evergreen Shipping Agency (Europe) GMBH"
+   ],
+   "group": "shipping",
+   "domain": "evergreen-marine.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "stena-line",
+   "name": "Stena Line",
+   "entities": [
+    "Stena Line B.V."
+   ],
+   "group": "shipping",
+   "domain": "stenaline.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "eimskip",
+   "name": "Eimskip",
+   "entities": [
+    "Eimskip Nederland B.V."
+   ],
+   "group": "shipping",
+   "domain": "eimskip.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "combined-barge-operators",
+   "name": "Combined Barge Operators",
+   "entities": [
+    "Combined Barge Operators (C.B.O.) B.V."
+   ],
+   "group": "shipping",
+   "domain": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "apm-terminals",
+   "name": "APM Terminals",
+   "entities": [
+    "APM Terminals Maasvlakte II B.V.",
+    "APM Terminals Management B.V."
+   ],
+   "group": "ports",
+   "domain": "apmterminals.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "ect-delta-terminal",
+   "name": "ECT Delta Terminal",
+   "entities": [
+    "ECT Delta Terminal B.V."
+   ],
+   "group": "ports",
+   "domain": "ect.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "port-of-rotterdam",
+   "name": "Port of Rotterdam",
+   "entities": [
+    "Havenbedrijf Rotterdam N.V."
+   ],
+   "group": "ports",
+   "domain": "portofrotterdam.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "port-of-amsterdam",
+   "name": "Port of Amsterdam",
+   "entities": [
+    "Port of Amsterdam"
+   ],
+   "group": "ports",
+   "domain": "portofamsterdam.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "abbott",
+   "name": "Abbott",
+   "entities": [
+    "Abbott Logistics B.V."
+   ],
+   "group": "in_house",
+   "domain": "abbott.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "abbvie",
+   "name": "AbbVie",
+   "entities": [
+    "AbbVie Logistics B.V."
+   ],
+   "group": "in_house",
+   "domain": "abbvie.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "action",
+   "name": "Action",
+   "entities": [
+    "Action Service & Distributie"
+   ],
+   "group": "in_house",
+   "domain": "action.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "amazon",
+   "name": "Amazon",
+   "entities": [
+    "Amazon Transport Netherlands B.V."
+   ],
+   "group": "in_house",
+   "domain": "amazon.jobs",
+   "careers_url": null,
+   "source": {
+    "type": "amazon"
+   },
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "arthrex",
+   "name": "Arthrex",
+   "entities": [
+    "Arthrex Distribution Hub EMEA B.V"
+   ],
+   "group": "in_house",
+   "domain": "arthrex.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "zimmer-biomet",
+   "name": "Zimmer Biomet",
+   "entities": [
+    "Biomet Global Supply Chain Center B.V."
+   ],
+   "group": "in_house",
+   "domain": "zimmerbiomet.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "fenix-outdoor",
+   "name": "Fenix Outdoor",
+   "entities": [
+    "Fenix Outdoor Logistics B.V."
+   ],
+   "group": "in_house",
+   "domain": "fenixoutdoor.se",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "flex",
+   "name": "Flex",
+   "entities": [
+    "Flextronics Logistics B.V."
+   ],
+   "group": "in_house",
+   "domain": "flex.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "henkel",
+   "name": "Henkel",
+   "entities": [
+    "Henkel Global Supply Chain B.V."
+   ],
+   "group": "in_house",
+   "domain": "henkel.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "samsung-electronics-europe-logistics",
+   "name": "Samsung Electronics Europe Logistics",
+   "entities": [
+    "Samsung Electronics Europe Logistics B.V."
+   ],
+   "group": "in_house",
+   "domain": "samsung.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "scania",
+   "name": "Scania",
+   "entities": [
+    "Scania Logistics Netherlands B.V."
+   ],
+   "group": "in_house",
+   "domain": "scania.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "stryker",
+   "name": "Stryker",
+   "entities": [
+    "Stryker EMEA Supply Chain Services B.V."
+   ],
+   "group": "in_house",
+   "domain": "stryker.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "tiktok",
+   "name": "TikTok",
+   "entities": [
+    "TikTok Logistics Netherlands B.V."
+   ],
+   "group": "in_house",
+   "domain": "lifeattiktok.com",
+   "careers_url": "https://lifeattiktok.com",
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "zalando",
+   "name": "Zalando",
+   "entities": [
+    "Zalando Logistics Operations Netherlands B.V."
+   ],
+   "group": "in_house",
+   "domain": "zalando.com",
+   "careers_url": "https://jobs.zalando.com",
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "fourkites",
+   "name": "FourKites",
+   "entities": [
+    "FourKites B.V."
+   ],
+   "group": "software",
+   "domain": "fourkites.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [
+    "implementation",
+    "onboarding"
+   ],
+   "country": "NL"
+  },
+  {
+   "id": "project44",
+   "name": "project44",
+   "entities": [
+    "Project44 B.V."
+   ],
+   "group": "software",
+   "domain": "project44.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [
+    "implementation",
+    "onboarding"
+   ],
+   "country": "NL"
+  },
+  {
+   "id": "simacan",
+   "name": "Simacan",
+   "entities": [
+    "Simacan B.V."
+   ],
+   "group": "software",
+   "domain": "simacan.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [
+    "implementation",
+    "onboarding"
+   ],
+   "country": "NL"
+  },
+  {
+   "id": "nextlogic",
+   "name": "Nextlogic",
+   "entities": [
+    "Nextlogic B.V."
+   ],
+   "group": "software",
+   "domain": "nextlogic.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [
+    "implementation",
+    "onboarding"
+   ],
+   "country": "NL"
+  },
+  {
+   "id": "portbase",
+   "name": "Portbase",
+   "entities": [
+    "Portbase B.V."
+   ],
+   "group": "software",
+   "domain": "portbase.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [
+    "implementation",
+    "onboarding"
+   ],
+   "country": "NL"
+  },
+  {
+   "id": "mendrix",
+   "name": "MendriX",
+   "entities": [
+    "MendriX B.V."
+   ],
+   "group": "software",
+   "domain": "mendrix.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [
+    "implementation",
+    "onboarding"
+   ],
+   "country": "NL"
+  },
+  {
+   "id": "cofano",
+   "name": "Cofano",
+   "entities": [
+    "Cofano Software Solutions B.V."
+   ],
+   "group": "software",
+   "domain": "cofano.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [
+    "implementation",
+    "onboarding"
+   ],
+   "country": "NL"
+  },
+  {
+   "id": "intermodal-telematics",
+   "name": "Intermodal Telematics",
+   "entities": [
+    "Intermodal Telematics B.V."
+   ],
+   "group": "software",
+   "domain": "intermodaltelematics.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [
+    "implementation",
+    "onboarding"
+   ],
+   "country": "NL"
+  },
+  {
+   "id": "shipsy",
+   "name": "Shipsy",
+   "entities": [
+    "Shipsy B.V."
+   ],
+   "group": "software",
+   "domain": "shipsy.io",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [
+    "implementation",
+    "onboarding"
+   ],
+   "country": "NL"
+  },
+  {
+   "id": "loadmaster-ai",
+   "name": "loadmaster.ai",
+   "entities": [
+    "loadmaster.ai B.V."
+   ],
+   "group": "software",
+   "domain": "loadmaster.ai",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [
+    "implementation",
+    "onboarding"
+   ],
+   "country": "NL"
+  },
+  {
+   "id": "cargo-king",
+   "name": "Cargo King",
+   "entities": [
+    "Cargo King B.V."
+   ],
+   "group": "check",
+   "domain": "cargoking.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "careers_status": "site_certificate_invalid",
+   "country": "NL"
+  },
+  {
+   "id": "ecom-clear",
+   "name": "Ecom Clear",
+   "entities": [
+    "Ecom Clear B.V."
+   ],
+   "group": "check",
+   "domain": "ecomclear.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "emtransit",
+   "name": "emTransit",
+   "entities": [
+    "emTransit B.V."
+   ],
+   "group": "check",
+   "domain": "emtransit.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "flash-shipping",
+   "name": "Flash Shipping",
+   "entities": [
+    "Flash Shipping B.V."
+   ],
+   "group": "check",
+   "domain": "flash.com.tr",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "gl-link-europe",
+   "name": "GL Link (Europe)",
+   "entities": [
+    "GL Link (Europe) B.V."
+   ],
+   "group": "check",
+   "domain": "gl-link.com",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "hl-terminal-holding",
+   "name": "HL Terminal Holding",
+   "entities": [
+    "HL Terminal Holding B.V."
+   ],
+   "group": "check",
+   "domain": "hlterminal.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "top-cargo",
+   "name": "Top Cargo",
+   "entities": [
+    "Top Cargo B.V."
+   ],
+   "group": "check",
+   "domain": "topcargo.nl",
+   "careers_url": "https://topcargo.nl/Career.cshtml",
+   "source": null,
+   "extra_keywords": [],
+   "careers_verified": "2026-11-30",
+   "country": "NL"
+  },
+  {
+   "id": "transporting-wheels",
+   "name": "Transporting Wheels",
+   "entities": [
+    "Transporting Wheels B.V."
+   ],
+   "group": "check",
+   "domain": "transportingwheels.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "wispex-transit-nl",
+   "name": "Wispex Transit NL",
+   "entities": [
+    "Wispex Transit NL B.V."
+   ],
+   "group": "check",
+   "domain": "wispex.nl",
+   "careers_url": null,
+   "source": null,
+   "extra_keywords": [],
+   "country": "NL"
+  },
+  {
+   "id": "at-forwarding",
+   "name": "AT Forwarding",
+   "entities": [
+    "AT Forwarding B.V."
+   ],
+   "group": "forwarders",
+   "domain": "",
+   "careers_url": "",
+   "extra_keywords": [],
+   "added_from": "IND register, reviewed by hand",
+   "country": "NL"
+  },
+  {
+   "id": "mnx-global-logistics",
+   "name": "MNX Global Logistics",
+   "entities": [
+    "MNX Global Logistics B.V."
+   ],
+   "group": "forwarders",
+   "domain": "",
+   "careers_url": "",
+   "extra_keywords": [],
+   "added_from": "IND register, reviewed by hand",
+   "country": "NL"
+  },
+  {
+   "id": "nx-logistics",
+   "name": "NX Logistics Nederland",
+   "entities": [
+    "NX Logistics (Nederland) B.V."
+   ],
+   "group": "contract",
+   "domain": "",
+   "careers_url": "",
+   "extra_keywords": [],
+   "added_from": "IND register, reviewed by hand",
+   "country": "NL"
+  },
+  {
+   "id": "gofo-logistics",
+   "name": "GOFO Logistics Solution",
+   "entities": [
+    "GOFO Logistics Solution B.V."
+   ],
+   "group": "forwarders",
+   "domain": "",
+   "careers_url": "https://gofo.com/us/Careers",
+   "extra_keywords": [],
+   "added_from": "IND register, reviewed by hand",
+   "careers_verified": "2026-11-30",
+   "country": "NL"
+  },
+  {
+   "id": "wwl-als",
+   "name": "WWL ALS Nederland",
+   "entities": [
+    "WWL ALS (Wallenius Wilhelmsen Logistics Abnormal Load Services) Nederland B.V."
+   ],
+   "group": "road_rail",
+   "domain": "",
+   "careers_url": "",
+   "extra_keywords": [],
+   "added_from": "IND register, reviewed by hand",
+   "country": "NL"
+  },
+  {
+   "id": "orient-express-container",
+   "name": "Orient Express Container",
+   "entities": [
+    "Orient Express Container (Netherlands) B.V."
+   ],
+   "group": "shipping",
+   "domain": "",
+   "careers_url": "",
+   "extra_keywords": [],
+   "added_from": "IND register, reviewed by hand",
+   "country": "NL"
+  },
+  {
+   "id": "ns-transport",
+   "name": "NS Transport",
+   "entities": [
+    "NS Transport B.V."
+   ],
+   "group": "road_rail",
+   "domain": "",
+   "careers_url": "",
+   "extra_keywords": [],
+   "added_from": "IND register, reviewed by hand",
+   "country": "NL"
+  },
+  {
+   "id": "swissport-cargo",
+   "name": "Swissport Cargo Services",
+   "entities": [
+    "Swissport Cargo Services The Netherlands B.V."
+   ],
+   "group": "contract",
+   "domain": "",
+   "careers_url": "",
+   "extra_keywords": [],
+   "added_from": "IND register, reviewed by hand",
+   "country": "NL"
+  },
+  {
+   "id": "menzies-aviation",
+   "name": "Menzies Aviation Freighter Handling",
+   "entities": [
+    "Menzies Aviation (Freighter Handling) B.V."
+   ],
+   "group": "contract",
+   "domain": "",
+   "careers_url": "",
+   "extra_keywords": [],
+   "added_from": "IND register, reviewed by hand",
+   "country": "NL"
+  },
+  {
+   "id": "cosco-heavy-transport",
+   "name": "COSCO Shipping Heavy Transport",
+   "entities": [
+    "COSCO SHIPPING Heavy Transport (Europe) B.V."
+   ],
+   "group": "shipping",
+   "domain": "",
+   "careers_url": "",
+   "extra_keywords": [],
+   "added_from": "IND register, reviewed by hand",
+   "country": "NL"
+  },
+  {
+   "id": "marvesa",
+   "name": "Marvesa Supply Chain Services",
+   "entities": [
+    "Marvesa Supply Chain Services B.V."
+   ],
+   "group": "contract",
+   "domain": "",
+   "careers_url": "",
+   "extra_keywords": [],
+   "added_from": "IND register, reviewed by hand",
+   "country": "NL"
+  },
+  {
+   "id": "anthony-veder",
+   "name": "Anthony Veder",
+   "entities": [
+    "Anthony Veder Rederijzaken B.V."
+   ],
+   "group": "shipping",
+   "domain": "",
+   "careers_url": "",
+   "extra_keywords": [],
+   "added_from": "IND register, reviewed by hand",
+   "country": "NL"
+  },
+  {
+   "id": "breadbox-shipping",
+   "name": "Breadbox Shipping Lines",
+   "entities": [
+    "Breadbox Shipping Lines B.V."
+   ],
+   "group": "shipping",
+   "domain": "",
+   "careers_url": "https://breadbox-shipping.com/career/",
+   "extra_keywords": [],
+   "added_from": "IND register, reviewed by hand",
+   "careers_verified": "2026-11-30",
+   "country": "NL"
+  },
+  {
+   "id": "nippon-cargo-airlines",
+   "name": "Nippon Cargo Airlines",
+   "entities": [
+    "Nippon Cargo Airlines"
+   ],
+   "group": "shipping",
+   "domain": "",
+   "careers_url": "",
+   "extra_keywords": [],
+   "added_from": "IND register, reviewed by hand",
+   "country": "NL"
+  },
+  {
+   "id": "china-cargo-airlines",
+   "name": "China Cargo Airlines",
+   "entities": [
+    "China Cargo Airlines Company Limited"
+   ],
+   "group": "shipping",
+   "domain": "",
+   "careers_url": "",
+   "extra_keywords": [],
+   "added_from": "IND register, reviewed by hand",
+   "country": "NL"
+  },
+  {
+   "id": "duvenbeck-de",
+   "name": "Duvenbeck Gruppe",
+   "country": "DE",
+   "group": "road_rail",
+   "domain": "duvenbeck.de",
+   "careers_url": "https://www.duvenbeck.de/de/karriere/alle-jobs-nach-standorten",
+   "careers_verified": "2026-12-01",
+   "entities": [],
+   "segments": [
+    "road_freight",
+    "automotive_logistics",
+    "contract_logistics"
+   ],
+   "careers_note": "Jobs-by-location page confirmed on 2026-12-01 but slow: it rendered once and timed out at 15 seconds twice. The address is right; the site is intermittent."
+  },
+  {
+   "id": "blg-de",
+   "name": "BLG Logistics Group",
+   "country": "DE",
+   "group": "contract",
+   "domain": "blg-logistics.com",
+   "careers_url": "https://www.blg-logistics.com/berufserfahrene",
+   "careers_verified": "2026-12-01",
+   "entities": [],
+   "segments": [
+    "automotive_logistics",
+    "contract_logistics",
+    "container_logistics"
+   ]
+  },
+  {
+   "id": "gebruder-weiss-de",
+   "name": "Gebruder Weiss",
+   "country": "DE",
+   "group": "forwarders",
+   "domain": "gw-world.com",
+   "careers_url": "https://www.gw-world.com/de/karriere/jobportal",
+   "careers_verified": "2026-12-01",
+   "entities": [],
+   "segments": [
+    "road_freight",
+    "forwarding",
+    "intermodal"
+   ]
+  },
+  {
+   "id": "lit-de",
+   "name": "L.I.T. Gruppe",
+   "country": "DE",
+   "group": "road_rail",
+   "domain": "lit.de",
+   "careers_url": "https://www.jobs.lit.de/",
+   "careers_verified": "2026-12-01",
+   "entities": [],
+   "segments": [
+    "road_freight",
+    "contract_logistics"
+   ],
+   "source": {
+    "type": "jobfeed",
+    "url": "https://www.jobs.lit.de/jobs/jobs.feed.json"
+   },
+   "careers_note": "Publishes a schema.org DataFeed of its vacancies with each description included, which is read directly."
+  },
+  {
+   "id": "noerpel-de",
+   "name": "Spedition Noerpel",
+   "country": "DE",
+   "group": "road_rail",
+   "domain": "noerpel.de",
+   "careers_url": "https://noerpel.de/karriere/",
+   "careers_verified": "2026-12-01",
+   "entities": [],
+   "segments": [
+    "road_freight",
+    "groupage",
+    "contract_logistics"
+   ],
+   "careers_note": "The address pinned earlier, /karriere/stellenboerse, was the site's 404 page: it returned 5,854 characters of navigation, which I mistook for a working page. work.noerpel.de is Noerpel L&S, a staffing subsidiary, not the group's own recruitment."
+  },
+  {
+   "id": "fiege-de",
+   "name": "FIEGE Logistik",
+   "country": "DE",
+   "group": "contract",
+   "domain": "fiege.com",
+   "careers_url": "https://karriere.fiege.com/de",
+   "careers_verified": "2026-12-01",
+   "entities": [],
+   "segments": [
+    "contract_logistics",
+    "industrial_logistics"
+   ],
+   "careers_note": "The address pinned earlier, fiege.com/de/karriere/stellenangebote, is the site's 404 page. Its real careers site is karriere.fiege.com."
+  }
+ ]
 }
