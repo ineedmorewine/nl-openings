@@ -16,7 +16,7 @@ authorisation and application feasibility are assessed separately.
 """
 import re
 
-from . import candidate, profile
+from . import candidate, profile, roles
 from .text import fold
 
 # Six components, none of which may score the same evidence as another. The
@@ -128,8 +128,17 @@ def matched_responsibilities(title, description):
     found = []
     for item in profile.RESPONSIBILITIES:
         for pattern in item["patterns"]:
-            hit = re.search(pattern, haystack)
-            if hit:
+            for hit in re.finditer(pattern, haystack):
+                # The patterns are bare words: monitor, delay, exception,
+                # account, reporting, excel, europe. Any office advertisement
+                # satisfies several, and Stryker's "HR Operations Specialist"
+                # was published with shipment_monitoring as a core duty because
+                # its benefits section offers recognition for "exceptional
+                # achievements". A duty counts only where something that moves
+                # is named near the words that matched. Every occurrence is
+                # tried, so one stray use does not hide a real one later on.
+                if not roles.in_transport_context(haystack, hit.start(), hit.end()):
+                    continue
                 found.append({
                     "id": item["id"],
                     "label": item["label"],
@@ -139,6 +148,9 @@ def matched_responsibilities(title, description):
                     "cv": item["cv"],
                 })
                 break
+            else:
+                continue
+            break
     return found
 
 

@@ -25,6 +25,9 @@ PUBLIC_FIELDS = {
     # Operational flags: when the posting was first seen and whether its
     # reading is current. Neither says anything about her.
     "baseline", "labels_checked",
+    # Which recruitment system the vacancy is advertised on, read from its own
+    # address. A fact about the employer's hiring tooling, not about her.
+    "platform", "platform_label",
 }
 
 PUBLIC_PLACES = ["docs", "collector", "config", "README.md", ".github"]

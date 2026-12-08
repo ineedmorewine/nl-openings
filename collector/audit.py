@@ -17,6 +17,10 @@ ALLOWED_JOB_FIELDS = {
     "first_seen", "last_seen", "posted_at", "match", "labels", "labels_checked",
     "baseline", "rules", "submitted_by_hand", "issue", "also_listed_by",
     "source", "ext_id",
+    # Which recruitment system it is advertised on, read from the vacancy's own
+    # address. Separate from the employer's industry group, which says nothing
+    # about where she will be filling in the form.
+    "platform", "platform_label",
 }
 
 # Her profile evidence is recognised by shape, not by quoting it: this file is

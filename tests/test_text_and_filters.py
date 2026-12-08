@@ -407,10 +407,16 @@ class GenericOfficeWordsAreNotTransportExperience(unittest.TestCase):
         self.assertTrue(found["no_core_duty"])
         self.assertLessEqual(found["score"], 55)
 
-    def test_it_stays_on_the_list_rather_than_disappearing(self):
+    def test_it_is_kept_off_the_feeds_rather_than_merely_scored_low(self):
+        # This test used to require that a merchandise planner stay on the list
+        # with a low score. That was the behaviour which let Stryker's HR
+        # vacancies sit on the radar at 32: a low score is not an exclusion.
+        # Commercial planning outside transport is now excluded outright, and
+        # it remains inspectable rather than deleted.
         found = assess("Commercial Planner", self.MERCHANDISE, self.EMPLOYER)
+        self.assertEqual(found["relevance"], "excluded")
+        self.assertEqual(found["categories"], [])
         self.assertGreater(found["score"], 0)
-        self.assertIsNotNone(found["tier"])
 
     def test_one_transport_duty_is_what_makes_it_her_work(self):
         found = assess("Commercial Planner",

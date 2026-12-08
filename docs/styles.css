@@ -666,3 +666,41 @@ button.linklike {
 .req-not_evidenced strong { color: #7a520c; }
 .req-meets strong { color: #1d5e39; }
 .req-note { color: var(--muted); }
+
+/* Country sections, shown when both countries are in view. One flat list of
+   Dutch and German vacancies is not something to work from. */
+.country-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 22px 0 10px;
+  padding-bottom: 6px;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--rule);
+}
+
+.country-section:first-child .country-heading { margin-top: 4px; }
+
+.country-count {
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+
+/* The vacancy's own country, profession and recruitment system. */
+.label.country { font-variant: tabular-nums; letter-spacing: 0.04em; }
+.label.category { background: #eef3f7; border-color: #c3d4e0; color: #2b4a5e; }
+.label.platform { background: var(--sheet); color: var(--muted); }
+.label.adjacent { background: #fdf4e3; border-color: #e0cb9a; color: #7a520c; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .label.category { background: #16252e; border-color: #2c4656; color: #a9cde0; }
+  :root:not([data-theme="light"]) .label.adjacent { background: #2a2114; border-color: #4d3f22; color: #e8c279; }
+}
+
+:root[data-theme="dark"] .label.category { background: #16252e; border-color: #2c4656; color: #a9cde0; }
+:root[data-theme="dark"] .label.adjacent { background: #2a2114; border-color: #4d3f22; color: #e8c279; }

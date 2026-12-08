@@ -21,7 +21,7 @@ const state = {
   ui: { tab: "new", search: "", group: "", sort: "newest", airOcean: false, abroad: false, everything: false,
     minScore: "", tier: "", language: "", sponsor: "", sortBy: "date", showHidden: false,
     // "" is all countries, which is the default: she is looking in both.
-    country: "" },
+    country: "", category: "", platform: "" },
 };
 
 const $ = (id) => document.getElementById(id);
@@ -117,12 +117,64 @@ function mentionsAbroad(job) {
   return ["visa", "relocation"].includes(sponsor.vacancy) || speech.english === "english_workplace";
 }
 
-function passesFilters(job) {
+// Whether a vacancy may appear in the ordinary feeds at all. This is the
+// collector's own verdict, not the score: Stryker's two HR Operations
+// Specialist vacancies were flagged off_target, had their score capped at 32,
+// and stayed on the list, because lowering a number does not exclude a job.
+// Keyword settings and "all vacancies at monitored employers" cannot reopen
+// this gate, which is the whole point of it being separate from the keywords.
+// What the data actually contains, counted from the records that would be
+// visible under every filter except this one, so the counts move with the
+// country and platform choices rather than claiming a fixed total.
+function categoriesPresent() {
+  const counts = new Map();
+  for (const job of state.jobs) {
+    if (!isEligible(job)) continue;
+    if (state.ui.country && countryForView(job, state.companies.get(job.company_id) || {})
+        !== state.ui.country) continue;
+    if (state.ui.platform && (job.platform || "unknown") !== state.ui.platform) continue;
+    for (const c of ((job.match || {}).categories) || []) {
+      const row = counts.get(c.id) || [c.id, c.label, 0];
+      row[2] += 1;
+      counts.set(c.id, row);
+    }
+  }
+  return [...counts.values()].sort((a, b) => b[2] - a[2]);
+}
+
+function platformsPresent() {
+  const counts = new Map();
+  for (const job of state.jobs) {
+    if (!isEligible(job)) continue;
+    if (state.ui.country && countryForView(job, state.companies.get(job.company_id) || {})
+        !== state.ui.country) continue;
+    if (state.ui.category && !(((job.match || {}).categories) || [])
+        .some((c) => c.id === state.ui.category)) continue;
+    const id = job.platform || "unknown";
+    const row = counts.get(id) || [id, job.platform_label || t("platform_unknown"), 0];
+    row[2] += 1;
+    counts.set(id, row);
+  }
+  return [...counts.values()].sort((a, b) => b[2] - a[2]);
+}
+
+function isEligible(job, tab = state.ui.tab) {
+  const status = (job.match || {}).relevance;
+  if (tab === "needs-review") return status === "needs_review";
+  return status === "relevant" || status === "adjacent";
+}
+
+function passesFilters(job, tab = state.ui.tab) {
   const company = state.companies.get(job.company_id) || {};
   const { ui, filters } = state;
   const mark = state.marks[job.id] || {};
   if (mark.hidden && !ui.showHidden) return false;
+  if (!isEligible(job, tab)) return false;
   if (ui.group && company.group !== ui.group) return false;
+  // The profession the vacancy describes, which is not the employer's trade.
+  if (ui.category && !(((job.match || {}).categories) || [])
+      .some((c) => c.id === ui.category)) return false;
+  if (ui.platform && (job.platform || "unknown") !== ui.platform) return false;
   // The vacancy's own country. An international employer's careers page
   // carries vacancies in several countries, so the employer's country would
   // be the wrong answer.
@@ -257,7 +309,12 @@ function byScore(a, b) {
 }
 
 function jobsForTab(tab) {
-  const matching = state.jobs.filter(passesFilters);
+  // The tab is passed through, because the eligibility gate depends on it: the
+  // review list is the records the other feeds keep out.
+  const matching = state.jobs.filter((job) => passesFilters(job, tab));
+  if (tab === "needs-review") {
+    return matching.slice().sort((a, b) => recencyDay(b).localeCompare(recencyDay(a)));
+  }
   if (state.ui.sortBy === "score" && tab !== "sources") {
     const chosen = tab === "new" ? matching.filter(isNew)
       : tab === "open-to-you" ? matching.filter(openToHer) : matching;
@@ -318,6 +375,7 @@ function renderMasthead() {
 function renderTabs() {
   const counts = { new: jobsForTab("new").length, all: jobsForTab("all").length,
                    "open-to-you": jobsForTab("open-to-you").length,
+                   "needs-review": jobsForTab("needs-review").length,
                    board: state.board.length };
   for (const button of document.querySelectorAll(".tabs button")) {
     const tab = button.dataset.tab;
@@ -341,6 +399,21 @@ function renderJob(job) {
   const currentAssessment = assessmentIsCurrent(match);
 
   const labels = [];
+  // Every card says which country it is in and what kind of work it is, so a
+  // vacancy can be placed at a glance without opening it.
+  const inCountry = countryForView(job, state.companies.get(job.company_id) || {});
+  if (inCountry && inCountry !== "UNKNOWN") {
+    labels.push(el("span", { className: "label country", text: inCountry }));
+  }
+  for (const category of (((job.match || {}).categories) || []).slice(0, 2)) {
+    labels.push(el("span", { className: "label category", text: category.label }));
+  }
+  if ((job.match || {}).relevance === "adjacent") {
+    labels.push(el("span", { className: "label adjacent", text: t("relevance_adjacent") }));
+  }
+  if (job.platform_label) {
+    labels.push(el("span", { className: "label platform", text: job.platform_label }));
+  }
   if (arrivedOnLastRun(job)) labels.push(el("span", { className: "label arrived", text: t("arrived_last_run") }));
   if (mark.applied) labels.push(el("span", { className: "label applied", text: t("applied") }));
   const speech = currentAssessment ? match.language || {} : {};
@@ -617,8 +690,9 @@ function renderJobs() {
   const jobs = jobsForTab(state.ui.tab);
   // This tab needs saying what it is, since its rule is not obvious from a list.
   const lede = $("lede");
-  lede.textContent = state.ui.tab === "open-to-you" ? t("lede_open_to_you") : "";
-  lede.hidden = state.ui.tab !== "open-to-you";
+  lede.textContent = state.ui.tab === "open-to-you" ? t("lede_open_to_you")
+    : state.ui.tab === "needs-review" ? t("lede_needs_review") : "";
+  lede.hidden = !["open-to-you", "needs-review"].includes(state.ui.tab);
   const unfiltered = jobsWithoutUserFilters(state.ui.tab);
   const hiddenByFilters = Math.max(0, unfiltered - jobs.length);
   const count = $("count");
@@ -636,7 +710,36 @@ function renderJobs() {
     list.replaceChildren(el("p", { className: "empty", text: empty }));
     return;
   }
-  list.replaceChildren(...jobs.map(renderJob));
+  // With a country chosen the list is that country's. With All Countries it is
+  // grouped and counted per country, because one undifferentiated list of
+  // Dutch and German vacancies is not something she can work from.
+  if (state.ui.country) {
+    list.replaceChildren(...jobs.map(renderJob));
+    return;
+  }
+  const sections = new Map();
+  for (const job of jobs) {
+    const where = countryForView(job, state.companies.get(job.company_id) || {});
+    if (!sections.has(where)) sections.set(where, []);
+    sections.get(where).push(job);
+  }
+  const order = ["NL", "DE"];
+  const known = [...sections.keys()].filter((c) => order.includes(c))
+    .sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  const rest = [...sections.keys()].filter((c) => !order.includes(c)).sort();
+  const blocks = [];
+  for (const where of [...known, ...rest]) {
+    const inThis = sections.get(where);
+    blocks.push(el("div", { className: "country-section" }, [
+      el("h2", { className: "country-heading" }, [
+        el("span", { text: t(`country_section_${where.toLowerCase()}`) || where }),
+        el("span", { className: "country-count",
+                     text: t("country_section_count", { n: inThis.length }) }),
+      ]),
+      ...inThis.map(renderJob),
+    ]));
+  }
+  list.replaceChildren(...blocks);
 }
 
 function sourceStatusText(source) {
@@ -655,6 +758,9 @@ function matchesPerCompany() {
   const counts = new Map();
   for (const job of state.jobs) {
     const company = state.companies.get(job.company_id) || {};
+    // Eligibility first, so an employer whose only vacancies are HR or finance
+    // roles is reported as read with nothing for her rather than as a match.
+    if (!isEligible(job, "all")) continue;
     if (!isSuitable(job.title, state.filters, company.extra_keywords || [])) continue;
     if (isAirOrOceanOnly(job.title, state.filters) && !state.ui.airOcean) continue;
     counts.set(job.company_id, (counts.get(job.company_id) || 0) + 1);
@@ -861,6 +967,26 @@ function applyStaticText() {
     ...Object.keys(state.strings.groups || {}).map((key) => el("option", { value: key, text: t(`groups.${key}`) })),
   );
 
+  // The professions actually present in the data, with their counts, so the
+  // list cannot offer a category that no vacancy belongs to.
+  const category = $("category");
+  category.setAttribute("aria-label", t("category_all"));
+  category.replaceChildren(
+    el("option", { value: "", text: t("category_all") }),
+    ...categoriesPresent().map(([id, label, n]) =>
+      el("option", { value: id, text: `${label} (${n})` })),
+  );
+  category.value = state.ui.category;
+
+  const platform = $("platform");
+  platform.setAttribute("aria-label", t("platform_all"));
+  platform.replaceChildren(
+    el("option", { value: "", text: t("platform_all") }),
+    ...platformsPresent().map(([id, label, n]) =>
+      el("option", { value: id, text: `${label} (${n})` })),
+  );
+  platform.value = state.ui.platform;
+
   const sort = $("sort");
   sort.setAttribute("aria-label", t("sort_label"));
   sort.replaceChildren(
@@ -879,7 +1005,8 @@ function bindEvents() {
   $("sort").addEventListener("change", (event) => { state.ui.sort = event.target.value; render(); });
   $("air-ocean").addEventListener("change", (event) => { state.ui.airOcean = event.target.checked; render(); });
   for (const [id, key] of [["min-score", "minScore"], ["tier", "tier"],
-                           ["language", "language"], ["sponsor", "sponsor"], ["sort-by", "sortBy"]]) {
+                           ["language", "language"], ["sponsor", "sponsor"], ["sort-by", "sortBy"],
+                           ["category", "category"], ["platform", "platform"]]) {
     const control = $(id);
     if (control) {
       control.value = state.ui[key] || (key === "sortBy" ? "date" : "");

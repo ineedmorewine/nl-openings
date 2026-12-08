@@ -14,7 +14,7 @@ import hashlib
 import inspect
 import json
 
-from . import candidate, language, profile, requirements, scoring, sponsorship
+from . import candidate, language, platform, profile, requirements, roles, scoring, sponsorship
 from .text import vacancy_text
 
 
@@ -174,8 +174,27 @@ def assess(title, description, company, country=None):
     missing = requirements.gaps(demands)
     advice, advice_text = _recommend(match["score"], stopped, missing, fit, permit)
 
+    # What profession this is, from its own title and duties rather than from
+    # the employer's trade, and whether it belongs on her radar at all. The
+    # score is not that decision: a ceiling of 32 lowered Stryker's HR
+    # vacancies and left them on the list.
+    # The duties only. An employer's description of its own freight services is
+    # not a description of this job: read whole, it filed forklift drivers and
+    # facility technicians under freight forwarding.
+    duties = scoring.duties_only(description or "")
+    found_categories = roles.categories(title, duties)
+    status, status_why = roles.classify(
+        title, duties, match["core_duties"], found_categories,
+        match["read"], match["score"])
+
     return {
         "rules": ASSESSMENT_RULES,
+        "relevance": status,
+        "relevance_text": roles.STATUS_TEXT[status],
+        "relevance_why": status_why,
+        "categories": [{"id": c["id"], "label": c["label"],
+                        "from_title": c["from_title"]} for c in found_categories],
+        "category_evidence": [{"id": c["id"], "ad": c["ad"]} for c in found_categories],
         "requirements": demands,
         "feasibility": {
             "blockers": [{"what": item["what"], "why": item["why"]} for item in stopped],

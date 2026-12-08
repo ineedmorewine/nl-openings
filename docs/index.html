@@ -33,6 +33,7 @@
     <button role="tab" id="tab-new" data-tab="new" aria-selected="true"></button>
     <button role="tab" id="tab-all" data-tab="all" aria-selected="false"></button>
     <button role="tab" id="tab-open-to-you" data-tab="open-to-you" aria-selected="false"></button>
+    <button role="tab" id="tab-needs-review" data-tab="needs-review" aria-selected="false"></button>
     <button role="tab" id="tab-board" data-tab="board" aria-selected="false"></button>
     <button role="tab" id="tab-searches" data-tab="searches" aria-selected="false"></button>
     <button role="tab" id="tab-sources" data-tab="sources" aria-selected="false"></button>
@@ -40,7 +41,11 @@
 
   <section class="toolbar" id="toolbar">
     <input type="search" id="search" autocomplete="off">
-    <select id="group"></select>
+    <!-- The employer's industry, which is not the profession the vacancy
+         describes. Renamed so the two cannot be mistaken for one another. -->
+    <select id="group" aria-label="Employer industry"></select>
+    <select id="category" aria-label="Job category"></select>
+    <select id="platform" aria-label="Recruitment platform"></select>
     <select id="sort"></select>
     <label class="toggle"><input type="checkbox" id="air-ocean"><span data-text="toggle_air_ocean"></span></label>
     <select id="min-score" aria-label="Minimum match score">

@@ -162,7 +162,7 @@
   "ltl",
   "truck"
  ],
- "version": 3,
+ "version": 4,
  "retired_exclude": [
   "customer service",
   "klantenservice",
@@ -172,5 +172,6 @@
   "inside sales",
   "import",
   "export"
- ]
+ ],
+ "note": "Version 4: relevance is decided by the collector, not by these keywords. The bump makes every browser repair its saved copy, so an old broad keyword list cannot keep hiding vacancies the new gate admits."
 }
