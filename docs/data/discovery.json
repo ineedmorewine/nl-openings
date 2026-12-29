@@ -74,7 +74,7 @@
    "https://www.einride.tech/nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.einride.tech/nl/vacatures",
    "https://www.einride.tech/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.einride.tech/jobs"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "gvt-intermodal": {
   "source": null,
@@ -130,7 +130,6 @@
    "https://samskip.com/werken-bij",
    "https://samskip.com/vacatures",
    "https://www.samskip.com/working-at-samskip/",
-   "https://samskip.careers.hibob.com/jobs",
    "https://samskip.careers.hibob.com/"
   ],
   "reached_pages": [
@@ -144,7 +143,6 @@
    "https://samskip.com/en/careers",
    "https://samskip.com/careers/",
    "https://www.samskip.com/working-at-samskip/",
-   "https://samskip.careers.hibob.com/jobs",
    "https://samskip.careers.hibob.com/"
   ],
   "reason": "no_careers_system_found",
@@ -156,7 +154,7 @@
    "https://www.samskip.com/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.samskip.com/jobs",
    "https://www.samskip.com/en/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.samskip.com/en/jobs"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "sennder": {
   "source": null,
@@ -201,7 +199,7 @@
    "https://www.sennder.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.sennder.com/werken-bij",
    "https://www.sennder.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.sennder.com/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "uber-freight": {
   "source": {
@@ -590,7 +588,7 @@
   ],
   "reason": "no_careers_system_found",
   "notes": [],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "penske-logistics": {
   "source": {
@@ -635,7 +633,7 @@
    "https://nl.yusen-logistics.com/ -> ConnectionError: HTTPSConnectionPool(host='nl.yusen-logistics.com', port=443): Max retries exceeded with ur",
    "https://www.nl.yusen-logistics.com/ -> ConnectionError: HTTPSConnectionPool(host='www.nl.yusen-logistics.com', port=443): Max retries exceeded wit"
   ],
-  "checked_at": "2026-12-27"
+  "checked_at": "2026-12-29"
  },
  "americold": {
   "source": {
@@ -724,7 +722,7 @@
    "https://www.newcold.com/nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.newcold.com/nl/vacatures",
    "https://www.newcold.com/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.newcold.com/jobs"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "dhl-group": {
   "source": {
@@ -751,7 +749,7 @@
    "https://werkenbijpostnl.nl/ -> SSLError: HTTPSConnectionPool(host='werkenbijpostnl.nl', port=443): Max retries exceeded with url: /",
    "https://www.werkenbijpostnl.nl/ -> SSLError: HTTPSConnectionPool(host='www.werkenbijpostnl.nl', port=443): Max retries exceeded with ur"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "sf-express": {
   "source": null,
@@ -792,7 +790,7 @@
    "https://www.sf-express.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.sf-express.com/nl/werken-bij",
    "https://www.sf-express.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.sf-express.com/werken-bij"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "cma-cgm": {
   "source": {
@@ -823,7 +821,7 @@
    "https://www.msc.com/en/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.msc.com/en/careers",
    "https://www.msc.com/en/careers/working-at-msc -> HTTPError: 403 Client Error: Forbidden for url: https://www.msc.com/en/careers/working-at-msc"
   ],
-  "checked_at": "2026-12-27"
+  "checked_at": "2026-12-29"
  },
  "hmm": {
   "source": null,
@@ -991,7 +989,7 @@
    "https://www.ect.nl/nl/werken-bij-ect -> HTTPError: 404 Client Error: Not Found for url: https://www.ect.nl/nl/werken-bij-ect",
    "https://www.ect.nl/en/about-us/working-ect -> HTTPError: 404 Client Error: Not Found for url: https://www.ect.nl/en/about-us/working-ect"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "flex": {
   "source": {
@@ -1070,7 +1068,7 @@
    "https://www.nextlogic.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.nextlogic.nl/werken-bij",
    "https://www.nextlogic.nl/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.nextlogic.nl/jobs"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "mendrix": {
   "source": null,
@@ -1115,7 +1113,7 @@
    "https://www.mendrix.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://mendrix.nl/werken-bij",
    "https://www.mendrix.nl/jobs -> HTTPError: 404 Client Error: Not Found for url: https://mendrix.nl/jobs"
   ],
-  "checked_at": "2026-12-27"
+  "checked_at": "2026-12-29"
  },
  "cofano": {
   "source": null,
@@ -1193,11 +1191,13 @@
    "https://intermodaltelematics.com/nl/werken-bij",
    "https://intermodaltelematics.com/werken-bij",
    "https://intermodaltelematics.com/vacatures",
-   "https://intermodaltelematics.com/nl/vacatures"
+   "https://intermodaltelematics.com/nl/vacatures",
+   "https://www.intermodaltelematics.com/wp-content/uploads/IMT-vacatures-Receptionist_adm_medewerker.pdf"
   ],
   "reached_pages": [
    "https://intermodaltelematics.com/",
-   "https://www.intermodaltelematics.com/"
+   "https://www.intermodaltelematics.com/",
+   "https://www.intermodaltelematics.com/wp-content/uploads/IMT-vacatures-Receptionist_adm_medewerker.pdf"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -1208,7 +1208,7 @@
    "https://www.intermodaltelematics.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.intermodaltelematics.com/werken-bij",
    "https://www.intermodaltelematics.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.intermodaltelematics.com/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "boekestijn-transport-service": {
   "source": null,
@@ -1284,7 +1284,7 @@
    "https://www.travelservices.airtrade.com/nl/werken-bij -> ConnectionError: HTTPSConnectionPool(host='www.travelservices.airtrade.com', port=443): Max retries exceede",
    "https://www.travelservices.airtrade.com/werken-bij -> ConnectionError: HTTPSConnectionPool(host='www.travelservices.airtrade.com', port=443): Max retries exceede"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "anji-logistics-europe": {
   "source": null,
@@ -1310,16 +1310,16 @@
    "https://anji-logistics.com/nl/werken-bij",
    "https://anji-logistics.com/werken-bij",
    "https://anji-logistics.com/vacatures",
-   "http://www.anji-logistics.com/en/",
-   "https://www.anji-logistics.com/en/contact/jobs"
+   "https://www.anji-logistics.com/en/contact/jobs",
+   "http://www.anji-logistics.com/en/"
   ],
   "reached_pages": [
    "https://www.anji-logistics.com/",
    "https://www.anji-logistics.com/contact/jobs",
    "https://www.anji-logistics.com/nl/werken-bij",
    "https://www.anji-logistics.com/werken-bij",
-   "http://www.anji-logistics.com/en/",
-   "https://www.anji-logistics.com/en/contact/jobs"
+   "https://www.anji-logistics.com/en/contact/jobs",
+   "http://www.anji-logistics.com/en/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -1330,7 +1330,7 @@
    "https://www.anji-logistics.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.anji-logistics.com/vacatures",
    "https://www.anji-logistics.com/nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.anji-logistics.com/nl/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "apex-global-logistics": {
   "source": null,
@@ -1376,7 +1376,7 @@
    "https://www.apexglobe.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.apexglobe.com/werken-bij",
    "https://www.apexglobe.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.apexglobe.com/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "blue-water-shipping": {
   "source": null,
@@ -1428,7 +1428,7 @@
    "https://www.bws.dk/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.bws.net/da/jobs",
    "https://www.bws.dk/en/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.bws.net/da/jobs"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "eusu-logistics": {
   "source": null,
@@ -1631,24 +1631,22 @@
    "https://htns.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://htns.com/careers/",
    "https://htns.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://htns.com/nl/werken-bij"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "jd-logistics": {
   "source": null,
   "vendor": null,
   "checked_pages": [
    "https://jdlogistics.com/",
-   "https://www.jdlogistics.com/",
-   "https://jdlogistics.com/careers/"
+   "https://www.jdlogistics.com/"
   ],
   "reached_pages": [],
   "reason": "site_unreachable",
   "notes": [
    "https://jdlogistics.com/ -> ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'",
-   "https://www.jdlogistics.com/ -> ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'",
-   "https://jdlogistics.com/careers/ -> ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'"
+   "https://www.jdlogistics.com/ -> ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "koyanagi-worldwide": {
   "source": null,
@@ -1828,7 +1826,7 @@
    "https://mach2.nl/ -> ConnectionError: HTTPSConnectionPool(host='mach2.nl', port=443): Max retries exceeded with url: / (Caused b",
    "https://www.mach2.nl/ -> ConnectionError: HTTPSConnectionPool(host='www.mach2.nl', port=443): Max retries exceeded with url: / (Caus"
   ],
-  "checked_at": "2026-12-27"
+  "checked_at": "2026-12-29"
  },
  "mitsubishi-logistics-europe": {
   "source": null,
@@ -1869,7 +1867,7 @@
    "https://www.mitsubishi-logistics.co.jp/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.mitsubishi-logistics.co.jp/nl/werken-bij",
    "https://www.mitsubishi-logistics.co.jp/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.mitsubishi-logistics.co.jp/werken-bij"
   ],
-  "checked_at": "2026-12-27"
+  "checked_at": "2026-12-29"
  },
  "mol-logistics": {
   "source": null,
@@ -1921,7 +1919,7 @@
    "https://www.mol-logistics-group.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.mol-logistics-group.com/careers",
    "https://www.mol-logistics-group.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.mol-logistics-group.com/en/careers"
   ],
-  "checked_at": "2026-12-27"
+  "checked_at": "2026-12-29"
  },
  "morgan-cargo": {
   "source": null,
@@ -1936,7 +1934,7 @@
    "https://morgancargo.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://morgancargo.com/",
    "https://www.morgancargo.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.morgancargo.com/"
   ],
-  "checked_at": "2026-12-27"
+  "checked_at": "2026-12-29"
  },
  "nedair-freight": {
   "source": {
@@ -2406,7 +2404,7 @@
    "https://jona.nl/ -> SSLError: HTTPSConnectionPool(host='jona.nl', port=443): Max retries exceeded with url: / (Caused by",
    "https://www.jona.nl/ -> SSLError: HTTPSConnectionPool(host='www.jona.nl', port=443): Max retries exceeded with url: / (Cause"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "ksz-transport": {
   "source": {
@@ -2476,7 +2474,7 @@
    "https://www.oranjetransport.nl/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/nl/werken-bij",
    "https://www.oranjetransport.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://oranjetransport.nl/werken-bij"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "soderberg-transport": {
   "source": null,
@@ -2516,7 +2514,7 @@
    "https://www.soderbergtransport.se/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.soderbergtransport.se/werken-bij",
    "https://www.soderbergtransport.se/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.soderbergtransport.se/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "aero-express": {
   "source": null,
@@ -2542,14 +2540,14 @@
    "https://aeroexpressgroup.com/careers/",
    "https://aeroexpressgroup.com/nl/werken-bij",
    "https://aeroexpressgroup.com/werken-bij",
-   "https://www.aeroexpressgroup.com/vacancies/operations-specialist"
+   "https://www.aeroexpressgroup.com/vacancies/transport-planner"
   ],
   "reached_pages": [
    "https://aeroexpressgroup.com/",
    "https://www.aeroexpressgroup.com/",
    "https://aeroexpressgroup.com/vacancies",
    "https://www.aeroexpressgroup.com/vacancies",
-   "https://www.aeroexpressgroup.com/vacancies/operations-specialist"
+   "https://www.aeroexpressgroup.com/vacancies/transport-planner"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -2560,7 +2558,7 @@
    "https://www.aeroexpressgroup.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.aeroexpressgroup.com/werken-bij",
    "https://www.aeroexpressgroup.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.aeroexpressgroup.com/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "atlantic-logistics": {
   "source": null,
@@ -2601,7 +2599,7 @@
    "https://www.atllogistics.nl/nl/werken-bij -> SSLError: HTTPSConnectionPool(host='www.atllogistics.nl', port=443): Max retries exceeded with url: ",
    "https://www.atllogistics.nl/werken-bij -> SSLError: HTTPSConnectionPool(host='www.atllogistics.nl', port=443): Max retries exceeded with url: "
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "bf-global-logistics": {
   "source": null,
@@ -2616,7 +2614,7 @@
    "https://bfglobal.nl/ -> SSLError: HTTPSConnectionPool(host='bfglobal.nl', port=443): Max retries exceeded with url: / (Cause",
    "https://www.bfglobal.nl/ -> SSLError: HTTPSConnectionPool(host='www.bfglobal.nl', port=443): Max retries exceeded with url: / (C"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "bluerock-logistics": {
   "source": null,
@@ -2631,7 +2629,7 @@
    "https://bluerocklogistics.nl/ -> ConnectTimeout: HTTPSConnectionPool(host='bluerocklogistics.nl', port=443): Max retries exceeded with url:",
    "https://www.bluerocklogistics.nl/ -> ConnectTimeout: HTTPSConnectionPool(host='www.bluerocklogistics.nl', port=443): Max retries exceeded with "
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "cet-logistics": {
   "source": null,
@@ -2736,7 +2734,7 @@
   ],
   "reason": "no_careers_system_found",
   "notes": [],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "fairways-logistics": {
   "source": null,
@@ -2880,7 +2878,7 @@
    "https://www.iaa-airfreight.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://iaa-airfreight.com/werken-bij",
    "https://www.iaa-airfreight.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://iaa-airfreight.com/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "janssen-air-ocean": {
   "source": {
@@ -2918,41 +2916,41 @@
   "source": null,
   "vendor": null,
   "checked_pages": [
-   "https://mst-ride.com/",
-   "https://www.mst-ride.com/",
-   "https://www.mst-ride.com/careers",
-   "https://www.mst-ride.com/en/careers",
-   "https://www.mst-ride.com/careers/",
-   "https://www.mst-ride.com/nl/werken-bij",
-   "https://www.mst-ride.com/werken-bij",
-   "https://www.mst-ride.com/vacatures",
-   "https://www.mst-ride.com/nl/vacatures",
-   "https://www.mst-ride.com/jobs",
-   "https://www.mst-ride.com/en/jobs",
-   "https://www.mst-ride.com/career",
-   "https://www.mst-ride.com/en/career",
-   "https://mst-ride.com/careers",
-   "https://mst-ride.com/en/careers",
-   "https://mst-ride.com/careers/",
-   "https://mst-ride.com/nl/werken-bij",
-   "https://mst-ride.com/werken-bij",
-   "https://mst-ride.com/vacatures",
-   "https://mst-ride.com/nl/vacatures"
+   "https://just-ride.nl/",
+   "https://www.just-ride.nl/",
+   "https://www.just-ride.nl/careers",
+   "https://www.just-ride.nl/en/careers",
+   "https://www.just-ride.nl/careers/",
+   "https://www.just-ride.nl/nl/werken-bij",
+   "https://www.just-ride.nl/werken-bij",
+   "https://www.just-ride.nl/vacatures",
+   "https://www.just-ride.nl/nl/vacatures",
+   "https://www.just-ride.nl/jobs",
+   "https://www.just-ride.nl/en/jobs",
+   "https://www.just-ride.nl/career",
+   "https://www.just-ride.nl/en/career",
+   "https://just-ride.nl/careers",
+   "https://just-ride.nl/en/careers",
+   "https://just-ride.nl/careers/",
+   "https://just-ride.nl/nl/werken-bij",
+   "https://just-ride.nl/werken-bij",
+   "https://just-ride.nl/vacatures",
+   "https://just-ride.nl/nl/vacatures"
   ],
   "reached_pages": [
-   "https://mst-ride.com/",
-   "https://www.mst-ride.com/"
+   "https://just-ride.nl/",
+   "https://www.just-ride.nl/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
-   "https://www.mst-ride.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.mst-ride.com/careers",
-   "https://www.mst-ride.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.mst-ride.com/en/careers",
-   "https://www.mst-ride.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://www.mst-ride.com/careers",
-   "https://www.mst-ride.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.mst-ride.com/nl/werken-bij",
-   "https://www.mst-ride.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.mst-ride.com/werken-bij",
-   "https://www.mst-ride.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.mst-ride.com/vacatures"
+   "https://www.just-ride.nl/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.just-ride.nl/careers",
+   "https://www.just-ride.nl/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.just-ride.nl/en/careers",
+   "https://www.just-ride.nl/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://www.just-ride.nl/careers/",
+   "https://www.just-ride.nl/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.just-ride.nl/nl/werken-bij",
+   "https://www.just-ride.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.just-ride.nl/werken-bij",
+   "https://www.just-ride.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.just-ride.nl/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "kroog-logistics": {
   "source": null,
@@ -3089,7 +3087,7 @@
    "https://www.myon.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://myon.nl/werken-bij",
    "https://www.myon.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://myon.nl/vacatures"
   ],
-  "checked_at": "2026-12-27"
+  "checked_at": "2026-12-29"
  },
  "qbex-logistics": {
   "source": null,
@@ -3135,7 +3133,7 @@
    "https://www.qbex.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.qbex.nl/vacatures",
    "https://www.qbex.nl/nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.qbex.nl/nl/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "rapid-logistics": {
   "source": null,
@@ -3162,12 +3160,13 @@
    "https://rapidlogistics.nl/vacatures",
    "https://rapidlogistics.nl/nl/vacatures",
    "https://rapidlogistics.nl/working-at/",
-   "https://rapid-logistics.com/careers_archive/"
+   "https://rapid-logistics.com/en/careers/"
   ],
   "reached_pages": [
    "https://rapidlogistics.nl/",
    "https://www.rapidlogistics.nl/",
-   "https://rapidlogistics.nl/working-at/"
+   "https://rapidlogistics.nl/working-at/",
+   "https://rapid-logistics.com/en/careers/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -3178,51 +3177,53 @@
    "https://www.rapidlogistics.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rapidlogistics.nl/werken-bij",
    "https://www.rapidlogistics.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://rapidlogistics.nl/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "samyang-logistics-europe": {
   "source": null,
   "vendor": null,
   "checked_pages": [
-   "https://samyangfoods.com/",
-   "https://www.samyangfoods.com/",
-   "https://www.samyangfoods.com/kor/recruit/list.do",
-   "https://www.samyangfoods.com/kor/recruit/recruit.do",
-   "https://www.samyangfoods.com/careers",
-   "https://www.samyangfoods.com/en/careers",
-   "https://www.samyangfoods.com/careers/",
-   "https://www.samyangfoods.com/nl/werken-bij",
-   "https://www.samyangfoods.com/werken-bij",
-   "https://www.samyangfoods.com/vacatures",
-   "https://www.samyangfoods.com/nl/vacatures",
-   "https://www.samyangfoods.com/jobs",
-   "https://www.samyangfoods.com/en/jobs",
-   "https://www.samyangfoods.com/career",
-   "https://www.samyangfoods.com/en/career",
-   "https://samyangfoods.com/careers",
-   "https://samyangfoods.com/en/careers",
-   "https://samyangfoods.com/careers/",
-   "https://samyangfoods.com/nl/werken-bij",
-   "https://samyangfoods.com/werken-bij",
-   "https://samyangfoodseuropebv.careers.hibob.com/"
+   "https://samskip.com/",
+   "https://www.samskip.com/",
+   "https://www.samskip.com/careers",
+   "https://www.samskip.com/en/careers",
+   "https://www.samskip.com/careers/",
+   "https://www.samskip.com/nl/werken-bij",
+   "https://www.samskip.com/werken-bij",
+   "https://www.samskip.com/vacatures",
+   "https://www.samskip.com/nl/vacatures",
+   "https://www.samskip.com/jobs",
+   "https://www.samskip.com/en/jobs",
+   "https://www.samskip.com/career",
+   "https://www.samskip.com/en/career",
+   "https://samskip.com/careers",
+   "https://samskip.com/en/careers",
+   "https://samskip.com/careers/",
+   "https://samskip.com/nl/werken-bij",
+   "https://samskip.com/werken-bij",
+   "https://samskip.com/vacatures",
+   "https://samskip.com/nl/vacatures"
   ],
   "reached_pages": [
-   "https://samyangfoods.com/",
-   "https://www.samyangfoods.com/",
-   "https://www.samyangfoods.com/kor/recruit/list.do",
-   "https://www.samyangfoods.com/kor/recruit/recruit.do",
-   "https://samyangfoodseuropebv.careers.hibob.com/"
+   "https://samskip.com/",
+   "https://www.samskip.com/",
+   "https://www.samskip.com/careers",
+   "https://www.samskip.com/en/careers",
+   "https://www.samskip.com/careers/",
+   "https://samskip.com/careers",
+   "https://samskip.com/en/careers",
+   "https://samskip.com/careers/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
-   "https://www.samyangfoods.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.samyangfoods.com/careers",
-   "https://www.samyangfoods.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.samyangfoods.com/en/careers",
-   "https://www.samyangfoods.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://www.samyangfoods.com/careers/",
-   "https://www.samyangfoods.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.samyangfoods.com/nl/werken-bij",
-   "https://www.samyangfoods.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.samyangfoods.com/werken-bij",
-   "https://www.samyangfoods.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.samyangfoods.com/vacatures"
+   "https://www.samskip.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.samskip.com/nl/werken-bij",
+   "https://www.samskip.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.samskip.com/werken-bij",
+   "https://www.samskip.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.samskip.com/vacatures",
+   "https://www.samskip.com/nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.samskip.com/nl/vacatures",
+   "https://www.samskip.com/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.samskip.com/jobs",
+   "https://www.samskip.com/en/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.samskip.com/en/jobs"
   ],
-  "checked_at": "2026-12-19"
+  "checked_at": "2026-12-29"
  },
  "sevenhills-logistics": {
   "source": null,
@@ -3266,7 +3267,7 @@
    "https://www.sevenhills.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.sevenhills.nl/werken-bij",
    "https://www.sevenhills.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.sevenhills.nl/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "shaoke-logistics": {
   "source": {
@@ -3331,7 +3332,7 @@
    "https://www.jusda.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.jusda.nl/werken-bij",
    "https://www.jusda.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.jusda.nl/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "t-w-s-transit-world-service": {
   "source": null,
@@ -3652,7 +3653,7 @@
    "https://ecomclear.com/ -> ConnectionError: HTTPSConnectionPool(host='ecomclear.com', port=443): Max retries exceeded with url: / (Cau",
    "https://www.ecomclear.com/ -> ConnectionError: HTTPSConnectionPool(host='www.ecomclear.com', port=443): Max retries exceeded with url: / "
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "emtransit": {
   "source": null,
@@ -3667,7 +3668,7 @@
    "https://emtransit.com/ -> SSLError: HTTPSConnectionPool(host='emtransit.com', port=443): Max retries exceeded with url: / (Cau",
    "https://www.emtransit.com/ -> SSLError: HTTPSConnectionPool(host='www.emtransit.com', port=443): Max retries exceeded with url: / "
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "gl-link-europe": {
   "source": null,
@@ -3877,7 +3878,7 @@
    "https://www.barsan.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.barsan.com/werken-bij",
    "https://www.barsan.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.barsan.com/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "den-hartogh": {
   "source": {
@@ -3963,7 +3964,7 @@
   ],
   "reason": "no_careers_system_found",
   "notes": [],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "maersk": {
   "source": {
@@ -4232,7 +4233,7 @@
    "https://www.mnlogisticsolutions.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://mnlogisticsolutions.com/werken-bij",
    "https://www.mnlogisticsolutions.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://mnlogisticsolutions.com/vacatures"
   ],
-  "checked_at": "2026-12-27"
+  "checked_at": "2026-12-29"
  },
  "tito-smart-modal-logistics": {
   "source": null,
@@ -4323,7 +4324,7 @@
   ],
   "reason": "no_careers_system_found",
   "notes": [],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "e-m-rogers-transport": {
   "source": null,
@@ -4364,7 +4365,7 @@
    "https://www.emrogers.co.uk/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.emrogers.co.uk/werken-bij",
    "https://www.emrogers.co.uk/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.emrogers.co.uk/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "fedex": {
   "source": {
@@ -4602,7 +4603,7 @@
    "https://www.kwe.com/local/benelux/nl/careers/ -> HTTPError: 503 Server Error: Service Unavailable for url: https://www.kwe.com/local/benelux/nl/career",
    "https://www.kwe.com/career/ -> HTTPError: 503 Server Error: Service Unavailable for url: https://www.kwe.com/career/"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "anthony-veder": {
   "source": {
@@ -4662,7 +4663,7 @@
    "https://www.atforwarding.eu/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://atforwarding.eu/werken-bij",
    "https://www.atforwarding.eu/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://atforwarding.eu/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "breadbox-shipping": {
   "source": null,
@@ -4781,7 +4782,7 @@
    "https://www.aog.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://aog.com/werken-bij",
    "https://www.aog.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://aog.com/vacatures"
   ],
-  "checked_at": "2026-12-27"
+  "checked_at": "2026-12-29"
  },
  "euro-senko": {
   "source": null,
@@ -4873,7 +4874,7 @@
    "https://www.one-line.com/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.one-line.com/en/jobs",
    "https://www.one-line.com/en/jobs -> HTTPError: 404 Client Error: Not Found for url: https://www.one-line.com/en/jobs"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "dachser-de": {
   "source": {
@@ -5172,7 +5173,7 @@
    "https://www.oocl.com/nl/werken-bij -> HTTPError: 403 Client Error: Forbidden for url: https://www.oocl.com/nl/werken-bij",
    "https://www.oocl.com/werken-bij -> HTTPError: 403 Client Error: Forbidden for url: https://www.oocl.com/werken-bij"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "bleckmann": {
   "source": {
@@ -5345,7 +5346,7 @@
   "notes": [
    "https://sankyu.co.jp/ -> ConnectionError: HTTPSConnectionPool(host='sankyu.co.jp', port=443): Max retries exceeded with url: / (Caus"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "samsung-sds": {
   "source": null,
@@ -5398,47 +5399,7 @@
   ],
   "reason": "no_careers_system_found",
   "notes": [],
-  "checked_at": "2026-12-28"
- },
- "dimerco-express": {
-  "source": null,
-  "vendor": null,
-  "checked_pages": [
-   "https://dimerco.com/",
-   "https://www.dimerco.com/",
-   "https://dimerco.com/careers/",
-   "https://www.dimerco.com/careers",
-   "https://www.dimerco.com/en/careers",
-   "https://www.dimerco.com/careers/",
-   "https://www.dimerco.com/nl/werken-bij",
-   "https://www.dimerco.com/werken-bij",
-   "https://www.dimerco.com/vacatures",
-   "https://www.dimerco.com/nl/vacatures",
-   "https://www.dimerco.com/jobs",
-   "https://www.dimerco.com/en/jobs",
-   "https://www.dimerco.com/career",
-   "https://www.dimerco.com/en/career",
-   "https://dimerco.com/careers",
-   "https://dimerco.com/en/careers",
-   "https://dimerco.com/nl/werken-bij",
-   "https://dimerco.com/werken-bij",
-   "https://dimerco.com/vacatures",
-   "https://dimerco.com/nl/vacatures"
-  ],
-  "reached_pages": [
-   "https://dimerco.com/",
-   "https://www.dimerco.com/"
-  ],
-  "reason": "no_careers_system_found",
-  "notes": [
-   "https://dimerco.com/careers/ -> HTTPError: 403 Client Error: Forbidden for url: https://dimerco.com/careers/",
-   "https://www.dimerco.com/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/careers",
-   "https://www.dimerco.com/en/careers -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/en/careers",
-   "https://www.dimerco.com/careers/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/careers/",
-   "https://www.dimerco.com/nl/werken-bij -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/nl/werken-bij",
-   "https://www.dimerco.com/werken-bij -> HTTPError: 403 Client Error: Forbidden for url: https://www.dimerco.com/werken-bij"
-  ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "stena-line": {
   "source": {
@@ -5484,106 +5445,42 @@
   "source": null,
   "vendor": null,
   "checked_pages": [
-   "https://icecoldstorage.com/",
-   "https://www.icecoldstorage.com/",
-   "https://www.icecoldstorage.com/careers",
-   "https://www.icecoldstorage.com/en/careers",
-   "https://www.icecoldstorage.com/careers/",
-   "https://www.icecoldstorage.com/nl/werken-bij",
-   "https://www.icecoldstorage.com/werken-bij",
-   "https://www.icecoldstorage.com/vacatures",
-   "https://www.icecoldstorage.com/nl/vacatures",
-   "https://www.icecoldstorage.com/jobs",
-   "https://www.icecoldstorage.com/en/jobs",
-   "https://www.icecoldstorage.com/career",
-   "https://www.icecoldstorage.com/en/career",
-   "https://icecoldstorage.com/careers",
-   "https://icecoldstorage.com/en/careers",
-   "https://icecoldstorage.com/careers/",
-   "https://icecoldstorage.com/nl/werken-bij",
-   "https://icecoldstorage.com/werken-bij",
-   "https://icecoldstorage.com/vacatures",
-   "https://icecoldstorage.com/nl/vacatures"
+   "https://coldstore.nl/",
+   "https://www.coldstore.nl/",
+   "https://www.coldstore.nl/careers",
+   "https://www.coldstore.nl/en/careers",
+   "https://www.coldstore.nl/careers/",
+   "https://www.coldstore.nl/nl/werken-bij",
+   "https://www.coldstore.nl/werken-bij",
+   "https://www.coldstore.nl/vacatures",
+   "https://www.coldstore.nl/nl/vacatures",
+   "https://www.coldstore.nl/jobs",
+   "https://www.coldstore.nl/en/jobs",
+   "https://www.coldstore.nl/career",
+   "https://www.coldstore.nl/en/career",
+   "https://coldstore.nl/careers",
+   "https://coldstore.nl/en/careers",
+   "https://coldstore.nl/careers/",
+   "https://coldstore.nl/nl/werken-bij",
+   "https://coldstore.nl/werken-bij",
+   "https://coldstore.nl/vacatures",
+   "https://coldstore.nl/nl/vacatures",
+   "https://e-coldstore.com/vacatures/"
   ],
   "reached_pages": [
-   "https://icecoldstorage.com/",
-   "https://www.icecoldstorage.com/"
+   "https://coldstore.nl/",
+   "https://www.coldstore.nl/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
-   "https://www.icecoldstorage.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.icecoldstorage.com/careers",
-   "https://www.icecoldstorage.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.icecoldstorage.com/en/careers",
-   "https://www.icecoldstorage.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://www.icecoldstorage.com/careers",
-   "https://www.icecoldstorage.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.icecoldstorage.com/nl/werken-bij",
-   "https://www.icecoldstorage.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.icecoldstorage.com/werken-bij",
-   "https://www.icecoldstorage.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.icecoldstorage.com/vacatures"
+   "https://www.coldstore.nl/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.coldstore.nl/careers",
+   "https://www.coldstore.nl/en/careers -> TooManyRedirects: Exceeded 30 redirects.",
+   "https://www.coldstore.nl/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://www.coldstore.nl/careers/",
+   "https://www.coldstore.nl/nl/werken-bij -> TooManyRedirects: Exceeded 30 redirects.",
+   "https://www.coldstore.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.coldstore.nl/werken-bij",
+   "https://www.coldstore.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.coldstore.nl/vacatures"
   ],
-  "checked_at": "2026-12-28"
- },
- "prospect-transport-logistiek": {
-  "source": {
-   "type": "careerpage",
-   "url": "https://prospect-logistiek.nl/werk-met-ons-samen/"
-  },
-  "vendor": null,
-  "checked_pages": [
-   "https://prospect-logistiek.nl/",
-   "https://www.prospect-logistiek.nl/",
-   "https://prospect-logistiek.nl/vacature/chauffeur-c/",
-   "https://prospect-logistiek.nl/werk-met-ons-samen/"
-  ],
-  "reached_pages": [
-   "https://prospect-logistiek.nl/",
-   "https://www.prospect-logistiek.nl/",
-   "https://prospect-logistiek.nl/vacature/chauffeur-c/",
-   "https://prospect-logistiek.nl/werk-met-ons-samen/"
-  ],
-  "reason": "found",
-  "notes": [],
-  "checked_at": "2026-12-28"
- },
- "abbvie": {
-  "source": {
-   "type": "careerpage",
-   "url": "https://careers.abbvie.com/en/jobs"
-  },
-  "vendor": null,
-  "checked_pages": [
-   "https://abbvie.com/",
-   "https://www.abbvie.com/",
-   "https://careers.abbvie.com/nl",
-   "https://careers.abbvie.com/en/jobs"
-  ],
-  "reached_pages": [
-   "https://careers.abbvie.com/nl",
-   "https://careers.abbvie.com/en/jobs"
-  ],
-  "reason": "found",
-  "notes": [
-   "https://abbvie.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.abbvie.com/",
-   "https://www.abbvie.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.abbvie.com/"
-  ],
-  "checked_at": "2026-12-28"
- },
- "al-international-transport-logistics": {
-  "source": {
-   "type": "careerpage",
-   "url": "https://www.alblas.nl/over-ons/werken-bij/"
-  },
-  "vendor": null,
-  "checked_pages": [
-   "https://alblas.nl/",
-   "https://www.alblas.nl/",
-   "https://www.alblas.nl/over-ons/werken-bij/"
-  ],
-  "reached_pages": [
-   "https://alblas.nl/",
-   "https://www.alblas.nl/",
-   "https://www.alblas.nl/over-ons/werken-bij/"
-  ],
-  "reason": "found",
-  "notes": [],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "berg-van-rijk-logistics": {
   "source": {
@@ -5646,57 +5543,6 @@
   ],
   "checked_at": "2026-12-28"
  },
- "nx-logistics": {
-  "source": null,
-  "vendor": null,
-  "checked_pages": [
-   "https://nxtova.nl/",
-   "https://www.nxtova.nl/",
-   "https://www.nxtova.nl/careers",
-   "https://www.nxtova.nl/en/careers",
-   "https://www.nxtova.nl/careers/",
-   "https://www.nxtova.nl/nl/werken-bij",
-   "https://www.nxtova.nl/werken-bij",
-   "https://www.nxtova.nl/vacatures",
-   "https://www.nxtova.nl/nl/vacatures",
-   "https://www.nxtova.nl/jobs",
-   "https://www.nxtova.nl/en/jobs",
-   "https://www.nxtova.nl/career",
-   "https://www.nxtova.nl/en/career",
-   "https://nxtova.nl/careers",
-   "https://nxtova.nl/en/careers",
-   "https://nxtova.nl/careers/",
-   "https://nxtova.nl/nl/werken-bij",
-   "https://nxtova.nl/werken-bij",
-   "https://nxtova.nl/vacatures",
-   "https://nxtova.nl/nl/vacatures"
-  ],
-  "reached_pages": [
-   "https://nxtova.nl/",
-   "https://www.nxtova.nl/",
-   "https://www.nxtova.nl/careers",
-   "https://www.nxtova.nl/en/careers",
-   "https://www.nxtova.nl/careers/",
-   "https://www.nxtova.nl/nl/werken-bij",
-   "https://www.nxtova.nl/werken-bij",
-   "https://www.nxtova.nl/vacatures",
-   "https://www.nxtova.nl/nl/vacatures",
-   "https://www.nxtova.nl/jobs",
-   "https://www.nxtova.nl/en/jobs",
-   "https://www.nxtova.nl/career",
-   "https://www.nxtova.nl/en/career",
-   "https://nxtova.nl/careers",
-   "https://nxtova.nl/en/careers",
-   "https://nxtova.nl/careers/",
-   "https://nxtova.nl/nl/werken-bij",
-   "https://nxtova.nl/werken-bij",
-   "https://nxtova.nl/vacatures",
-   "https://nxtova.nl/nl/vacatures"
-  ],
-  "reason": "no_careers_system_found",
-  "notes": [],
-  "checked_at": "2026-12-28"
- },
  "port-of-amsterdam": {
   "source": {
    "type": "careerpage",
@@ -5717,5 +5563,101 @@
    "https://www.portofamsterdam.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.portofamsterdam.com/"
   ],
   "checked_at": "2026-12-28"
+ },
+ "nippon-cargo-airlines": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://rotterdamtransport.com/",
+   "https://www.rotterdamtransport.com/",
+   "https://www.rotterdamtransport.com/careers",
+   "https://www.rotterdamtransport.com/en/careers",
+   "https://www.rotterdamtransport.com/careers/",
+   "https://www.rotterdamtransport.com/nl/werken-bij",
+   "https://www.rotterdamtransport.com/werken-bij",
+   "https://www.rotterdamtransport.com/vacatures",
+   "https://www.rotterdamtransport.com/nl/vacatures",
+   "https://www.rotterdamtransport.com/jobs",
+   "https://www.rotterdamtransport.com/en/jobs",
+   "https://www.rotterdamtransport.com/career",
+   "https://www.rotterdamtransport.com/en/career",
+   "https://rotterdamtransport.com/careers",
+   "https://rotterdamtransport.com/en/careers",
+   "https://rotterdamtransport.com/careers/",
+   "https://rotterdamtransport.com/nl/werken-bij",
+   "https://rotterdamtransport.com/werken-bij",
+   "https://rotterdamtransport.com/vacatures",
+   "https://rotterdamtransport.com/nl/vacatures"
+  ],
+  "reached_pages": [
+   "https://rotterdamtransport.com/",
+   "https://www.rotterdamtransport.com/"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://www.rotterdamtransport.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/careers",
+   "https://www.rotterdamtransport.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/en/careers",
+   "https://www.rotterdamtransport.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/careers/",
+   "https://www.rotterdamtransport.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/nl/werken-bij",
+   "https://www.rotterdamtransport.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/werken-bij",
+   "https://www.rotterdamtransport.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/vacatures"
+  ],
+  "checked_at": "2026-12-29"
+ },
+ "nippon-express": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://nipponexpress.com/",
+   "https://www.nipponexpress.com/",
+   "https://www.nipponexpress.com/search/?query=Jobs&amp;start=0&amp;count=10&amp;group=2&amp;site=S2H5HJIF&amp;charset=utf-8",
+   "https://www.nipponexpress.com/careers/",
+   "https://www.nipponexpress.com/careers",
+   "https://www.nipponexpress.com/careers/work/",
+   "https://www.nipponexpress.com/careers/work/roles",
+   "https://www.nipponexpress.com/careers/work/benefits-and-development",
+   "https://www.nipponexpress.com/careers/work/team-culture",
+   "https://www.nipponexpress.com/careers/people/",
+   "https://www.nipponexpress.com/careers/people/executive-germany/short/",
+   "https://www.nipponexpress.com/careers/people/management-china/short/",
+   "https://www.nipponexpress.com/careers/people/management-singapore/short/",
+   "https://www.nipponexpress.com/careers/people/professional-china/short/",
+   "https://www.nipponexpress.com/careers/people/management-usa/short/",
+   "https://www.nipponexpress.com/careers/people/executive-germany-02/short/",
+   "https://www.nipponexpress.com/careers/people/management-usa-02/short/",
+   "https://www.nipponexpress.com/careers/people/executive-thailand/short/",
+   "https://www.nipponexpress.com/careers/recruitment",
+   "https://www.nipponexpress.com/careers/about",
+   "https://www.nipponexpress.com/careers/recruitment/",
+   "https://nippon-express.is-recruiting.com/en/vacatures"
+  ],
+  "reached_pages": [
+   "https://www.nipponexpress.com/",
+   "https://www.nipponexpress.com/search/?query=Jobs&amp;start=0&amp;count=10&amp;group=2&amp;site=S2H5HJIF&amp;charset=utf-8",
+   "https://www.nipponexpress.com/careers/",
+   "https://www.nipponexpress.com/careers",
+   "https://www.nipponexpress.com/careers/work/",
+   "https://www.nipponexpress.com/careers/work/roles",
+   "https://www.nipponexpress.com/careers/work/benefits-and-development",
+   "https://www.nipponexpress.com/careers/work/team-culture",
+   "https://www.nipponexpress.com/careers/people/",
+   "https://www.nipponexpress.com/careers/people/executive-germany/short/",
+   "https://www.nipponexpress.com/careers/people/management-china/short/",
+   "https://www.nipponexpress.com/careers/people/management-singapore/short/",
+   "https://www.nipponexpress.com/careers/people/professional-china/short/",
+   "https://www.nipponexpress.com/careers/people/management-usa/short/",
+   "https://www.nipponexpress.com/careers/people/executive-germany-02/short/",
+   "https://www.nipponexpress.com/careers/people/management-usa-02/short/",
+   "https://www.nipponexpress.com/careers/people/executive-thailand/short/",
+   "https://www.nipponexpress.com/careers/recruitment",
+   "https://www.nipponexpress.com/careers/about",
+   "https://www.nipponexpress.com/careers/recruitment/",
+   "https://nippon-express.is-recruiting.com/en/vacatures"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://nipponexpress.com/ -> ConnectionError: HTTPSConnectionPool(host='nipponexpress.com', port=443): Max retries exceeded with url: / "
+  ],
+  "checked_at": "2026-12-29"
  }
 }
