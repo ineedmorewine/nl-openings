@@ -828,13 +828,38 @@
   "vendor": null,
   "checked_pages": [
    "https://hmm21.com/",
+   "https://www.hmm21.com/",
+   "https://www.hmm21.com/careers",
+   "https://www.hmm21.com/en/careers",
+   "https://www.hmm21.com/careers/",
+   "https://www.hmm21.com/nl/werken-bij",
+   "https://www.hmm21.com/werken-bij",
+   "https://www.hmm21.com/vacatures",
+   "https://www.hmm21.com/nl/vacatures",
+   "https://www.hmm21.com/jobs",
+   "https://www.hmm21.com/en/jobs",
+   "https://www.hmm21.com/career",
+   "https://www.hmm21.com/en/career",
+   "https://hmm21.com/careers",
+   "https://hmm21.com/en/careers",
+   "https://hmm21.com/careers/",
+   "https://hmm21.com/nl/werken-bij",
+   "https://hmm21.com/werken-bij",
+   "https://hmm21.com/vacatures",
+   "https://hmm21.com/nl/vacatures"
+  ],
+  "reached_pages": [
+   "https://hmm21.com/",
    "https://www.hmm21.com/"
   ],
-  "reached_pages": [],
-  "reason": "site_unreachable",
+  "reason": "no_careers_system_found",
   "notes": [
-   "https://hmm21.com/ -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)",
-   "https://www.hmm21.com/ -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)"
+   "https://www.hmm21.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.hmm21.com/careers",
+   "https://www.hmm21.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.hmm21.com/en/careers",
+   "https://www.hmm21.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://www.hmm21.com/careers/",
+   "https://www.hmm21.com/nl/werken-bij -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)",
+   "https://www.hmm21.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.hmm21.com/werken-bij",
+   "https://www.hmm21.com/vacatures -> ReadTimeout: HTTPSConnectionPool(host='www.hmm21.com', port=443): Read timed out. (read timeout=30)"
   ],
   "checked_at": "2026-12-29"
  },
@@ -879,7 +904,7 @@
    "https://www.yangming.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.yangming.com/en/nl/werken-bij",
    "https://www.yangming.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.yangming.com/en/werken-bij"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "evergreen": {
   "source": null,
@@ -1139,7 +1164,8 @@
    "https://www.cofano.nl/en/join-the-team/software-engineer-dordrecht/",
    "https://www.cofano.nl/en/join-the-team/software-engineer/",
    "https://www.cofano.nl/en/join-the-team/internship/",
-   "https://www.cofano.nl/nl/werken-bij-cofano/"
+   "https://www.cofano.nl/nl/werken-bij-cofano/",
+   "https://www.cofano.nl/en/working-at-cofano/"
   ],
   "reached_pages": [
    "https://cofano.nl/",
@@ -1162,7 +1188,8 @@
    "https://www.cofano.nl/en/join-the-team/software-engineer-dordrecht/",
    "https://www.cofano.nl/en/join-the-team/software-engineer/",
    "https://www.cofano.nl/en/join-the-team/internship/",
-   "https://www.cofano.nl/nl/werken-bij-cofano/"
+   "https://www.cofano.nl/nl/werken-bij-cofano/",
+   "https://www.cofano.nl/en/working-at-cofano/"
   ],
   "reason": "no_careers_system_found",
   "notes": [],
@@ -1454,16 +1481,16 @@
    "https://eusu-logistics.com/en/careers",
    "https://eusu-logistics.com/careers/",
    "https://eusu-logistics.com/nl/werken-bij",
-   "https://www.eusu-logistics.com/en/",
-   "https://www.eusu-logistics.com/en/sub/recruit/interview.asp"
+   "https://www.eusu-logistics.com/en/sub/recruit/interview.asp",
+   "https://www.eusu-logistics.com/en/"
   ],
   "reached_pages": [
    "https://www.eusu-logistics.com/",
    "https://www.eusu-logistics.com/kr/sub/recruit/interview.asp",
    "https://www.eusu-logistics.com/kr/sub/recruit/recruit.asp",
    "https://www.eusu-logistics.com/kr/sub/recruit/welfare.asp",
-   "https://www.eusu-logistics.com/en/",
-   "https://www.eusu-logistics.com/en/sub/recruit/interview.asp"
+   "https://www.eusu-logistics.com/en/sub/recruit/interview.asp",
+   "https://www.eusu-logistics.com/en/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -2119,7 +2146,7 @@
    "https://www.yamatoeurope.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.yamatoeurope.com/vacatures",
    "https://www.yamatoeurope.com/nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.yamatoeurope.com/nl/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "grolleman-vrieshuis": {
   "source": {
@@ -2259,8 +2286,7 @@
    "https://fourkites.com/nl/werken-bij",
    "https://fourkites.com/werken-bij",
    "https://fourkites.com/vacatures",
-   "https://www.fourkites.ai/current-openings",
-   "https://fourkites.careers/"
+   "https://www.fourkites.ai/current-openings"
   ],
   "reached_pages": [
    "https://fourkites.com/",
@@ -2426,10 +2452,13 @@
   "vendor": null,
   "checked_pages": [
    "https://lilymaas.nl/",
-   "https://www.lilymaas.nl/"
+   "https://www.lilymaas.nl/",
+   "https://www.lilymaas.com/"
   ],
-  "reached_pages": [],
-  "reason": "site_unreachable",
+  "reached_pages": [
+   "https://www.lilymaas.com/"
+  ],
+  "reason": "no_careers_system_found",
   "notes": [
    "https://lilymaas.nl/ -> SSLError: HTTPSConnectionPool(host='lilymaas.nl', port=443): Max retries exceeded with url: / (Cause",
    "https://www.lilymaas.nl/ -> SSLError: HTTPSConnectionPool(host='www.lilymaas.nl', port=443): Max retries exceeded with url: / (C"
@@ -2742,12 +2771,12 @@
   "checked_pages": [
    "https://fairways.nl/",
    "https://www.fairways.nl/",
-   "http://www.fairways-logistics.com/",
-   "https://www.fairwayshipping.com/vacancies"
+   "https://www.fairwayshipping.com/vacancies",
+   "https://www.fairwayshipping.com/vacancies/operator-waterklerk"
   ],
   "reached_pages": [
-   "http://www.fairways-logistics.com/",
-   "https://www.fairwayshipping.com/vacancies"
+   "https://www.fairwayshipping.com/vacancies",
+   "https://www.fairwayshipping.com/vacancies/operator-waterklerk"
   ],
   "reason": "no_careers_system_found",
   "notes": [
@@ -3347,7 +3376,7 @@
    "https://tws.nl/ -> SSLError: HTTPSConnectionPool(host='tws.nl', port=443): Max retries exceeded with url: / (Caused by ",
    "https://www.tws.nl/ -> SSLError: HTTPSConnectionPool(host='www.tws.nl', port=443): Max retries exceeded with url: / (Caused"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "tlogistics": {
   "source": null,
@@ -3407,7 +3436,7 @@
    "https://www.myworldasia.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.myworldasia.com/werken-bij",
    "https://www.myworldasia.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.myworldasia.com/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "world-freight-logistics": {
   "source": null,
@@ -3447,7 +3476,7 @@
    "https://www.worldfreight.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.worldfreight.nl/werken-bij",
    "https://www.worldfreight.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.worldfreight.nl/vacatures"
   ],
-  "checked_at": "2026-12-28"
+  "checked_at": "2026-12-29"
  },
  "construction-logistics-group": {
   "source": null,
@@ -4106,39 +4135,39 @@
   "source": null,
   "vendor": null,
   "checked_pages": [
-   "https://centuryvms.com/",
-   "https://www.centuryvms.com/",
-   "https://www.centuryvms.com/careers",
-   "https://www.centuryvms.com/en/careers",
-   "https://www.centuryvms.com/careers/",
-   "https://www.centuryvms.com/nl/werken-bij",
-   "https://www.centuryvms.com/werken-bij",
-   "https://www.centuryvms.com/vacatures",
-   "https://www.centuryvms.com/nl/vacatures",
-   "https://www.centuryvms.com/jobs",
-   "https://www.centuryvms.com/en/jobs",
-   "https://www.centuryvms.com/career",
-   "https://www.centuryvms.com/en/career",
-   "https://centuryvms.com/careers",
-   "https://centuryvms.com/en/careers",
-   "https://centuryvms.com/careers/",
-   "https://centuryvms.com/nl/werken-bij",
-   "https://centuryvms.com/werken-bij",
-   "https://centuryvms.com/vacatures",
-   "https://centuryvms.com/nl/vacatures"
+   "https://centuryproducts.nl/",
+   "https://www.centuryproducts.nl/",
+   "https://www.centuryproducts.nl/careers",
+   "https://www.centuryproducts.nl/en/careers",
+   "https://www.centuryproducts.nl/careers/",
+   "https://www.centuryproducts.nl/nl/werken-bij",
+   "https://www.centuryproducts.nl/werken-bij",
+   "https://www.centuryproducts.nl/vacatures",
+   "https://www.centuryproducts.nl/nl/vacatures",
+   "https://www.centuryproducts.nl/jobs",
+   "https://www.centuryproducts.nl/en/jobs",
+   "https://www.centuryproducts.nl/career",
+   "https://www.centuryproducts.nl/en/career",
+   "https://centuryproducts.nl/careers",
+   "https://centuryproducts.nl/en/careers",
+   "https://centuryproducts.nl/careers/",
+   "https://centuryproducts.nl/nl/werken-bij",
+   "https://centuryproducts.nl/werken-bij",
+   "https://centuryproducts.nl/vacatures",
+   "https://centuryproducts.nl/nl/vacatures"
   ],
   "reached_pages": [
-   "https://centuryvms.com/",
-   "https://www.centuryvms.com/"
+   "https://centuryproducts.nl/",
+   "https://www.centuryproducts.nl/"
   ],
   "reason": "no_careers_system_found",
   "notes": [
-   "https://www.centuryvms.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.centuryvms.com/careers",
-   "https://www.centuryvms.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://www.centuryvms.com/en/careers",
-   "https://www.centuryvms.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://www.centuryvms.com/careers/",
-   "https://www.centuryvms.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.centuryvms.com/nl/werken-bij",
-   "https://www.centuryvms.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://www.centuryvms.com/werken-bij",
-   "https://www.centuryvms.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://www.centuryvms.com/vacatures"
+   "https://www.centuryproducts.nl/careers -> HTTPError: 404 Client Error: Not Found for url: https://centuryproducts.nl/careers",
+   "https://www.centuryproducts.nl/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://centuryproducts.nl/en/careers",
+   "https://www.centuryproducts.nl/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://centuryproducts.nl/careers/",
+   "https://www.centuryproducts.nl/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://centuryproducts.nl/nl/werken-bij",
+   "https://www.centuryproducts.nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://centuryproducts.nl/werken-bij",
+   "https://www.centuryproducts.nl/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://centuryproducts.nl/vacatures"
   ],
   "checked_at": "2026-12-29"
  },
@@ -4148,51 +4177,15 @@
   "checked_pages": [
    "https://edcr.nl/",
    "https://www.edcr.nl/",
-   "https://www.edcr.nl/careers",
-   "https://www.edcr.nl/en/careers",
-   "https://www.edcr.nl/careers/",
-   "https://www.edcr.nl/nl/werken-bij",
-   "https://www.edcr.nl/werken-bij",
-   "https://www.edcr.nl/vacatures",
-   "https://www.edcr.nl/nl/vacatures",
-   "https://www.edcr.nl/jobs",
-   "https://www.edcr.nl/en/jobs",
-   "https://www.edcr.nl/career",
-   "https://www.edcr.nl/en/career",
-   "https://edcr.nl/careers",
-   "https://edcr.nl/en/careers",
-   "https://edcr.nl/careers/",
-   "https://edcr.nl/nl/werken-bij",
-   "https://edcr.nl/werken-bij",
-   "https://edcr.nl/vacatures",
-   "https://edcr.nl/nl/vacatures",
    "https://edcr.nl/werken-bij-edcr/"
   ],
-  "reached_pages": [
-   "https://edcr.nl/",
-   "https://www.edcr.nl/",
-   "https://www.edcr.nl/careers",
-   "https://www.edcr.nl/en/careers",
-   "https://www.edcr.nl/careers/",
-   "https://www.edcr.nl/nl/werken-bij",
-   "https://www.edcr.nl/werken-bij",
-   "https://www.edcr.nl/vacatures",
-   "https://www.edcr.nl/nl/vacatures",
-   "https://www.edcr.nl/jobs",
-   "https://www.edcr.nl/en/jobs",
-   "https://www.edcr.nl/career",
-   "https://www.edcr.nl/en/career",
-   "https://edcr.nl/careers",
-   "https://edcr.nl/en/careers",
-   "https://edcr.nl/careers/",
-   "https://edcr.nl/nl/werken-bij",
-   "https://edcr.nl/werken-bij",
-   "https://edcr.nl/vacatures",
-   "https://edcr.nl/nl/vacatures",
-   "https://edcr.nl/werken-bij-edcr/"
+  "reached_pages": [],
+  "reason": "site_unreachable",
+  "notes": [
+   "https://edcr.nl/ -> ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'",
+   "https://www.edcr.nl/ -> ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'",
+   "https://edcr.nl/werken-bij-edcr/ -> ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'"
   ],
-  "reason": "no_careers_system_found",
-  "notes": [],
   "checked_at": "2026-12-29"
  },
  "mn-logistics-international": {
@@ -5658,6 +5651,180 @@
   "notes": [
    "https://nipponexpress.com/ -> ConnectionError: HTTPSConnectionPool(host='nipponexpress.com', port=443): Max retries exceeded with url: / "
   ],
+  "checked_at": "2026-12-29"
+ },
+ "steinweg": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://steinweg.com/",
+   "https://www.steinweg.com/",
+   "https://www.steinweg.com/careers/",
+   "https://www.steinweg.com/vacancies/"
+  ],
+  "reached_pages": [],
+  "reason": "site_unreachable",
+  "notes": [
+   "https://steinweg.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://steinweg.com/",
+   "https://www.steinweg.com/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.steinweg.com/",
+   "https://www.steinweg.com/careers/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.steinweg.com/careers/",
+   "https://www.steinweg.com/vacancies/ -> HTTPError: 403 Client Error: Forbidden for url: https://www.steinweg.com/vacancies/"
+  ],
+  "checked_at": "2026-12-29"
+ },
+ "wwl-als": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://rotterdamtransport.com/",
+   "https://www.rotterdamtransport.com/",
+   "https://www.rotterdamtransport.com/careers",
+   "https://www.rotterdamtransport.com/en/careers",
+   "https://www.rotterdamtransport.com/careers/",
+   "https://www.rotterdamtransport.com/nl/werken-bij",
+   "https://www.rotterdamtransport.com/werken-bij",
+   "https://www.rotterdamtransport.com/vacatures",
+   "https://www.rotterdamtransport.com/nl/vacatures",
+   "https://www.rotterdamtransport.com/jobs",
+   "https://www.rotterdamtransport.com/en/jobs",
+   "https://www.rotterdamtransport.com/career",
+   "https://www.rotterdamtransport.com/en/career",
+   "https://rotterdamtransport.com/careers",
+   "https://rotterdamtransport.com/en/careers",
+   "https://rotterdamtransport.com/careers/",
+   "https://rotterdamtransport.com/nl/werken-bij",
+   "https://rotterdamtransport.com/werken-bij",
+   "https://rotterdamtransport.com/vacatures",
+   "https://rotterdamtransport.com/nl/vacatures"
+  ],
+  "reached_pages": [
+   "https://rotterdamtransport.com/",
+   "https://www.rotterdamtransport.com/"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://www.rotterdamtransport.com/careers -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/careers",
+   "https://www.rotterdamtransport.com/en/careers -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/en/careers",
+   "https://www.rotterdamtransport.com/careers/ -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/careers/",
+   "https://www.rotterdamtransport.com/nl/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/nl/werken-bij",
+   "https://www.rotterdamtransport.com/werken-bij -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/werken-bij",
+   "https://www.rotterdamtransport.com/vacatures -> HTTPError: 404 Client Error: Not Found for url: https://rotterdamtransport.com/vacatures"
+  ],
+  "checked_at": "2026-12-29"
+ },
+ "cts-international-logistics": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://cts-logistics.com/",
+   "https://www.cts-logistics.com/",
+   "http://cts-jobs.co.uk",
+   "https://www.cts-logistics.com/careers",
+   "https://www.cts-logistics.com/en/careers",
+   "https://www.cts-logistics.com/careers/",
+   "https://www.cts-logistics.com/nl/werken-bij",
+   "https://www.cts-logistics.com/werken-bij",
+   "https://www.cts-logistics.com/vacatures",
+   "https://www.cts-logistics.com/nl/vacatures",
+   "https://www.cts-logistics.com/jobs",
+   "https://www.cts-logistics.com/en/jobs",
+   "https://www.cts-logistics.com/career",
+   "https://www.cts-logistics.com/en/career",
+   "https://cts-logistics.com/careers",
+   "https://cts-logistics.com/en/careers",
+   "https://cts-logistics.com/careers/",
+   "https://cts-logistics.com/nl/werken-bij",
+   "https://cts-logistics.com/werken-bij",
+   "https://cts-logistics.com/vacatures"
+  ],
+  "reached_pages": [
+   "https://cts-logistics.com/",
+   "http://cts-jobs.co.uk"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [
+   "https://www.cts-logistics.com/ -> ConnectionError: HTTPSConnectionPool(host='www.cts-logistics.com', port=443): Max retries exceeded with url",
+   "https://www.cts-logistics.com/careers -> ConnectionError: HTTPSConnectionPool(host='www.cts-logistics.com', port=443): Max retries exceeded with url",
+   "https://www.cts-logistics.com/en/careers -> ConnectionError: HTTPSConnectionPool(host='www.cts-logistics.com', port=443): Max retries exceeded with url",
+   "https://www.cts-logistics.com/careers/ -> ConnectionError: HTTPSConnectionPool(host='www.cts-logistics.com', port=443): Max retries exceeded with url",
+   "https://www.cts-logistics.com/nl/werken-bij -> ConnectionError: HTTPSConnectionPool(host='www.cts-logistics.com', port=443): Max retries exceeded with url",
+   "https://www.cts-logistics.com/werken-bij -> ConnectionError: HTTPSConnectionPool(host='www.cts-logistics.com', port=443): Max retries exceeded with url"
+  ],
+  "checked_at": "2026-12-29"
+ },
+ "freight-international-holding": {
+  "source": {
+   "type": "careerpage",
+   "url": "https://cyberfreight.nl/vacatures/"
+  },
+  "vendor": null,
+  "checked_pages": [
+   "https://cyberfreight.nl/",
+   "https://www.cyberfreight.nl/",
+   "https://cyberfreight.nl/vacatures/"
+  ],
+  "reached_pages": [
+   "https://cyberfreight.nl/",
+   "https://www.cyberfreight.nl/",
+   "https://cyberfreight.nl/vacatures/"
+  ],
+  "reason": "found",
+  "notes": [],
+  "checked_at": "2026-12-29"
+ },
+ "gls": {
+  "source": null,
+  "vendor": null,
+  "checked_pages": [
+   "https://gls-group.com/",
+   "https://www.gls-group.com/",
+   "https://www.gls-group.com/careers",
+   "https://gls-group.eu/GROUP/en/careers/",
+   "https://gls-group.eu/GROUP/en/careers/global-vacancies/",
+   "https://gls-group.eu/GROUP/en/it-careers/",
+   "https://gls-group.eu/GROUP/en/careers/HQ/",
+   "https://gls-group.eu/GROUP/en/careers/headquarters-opportunities/",
+   "https://www.gls-group.com/en/careers",
+   "https://www.gls-group.com/careers/",
+   "https://www.gls-group.com/nl/werken-bij",
+   "https://www.gls-group.com/werken-bij",
+   "https://www.gls-group.com/vacatures",
+   "https://www.gls-group.com/nl/vacatures",
+   "https://www.gls-group.com/jobs",
+   "https://www.gls-group.com/en/jobs",
+   "https://www.gls-group.com/career",
+   "https://www.gls-group.com/en/career",
+   "https://gls-group.com/careers",
+   "https://gls-group.com/en/careers",
+   "https://gls-group.com/GROUP/en/careers/HQ/",
+   "https://gls-group.com/GROUP/en/careers/"
+  ],
+  "reached_pages": [
+   "https://gls-group.com/",
+   "https://www.gls-group.com/",
+   "https://www.gls-group.com/careers",
+   "https://gls-group.eu/GROUP/en/careers/",
+   "https://gls-group.eu/GROUP/en/careers/global-vacancies/",
+   "https://gls-group.eu/GROUP/en/it-careers/",
+   "https://gls-group.eu/GROUP/en/careers/HQ/",
+   "https://gls-group.eu/GROUP/en/careers/headquarters-opportunities/",
+   "https://www.gls-group.com/en/careers",
+   "https://www.gls-group.com/careers/",
+   "https://www.gls-group.com/nl/werken-bij",
+   "https://www.gls-group.com/werken-bij",
+   "https://www.gls-group.com/vacatures",
+   "https://www.gls-group.com/nl/vacatures",
+   "https://www.gls-group.com/jobs",
+   "https://www.gls-group.com/en/jobs",
+   "https://www.gls-group.com/career",
+   "https://www.gls-group.com/en/career",
+   "https://gls-group.com/careers",
+   "https://gls-group.com/en/careers",
+   "https://gls-group.com/GROUP/en/careers/HQ/",
+   "https://gls-group.com/GROUP/en/careers/"
+  ],
+  "reason": "no_careers_system_found",
+  "notes": [],
   "checked_at": "2026-12-29"
  }
 }
